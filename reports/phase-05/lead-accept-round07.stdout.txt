@@ -1,0 +1,33 @@
+<ASSET_BASE>\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+{"step": "HEALTH", "rag_query_mode": "baseline", "rag_source": "library"}
+{"step": "CHECK", "name": "默认检索模式仍是 baseline（未提前切换）", "ok": true, "detail": "baseline"}
+{"step": "CHECK", "name": "默认真实库 rag_source=library", "ok": true, "detail": ""}
+{"step": "MODE_K", "mode": "baseline", "k": 3, "n_rows": 8, "hit": 4}
+{"step": "MODE_K", "mode": "baseline", "k": 5, "n_rows": 8, "hit": 4}
+{"step": "MODE_K", "mode": "improved", "k": 3, "n_rows": 8, "hit": 4}
+{"step": "MODE_K", "mode": "improved", "k": 5, "n_rows": 8, "hit": 4}
+{"step": "MODE_K", "mode": "multipath", "k": 3, "n_rows": 8, "hit": 4}
+{"step": "MODE_K", "mode": "multipath", "k": 5, "n_rows": 8, "hit": 4}
+{"step": "ABSTAIN_K", "k": 3, "no_answer_refused": 4, "no_answer_total": 4, "normal_false_refusal": 0, "normal_total": 4}
+{"step": "CHECK", "name": "multipath K=3 无答案全部拒答（不编造引用）", "ok": true, "detail": "{'refused': 4, 'total': 4}"}
+{"step": "CHECK", "name": "multipath K=3 正常问题零误拒", "ok": true, "detail": "{'false_refusal': 0}"}
+{"step": "ABSTAIN_K", "k": 5, "no_answer_refused": 4, "no_answer_total": 4, "normal_false_refusal": 0, "normal_total": 4}
+{"step": "CHECK", "name": "multipath K=5 无答案全部拒答（不编造引用）", "ok": true, "detail": "{'refused': 4, 'total': 4}"}
+{"step": "CHECK", "name": "multipath K=5 正常问题零误拒", "ok": true, "detail": "{'false_refusal': 0}"}
+{"step": "CHECK", "name": "正常问句进入检索节点且 HIT：示教器是什么", "ok": true, "detail": "{'intent': 'ASK_STEP_KNOWLEDGE', 'retrieval': 'HIT'}"}
+{"step": "CHECK", "name": "正常问句进入检索节点且 HIT：二极管为啥只能一个方向通电", "ok": true, "detail": "{'intent': 'ASK_STEP_KNOWLEDGE', 'retrieval': 'HIT'}"}
+{"step": "CHECK", "name": "正常问句进入检索节点且 HIT：9V 电源点亮 LED 压降按多少算", "ok": true, "detail": "{'intent': 'ASK_STEP_KNOWLEDGE', 'retrieval': 'HIT'}"}
+{"step": "CHECK", "name": "正常问句进入检索节点且 HIT：报警码 10036 是什么意思", "ok": true, "detail": "{'intent': 'ASK_STEP_KNOWLEDGE', 'retrieval': 'HIT'}"}
+{"step": "E2E", "n": 8, "normal_hit": 4, "no_answer_refused": 4}
+{"step": "E2E_NO_ANSWER", "refused": 4, "total": 4, "detail": [{"q": "KR 9999 TITAN 机械臂的负载参数是多少", "n": 0}, {"q": "HX-8800 型焊接机器人的焊接电流标定参数是多少", "n": 0}, {"q": "液氮杜瓦瓶的真空度低于多少要返厂检漏", "n": 0}, {"q": "报警码 7A3F 对应的伺服驱动器故障怎么复位", "n": 0}]}
+{"step": "CHECK", "name": "端到端无答案拒答（默认 baseline 路径，记录真实值）", "ok": true, "detail": "{'refused': 4, 'total': 4}"}
+{"step": "VERIFY", "ids": ["REAL-doc_1b2417ca19390b41-59", "REAL-doc_1b2417ca19390b41-22", "REAL-doc_043a6e5bd8d51274-241"], "all_resolved": true}
+{"step": "CHECK", "name": "端到端引用逐条可回查", "ok": true, "detail": "{'REAL-doc_1b2417ca19390b41-59': 'RESOLVED', 'REAL-doc_1b2417ca19390b41-22': 'RESOLVED', 'REAL-doc_043a6e5bd8d51274-241': 'RESOLVED'}"}
+{"step": "CROSS", "b_ids": ["REAL-doc_ba18220632edd74a-1", "REAL-doc_56073434ac8af854-1", "REAL-doc_26361a4092c49218-48"], "all_resolved_under_a": false}
+{"step": "CHECK", "name": "二班引用不得在一班 scope 下全部 RESOLVED（跨班越权为零）", "ok": true, "detail": "{'REAL-doc_ba18220632edd74a-1': 'NOT_FOUND_FABRICATED', 'REAL-doc_56073434ac8af854-1': 'NOT_FOUND_FABRICATED', 'REAL-doc_26361a4092c49218-48': 'NOT_FOUND_FABRICATED'}"}
+{"step": "HEALTH_EXPLICIT", "rag_query_mode": "baseline"}
+{"step": "CHECK", "name": "显式 baseline 生效（回退开关可用）", "ok": true, "detail": "baseline"}
+{"step": "CHECK", "name": "未知检索模式 fail closed（不允许静默容错）", "ok": true, "detail": "ContractError"}
+{"SUMMARY": {"checks": 15, "passed": 15, "failed": 0, "failed_names": []}}
+{"step": "OUT", "path": "<ASSET_BASE>/training-ai-platform-v2/reports/phase-05/test-evidence/lead-accept-round07-1794313763.json"}

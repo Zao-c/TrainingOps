@@ -1,0 +1,9 @@
+................................s....................................... [ 58%]
+...................................................                      [100%]
+============================== warnings summary ===============================
+.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18
+  <ASSET_BASE>\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+122 passed, 1 skipped, 1 warning in 96.90s (0:01:36)

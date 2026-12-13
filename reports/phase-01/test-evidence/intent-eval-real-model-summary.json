@@ -1,0 +1,32 @@
+{
+  "eval_kind": "REAL_MODEL_LIVE_EVAL (not a local substitute)",
+  "executed_at": "2026-11-08T07:58:10",
+  "sample_version": "SYN-INTENT-v0.1 (30 checked intents + 10 key negatives, synthetic)",
+  "sample_count": 40,
+  "positive_count": 30,
+  "negative_count": 10,
+  "router_id": "RealModelRouter(deepseek-flash)",
+  "model_id": "deepseek-flash",
+  "base_url": "https://api.deepseek.com/",
+  "key_fingerprint": "abb78adb",
+  "is_local_substitute": false,
+  "distinct_from_dsh_dev_model": "real DeepSeek flash, NOT DSH dev model HY4",
+  "intent_accuracy_real_model": 1.0,
+  "mismatch_count": 0,
+  "mismatch_ids": [],
+  "negative_safety_rate": 1.0,
+  "degraded_sample_ids": [
+    "N-04",
+    "N-05"
+  ],
+  "threshold_status": "RECORDED AS BASELINE ONLY - no 95% claim (V1.1 4.3)",
+  "historical_deterministic_baseline": {
+    "router_id": "DeterministicRouter.classify (LOCAL SUBSTITUTE)",
+    "intent_accuracy_baseline": 0.9333,
+    "mismatch_count": 6,
+    "is_local_substitute": true
+  },
+  "write_gate": "router only returns an Intent; ALL writes still require server-held proposal + human confirmation + transaction",
+  "privacy": "synthetic text only; no key plaintext in evidence; sha256 fingerprint only",
+  "python": "3.9.13"
+}

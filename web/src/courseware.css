@@ -1,0 +1,66 @@
+.classroom-entry { margin: 10px 0 0; }
+.classroom-title {
+  margin: 0 0 16px; padding: 23px 26px; min-height: 112px; border-radius: 15px;
+  background: linear-gradient(90deg, #e9f0e8 38%, #e9f0e8ed 66%, #e9f0e88c), url("./assets/robotics-lab.webp") right 48% / cover;
+  border: 1px solid #dce5da;
+}
+.classroom-title p { color: var(--teal-dark); margin-bottom: 6px; font-size: 13px; font-weight: 650; }
+.classroom-title h1 { font-size: clamp(24px, 4vw, 34px); }
+.classroom-grid { grid-template-columns: minmax(210px, .75fr) minmax(0, 2.6fr); }
+.projector { overflow: hidden; }
+.projector-bar, .projector-controls { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 14px; }
+.projector-bar { color: var(--teal-dark); font-size: 13px; font-weight: 650; }
+.slide {
+  position: relative; display: flex; flex-direction: column; justify-content: center;
+  min-height: clamp(280px, 28vw, 390px); padding: clamp(25px, 4.2vw, 60px);
+  margin: 0 12px; border-radius: 10px; border: 1px solid #dce4d8;
+  background-color: #f1f4eb;
+  background-image: linear-gradient(#5e82700c 1px, transparent 1px), linear-gradient(90deg, #5e82700c 1px, transparent 1px);
+  background-size: 24px 24px; color: var(--ink);
+}
+.slide:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+.slide-caption { color: var(--primary); font-size: 13px; letter-spacing: .08em; margin-bottom: 14px; }
+.slide h2 { font-size: clamp(24px, 4vw, 48px); line-height: 1.2; color: var(--teal-dark); }
+.slide p { margin-top: 13px; color: var(--muted); font-size: clamp(14px, 1.3vw, 18px); }
+.slide ol { display: grid; gap: 10px; padding-left: 22px; margin: 24px 0 0; line-height: 1.6; }
+.slide li::marker { color: var(--primary); font-weight: 700; }
+.projector-controls > span { color: var(--muted); font-size: 13px; }
+.projector:fullscreen { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; border-radius: 0; }
+.projector:fullscreen .slide { min-height: 0; overflow: auto; padding-inline: max(7vw, 24px); }
+.reading-status { text-align: center; color: var(--muted); min-height: 28px; padding: 0 8px 8px; font-size: 13px; }
+.reader-notice { padding: 0 14px 14px; }
+.reader-tabs { margin-top: 14px; padding: 0 17px 17px; }
+.reader-tabs h3 { font-size: 17px; margin: 5px 0; }
+.reader-tabs article + article { margin-top: 13px; }
+.reader-tabs .muted { font-size: 12px; margin-top: 12px; }
+.note-label { display: block; margin-bottom: 8px; }
+.note-actions { display: flex; gap: 8px; margin-top: 14px; }
+@media (max-width: 950px) {
+  .classroom-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 500px) {
+  .classroom-title { padding: 18px; }
+  .projector-bar, .projector-controls { padding-inline: 8px; }
+  .projector-controls button { padding-inline: 7px; }
+}
+
+.task-steps { margin-bottom: 16px; padding: 13px 17px 15px; }
+.task-steps header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
+.task-steps h2 { font-size: 15px; }
+.task-steps header a { font-size: 13px; font-weight: 650; }
+.task-steps ol { display: flex; gap: 8px; overflow-x: auto; margin: 0; padding: 0; list-style: none; }
+.task-steps li {
+  flex: 1 0 148px; display: flex; align-items: center; gap: 9px; padding: 8px 10px;
+  min-height: 48px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; background: var(--paper);
+}
+.task-steps li[aria-current="step"] { border-color: var(--primary); background: var(--teal-wash); color: var(--teal-dark); }
+.task-step-no {
+  display: grid; place-items: center; flex: 0 0 26px; height: 26px; border-radius: 50%;
+  background: #e8eae1; color: var(--muted); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.task-steps li[aria-current="step"] .task-step-no { background: var(--primary); color: white; }
+.task-step-done .task-step-no { background: var(--teal-wash); color: var(--primary); }
+.task-steps small { display: block; color: var(--muted); margin-top: 1px; }
+.task-step-message { margin-top: 4px; font-size: 13px; color: var(--muted); }
+.chapter-list .lesson-no { font-size: 12px; font-weight: 700; min-width: 25px; }
+.chapter-list a + a { margin-top: 5px; }

@@ -1,0 +1,80 @@
+{
+  "results": [
+    {
+      "assertion": "A1 基线 C1 默认 200",
+      "pass": true,
+      "detail": "('OK', 'TV-SYN-001')"
+    },
+    {
+      "assertion": "A1 基线 C2 默认 403",
+      "pass": true,
+      "detail": "('FAIL_AUTHZ', 'task class not in class_scope_ids')"
+    },
+    {
+      "assertion": "A2/A7 C2 v=0 两班同时通过",
+      "pass": true,
+      "detail": "C1=('OK', 'TV-SYN-001') C2=('OK', 'TV-SYN-OTHER-CLASS')"
+    },
+    {
+      "assertion": "A2/A7 C2 v=1 两班同时通过",
+      "pass": true,
+      "detail": "C1=('OK', 'TV-SYN-001') C2=('OK', 'TV-SYN-OTHER-CLASS')"
+    },
+    {
+      "assertion": "A2/A7 C2 v=2 两班同时通过",
+      "pass": true,
+      "detail": "C1=('OK', 'TV-SYN-001') C2=('OK', 'TV-SYN-OTHER-CLASS')"
+    },
+    {
+      "assertion": "A2/A7 C2 v=5 两班同时通过",
+      "pass": true,
+      "detail": "C1=('OK', 'TV-SYN-001') C2=('OK', 'TV-SYN-OTHER-CLASS')"
+    },
+    {
+      "assertion": "A3 C1 访问 C2 的 published_task_id -> 403",
+      "pass": true,
+      "detail": "('FAIL_AUTHZ', 'task class not in class_scope_ids')"
+    },
+    {
+      "assertion": "A4 C2 访问 C1 的 published_task_id -> 403",
+      "pass": true,
+      "detail": "('FAIL_AUTHZ', 'task class not in class_scope_ids')"
+    },
+    {
+      "assertion": "A5 不存在的 published_task_id -> 404",
+      "pass": true,
+      "detail": "('FAIL_NOT_FOUND', 'no published task for this published_task_id')"
+    },
+    {
+      "assertion": "A6 C1 指定自己的 ptid -> 200 TV-SYN-001",
+      "pass": true,
+      "detail": "('OK', 'TV-SYN-001')"
+    },
+    {
+      "assertion": "A6b C2 指定自己的 ptid -> 200 TV-SYN-OTHER-CLASS",
+      "pass": true,
+      "detail": "('OK', 'TV-SYN-OTHER-CLASS')"
+    },
+    {
+      "assertion": "A8 历史别名 CLASS-SYN-BUS-1 仍可访问 C1 任务",
+      "pass": true,
+      "detail": "('OK', 'TV-SYN-001')"
+    },
+    {
+      "assertion": "A9 空 class_scope -> 403（非 404、非放行）",
+      "pass": true,
+      "detail": "('FAIL_AUTHZ', 'task class not in class_scope_ids')"
+    },
+    {
+      "assertion": "A10 未知班级 -> 403",
+      "pass": true,
+      "detail": "('FAIL_AUTHZ', 'task class not in class_scope_ids')"
+    }
+  ],
+  "summary": {
+    "passed": 14,
+    "failed": 0,
+    "total": 14
+  },
+  "repo_file": "src/persistence/repository.py"
+}

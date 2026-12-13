@@ -1,0 +1,199 @@
+{
+  "training_runs_all": [
+    {
+      "id": 1,
+      "training_run_id": "TR-SYN-A",
+      "user_id": "U-SYN-A",
+      "tenant_id": "TEN-SYN",
+      "class_id": "C1-SYN",
+      "published_task_id": "PT-SYN-001",
+      "task_version_id": "TV-SYN-001",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "training_run_id": "TR-SYN-B",
+      "user_id": "U-SYN-B",
+      "tenant_id": "TEN-SYN",
+      "class_id": "C2-SYN",
+      "published_task_id": "PT-SYN-OTHER",
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "status": "active"
+    }
+  ],
+  "material_refs_sample": [
+    {
+      "id": 1,
+      "evidence_id": "EV-SYN-001",
+      "task_version_id": "TV-SYN-001",
+      "file_version": "v1",
+      "locator": "synthetic/lesson_step2.md#sec2",
+      "summary": "合成资料：轨迹规划的定义与常见错误",
+      "authorized": 1
+    },
+    {
+      "id": 2,
+      "evidence_id": "EV-SYN-002",
+      "task_version_id": "TV-SYN-001",
+      "file_version": "v1",
+      "locator": "synthetic/lesson_step2.md#sec3",
+      "summary": "合成资料：仿真软件中绘制路径的操作要点",
+      "authorized": 1
+    },
+    {
+      "id": 3,
+      "evidence_id": "EV-SYN-WRONG",
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "file_version": "v1",
+      "locator": "synthetic/other_class.md",
+      "summary": "合成资料：错误课次，禁止被当前课次命中",
+      "authorized": 1
+    }
+  ],
+  "material_refs_cols": [
+    "id",
+    "evidence_id",
+    "task_version_id",
+    "file_version",
+    "locator",
+    "summary",
+    "authorized"
+  ],
+  "material_refs_count": 3,
+  "doc_course_dist": [
+    {
+      "course_code": "RAG-V1",
+      "n": 193
+    },
+    {
+      "course_code": "ELEC",
+      "n": 158
+    },
+    {
+      "course_code": "ROB-OFL",
+      "n": 110
+    },
+    {
+      "course_code": "ROB-OP",
+      "n": 47
+    },
+    {
+      "course_code": "PLAN-918",
+      "n": 22
+    }
+  ],
+  "doc_usage_scope": [
+    {
+      "usage_scope": "archive",
+      "n": 4
+    },
+    {
+      "usage_scope": "staff_only",
+      "n": 103
+    },
+    {
+      "usage_scope": "student_qa_ok",
+      "n": 423
+    }
+  ],
+  "doc_sensitive": [
+    {
+      "sensitive_status": "BLOCKED:bank_card",
+      "n": 1
+    },
+    {
+      "sensitive_status": "BLOCKED:phone_cn",
+      "n": 1
+    },
+    {
+      "sensitive_status": "NEEDS_REVIEW:email",
+      "n": 19
+    },
+    {
+      "sensitive_status": "NEEDS_REVIEW:email,student_no_like",
+      "n": 7
+    },
+    {
+      "sensitive_status": "NEEDS_REVIEW:student_no_like",
+      "n": 18
+    },
+    {
+      "sensitive_status": "SAFE",
+      "n": 443
+    },
+    {
+      "sensitive_status": "未检查",
+      "n": 41
+    }
+  ],
+  "doc_doc_4c9041c572140bdc": {
+    "doc_id": "doc_4c9041c572140bdc",
+    "course_code": "ROB-OP",
+    "title": "",
+    "file_class": "document",
+    "usage_scope": "student_qa_ok",
+    "sensitive_status": "SAFE",
+    "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx"
+  },
+  "doc_doc_df530d4ea4f229c3": {
+    "doc_id": "doc_df530d4ea4f229c3",
+    "course_code": "ELEC",
+    "title": "第一周教师备课与课堂讲稿",
+    "file_class": "document",
+    "usage_scope": "student_qa_ok",
+    "sensitive_status": "SAFE",
+    "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx"
+  },
+  "doc_doc_public_sample_001": "NOT FOUND",
+  "sources_cols": [
+    "root_name",
+    "root_path",
+    "school_year",
+    "permission",
+    "denied_permission",
+    "sensitive_check_status",
+    "authorization_status",
+    "authorized_at",
+    "authorization_ref",
+    "notes"
+  ],
+  "sources_count": 5,
+  "sources_sample": [
+    {
+      "root_name": "918制教学计划表及教案",
+      "root_path": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-001",
+      "school_year": "2026-2027-1",
+      "permission": "[\"local_read\", \"inventory\", \"parse\", \"extract_image\", \"index\", \"asset_library\"]",
+      "denied_permission": "[\"modify\", \"move\", \"delete\", \"overwrite\", \"v1_repo_write\"]",
+      "sensitive_check_status": "未检查（按文件逐个检查，见 sensitive_check）",
+      "authorization_status": "已授权（本地只读）",
+      "authorized_at": "2026-11-09 04:49:31+0800",
+      "authorization_ref": "user-message-2026-11-09-v2-asset-authorization",
+      "notes": "用户明确授权本地只读盘点/解析/索引/资产库开发；禁止修改原始资料与 V1 仓库。"
+    },
+    {
+      "root_name": "Rag class",
+      "root_path": "<ASSET_BASE>/training-ai-platform-v2/Rag class",
+      "school_year": "2026-2027-1",
+      "permission": "[\"local_read\", \"inventory\", \"parse\", \"extract_image\", \"index\", \"asset_library\"]",
+      "denied_permission": "[\"modify\", \"move\", \"delete\", \"overwrite\", \"v1_repo_write\"]",
+      "sensitive_check_status": "未检查（按文件逐个检查，见 sensitive_check）",
+      "authorization_status": "已授权（本地只读）",
+      "authorized_at": "2026-11-09 04:49:31+0800",
+      "authorization_ref": "user-message-2026-11-09-v2-asset-authorization",
+      "notes": "用户明确授权本地只读盘点/解析/索引/资产库开发；禁止修改原始资料与 V1 仓库。"
+    },
+    {
+      "root_name": "电子技术",
+      "root_path": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-003",
+      "school_year": "2026-2027-1",
+      "permission": "[\"local_read\", \"inventory\", \"parse\", \"extract_image\", \"index\", \"asset_library\"]",
+      "denied_permission": "[\"modify\", \"move\", \"delete\", \"overwrite\", \"v1_repo_write\"]",
+      "sensitive_check_status": "未检查（按文件逐个检查，见 sensitive_check）",
+      "authorization_status": "已授权（本地只读）",
+      "authorized_at": "2026-11-09 04:49:31+0800",
+      "authorization_ref": "user-message-2026-11-09-v2-asset-authorization",
+      "notes": "用户明确授权本地只读盘点/解析/索引/资产库开发；禁止修改原始资料与 V1 仓库。"
+    }
+  ]
+}

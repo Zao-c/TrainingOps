@@ -1,0 +1,179 @@
+{
+  "reference_facts": {
+    "lesson_docx": {
+      "file": "reference-lesson.docx",
+      "page_cm": [
+        21.01,
+        29.7
+      ],
+      "margins_cm": [
+        2.79,
+        1.73,
+        2.72,
+        2.15
+      ],
+      "tables": 35,
+      "main_table": "45x9"
+    },
+    "courseware_pptx": {
+      "file": "reference-deck.pptx",
+      "slides": 146,
+      "size_in": [
+        13.333,
+        7.5
+      ]
+    }
+  },
+  "generated": [
+    {
+      "file": "<REMOVED>/school_deck.pptx",
+      "bytes": 57838,
+      "sha256": "ffa617ab7aada552",
+      "format": "OOXML .pptx（可编辑）"
+    },
+    {
+      "file": "<REMOVED>/school_handout.docx",
+      "bytes": 42846,
+      "sha256": "bfaf206dc46e25c5",
+      "format": "OOXML .docx（可编辑）"
+    }
+  ],
+  "ppt_validation": {
+    "path": "<REMOVED>/school_deck.pptx",
+    "slide_count": 9,
+    "checks": {
+      "aspect_16_9": {
+        "ok": true,
+        "detail": "13.333 x 7.500 in"
+      },
+      "page_numbers_on_all": {
+        "ok": true,
+        "detail": "含页码页数=9/9"
+      },
+      "notes_on_every_slide": {
+        "ok": true,
+        "detail": "有备注页数=9/9"
+      },
+      "notes_have_positioning": {
+        "ok": true,
+        "detail": "含【教学定位】分级"
+      },
+      "has_source_slide": {
+        "ok": true,
+        "detail": "含来源页"
+      },
+      "synthetic_marked": {
+        "ok": true,
+        "detail": "显式标注合成示意"
+      },
+      "footer_review_note": {
+        "ok": true,
+        "detail": "含'教师须复核'"
+      }
+    },
+    "all_ok": true
+  },
+  "docx_validation": {
+    "path": "<REMOVED>/school_handout.docx",
+    "checks": {
+      "page_a4": {
+        "ok": true,
+        "detail": "21.01 x 29.70 cm"
+      },
+      "margins_official": {
+        "ok": true,
+        "detail": "L2.79 R1.73 T2.72 B2.15"
+      },
+      "main_table_9_cols": {
+        "ok": true,
+        "detail": "找到 9 列主表"
+      },
+      "section_基本信息": {
+        "ok": true,
+        "detail": "行号=0"
+      },
+      "section_教学内容": {
+        "ok": true,
+        "detail": "行号=4"
+      },
+      "section_教学目标": {
+        "ok": true,
+        "detail": "行号=6"
+      },
+      "section_教学重点": {
+        "ok": true,
+        "detail": "行号=10"
+      },
+      "section_教学方法": {
+        "ok": true,
+        "detail": "行号=13"
+      },
+      "section_教学资源": {
+        "ok": true,
+        "detail": "行号=15"
+      },
+      "section_教学活动": {
+        "ok": true,
+        "detail": "行号=17"
+      },
+      "section_教学反思": {
+        "ok": true,
+        "detail": "行号=41"
+      },
+      "sections_in_order": {
+        "ok": true,
+        "detail": "顺序=0,4,6,10,13,15,17,41"
+      },
+      "activity_col_教师活动": {
+        "ok": true,
+        "detail": "含「教师活动」列"
+      },
+      "activity_col_学生活动": {
+        "ok": true,
+        "detail": "含「学生活动」列"
+      },
+      "activity_col_设计意图": {
+        "ok": true,
+        "detail": "含「设计意图」列"
+      },
+      "objective_知识目标": {
+        "ok": true,
+        "detail": "含「知识目标」"
+      },
+      "objective_能力目标": {
+        "ok": true,
+        "detail": "含「能力目标」"
+      },
+      "objective_素质目标": {
+        "ok": true,
+        "detail": "含「素质目标」"
+      },
+      "four_periods": {
+        "ok": true,
+        "detail": "课时分组=4（应为 4）"
+      },
+      "reflection_学习效果": {
+        "ok": true,
+        "detail": "含「学习效果」"
+      },
+      "reflection_存在问题": {
+        "ok": true,
+        "detail": "含「存在问题」"
+      },
+      "reflection_改进措施": {
+        "ok": true,
+        "detail": "含「改进措施」"
+      },
+      "review_note": {
+        "ok": true,
+        "detail": "含'教师须复核'声明"
+      },
+      "source_table": {
+        "ok": true,
+        "detail": "存在来源表"
+      }
+    },
+    "all_ok": true
+  },
+  "ALL_PASS": true
+}

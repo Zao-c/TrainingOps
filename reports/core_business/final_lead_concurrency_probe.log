@@ -1,0 +1,21 @@
+# V2-CORE-BUSINESS-REBASE / Lead independent HTTP concurrency probe - BEFORE & AFTER fix
+# Same probe both times: V2Application + make_server loopback, 8 threads (threading.Barrier),
+# simultaneous POST /api/booking/create, SAME equipment_id=EQ-SYN-BUS-001,
+# SAME time_slot=2026-11-09T08:00, distinct operation_id, demo auth, isolated temp dir.
+#
+# BEFORE Agent B's DB-level mutual exclusion fix (2026-11-13 ~09:05):
+#   LEAD_HTTP_CONCURRENCY created=3 conflict=5 total=8
+#   -> 3 bookings actually INSERTed for one equipment+slot = REAL concurrency defect.
+#      SELECT-then-INSERT conflict check was not atomic.
+#
+# AFTER Agent B added partial unique index uq_booking_hold
+#   (models.py: Index('uq_booking_hold','equipment_id','time_slot', unique=True,
+#     sqlite_where=status IN ('pending','approved','in_use','completed'),
+#     postgresql_where=same) + booking.py explicit flush + IntegrityError -> FAIL_BUSINESS_VALIDATION):
+#   LEAD_HTTP_CONCURRENCY_AFTER_FIX created=1 conflict=7 total=8
+#   -> exactly one winner, 7 rejected. DEFECT CLOSED with real HTTP evidence.
+#
+# Supporting: tests/unit/test_core_business_booking.py 18 passed;
+#             tests/unit/test_business_domain.py + test_contracts.py 36 passed;
+#             frozen contracts unchanged (FailCode 10 / ToolName 5 / READ_ONLY 3 / AgentState 7).
+EXIT_CODE = 0

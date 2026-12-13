@@ -1,0 +1,184 @@
+{
+  "task": "V2-D03-TEACHER-WORKBENCH",
+  "agent": "Agent B (agent-b-review)",
+  "baseline_commit": "21c094f",
+  "contract": "docs/specs/D-03-BULK-REVIEW-CONTRACT.md (frozen v1)",
+  "generated_at": "2026-11-12T23:10+08:00",
+  "backend": "SQLite (LOCAL SUBSTITUTE) via SQLAlchemy; NOT a real PostgreSQL run",
+  "files_changed": [
+    "src/tasks/review.py",
+    "src/api/teacher_review_routes.py",
+    "src/persistence/models.py (append-only: TaskReviewRow)",
+    "migrations/versions/core/b8f4c2e61a07_teacher_review.py",
+    "tests/unit/test_d03_bulk_review.py"
+  ],
+  "schema": {
+    "table": "task_review_records",
+    "columns": [
+      "id",
+      "review_id",
+      "operation_id",
+      "batch_id",
+      "claim_id",
+      "class_id",
+      "task_version_id",
+      "user_id",
+      "verdict",
+      "comment",
+      "reviewer_user_id",
+      "reviewer_hash",
+      "created_at"
+    ],
+    "unique_constraints": [
+      [
+        "review_id"
+      ],
+      [
+        "operation_id"
+      ],
+      [
+        "claim_id"
+      ]
+    ],
+    "indexes": [
+      "ix_review_claim",
+      "ix_review_class",
+      "ix_review_task"
+    ]
+  },
+  "verdict_values": [
+    "verified",
+    "rejected"
+  ],
+  "result_classes": [
+    "success",
+    "already_processed",
+    "permission_denied",
+    "status_conflict",
+    "failed"
+  ],
+  "audit_action": "TEACHER_REVIEW_TASK",
+  "idempotency": {
+    "business_layer": "UNIQUE(claim_id) -> already_processed, no new row, no new audit",
+    "request_layer": "UNIQUE(operation_id) + batch_id derived from operation_id -> replayed=true",
+    "concurrency_layer": "IntegrityError -> rollback -> re-query -> already_processed",
+    "observed": {
+      "first": {
+        "result": "success",
+        "review_id": "RV-0fdfd88cb316",
+        "replayed": false
+      },
+      "request_replay": {
+        "result": "success",
+        "review_id": "RV-0fdfd88cb316",
+        "replayed": true,
+        "batch_id_same": true
+      },
+      "business_replay": {
+        "result": "already_processed",
+        "review_id": "RV-0fdfd88cb316",
+        "echoed_verdict": "verified"
+      },
+      "review_rows": 1,
+      "audit_rows": 1
+    }
+  },
+  "per_item_atomic_proof": {
+    "batch_input": [
+      "CLM-OK-1(legal)",
+      "CLM-C2(cross-class)",
+      "CLM-OK-2(legal)"
+    ],
+    "results": [
+      "success",
+      "permission_denied",
+      "success"
+    ],
+    "rows_written": [
+      "CLM-OK-1",
+      "CLM-OK-2"
+    ],
+    "cross_class_rows": 0,
+    "review_rows": 2,
+    "audit_rows": 2,
+    "note": "database read directly, not just the response body"
+  },
+  "concurrency_proof": {
+    "threads": 6,
+    "barrier_synchronized": true,
+    "outcomes": [
+      "success",
+      "already_processed",
+      "already_processed",
+      "already_processed",
+      "already_processed",
+      "already_processed"
+    ],
+    "success_count": 1,
+    "review_rows": 1,
+    "audit_rows": 1,
+    "errors": []
+  },
+  "integrity_error_fallback_proof": {
+    "method": "monkeypatch _classify to return None, forcing a second INSERT",
+    "result": "already_processed, 1 row, 1 audit (second insert rolled back)",
+    "why": "concurrency tests can pass by luck if SQLite serializes writes; this proves the fallback branch is reachable"
+  },
+  "claim_untouched_proof": {
+    "before": [
+      "submitted",
+      "2026-11-02T00:00:00+00:00",
+      "2026-11-01T00:00:00+00:00"
+    ],
+    "after": [
+      "submitted",
+      "2026-11-02T00:00:00+00:00",
+      "2026-11-01T00:00:00+00:00"
+    ],
+    "unchanged": true,
+    "progress_events_before": 0,
+    "progress_events_after": 0
+  },
+  "audit_identity": {
+    "invariant": "COUNT(audit_records WHERE action='TEACHER_REVIEW_TASK') == COUNT(task_review_records)",
+    "observed": {
+      "review_rows": 3,
+      "audit_rows": 3,
+      "asserted_in": "test_audit_rows_always_equal_review_rows"
+    }
+  },
+  "counted_for_agent_a": {
+    "verified_count_sql": "SELECT COUNT(*) FROM task_review_records WHERE verdict = 'verified' AND class_id IN (...)",
+    "any_reviewed_sql": "SELECT COUNT(*) FROM task_review_records WHERE class_id IN (...) [AND task_version_id = ?]",
+    "verdict_column": "verdict",
+    "verdict_values": [
+      "verified",
+      "rejected"
+    ]
+  },
+  "test_command": ".venv/Scripts/python.exe -m pytest tests/unit/test_d03_bulk_review.py -q",
+  "test_result": "30 passed, 1 warning in 19.17s",
+  "limitations": [
+    "SQLite is a LOCAL SUBSTITUTE for PostgreSQL; no real PG run was performed.",
+    "No real socket-level HTTP E2E (that is another role's scope); handler dispatch is called directly.",
+    "src/api/app.py wiring was done by the Lead (not this agent); the three routes are now HTTP-reachable."
+  ],
+  "not_performed": [
+    "Real PostgreSQL 16 upgrade/downgrade of b8f4c2e61a07 (no PG instance available in this session)",
+    "Real browser/client interaction against POST /api/teacher/reviews/batch"
+  ],
+  "tests_count": 30,
+  "dashboard_alignment": {
+    "distinction": "rejected 也是「已处理」（不再进待核验），但不是「已核验通过」",
+    "already_processed_total": "SELECT COUNT(*) FROM task_review_records WHERE class_id IN (:class_ids)",
+    "verified_passed": "SELECT COUNT(*) FROM task_review_records WHERE verdict='verified' AND class_id IN (:class_ids)",
+    "pending": "SELECT COUNT(*) FROM task_claims c LEFT JOIN task_review_records r ON r.claim_id=c.claim_id WHERE c.status='submitted' AND c.class_id IN (:class_ids) AND r.id IS NULL",
+    "verify_rate_denominator": "submitted_count（不是已处理数）",
+    "crossed_checked_with": "src/tasks/teacher_dashboard.py (_verdict_map / verified_count / M10 pending)"
+  },
+  "external_changes": {
+    "lead_independent_verification": "PASS (per-item atomic, replay, already_processed, claim untouched, status_conflict, 403)",
+    "lead_edit_to_my_file": "src/api/teacher_review_routes.py: added _unquote() for GET path segment (C-SEC-2)",
+    "my_followup": "removed duplicated _reject_identity left by that edit; added regression test for URL decoding"
+  }
+}

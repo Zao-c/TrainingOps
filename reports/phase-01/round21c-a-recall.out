@@ -1,0 +1,12 @@
+D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+有答案子问题: 69
+
+配置                     post_recall    n_hit          平均引用      
+------------------------------------------------------------------
+BASE (3/3)             0.5362         37/69          2.87      
+A旧 (10/3)              0.5362         37/69          2.87      
+A新 (10/10)             0.8116         56/69          9.57      
+k5 (5/5)               0.5942         41/69          4.78      
+
+写入: D:\work\2026第一学期\training-ai-platform-v2\reports\phase-01\round21c-a-recall.json

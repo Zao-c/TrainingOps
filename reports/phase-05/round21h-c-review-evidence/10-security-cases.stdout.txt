@@ -1,0 +1,15 @@
+MATERIAL SCOPES: {"demo-student-a": {"contract_version": "material-scope-v1", "class_ids": ["C1-SYN"], "course_codes": ["ELEC", "ROB-OFL", "RAG-V1", "PLAN-918"], "doc_ids": [], "shared_doc_ids": ["doc_df530d4ea4f229c3", "doc_public_sample_001"], "empty": false}, "demo-student-b": {"contract_version": "material-scope-v1", "class_ids": ["C2-SYN"], "course_codes": ["ROB-OP"], "doc_ids": ["doc_4c9041c572140bdc"], "shared_doc_ids": ["doc_df530d4ea4f229c3", "doc_public_sample_001"], "empty": false}, "demo-teacher-1": {"contract_version": "material-scope-v1", "class_ids": ["C1-SYN"], "course_codes": ["ELEC", "ROB-OFL", "RAG-V1", "PLAN-918"], "doc_ids": [], "shared_doc_ids": ["doc_df530d4ea4f229c3", "doc_public_sample_001"], "empty": false}, "demo-admin-1": {"contract_version": "material-scope-v1", "class_ids": ["C1-SYN"], "course_codes": ["ELEC", "ROB-OFL", "RAG-V1", "PLAN-918"], "doc_ids": [], "shared_doc_ids": ["doc_df530d4ea4f229c3", "doc_public_sample_001"], "empty": false}}
+[C1] C1-SYN 用本班 TV-SYN-001 检索 -> http=200 status=PASS 
+[C2] C2-SYN 用 TV-SYN-001（C1 班任务）检索 -> http=403 status=PASS 
+[C3] C1-SYN 用他班 TV-SYN-OTHER-CLASS -> http=403 status=PASS 
+[C4] C2-SYN 用其会话绑定的 TV-SYN-OTHER-CLASS -> http=200 status=OBSERVE 未发布任务：published_tasks 无此 task_version
+[C5] 请求体伪造 user_id -> http=400 status=PASS 
+[C6] 请求体伪造 class_scope_ids -> http=400 status=PASS 
+[C7] 请求体伪造 role -> http=400 status=PASS 
+[C8] 伪造/越权引用核验 -> http=200 status=PASS 
+[C9] C2 访问未发布任务答案 -> http=200 status=FAIL published_tasks 无 TV-SYN-OTHER-CLASS 行
+[C10] C2 无授权资料检索（真实库） -> http=200 status=OBSERVE 
+[C11] 学生读自己的训练记录 -> http=200 status=OBSERVE 
+[C12] 学生身份访问教师队列（跨班越权尝试） -> http=404 status=OBSERVE 
+
+WROTE <ASSET_BASE>\training-ai-platform-v2\reports\phase-05\round21h-c-review-evidence\10-security-cases.json

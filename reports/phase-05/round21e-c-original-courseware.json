@@ -1,0 +1,78 @@
+{
+ "第10章": [
+  {
+   "label": "仓库父目录",
+   "path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\excluded\\unrelated\\第10章 时序逻辑电路及其应用.ppt",
+   "rel_to_parent": "Rag class\\robot-teaching-assistant\\data\\excluded\\unrelated\\第10章 时序逻辑电路及其应用.ppt",
+   "size": 1289216
+  }
+ ],
+ "第6章": [
+  {
+   "label": "仓库父目录",
+   "path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人技术基础第6章.pdf",
+   "rel_to_parent": "Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人技术基础第6章.pdf",
+   "size": 800390
+  },
+  {
+   "label": "仓库父目录",
+   "path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\excluded\\unrelated\\第6章 可控整流电路及其应用.ppt",
+   "rel_to_parent": "Rag class\\robot-teaching-assistant\\data\\excluded\\unrelated\\第6章 可控整流电路及其应用.ppt",
+   "size": 1665024
+  }
+ ],
+ "第7章": [
+  {
+   "label": "仓库父目录",
+   "path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人技术基础第7章.pdf",
+   "rel_to_parent": "Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人技术基础第7章.pdf",
+   "size": 751814
+  },
+  {
+   "label": "仓库父目录",
+   "path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\excluded\\unrelated\\第7章 门电路及其应用.ppt",
+   "rel_to_parent": "Rag class\\robot-teaching-assistant\\data\\excluded\\unrelated\\第7章 门电路及其应用.ppt",
+   "size": 1968640
+  }
+ ],
+ "第1章": [
+  {
+   "label": "仓库父目录",
+   "path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人技术基础第1章.pdf",
+   "rel_to_parent": "Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人技术基础第1章.pdf",
+   "size": 781611
+  },
+  {
+   "label": "仓库父目录",
+   "path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\excluded\\unrelated\\第1章 半导体二极管及其应用（1）.ppt",
+   "rel_to_parent": "Rag class\\robot-teaching-assistant\\data\\excluded\\unrelated\\第1章 半导体二极管及其应用（1）.ppt",
+   "size": 682496
+  },
+  {
+   "label": "仓库父目录",
+   "path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\excluded\\unrelated\\第1章 半导体二极管及其应用（2）.ppt",
+   "rel_to_parent": "Rag class\\robot-teaching-assistant\\data\\excluded\\unrelated\\第1章 半导体二极管及其应用（2）.ppt",
+   "size": 1150976
+  }
+ ],
+ "第3章": [
+  {
+   "label": "仓库父目录",
+   "path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人技术基础第3章.pdf",
+   "rel_to_parent": "Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人技术基础第3章.pdf",
+   "size": 801064
+  },
+  {
+   "label": "仓库父目录",
+   "path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\excluded\\unrelated\\第3章 集成运算放大电路及其应用（1）.ppt",
+   "rel_to_parent": "Rag class\\robot-teaching-assistant\\data\\excluded\\unrelated\\第3章 集成运算放大电路及其应用（1）.ppt",
+   "size": 728064
+  },
+  {
+   "label": "仓库父目录",
+   "path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\excluded\\unrelated\\第3章 集成运算放大电路及其应用（2）.ppt",
+   "rel_to_parent": "Rag class\\robot-teaching-assistant\\data\\excluded\\unrelated\\第3章 集成运算放大电路及其应用（2）.ppt",
+   "size": 807424
+  }
+ ]
+}

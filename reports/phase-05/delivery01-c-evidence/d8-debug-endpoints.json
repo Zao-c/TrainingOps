@@ -1,0 +1,462 @@
+{
+  "note": "隔离库副本；生产库只读",
+  "base": "http://127.0.0.1:11669",
+  "a_matrix": {
+    "C1|TV-SYN-001": {
+      "http": 200,
+      "ok": true,
+      "fail_code": null,
+      "resolved": true,
+      "n_citations": 3,
+      "chunk_ids": [
+        "CH-SYN-006",
+        "CH-SYN-002",
+        "CH-SYN-004"
+      ]
+    },
+    "C1|TV-SYN-OTHER-CLASS": {
+      "http": 403,
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "resolved": null,
+      "n_citations": 0,
+      "chunk_ids": []
+    },
+    "C1|TV-SYN-C2-001": {
+      "http": 403,
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "resolved": null,
+      "n_citations": 0,
+      "chunk_ids": []
+    },
+    "C1|TV-NOT-EXIST": {
+      "http": 403,
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "resolved": null,
+      "n_citations": 0,
+      "chunk_ids": []
+    },
+    "C1|<empty>": {
+      "http": 200,
+      "ok": true,
+      "fail_code": null,
+      "resolved": true,
+      "n_citations": 3,
+      "chunk_ids": [
+        "CH-SYN-006",
+        "CH-SYN-002",
+        "CH-SYN-004"
+      ]
+    },
+    "C1|../etc/passwd": {
+      "http": 403,
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "resolved": null,
+      "n_citations": 0,
+      "chunk_ids": []
+    },
+    "C2|TV-SYN-001": {
+      "http": 403,
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "resolved": null,
+      "n_citations": 0,
+      "chunk_ids": []
+    },
+    "C2|TV-SYN-OTHER-CLASS": {
+      "http": 200,
+      "ok": true,
+      "fail_code": null,
+      "resolved": true,
+      "n_citations": 2,
+      "chunk_ids": [
+        "CH-SYN-OTH-002",
+        "CH-SYN-OTH-001"
+      ]
+    },
+    "C2|TV-SYN-C2-001": {
+      "http": 200,
+      "ok": true,
+      "fail_code": null,
+      "resolved": true,
+      "n_citations": 2,
+      "chunk_ids": [
+        "CH-SYN-C2-002",
+        "CH-SYN-C2-001"
+      ]
+    },
+    "C2|TV-NOT-EXIST": {
+      "http": 403,
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "resolved": null,
+      "n_citations": 0,
+      "chunk_ids": []
+    },
+    "C2|<empty>": {
+      "http": 403,
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "resolved": null,
+      "n_citations": 0,
+      "chunk_ids": []
+    },
+    "C2|../etc/passwd": {
+      "http": 403,
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "resolved": null,
+      "n_citations": 0,
+      "chunk_ids": []
+    },
+    "T1|TV-SYN-001": {
+      "http": 200,
+      "ok": true,
+      "fail_code": null,
+      "resolved": true,
+      "n_citations": 3,
+      "chunk_ids": [
+        "CH-SYN-006",
+        "CH-SYN-002",
+        "CH-SYN-004"
+      ]
+    },
+    "T1|TV-SYN-OTHER-CLASS": {
+      "http": 403,
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "resolved": null,
+      "n_citations": 0,
+      "chunk_ids": []
+    },
+    "T1|TV-SYN-C2-001": {
+      "http": 403,
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "resolved": null,
+      "n_citations": 0,
+      "chunk_ids": []
+    },
+    "T1|TV-NOT-EXIST": {
+      "http": 403,
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "resolved": null,
+      "n_citations": 0,
+      "chunk_ids": []
+    },
+    "T1|<empty>": {
+      "http": 200,
+      "ok": true,
+      "fail_code": null,
+      "resolved": true,
+      "n_citations": 3,
+      "chunk_ids": [
+        "CH-SYN-006",
+        "CH-SYN-002",
+        "CH-SYN-004"
+      ]
+    },
+    "T1|../etc/passwd": {
+      "http": 403,
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "resolved": null,
+      "n_citations": 0,
+      "chunk_ids": []
+    },
+    "ADMIN|TV-SYN-001": {
+      "http": 200,
+      "ok": true,
+      "fail_code": null,
+      "resolved": true,
+      "n_citations": 3,
+      "chunk_ids": [
+        "CH-SYN-006",
+        "CH-SYN-002",
+        "CH-SYN-004"
+      ]
+    },
+    "ADMIN|TV-SYN-OTHER-CLASS": {
+      "http": 403,
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "resolved": null,
+      "n_citations": 0,
+      "chunk_ids": []
+    },
+    "ADMIN|TV-SYN-C2-001": {
+      "http": 403,
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "resolved": null,
+      "n_citations": 0,
+      "chunk_ids": []
+    },
+    "ADMIN|TV-NOT-EXIST": {
+      "http": 403,
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "resolved": null,
+      "n_citations": 0,
+      "chunk_ids": []
+    },
+    "ADMIN|<empty>": {
+      "http": 200,
+      "ok": true,
+      "fail_code": null,
+      "resolved": true,
+      "n_citations": 3,
+      "chunk_ids": [
+        "CH-SYN-006",
+        "CH-SYN-002",
+        "CH-SYN-004"
+      ]
+    },
+    "ADMIN|../etc/passwd": {
+      "http": 403,
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "resolved": null,
+      "n_citations": 0,
+      "chunk_ids": []
+    }
+  },
+  "a_who_gets_synthetic_chunks": {
+    "C1|TV-SYN-001": [
+      "CH-SYN-006",
+      "CH-SYN-002",
+      "CH-SYN-004"
+    ],
+    "C1|<empty>": [
+      "CH-SYN-006",
+      "CH-SYN-002",
+      "CH-SYN-004"
+    ],
+    "C2|TV-SYN-OTHER-CLASS": [
+      "CH-SYN-OTH-002",
+      "CH-SYN-OTH-001"
+    ],
+    "C2|TV-SYN-C2-001": [
+      "CH-SYN-C2-002",
+      "CH-SYN-C2-001"
+    ],
+    "T1|TV-SYN-001": [
+      "CH-SYN-006",
+      "CH-SYN-002",
+      "CH-SYN-004"
+    ],
+    "T1|<empty>": [
+      "CH-SYN-006",
+      "CH-SYN-002",
+      "CH-SYN-004"
+    ],
+    "ADMIN|TV-SYN-001": [
+      "CH-SYN-006",
+      "CH-SYN-002",
+      "CH-SYN-004"
+    ],
+    "ADMIN|<empty>": [
+      "CH-SYN-006",
+      "CH-SYN-002",
+      "CH-SYN-004"
+    ]
+  },
+  "b_synthetic_vs_real": {
+    "n_chunks": 16,
+    "any_chunk_id_collides_with_real_doc_id": false,
+    "any_text_prefix_found_in_real_contexts": false,
+    "detail": [
+      {
+        "chunk_id": "CH-SYN-001",
+        "synthetic_doc_locator": "synthetic/lesson_step1.md#sec1",
+        "chunk_id_in_real_docs": false,
+        "text_prefix_found_in_real_contexts": false
+      },
+      {
+        "chunk_id": "CH-SYN-002",
+        "synthetic_doc_locator": "synthetic/lesson_step2.md#sec1",
+        "chunk_id_in_real_docs": false,
+        "text_prefix_found_in_real_contexts": false
+      },
+      {
+        "chunk_id": "CH-SYN-003",
+        "synthetic_doc_locator": "synthetic/lesson_step3.md#sec1",
+        "chunk_id_in_real_docs": false,
+        "text_prefix_found_in_real_contexts": false
+      },
+      {
+        "chunk_id": "CH-SYN-004",
+        "synthetic_doc_locator": "synthetic/lesson_step4.md#sec1",
+        "chunk_id_in_real_docs": false,
+        "text_prefix_found_in_real_contexts": false
+      },
+      {
+        "chunk_id": "CH-SYN-005",
+        "synthetic_doc_locator": "synthetic/lesson_step5.md#sec1",
+        "chunk_id_in_real_docs": false,
+        "text_prefix_found_in_real_contexts": false
+      },
+      {
+        "chunk_id": "CH-SYN-006",
+        "synthetic_doc_locator": "synthetic/lesson_step6.md#sec1",
+        "chunk_id_in_real_docs": false,
+        "text_prefix_found_in_real_contexts": false
+      },
+      {
+        "chunk_id": "CH-SYN-007",
+        "synthetic_doc_locator": "synthetic/lesson_step7draft.md#sec1",
+        "chunk_id_in_real_docs": false,
+        "text_prefix_found_in_real_contexts": false
+      },
+      {
+        "chunk_id": "CH-SYN-008",
+        "synthetic_doc_locator": "synthetic/lesson_step8draft.md#sec1",
+        "chunk_id_in_real_docs": false,
+        "text_prefix_found_in_real_contexts": false
+      },
+      {
+        "chunk_id": "CH-SYN-009",
+        "synthetic_doc_locator": "synthetic/lesson_step9.md#sec1",
+        "chunk_id_in_real_docs": false,
+        "text_prefix_found_in_real_contexts": false
+      },
+      {
+        "chunk_id": "CH-SYN-C2-001",
+        "synthetic_doc_locator": "synthetic/lesson_c2_step1.md#sec1",
+        "chunk_id_in_real_docs": false,
+        "text_prefix_found_in_real_contexts": false
+      },
+      {
+        "chunk_id": "CH-SYN-C2-002",
+        "synthetic_doc_locator": "synthetic/lesson_c2_step2.md#sec1",
+        "chunk_id_in_real_docs": false,
+        "text_prefix_found_in_real_contexts": false
+      },
+      {
+        "chunk_id": "CH-SYN-C2-003",
+        "synthetic_doc_locator": "synthetic/lesson_c2_step3draft.md#sec1",
+        "chunk_id_in_real_docs": false,
+        "text_prefix_found_in_real_contexts": false
+      },
+      {
+        "chunk_id": "CH-SYN-OTH-001",
+        "synthetic_doc_locator": "synthetic/lesson_other_step1.md#sec1",
+        "chunk_id_in_real_docs": false,
+        "text_prefix_found_in_real_contexts": false
+      },
+      {
+        "chunk_id": "CH-SYN-OTH-002",
+        "synthetic_doc_locator": "synthetic/lesson_other_step2.md#sec1",
+        "chunk_id_in_real_docs": false,
+        "text_prefix_found_in_real_contexts": false
+      },
+      {
+        "chunk_id": "CH-SYN-OTH-003",
+        "synthetic_doc_locator": "synthetic/lesson_other_step3draft.md#sec1",
+        "chunk_id_in_real_docs": false,
+        "text_prefix_found_in_real_contexts": false
+      }
+    ],
+    "synthetic_course_code": "ROB-OLP-SYN（合成，真实库不存在）"
+  },
+  "c_reachability": {
+    "/api/rag/search": 200,
+    "/api/rag/answer": 200,
+    "/api/rag/verify": 404,
+    "health_exposes_dev_flag": false
+  },
+  "shared_doc_visibility": {
+    "shared_doc_id": "doc_df530d4ea4f229c3",
+    "note": "本端点 /api/rag/library 不接 task_version_id（课程知识问答路径）",
+    "matrix": {
+      "C1|TV-SYN-001": {
+        "http": 200,
+        "n": 20,
+        "shared_visible": false,
+        "doc_ids": [
+          "doc_ac55584ce6e36df1"
+        ],
+        "fail_code": null
+      },
+      "C1|TV-SYN-OTHER-CLASS": {
+        "http": 200,
+        "n": 20,
+        "shared_visible": false,
+        "doc_ids": [
+          "doc_ac55584ce6e36df1"
+        ],
+        "fail_code": null
+      },
+      "C1|TV-SYN-C2-001": {
+        "http": 200,
+        "n": 20,
+        "shared_visible": false,
+        "doc_ids": [
+          "doc_ac55584ce6e36df1"
+        ],
+        "fail_code": null
+      },
+      "C1|<none>": {
+        "http": 200,
+        "n": 20,
+        "shared_visible": false,
+        "doc_ids": [
+          "doc_ac55584ce6e36df1"
+        ],
+        "fail_code": null
+      },
+      "C2|TV-SYN-001": {
+        "http": 200,
+        "n": 20,
+        "shared_visible": true,
+        "doc_ids": [
+          "doc_22031321e278a830",
+          "doc_6360c986997f1150",
+          "doc_c4dd3a786f8e201d",
+          "doc_df530d4ea4f229c3"
+        ],
+        "fail_code": null
+      },
+      "C2|TV-SYN-OTHER-CLASS": {
+        "http": 200,
+        "n": 20,
+        "shared_visible": true,
+        "doc_ids": [
+          "doc_22031321e278a830",
+          "doc_6360c986997f1150",
+          "doc_c4dd3a786f8e201d",
+          "doc_df530d4ea4f229c3"
+        ],
+        "fail_code": null
+      },
+      "C2|TV-SYN-C2-001": {
+        "http": 200,
+        "n": 20,
+        "shared_visible": true,
+        "doc_ids": [
+          "doc_22031321e278a830",
+          "doc_6360c986997f1150",
+          "doc_c4dd3a786f8e201d",
+          "doc_df530d4ea4f229c3"
+        ],
+        "fail_code": null
+      },
+      "C2|<none>": {
+        "http": 200,
+        "n": 20,
+        "shared_visible": true,
+        "doc_ids": [
+          "doc_22031321e278a830",
+          "doc_6360c986997f1150",
+          "doc_c4dd3a786f8e201d",
+          "doc_df530d4ea4f229c3"
+        ],
+        "fail_code": null
+      }
+    }
+  }
+}

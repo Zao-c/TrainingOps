@@ -1,0 +1,9 @@
+[PASS] B1_no_shared_identity_constant :: {"ast_module_level_session_dicts": []}
+[PASS] B1_no_fallback_to_c1 :: {"has_route_identity": true, "raises_on_unknown": true}
+[PASS] B2_distinct_tokens :: {"C1-SYN": "demo-student-a", "C2-SYN": "demo-student-b"}
+[PASS] B3_c2_scope_non_empty :: {"contract_version": "material-scope-v1", "class_ids": ["C2-SYN"], "course_codes": ["ROB-OP"], "doc_ids": ["doc_4c9041c572140bdc"], "shared_doc_ids": ["doc_df530d4ea4f229c3", "doc_public_sample_001"], "empty": false}
+[PASS] B4_c2_task_published_and_owned :: {"task_version_id": "TV-SYN-OTHER-CLASS", "published_task_id": "PT-SYN-OTHER", "class_id": "C2-SYN", "version": 1}
+[PASS] B6_cross_class_denied :: {"C1_uses_C2_tv": {"status": "DENIED", "fail_code": "FAIL_AUTHZ"}, "C2_uses_C1_tv": {"status": "DENIED", "fail_code": "FAIL_AUTHZ"}}
+[PASS] B5_prod_db_unchanged :: {"before": "d492adec420d1704", "after": "d492adec420d1704"}
+
+WROTE <ASSET_BASE>\training-ai-platform-v2\reports\phase-05\round21h-c-review-evidence\20-agent-b-review.json

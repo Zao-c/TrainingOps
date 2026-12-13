@@ -1,0 +1,15 @@
+子问题总数 104（有答案 69 / 无答案 35）
+
+D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+A0  agent    raw=0.5797(40/69) sel=0.5362(37/69) 误删GT=3 误拒=3 误答=22/35 avg=2.87/2.54
+A1  agent    raw=0.8551(59/69) sel=0.8116(56/69) 误删GT=3 误拒=3 误答=22/35 avg=9.57/8.46
+
+================================================================================================
+方案对照（selected_evidence_recall，分母 69 有答案子问题）
+================================================================================================
+方案    服务层直调      Agent链路    误删GT     误拒       平均引用(69)
+A0    0.0000     0.5362     3        3        2.87    
+A1    0.0000     0.8116     3        3        9.57    
+
+结果已写入 reports/phase-05/round21d-a-agent-smoke.json

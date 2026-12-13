@@ -1,0 +1,149 @@
+diff --git a/tests/unit/test_authz_hardening.py b/tests/unit/test_authz_hardening.py
+index 639621c..7ef151c 100644
+--- a/tests/unit/test_authz_hardening.py
++++ b/tests/unit/test_authz_hardening.py
+@@ -322,12 +322,14 @@ def test_h2_internal_scope_boundary_is_documented():
+ # H6 —— internal 标记不可被「长得像」的对象伪造（旁路检测）
+ # =========================================================================== #
+ def test_h6_duck_typed_internal_marker_is_trusted_by_design(lib):
+-    """记录并锁定一个**已知设计权衡**，防止它在无人知晓的情况下扩大。
+-
+-    scope_conditions() 用鸭子类型读 getattr(scope, "internal")，好处是检索层
+-    不必 import 离线工具模块；代价是**任何**带 internal=True/empty=False 的对象
+-    都获得全库视图。本用例断言该行为确实存在（若哪天改为白名单类型检查，这里
+-    会失败并提示更新审查结论），并同时断言：普通 MaterialScope 无法冒充。
++    """PHASE-02 R3：鸭子类型已收敛为**严格类型**，伪造 internal 一律拒绝。
++
++    旧断言锁的是「任何带 internal=True/empty=False 的对象都获得全库视图」这一
++    已知设计权衡；其 docstring 明确预告「若改为白名单类型检查，这里会失败并提示
++    更新审查结论」。本轮 R3 正是该变更：src/contracts/internal_scope.py 把
++    InternalSystemScope 定为唯一受控类型，is_internal_scope() 改为严格 isinstance。
++    因此本用例做**断言替换（更强）**：伪造对象从 ("", []) 变为 ("and 0 ", [])
++    （fail closed），并补一条 Python 侧镜像断言；Half() 的 fail closed 不变。
+     """
+     class Forged:
+         internal = True
+@@ -336,12 +338,16 @@ def test_h6_duck_typed_internal_marker_is_trusted_by_design(lib):
+         doc_ids = ()
+         shared_doc_ids = ()
+         class_ids = ()
++        def admits_doc(self, doc_id, course_code=None):
++            return True  # 攻击者自带的鸭子方法，R3 之后不得被调用
+ 
+     # 普通 MaterialScope 不能携带 internal 标记（字段固定 -> 无法伪造）
+     assert not hasattr(MaterialScope(course_codes=("ELEC",)), "internal")
+-    # 伪造对象确实能拿到无过滤片段 —— 这是必须由「谁能构造该对象」来兜底的风险
+-    assert scope_conditions(Forged()) == ("", [])  # 现状：鸭子类型生效
+-    # 但空标记 / 缺标记一律 fail closed，伪造者必须同时伪造两个条件
++    # R3：伪造对象不再拿到无过滤片段，而是 fail closed（断言更强）
++    assert scope_conditions(Forged()) == ("and 0 ", [])
++    # Python 侧镜像必须同步拒绝，且不得靠自带的 admits_doc 二次放行
++    assert scope_admits(Forged(), "doc_x", "ELEC") is False
++    # 但空标记 / 缺标记一律 fail closed（原断言不变）
+     class Half:
+         internal = True
+         empty = True
+diff --git a/tests/unit/test_library_real.py b/tests/unit/test_library_real.py
+index 33ab36f..1dc99d1 100644
+--- a/tests/unit/test_library_real.py
++++ b/tests/unit/test_library_real.py
+@@ -90,6 +90,16 @@ def build_library(path, object_path, png):
+                  "2026-11-09T00:00:00"))
+     con.execute("INSERT INTO knowledge_points(asset_id,point,source) VALUES(?,?,?)",
+                 ("img_ok", "示教器", "context"))
++    # PHASE-02 R2（Lead 裁决）：R2 新口径下 asset() 只回显 VERIFIED 真实来源行。
++    # 补上该知识点在 doc_ok / unit_index=1 的 VERIFIED 来源，L178 断言
++    # knowledge_points == ["示教器"] 的语义完全保留且更强（只回显有可信来源的点）。
++    con.execute(
++        "INSERT INTO knowledge_point_sources("
++        "kp_id,asset_id,point,doc_id,unit_index,source_kind,"
++        "review_status,evidence,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
++        ("kp_fix_library_real", "img_ok", "示教器", "doc_ok", 1, "context",
++         "VERIFIED", "fixture: real source of this knowledge point",
++         "2026-11-09T00:00:00"))
+     con.commit()
+     con.close()
+ 
+diff --git a/tests/unit/test_rag_scope.py b/tests/unit/test_rag_scope.py
+index 7db5789..9da525e 100644
+--- a/tests/unit/test_rag_scope.py
++++ b/tests/unit/test_rag_scope.py
+@@ -147,6 +147,15 @@ def build_scope_library(db_path, tmp_path):
+         con.execute(
+             "INSERT INTO knowledge_points(asset_id,point,source) VALUES(?,?,?)",
+             (aid, heading, "context"))
++        # PHASE-02 R2（Lead 裁决③）：知识点必须有真实来源行才会被授权可见。
++        # 这里 aid 与 did 同属该 asset 实际出现的那一份文档（unit_index=1）。
++        con.execute(
++            "INSERT INTO knowledge_point_sources("
++            "kp_id,asset_id,point,doc_id,unit_index,source_kind,"
++            "review_status,evidence,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
++            ("kp_fix_%s_%s" % (aid, heading), aid, heading, did, 1, "context",
++             "VERIFIED", "fixture: real source of this knowledge point",
++             "2026-11-09T00:00:00"))
+ 
+     # 跨文档共享素材：出现在两个班的文档中，first_doc_id 指向一班文档。
+     cross_path = obj / (ASSET_CROSS + ".png")
+@@ -167,6 +176,17 @@ def build_scope_library(db_path, tmp_path):
+     con.execute(
+         "INSERT INTO knowledge_points(asset_id,point,source) VALUES(?,?,?)",
+         (ASSET_CROSS, "夹爪装配", "context"))
++    # PHASE-02 R2：跨班共享图片的每个知识点按**真实来源文档**分别记 VERIFIED。
++    # 「示教器组成」源自 DOC_ELEC（一班），「夹爪装配」源自 DOC_ROBOP（二班），
++    # 绝不把该 asset 关联过的全部文档都算作每条知识点的来源。
++    for point, did in (("示教器组成", DOC_ELEC), ("夹爪装配", DOC_ROBOP)):
++        con.execute(
++            "INSERT INTO knowledge_point_sources("
++            "kp_id,asset_id,point,doc_id,unit_index,source_kind,"
++            "review_status,evidence,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
++            ("kp_fix_cross_%s" % point, ASSET_CROSS, point, did, 1, "context",
++             "VERIFIED", "fixture: real source of this shared-asset knowledge point",
++             "2026-11-09T00:00:00"))
+     # annotations 上有 UNIQUE(asset_id, method)：两条标注必须用不同的 method，
+     # 否则 fixture 建表就撞唯一约束（与真实库语义一致）。
+     for ann_id, did, label, method in (
+@@ -638,6 +658,13 @@ def test_s11_kp_is_filtered_by_source_document_scope(library, authz_session):
+     con = library.con
+     con.execute("INSERT INTO knowledge_points(asset_id,point,source) VALUES(?,?,?)",
+                 ("img_robop", "二班独占知识点", "context"))
++    # R2：按真实来源文档补 VERIFIED（DOC_ROBOP 是 img_robop 实际出现的文档）
++    con.execute(
++        "INSERT INTO knowledge_point_sources("
++        "kp_id,asset_id,point,doc_id,unit_index,source_kind,"
++        "review_status,evidence,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
++        ("kp_fix_robop_only", "img_robop", "二班独占知识点", DOC_ROBOP, 1,
++         "context", "VERIFIED", "fixture: real source", "2026-11-09T00:00:00"))
+     con.commit()
+ 
+     all_kp = {r["point"]: r["n"] for r in
+@@ -668,6 +695,13 @@ def test_s11_kp_excludes_rows_whose_only_source_is_out_of_scope(scope_db, tmp_pa
+         # 给一班文档挂一个独一无二的知识点
+         con.execute("INSERT INTO knowledge_points(asset_id,point,source) VALUES(?,?,?)",
+                     ("img_elec", "一班独有知识点", "context"))
++        # R2：按真实来源文档补 VERIFIED（DOC_ELEC 是 img_elec 实际出现的文档）
++        con.execute(
++            "INSERT INTO knowledge_point_sources("
++            "kp_id,asset_id,point,doc_id,unit_index,source_kind,"
++            "review_status,evidence,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
++            ("kp_fix_elec_only", "img_elec", "一班独有知识点", DOC_ELEC, 1,
++             "context", "VERIFIED", "fixture: real source", "2026-11-09T00:00:00"))
+         con.commit()
+ 
+         from src.authz.internal import internal_scope
+@@ -713,7 +747,15 @@ def test_s11_kp_orphan_rows_are_not_counted_with_scope(tmp_path):
+                 ("occ_ok2", "doc_ok", "img_ok2", 1, None, None, 1, "large", "P"))
+     con.execute("INSERT INTO knowledge_points(asset_id,point,source) VALUES(?,?,?)",
+                 ("img_ok2", "有来源知识点", "context"))
+-    # 孤儿：asset 不存在于 occurrences -> 追溯不到任何文档
++    # R2：有来源的知识点补 VERIFIED（doc_ok / unit_index=1）
++    con.execute(
++        "INSERT INTO knowledge_point_sources("
++        "kp_id,asset_id,point,doc_id,unit_index,source_kind,"
++        "review_status,evidence,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
++        ("kp_fix_ok2", "img_ok2", "有来源知识点", "doc_ok", 1, "context",
++         "VERIFIED", "fixture: real source", "t"))
++    # 孤儿：asset 不存在于 occurrences -> 追溯不到任何文档（R2 也不补来源行，
++    # 因此带 scope 时 fail closed 不计数；internal 基线仍能看到它确实在表里）
+     con.execute("INSERT INTO knowledge_points(asset_id,point,source) VALUES(?,?,?)",
+                 ("img_orphan", "孤儿知识点", "context"))
+     con.commit()

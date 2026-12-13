@@ -1,0 +1,45 @@
+{
+ "n_answerable": 69,
+ "sweep": {
+  "k=3": {
+   "selected_evidence_recall": 0.7391,
+   "num_den": "51/69",
+   "avg_cit_over_answerable": 2.8116,
+   "avg_cit_over_all": 2.4615,
+   "D-G5": "FAIL",
+   "D-G7": "PASS",
+   "config_reachable": true
+  },
+  "k=4": {
+   "selected_evidence_recall": 0.7971,
+   "num_den": "55/69",
+   "avg_cit_over_answerable": 3.7391,
+   "avg_cit_over_all": 3.2692,
+   "D-G5": "PASS",
+   "D-G7": "PASS",
+   "config_reachable": false
+  },
+  "k=5": {
+   "selected_evidence_recall": 0.7971,
+   "num_den": "55/69",
+   "avg_cit_over_answerable": 4.6522,
+   "avg_cit_over_all": 4.0673,
+   "D-G5": "PASS",
+   "D-G7": "FAIL",
+   "config_reachable": true
+  },
+  "k=6": {
+   "selected_evidence_recall": 0.8116,
+   "num_den": "56/69",
+   "avg_cit_over_answerable": 5.5652,
+   "avg_cit_over_all": 4.8654,
+   "D-G5": "PASS",
+   "D-G7": "FAIL",
+   "config_reachable": false
+  }
+ },
+ "both_pass": [
+  "k=4"
+ ],
+ "note": "本脚本用集成路径同源的 SQL row 载体模拟 select_evidence(k)；k=4/6 在配置层不可达（白名单 3/5/10），仅作指标模拟，不代表可上线。"
+}

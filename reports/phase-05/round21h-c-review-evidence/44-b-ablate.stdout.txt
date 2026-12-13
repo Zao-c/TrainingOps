@@ -1,0 +1,13 @@
+C2-SYN sub-questions under test: 20
+
+=== 同一批 20 个 C2 子问题，只换身份（其余全同）===
+  按 round-21-E 旧做法（C1-SYN）
+    五级分布: {'L2_GROUNDED_CORRECT': 10, 'L0_CITATION_ONLY': 9, 'L1_PARTIAL': 1}
+    grounded=0.4615  gt_support=0.0  平均引用=2.55
+  按样本自身 identity（C2-SYN）
+    五级分布: {'L2_GROUNDED_CORRECT': 17, 'L0_CITATION_ONLY': 2, 'L1_PARTIAL': 1}
+    grounded=0.7692  gt_support=0.5385  平均引用=2.25
+=== 差值（C2 合法身份 - 旧 C1 身份）===
+  grounded_answer_rate   0.4615 -> 0.7692  (delta +0.3077)
+  gt_support_rate        0.0 -> 0.5385  (delta +0.5385)
+saved: <ASSET_BASE>\training-ai-platform-v2\reports\phase-05\round21h-b-ablation-identity-v1.json

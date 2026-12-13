@@ -1,0 +1,90 @@
+{
+ "generated_for": "Round 21-G / RAG-RELEASE-CLOSURE-07 (Lead)",
+ "authorization_file": "assets/real/authorization.json",
+ "verdict": {
+  "roots": 5,
+  "declared_paths_existing_before_fix": 0,
+  "roots_found_on_disk": 5,
+  "coverage_by_literal_path_before": 0.0,
+  "coverage_by_root_name_semantics": 1.0
+ },
+ "runtime_note": "src/library/authz.py:98 用 os.path.join(base_dir, root_name) 推导 root_path，不读取 JSON 的 root_path。本次修复只影响审计留痕，运行时行为与权限不变。",
+ "roots": [
+  {
+   "root_name": "918制教学计划表及教案",
+   "declared_root_path": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-001",
+   "declared_exists": false,
+   "candidate_in_repo": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-001",
+   "candidate_in_parent": "<ASSET_BASE>/CORPUS-001",
+   "resolved_root_path": "<ASSET_BASE>/CORPUS-001",
+   "realpath": "<ASSET_BASE>/CORPUS-001",
+   "exists_on_disk": true,
+   "required": false,
+   "file_count": 25,
+   "total_bytes": 19707262,
+   "resolved_relative_to_repo_parent": "918制教学计划表及教案"
+  },
+  {
+   "root_name": "Rag class",
+   "declared_root_path": "<ASSET_BASE>/training-ai-platform-v2/Rag class",
+   "declared_exists": false,
+   "candidate_in_repo": "<ASSET_BASE>/training-ai-platform-v2/Rag class",
+   "candidate_in_parent": "<ASSET_BASE>/Rag class",
+   "resolved_root_path": "<ASSET_BASE>/Rag class",
+   "realpath": "<ASSET_BASE>/Rag class",
+   "exists_on_disk": true,
+   "required": false,
+   "file_count": 2341,
+   "total_bytes": 652430421,
+   "resolved_relative_to_repo_parent": "Rag class"
+  },
+  {
+   "root_name": "电子技术",
+   "declared_root_path": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-003",
+   "declared_exists": false,
+   "candidate_in_repo": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-003",
+   "candidate_in_parent": "<ASSET_BASE>/CORPUS-003",
+   "resolved_root_path": "<ASSET_BASE>/CORPUS-003",
+   "realpath": "<ASSET_BASE>/CORPUS-003",
+   "exists_on_disk": true,
+   "required": false,
+   "file_count": 8519,
+   "total_bytes": 2559470364,
+   "resolved_relative_to_repo_parent": "电子技术"
+  },
+  {
+   "root_name": "工业机器人操作与编程",
+   "declared_root_path": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-004",
+   "declared_exists": false,
+   "candidate_in_repo": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-004",
+   "candidate_in_parent": "<ASSET_BASE>/CORPUS-004",
+   "resolved_root_path": "<ASSET_BASE>/CORPUS-004",
+   "realpath": "<ASSET_BASE>/CORPUS-004",
+   "exists_on_disk": true,
+   "required": false,
+   "file_count": 2803,
+   "total_bytes": 350795718,
+   "resolved_relative_to_repo_parent": "工业机器人操作与编程"
+  },
+  {
+   "root_name": "工业机器人离线编程",
+   "declared_root_path": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-005",
+   "declared_exists": false,
+   "candidate_in_repo": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-005",
+   "candidate_in_parent": "<ASSET_BASE>/CORPUS-005",
+   "resolved_root_path": "<ASSET_BASE>/CORPUS-005",
+   "realpath": "<ASSET_BASE>/CORPUS-005",
+   "exists_on_disk": true,
+   "required": false,
+   "file_count": 24160,
+   "total_bytes": 3446782827,
+   "resolved_relative_to_repo_parent": "工业机器人离线编程"
+  }
+ ],
+ "security_statement": [
+  "未新增任何 root_name",
+  "未修改 permission / denied_permission / authorization_ref",
+  "未扩大任何目录的读取范围",
+  "resolved 路径均来自真实磁盘存在性验证"
+ ]
+}

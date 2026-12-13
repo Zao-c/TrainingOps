@@ -1,0 +1,18 @@
+D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+=== E2E 十步 ===
+  [PARTIAL] step 1    教师发布课次训练任务                         http=None
+  [OK     ] step 2    学生登录（服务端注入身份）                      http=200
+  [OK     ] step 3    C1 学生领取本班任务                        http=200
+  [OK     ] step 3b   C2 学生领取本班任务（D5 验证点）                http=200
+  [OK     ] step 4    学生针对任务提问                           http=200
+  [OK     ] step 5    Agent 检索授权教学资料                     http=200
+  [OK     ] step 6    Agent 返回有来源的答案                     http=200
+  [OK     ] step 7    学生记录训练困难（提案 + 中断等待确认）              http=200
+  [OK     ] step 8    人工确认后单事务写入                         http=200
+  [OK     ] step 8b   确认前后持久化对比                          http=200
+  [OK     ] step 9    教师查看本班困难记录                         http=200
+  [OK     ] step 10   学生查看训练进度                           http=200
+
+OK=11 PARTIAL=1 FAIL=0
+saved: D:\work\2026第一学期\training-ai-platform-v2\reports\phase-05\delivery01-lead-e2e.json

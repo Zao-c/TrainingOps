@@ -1,0 +1,8 @@
+BACKFILL_KP_SOURCES db=assets\real\library.db
+knowledge_points_total=4069
+kps_need_review_inserted_this_run=0
+kps_needs_review_now=4069
+kps_needs_review_with_doc_id=0
+kps_rows_now=4069
+kps_verified_now=0
+POLICY=历史行全部 NEEDS_REVIEW；检索层只认 VERIFIED，表不存在/无 VERIFIED -> 0（fail closed）

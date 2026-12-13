@@ -1,0 +1,5 @@
+RED_EXIT=1
+RED_FAILED=7
+GREEN_EXIT=0
+GREEN_PASSED_LINE=-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+RESTORED_OK=True

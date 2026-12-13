@@ -1,0 +1,8 @@
+class scope_conditions= ('and 0 ', []) admits= False
+ns scope_conditions= ('and 0 ', []) admits= False
+None= ('and 0 ', [])
+internal= ('', [])
+isinstance forged= False
+forged kp rows= 0
+forged contexts= 0
+EXIT=0

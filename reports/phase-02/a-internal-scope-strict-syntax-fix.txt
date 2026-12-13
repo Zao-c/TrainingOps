@@ -1,0 +1,18 @@
+...........F......                                                       [100%]
+================================== FAILURES ===================================
+__ test_forged_internal_object_fails_closed_everywhere[ForgedMaterialScope] ___
+
+obj = ForgedMaterialScope(class_ids=(), course_codes=('ELEC',), doc_ids=(), shared_doc_ids=(), empty=False)
+
+    @pytest.mark.parametrize("obj", _forged_objects(), ids=lambda o: type(o).__name__)
+    def test_forged_internal_object_fails_closed_everywhere(obj):
+        assert is_internal_scope(obj) is False
+>       assert scope_conditions(obj) == ("and 0 ", [])
+E       AssertionError: assert ('and (d.cour...) ', ['ELEC']) == ('and 0 ', [])
+E         
+E         At index 0 diff: 'and (d.course_code in (?)) ' != 'and 0 '
+E         Use -v to get more diff
+
+tests\unit\test_internal_scope_strict.py:142: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_internal_scope_strict.py::test_forged_internal_object_fails_closed_everywhere[ForgedMaterialScope]

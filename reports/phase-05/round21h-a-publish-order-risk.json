@@ -1,0 +1,98 @@
+{
+  "isolated_copy": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\r21h_a_iso_gbqzcwah\\library.db",
+  "scenarios": [
+    {
+      "name": "基线（仅 C1 有任务）",
+      "note": "当前生产状态",
+      "published_tasks": [
+        {
+          "task_version_id": "TV-SYN-001",
+          "published_task_id": "PT-SYN-001",
+          "class_id": "C1-SYN",
+          "version": 1
+        }
+      ],
+      "calls": [
+        {
+          "caller": "U-SYN-A/C1-SYN",
+          "published_task_id": null,
+          "result": "OK",
+          "task_version_id": "TV-SYN-001"
+        },
+        {
+          "caller": "U-SYN-B/C2-SYN",
+          "published_task_id": null,
+          "result": "ContractError",
+          "code": "FAIL_AUTHZ",
+          "message": "task class not in class_scope_ids"
+        }
+      ]
+    },
+    {
+      "name": "C2 发布 version=1",
+      "note": "C2 合法发布，version 与 C1 相同",
+      "published_tasks": [
+        {
+          "task_version_id": "TV-SYN-001",
+          "published_task_id": "PT-SYN-001",
+          "class_id": "C1-SYN",
+          "version": 1
+        },
+        {
+          "task_version_id": "TV-C2-001",
+          "published_task_id": "PT-C2-001",
+          "class_id": "C2-SYN",
+          "version": 1
+        }
+      ],
+      "calls": [
+        {
+          "caller": "U-SYN-A/C1-SYN",
+          "published_task_id": null,
+          "result": "OK",
+          "task_version_id": "TV-SYN-001"
+        },
+        {
+          "caller": "U-SYN-B/C2-SYN",
+          "published_task_id": null,
+          "result": "ContractError",
+          "code": "FAIL_AUTHZ",
+          "message": "task class not in class_scope_ids"
+        }
+      ]
+    },
+    {
+      "name": "C2 发布 version=2",
+      "note": "C2 合法发布，但 version 高于 C1 -> 检验是否影响 C1",
+      "published_tasks": [
+        {
+          "task_version_id": "TV-SYN-001",
+          "published_task_id": "PT-SYN-001",
+          "class_id": "C1-SYN",
+          "version": 1
+        },
+        {
+          "task_version_id": "TV-C2-001",
+          "published_task_id": "PT-C2-001",
+          "class_id": "C2-SYN",
+          "version": 2
+        }
+      ],
+      "calls": [
+        {
+          "caller": "U-SYN-A/C1-SYN",
+          "published_task_id": null,
+          "result": "ContractError",
+          "code": "FAIL_AUTHZ",
+          "message": "task class not in class_scope_ids"
+        },
+        {
+          "caller": "U-SYN-B/C2-SYN",
+          "published_task_id": null,
+          "result": "OK",
+          "task_version_id": "TV-C2-001"
+        }
+      ]
+    }
+  ]
+}

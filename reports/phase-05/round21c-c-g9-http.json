@@ -1,0 +1,89 @@
+{
+ "checks": [
+  {
+   "name": "health 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "rag_source=library",
+   "ok": true,
+   "detail": "library"
+  },
+  {
+   "name": "authz_enforced",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "知识提问 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "intent=ASK_STEP_KNOWLEDGE",
+   "ok": true,
+   "detail": "ASK_STEP_KNOWLEDGE"
+  },
+  {
+   "name": "retrieval_status=HIT",
+   "ok": true,
+   "detail": "HIT"
+  },
+  {
+   "name": "有引用",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "答案非空",
+   "ok": true,
+   "detail": "依据当前课次已授权资料：PPT/01_上课文件/第3周/第3周_教师逐字稿.docx · 特殊二极管与整流滤波稳压（第1段（Word 段落 unit_index"
+  },
+  {
+   "name": "引用可回查（documents+contexts）",
+   "ok": true,
+   "detail": "3/3"
+  },
+  {
+   "name": "引用带溯源字段",
+   "ok": true,
+   "detail": "['doc_id', 'source_root', 'rel_path', 'source_path', 'retrieval_copy_path', 'original_path', 'abs_path', 'unit_index']"
+  },
+  {
+   "name": "C2 未越权拿 ELEC 资料",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "无答案提问 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "无答案不给伪造引用",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "写意图 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "intent=REQUEST_DIFFICULTY",
+   "ok": true,
+   "detail": "REQUEST_DIFFICULTY"
+  },
+  {
+   "name": "需人工确认",
+   "ok": true,
+   "detail": "None"
+  }
+ ],
+ "summary": {
+  "total": 16,
+  "passed": 16,
+  "failed": 0
+ }
+}

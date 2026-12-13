@@ -1,0 +1,7 @@
+{
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "backend": "PostgreSQL 16.2 @127.0.0.1:5433 (isolated UTF8 db)",
+  "ts": "2026-11-12T18:36:06.346492+00:00"
+}

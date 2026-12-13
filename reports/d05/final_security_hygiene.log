@@ -1,0 +1,22 @@
+# D-05 / Lead final security hygiene check (2026-11-13)
+# Purpose: verify "no hardcoded passwords / secrets / real .env / DB credentials / production backups" boundary.
+
+CHECKS
+  .gitignore covers: .env, .env.*, secrets.*, *credential*, .venv/
+  find . -maxdepth 2 -name '.env' OR '*.dump' OR '*credential*'  => NONE (excluding .venv)
+  repo-wide grep for DSNs with inline passwords and password= literals:
+    -> all hits are SYNTHETIC / PLACEHOLDER / REDACTED, e.g.
+       - tests/unit/test_d04_auth.py: PASSWORD = "synthetic-pass-123" (test only)
+       - tests/unit/test_d05_*: PASSWORD = "synthetic-d05-*-pass" (test only)
+       - src/auth/passwords.py _DUMMY_PASSWORD = "synthetic-dummy-password-not-a-real-secret"
+       - src/auth/seed.py / scripts/d04_c_lab.py SEED_PASSWORD = "Test-Passw0rd!2026" (pre-existing synthetic demo seed, NOT a production credential)
+       - tests/integration/*.py docstrings: "postgresql://user:pw@127.0.0.1:5433/..." (documentation examples)
+       - docs/D-05-DEPLOYMENT-GUIDE.md uses "v2_demo_synthetic_not_a_secret" (explicit synthetic)
+       - learning docs use "<口令>" / "***" placeholders
+       - .env.example uses POSTGRES_PASSWORD=<CHANGE_ME>
+  reports/d05/ grep 'postgresql://' excluding '***' and CHANGE_ME => NONE
+  Full PG DSNs (including the synthetic one-time password) live ONLY in system TEMP
+  d05_pg_state.json (outside the repo); repo logs carry postgresql://postgres:***@... redaction.
+
+RESULT: PASS - no real credential, no real .env, no production backup, no plaintext DSN in repo.
+EXIT_CODE = 0

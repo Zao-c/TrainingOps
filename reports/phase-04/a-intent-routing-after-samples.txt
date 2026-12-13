@@ -1,0 +1,11 @@
+<ASSET_BASE>\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+示教器是什么 -> ASK_STEP_KNOWLEDGE ['question/explanation pattern: 是什么', 'domain term: 示教器']
+9V 电源点亮 LED 压降按多少算 -> ASK_STEP_KNOWLEDGE ['question/explanation pattern: 按多少,多少', 'domain term: 压降,led,电源']
+二极管为啥只能一个方向通电 -> ASK_STEP_KNOWLEDGE ['question/explanation pattern: 为啥', 'domain term: 二极管']
+设备异响要上报异常 -> REQUEST_DIFFICULTY ['write-intent marker: 上报']
+整流滤波稳压如何理解 -> ASK_STEP_KNOWLEDGE ['question/explanation pattern: 如何,理解', 'domain term: 整流,滤波,稳压']
+机器人报警 10036 怎么处理 -> ASK_STEP_KNOWLEDGE ['question/explanation pattern: 怎么', 'domain term: 报警,机器人']
+我今天训练遇到困难帮我记录 -> REQUEST_DIFFICULTY ['write-intent marker: 记录']
+今天要做什么 -> ASK_TODAY_TASK ['write-intent marker: 今天']
+我的进度如何 -> ASK_PROGRESS ['write-intent marker: 进度']

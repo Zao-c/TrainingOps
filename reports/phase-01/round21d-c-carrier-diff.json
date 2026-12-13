@@ -1,0 +1,157 @@
+{
+ "query": "往硅或锗里掺五价元素和掺三价元素，多数载流子分别是什么？",
+ "n_provenance": 10,
+ "n_sql_rows": 10,
+ "per_candidate": [
+  {
+   "rank": 0,
+   "chunk_id_prov": "REAL-doc_caebd8beb40c8b40-10",
+   "chunk_id_row": "REAL-doc_caebd8beb40c8b40-10",
+   "prov_body_len": 451,
+   "row_body_len": 451,
+   "prov_heading": "2.1.2 N型半导体和P型半导体",
+   "row_heading": "2.1.2 N型半导体和P型半导体",
+   "prov_body_head": "2.1.2 N型半导体和P型半导体\n本征半导体中由于载流子数量极少，导电能力很弱。如果有控制、有选择地掺入微量的有用杂质（某种元素），将使其导电能力大大增强，成",
+   "row_body_head": "2.1.2 N型半导体和P型半导体\n本征半导体中由于载流子数量极少，导电能力很弱。如果有控制、有选择地掺入微量的有用杂质（某种元素），将使其导电能力大大增强，成",
+   "same_body": false
+  },
+  {
+   "rank": 1,
+   "chunk_id_prov": "REAL-doc_83240bab8d9921e5-13",
+   "chunk_id_row": "REAL-doc_83240bab8d9921e5-13",
+   "prov_body_len": 489,
+   "row_body_len": 489,
+   "prov_heading": "2.1.2 N型半导体和P型半导体",
+   "row_heading": "2.1.2 N型半导体和P型半导体",
+   "prov_body_head": "2.1.2 N型半导体和P型半导体\n本征半导体中由于载流子数量极少，导电能力很弱。如果有控制、有选择地掺入微量的有用杂质（某种元素），将使其导电能力大大增强，成",
+   "row_body_head": "2.1.2 N型半导体和P型半导体\n本征半导体中由于载流子数量极少，导电能力很弱。如果有控制、有选择地掺入微量的有用杂质（某种元素），将使其导电能力大大增强，成",
+   "same_body": false
+  },
+  {
+   "rank": 2,
+   "chunk_id_prov": "REAL-doc_55bcccafb8062321-20",
+   "chunk_id_row": "REAL-doc_55bcccafb8062321-20",
+   "prov_body_len": 489,
+   "row_body_len": 489,
+   "prov_heading": "2.1.2 N型半导体和P型半导体",
+   "row_heading": "2.1.2 N型半导体和P型半导体",
+   "prov_body_head": "2.1.2 N型半导体和P型半导体\n本征半导体中由于载流子数量极少，导电能力很弱。如果有控制、有选择地掺入微量的有用杂质（某种元素），将使其导电能力大大增强，成",
+   "row_body_head": "2.1.2 N型半导体和P型半导体\n本征半导体中由于载流子数量极少，导电能力很弱。如果有控制、有选择地掺入微量的有用杂质（某种元素），将使其导电能力大大增强，成",
+   "same_body": false
+  },
+  {
+   "rank": 3,
+   "chunk_id_prov": "REAL-doc_1f9e1d31cf6df4a6-20",
+   "chunk_id_row": "REAL-doc_1f9e1d31cf6df4a6-20",
+   "prov_body_len": 600,
+   "row_body_len": 785,
+   "prov_heading": "WEEK 02   /   N 型 / P 型",
+   "row_heading": "WEEK 02   /   N 型 / P 型",
+   "prov_body_head": "WEEK 02   /   N 型 / P 型\n掺一点杂质，导电能力会怎样？\n电子技术 · 半导体与电源\n021\n本征半导体中由于载流子数量极少，导电能力很弱\n",
+   "row_body_head": "WEEK 02   /   N 型 / P 型\n掺一点杂质，导电能力会怎样？\n电子技术 · 半导体与电源\n021\n本征半导体中由于载流子数量极少，导电能力很弱\n",
+   "same_body": false
+  },
+  {
+   "rank": 4,
+   "chunk_id_prov": "REAL-doc_caebd8beb40c8b40-12",
+   "chunk_id_row": "REAL-doc_caebd8beb40c8b40-12",
+   "prov_body_len": 371,
+   "row_body_len": 371,
+   "prov_heading": "P 型",
+   "row_heading": "P 型",
+   "prov_body_head": "P 型\n硼原子\n空穴\n空穴 — 多子\n电子 — 少子\n载流子数  空穴数\n一、P 型半导体\n在硅或锗的晶体中掺入三价元 素硼，称为P型半导体。\n+4\n+4\n+",
+   "row_body_head": "P 型\n硼原子\n空穴\n空穴 — 多子\n电子 — 少子\n载流子数  空穴数\n一、P 型半导体\n在硅或锗的晶体中掺入三价元 素硼，称为P型半导体。\n+4\n+4\n+",
+   "same_body": false
+  },
+  {
+   "rank": 5,
+   "chunk_id_prov": "REAL-doc_caebd8beb40c8b40-11",
+   "chunk_id_row": "REAL-doc_caebd8beb40c8b40-11",
+   "prov_body_len": 330,
+   "row_body_len": 330,
+   "prov_heading": "一、N 型半导体",
+   "row_heading": "一、N 型半导体",
+   "prov_body_head": "一、N 型半导体\n在硅或锗的晶体中掺入五价元 素磷，称为N型半导体。\nN 型\n磷原子\n自由电子\n电子为多数载流子\n空穴为少数载流子\n载流子数  电子数\n+5\n",
+   "row_body_head": "一、N 型半导体\n在硅或锗的晶体中掺入五价元 素磷，称为N型半导体。\nN 型\n磷原子\n自由电子\n电子为多数载流子\n空穴为少数载流子\n载流子数  电子数\n+5\n",
+   "same_body": false
+  },
+  {
+   "rank": 6,
+   "chunk_id_prov": "REAL-doc_83240bab8d9921e5-15",
+   "chunk_id_row": "REAL-doc_83240bab8d9921e5-15",
+   "prov_body_len": 409,
+   "row_body_len": 409,
+   "prov_heading": "P 型",
+   "row_heading": "P 型",
+   "prov_body_head": "P 型\n硼原子\n空穴\n空穴 — 多子\n电子 — 少子\n载流子数  空穴数\n一、P 型半导体\n在硅或锗的晶体中掺入三价元 素硼，称为P型半导体。\n+4\n+4\n+",
+   "row_body_head": "P 型\n硼原子\n空穴\n空穴 — 多子\n电子 — 少子\n载流子数  空穴数\n一、P 型半导体\n在硅或锗的晶体中掺入三价元 素硼，称为P型半导体。\n+4\n+4\n+",
+   "same_body": false
+  },
+  {
+   "rank": 7,
+   "chunk_id_prov": "REAL-doc_55bcccafb8062321-22",
+   "chunk_id_row": "REAL-doc_55bcccafb8062321-22",
+   "prov_body_len": 409,
+   "row_body_len": 409,
+   "prov_heading": "P 型",
+   "row_heading": "P 型",
+   "prov_body_head": "P 型\n硼原子\n空穴\n空穴 — 多子\n电子 — 少子\n载流子数  空穴数\n一、P 型半导体\n在硅或锗的晶体中掺入三价元 素硼，称为P型半导体。\n+4\n+4\n+",
+   "row_body_head": "P 型\n硼原子\n空穴\n空穴 — 多子\n电子 — 少子\n载流子数  空穴数\n一、P 型半导体\n在硅或锗的晶体中掺入三价元 素硼，称为P型半导体。\n+4\n+4\n+",
+   "same_body": false
+  },
+  {
+   "rank": 8,
+   "chunk_id_prov": "REAL-doc_83240bab8d9921e5-14",
+   "chunk_id_row": "REAL-doc_83240bab8d9921e5-14",
+   "prov_body_len": 368,
+   "row_body_len": 368,
+   "prov_heading": "一、N 型半导体",
+   "row_heading": "一、N 型半导体",
+   "prov_body_head": "一、N 型半导体\n在硅或锗的晶体中掺入五价元 素磷，称为N型半导体。\nN 型\n磷原子\n自由电子\n电子为多数载流子\n空穴为少数载流子\n载流子数  电子数\n+5\n",
+   "row_body_head": "一、N 型半导体\n在硅或锗的晶体中掺入五价元 素磷，称为N型半导体。\nN 型\n磷原子\n自由电子\n电子为多数载流子\n空穴为少数载流子\n载流子数  电子数\n+5\n",
+   "same_body": false
+  },
+  {
+   "rank": 9,
+   "chunk_id_prov": "REAL-doc_55bcccafb8062321-21",
+   "chunk_id_row": "REAL-doc_55bcccafb8062321-21",
+   "prov_body_len": 368,
+   "row_body_len": 368,
+   "prov_heading": "一、N 型半导体",
+   "row_heading": "一、N 型半导体",
+   "prov_body_head": "一、N 型半导体\n在硅或锗的晶体中掺入五价元 素磷，称为N型半导体。\nN 型\n磷原子\n自由电子\n电子为多数载流子\n空穴为少数载流子\n载流子数  电子数\n+5\n",
+   "row_body_head": "一、N 型半导体\n在硅或锗的晶体中掺入五价元 素磷，称为N型半导体。\nN 型\n磷原子\n自由电子\n电子为多数载流子\n空穴为少数载流子\n载流子数  电子数\n+5\n",
+   "same_body": false
+  }
+ ],
+ "k=3": {
+  "via_provenance": [
+   "REAL-doc_caebd8beb40c8b40-12",
+   "REAL-doc_83240bab8d9921e5-15",
+   "REAL-doc_55bcccafb8062321-22"
+  ],
+  "via_sql_rows": [
+   "REAL-doc_caebd8beb40c8b40-12",
+   "REAL-doc_83240bab8d9921e5-15",
+   "REAL-doc_55bcccafb8062321-22"
+  ],
+  "identical": true
+ },
+ "k=5": {
+  "via_provenance": [
+   "REAL-doc_caebd8beb40c8b40-10",
+   "REAL-doc_55bcccafb8062321-20",
+   "REAL-doc_caebd8beb40c8b40-12",
+   "REAL-doc_83240bab8d9921e5-15",
+   "REAL-doc_55bcccafb8062321-22"
+  ],
+  "via_sql_rows": [
+   "REAL-doc_caebd8beb40c8b40-10",
+   "REAL-doc_83240bab8d9921e5-13",
+   "REAL-doc_caebd8beb40c8b40-12",
+   "REAL-doc_83240bab8d9921e5-15",
+   "REAL-doc_55bcccafb8062321-22"
+  ],
+  "identical": false
+ }
+}

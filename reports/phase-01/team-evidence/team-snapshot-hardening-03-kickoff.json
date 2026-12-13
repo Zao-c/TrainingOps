@@ -1,0 +1,131 @@
+{
+  "captured_at": "2026-11-09T15:39:03.466Z",
+  "phase": "kickoff",
+  "agents": [
+    {
+      "target": "lead",
+      "role": "lead",
+      "status": "running",
+      "model": "deepseek-v4.1-flash",
+      "diagnostics": []
+    },
+    {
+      "target": "teammate-a",
+      "role": "teammate",
+      "status": "running",
+      "description": "PostgreSQL 授权模型、正式授权/撤销服务、审计、迁移及幂等",
+      "provider": "spawn",
+      "context": "fresh",
+      "model": "deepseek-v4.1-flash",
+      "diagnostics": []
+    },
+    {
+      "target": "teammate-b",
+      "role": "teammate",
+      "status": "running",
+      "description": "全部资料访问入口的授权加固、knowledge_points 来源泄漏修复、scope=None 审查",
+      "provider": "spawn",
+      "context": "fresh",
+      "model": "deepseek-v4.1-flash",
+      "diagnostics": []
+    },
+    {
+      "target": "teammate-c",
+      "role": "teammate",
+      "status": "running",
+      "description": "独立安全审查、跨班攻击用例、并发与授权撤销测试、测试统计核对",
+      "provider": "spawn",
+      "context": "fresh",
+      "model": "deepseek-v4.1-flash",
+      "diagnostics": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-1",
+      "revision": 1,
+      "subject": "A: 正式授权管理服务 + 撤销 + 审计 + doc_id 校验 + internal scope",
+      "description": "契约见 reports/phase-01/authz-hardening-03-contract.md §1.1 §2。\n\n交付：\n1. src/authz/internal.py：InternalSystemScope + internal_scope(reason)，仅离线维护脚本可用。\n2. src/authz/grants.py 增加 revoke_course / revoke_material（自然键删除 + 审计，幂等）。\n3. src/authz/admin.py：grant/revoke_course_admin + grant/revoke_material_admin，\n   AdminOutcome；admin 管理任意班、teacher 仅本班、student → FAIL_AUTHZ；\n   重复操作幂等且不重复写审计；operation_id 重放返回首次结果。\n4. doc_id 存在性校验（经 Library.doc_exists，B 提供）+ course_code 必须在\n   src/library/discovery.py COURSE_BY_ROOT 权威集合内；失败不写行不写审计。\n5. 审计行含 actor_hash（不存明文 user_id）、action、object_type、object_id、class_id、\n   operation_id、时间戳。\n6. 三张表若需新列（如 audit 元数据）走 Alembic 迁移，upgrade/downgrade 对称。\n7. tests/unit/test_authz_admin.py：授予/撤销/幂等/重放/越权/审计计数/doc 不存在/\n   course 未知，全部真实断言。\n\n约束：不得改既有断言；不得改 seed 的 audit=False 结论；不改 src/library/**、src/api/**、\nsrc/rag/**（B 的地盘）。完成后报告真实命令与 stdout。",
+      "status": "pending",
+      "blockedBy": [],
+      "writeScopes": [
+        "training-ai-platform-v2/src/authz",
+        "training-ai-platform-v2/src/persistence",
+        "training-ai-platform-v2/migrations",
+        "training-ai-platform-v2/tests/unit/test_authz_admin.py",
+        "training-ai-platform-v2/tests/integration/test_authz_pg.py"
+      ],
+      "ready": true,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-2",
+      "revision": 1,
+      "subject": "B: scope=None 收紧 + knowledge_points 来源级过滤",
+      "description": "契约见 §1.1 §1.3。\n\n交付：\n1. src/library/search.py: scope_conditions(None) 必须 fail closed 返回 (\"and 0 \", [])；\n   scope_admits(None,...) 返回 False；docstring 同步改写（不得留旧语义描述）。\n2. Library 各入口 material_scope 参数改为必填关键字（无默认值）；\n   内部工具调用改传 internal_scope(...)（A 提供 src/authz/internal.py）。\n3. Library.top_knowledge_points(limit, material_scope)：按\"来源文档在本 scope 内\"过滤，\n   用同一个 scope_conditions 渲染器下推；孤儿知识点带 scope 时不计数。\n   先勘定 knowledge_points 真实 schema（有无 doc_id/asset_id 列）再实现，\n   把实际口径写进 docstring。\n4. Library.doc_exists(doc_id) 只读方法（A 的 admin 校验要用），不加授权判断。\n5. 反向测试：scope=None / 不传 scope 时正式路径必须零泄露。\n\n约束：不改 src/authz/**、src/persistence/**、migrations/**；不改 C 的测试文件与\ntests/unit/test_rag_real_default.py（C 负责机械补 scope 参数）。",
+      "status": "pending",
+      "blockedBy": [],
+      "writeScopes": [
+        "training-ai-platform-v2/src/library",
+        "training-ai-platform-v2/scripts/library",
+        "training-ai-platform-v2/tests/unit/test_rag_scope.py"
+      ],
+      "ready": true,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-3",
+      "revision": 2,
+      "subject": "B: 全部资料入口授权加固（stats/sensitive/kp/download/authorization + 授权写 HTTP）",
+      "description": "契约见 §1.2 矩阵与 §2.5。依赖 task-1、task-2。\n\n交付（src/api/library_api.py）：\n1. /api/library/stats：student 403、teacher 返回**scope 内**聚合（不是全库）、admin 全库；\n   越权响应体不得含真实计数/名称。\n2. /api/library/sensitive：student 403；teacher 只返回 scope 内文档（修复跨班）。\n3. /api/library/knowledge-points：透传 material_scope，来源级过滤。\n4. /api/library/authorization：仅 admin 200，teacher/student 403。\n5. /api/library/download：需归属校验——导出文件必须属于该 ctx（学生 403；教师仅自己导出）。\n6. 新增 POST /api/library/authorization/grant 与 /revoke，接 A 的 admin service。\n7. 每请求解析一次 scope，解析失败 fail closed；所有响应保留 authz_* 观测字段。\n8. tests/unit/test_authz_api.py 增补矩阵断言（7 入口 × 4 身份）与越权同形断言。\n\n约束：不改 src/authz/**（A）、src/persistence/**（A）、C 的测试文件。",
+      "status": "pending",
+      "blockedBy": [
+        "task-1",
+        "task-2"
+      ],
+      "writeScopes": [
+        "training-ai-platform-v2/src/api/library_api.py",
+        "training-ai-platform-v2/src/rag",
+        "training-ai-platform-v2/tests/unit/test_authz_api.py",
+        "training-ai-platform-v2/tests/unit/test_rag_scope.py"
+      ],
+      "ready": false,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-4",
+      "revision": 2,
+      "subject": "C: 独立安全审查 + 跨班攻击 + 并发/撤销 + 统计核对 + 机械补 scope 参数",
+      "description": "依赖 task-3。契约见全文。\n\n交付：\n1. tests/unit/test_rag_real_default.py 与其他构造点：因 Library/RealLibraryRAGService\n   的 material_scope 变为必填，机械补上显式 scope（内部对照用 internal_scope），\n   **不得改变任何断言的断言语义**；逐条在报告里列出「只加参数、没改断言」。\n2. tests/unit/test_authz_hardening.py（新）：跨班攻击用例（伪造 class_scope_ids、\n   空 scope、DB 异常 fail closed、直接访问别班 asset/image/download/knowledge-points/\n   stats/sensitive/authorization 全 403 或 404 同形）。\n3. 并发与撤销：授予→查询→撤销→再查询必须在同进程立即反映；并发写 UNIQUE 冲突\n   必须幂等不 500（SQLite 上可测的部分真跑，PG 部分记 NOT PERFORMED）。\n4. 独立统计核对：本轮最终 410+ 通过数、skip 数、与 §9.19 的 410/27 对比，\n   逐文件计数，指出任何统计口径错误。\n5. reports/phase-01/authz-review-03.md：结论 GO/NO-GO + 发现分级 + 处置。\n\n约束：只写自己的测试文件与报告；不改实现文件。",
+      "status": "pending",
+      "blockedBy": [
+        "task-3"
+      ],
+      "writeScopes": [
+        "training-ai-platform-v2/tests/unit/test_authz_hardening.py",
+        "training-ai-platform-v2/tests/unit/test_authz_isolation.py",
+        "training-ai-platform-v2/tests/unit/test_rag_real_default.py",
+        "training-ai-platform-v2/reports/phase-01/authz-review-03.md"
+      ],
+      "ready": false,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-5",
+      "revision": 1,
+      "subject": "Lead: 装配层 + 真实 HTTP 端到端验收 + 权限矩阵 + PG 诚实记录 + HANDOFF",
+      "description": "交付：\n1. src/api/app.py：授权写路由装配、V2_AUTHZ_SEED 显式开关（默认不 seed）、\n   启动未配置授权告警（只告警不放宽）、admin 判定。\n2. src/agent/runner.py：CLI 同口径。\n3. scripts/accept_rag_authz_03.py：真实 ThreadingHTTPServer + httpx + 真实 156MB library.db，\n   两班正反例、矩阵 28 格、授权增删实时生效、scope=None 反向、旧检索回退、库不可用 fail closed。\n4. PG：D:/pg 服务可起但无 DSN 凭据 → 记 NOT PERFORMED（不以 SQLite 顶替）。\n5. HANDOFF §9.20 + 更正 §9.19.9 的「33 条 skip」口径错误 + Git 提交。\n\n写作用域：src/api/app.py、src/agent/runner.py、scripts/accept_rag_authz_03.py、docs/HANDOFF.md、reports/phase-01/*。",
+      "status": "pending",
+      "blockedBy": [],
+      "writeScopes": [
+        "training-ai-platform-v2/src/api/app.py",
+        "training-ai-platform-v2/src/agent/runner.py",
+        "training-ai-platform-v2/scripts/accept_rag_authz_03.py",
+        "training-ai-platform-v2/docs/HANDOFF.md",
+        "training-ai-platform-v2/reports/phase-01"
+      ],
+      "ready": true,
+      "writeScopeWarnings": []
+    }
+  ]
+}

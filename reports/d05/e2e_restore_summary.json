@@ -1,0 +1,8 @@
+{
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "scope": "logical backup/restore on real PG 16.2",
+  "physical_pg_dump": "NOT PERFORMED (pg_dump client unavailable)",
+  "ts": "2026-11-12T18:38:07.716925+00:00"
+}

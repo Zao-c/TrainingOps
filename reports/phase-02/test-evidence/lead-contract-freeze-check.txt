@@ -1,0 +1,7 @@
+LEAD CONTRACT-FREEZE CHECK
+AgentState: 7 fields (intent/training_run_id/task_version_id/evidence_refs/pending_proposal/error_code/node_exec_info)
+FailCode: 10 values
+build_rag_service sources: library/synthetic/none unchanged
+src/agent + src/api/app.py import of src/rag/retrieval: NONE (improved module NOT wired into main graph)
+legacy explicit rollback rag_source=synthetic/none: intact
+manual-confirm interrupt / Checkpoint / graph node names: unchanged

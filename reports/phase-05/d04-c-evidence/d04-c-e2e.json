@@ -1,0 +1,2228 @@
+{
+ "generated_for": "V2-D04-C 真实 HTTP 多教师多班级 E2E（独立第三方）",
+ "generated_at": "2026-11-13T00:58:17+0800",
+ "base_url": "http://127.0.0.1:5397",
+ "isolated_core_db": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\d04_c_e2e_6pezgfht\\biz.db",
+ "auth_mode": "real",
+ "login_probe": {
+  "wired": true,
+  "verdict": "WIRED_OK",
+  "why": "登录成功并返回 token",
+  "status": 200,
+  "body": {
+   "ok": true,
+   "token": "yoygUoOWT9j-ItdWfoNyd6tNxwSseAWDPtOgMh3xOiM",
+   "token_type": "opaque",
+   "session_id": "SES-b7d6268624a146a9",
+   "expires_at": "2026-11-13T00:58:10+00:00",
+   "header": "X-Session-Token",
+   "identity": {
+    "user_id": "U-TEACH-A",
+    "username": "teacher_a",
+    "user_hash": "f6272025b60e",
+    "role": "teacher",
+    "tenant_id": "TEN-SYN",
+    "class_scope_ids": [
+     "C1-SYN"
+    ],
+    "display_name": ""
+   },
+   "user": {
+    "user_id": "U-TEACH-A",
+    "username": "teacher_a",
+    "user_hash": "f6272025b60e",
+    "role": "teacher",
+    "tenant_id": "TEN-SYN",
+    "class_scope_ids": [
+     "C1-SYN"
+    ],
+    "display_name": ""
+   }
+  },
+  "auth_mode_env": "real"
+ },
+ "fixture": {
+  "identities": {
+   "seed_ok": true,
+   "tables": {
+    "users": true,
+    "auth_sessions": true,
+    "auth_login_attempts": true
+   },
+   "seed_stdout": {},
+   "seed_result": {
+    "created_users": 5,
+    "created_enrollments": 4,
+    "total_identities": 5
+   },
+   "descriptor": {
+    "tenant": "TEN-SYN",
+    "password": "Test-Passw0rd!2026",
+    "test_only": true,
+    "identities": [
+     {
+      "username": "admin_a",
+      "user_id": "U-ADMIN-A",
+      "role": "admin",
+      "class_id": null,
+      "enrollment_role": null
+     },
+     {
+      "username": "teacher_a",
+      "user_id": "U-TEACH-A",
+      "role": "teacher",
+      "class_id": "C1-SYN",
+      "enrollment_role": "teacher"
+     },
+     {
+      "username": "teacher_b",
+      "user_id": "U-TEACH-B",
+      "role": "teacher",
+      "class_id": "C2-SYN",
+      "enrollment_role": "teacher"
+     },
+     {
+      "username": "student_a",
+      "user_id": "U-STUD-A",
+      "role": "student",
+      "class_id": "C1-SYN",
+      "enrollment_role": "student"
+     },
+     {
+      "username": "student_b",
+      "user_id": "U-STUD-B",
+      "role": "student",
+      "class_id": "C2-SYN",
+      "enrollment_role": "student"
+     }
+    ]
+   },
+   "users_in_db": [],
+   "enrollments_in_db": [
+    {
+     "user_id": "U-STUD-A",
+     "class_id": "C1-SYN",
+     "role": "student"
+    },
+    {
+     "user_id": "U-STUD-B",
+     "class_id": "C2-SYN",
+     "role": "student"
+    },
+    {
+     "user_id": "U-SYN-A",
+     "class_id": "C1-SYN",
+     "role": "student"
+    },
+    {
+     "user_id": "U-SYN-B",
+     "class_id": "C2-SYN",
+     "role": "student"
+    },
+    {
+     "user_id": "U-SYN-T1",
+     "class_id": "C1-SYN",
+     "role": "teacher"
+    },
+    {
+     "user_id": "U-TEACH-A",
+     "class_id": "C1-SYN",
+     "role": "teacher"
+    },
+    {
+     "user_id": "U-TEACH-B",
+     "class_id": "C2-SYN",
+     "role": "teacher"
+    }
+   ]
+  },
+  "login": {
+   "wired": true,
+   "per_identity": {
+    "admin_a": {
+     "status": 200,
+     "token_present": true,
+     "token_prefix": "UD1Yqm…",
+     "shape": "top-level.token",
+     "user": {
+      "user_id": "U-ADMIN-A",
+      "username": "admin_a",
+      "user_hash": "492d6c9006dd",
+      "role": "admin",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [],
+      "display_name": ""
+     },
+     "session": {}
+    },
+    "teacher_a": {
+     "status": 200,
+     "token_present": true,
+     "token_prefix": "CwsHpR…",
+     "shape": "top-level.token",
+     "user": {
+      "user_id": "U-TEACH-A",
+      "username": "teacher_a",
+      "user_hash": "f6272025b60e",
+      "role": "teacher",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+       "C1-SYN"
+      ],
+      "display_name": ""
+     },
+     "session": {}
+    },
+    "teacher_b": {
+     "status": 200,
+     "token_present": true,
+     "token_prefix": "88AmJH…",
+     "shape": "top-level.token",
+     "user": {
+      "user_id": "U-TEACH-B",
+      "username": "teacher_b",
+      "user_hash": "c41417182d9d",
+      "role": "teacher",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+       "C2-SYN"
+      ],
+      "display_name": ""
+     },
+     "session": {}
+    },
+    "student_a": {
+     "status": 200,
+     "token_present": true,
+     "token_prefix": "EtNlGa…",
+     "shape": "top-level.token",
+     "user": {
+      "user_id": "U-STUD-A",
+      "username": "student_a",
+      "user_hash": "c7821712b076",
+      "role": "student",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+       "C1-SYN"
+      ],
+      "display_name": ""
+     },
+     "session": {}
+    },
+    "student_b": {
+     "status": 200,
+     "token_present": true,
+     "token_prefix": "CaR1f0…",
+     "shape": "top-level.token",
+     "user": {
+      "user_id": "U-STUD-B",
+      "username": "student_b",
+      "user_hash": "2d6833ef90ac",
+      "role": "student",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+       "C2-SYN"
+      ],
+      "display_name": ""
+     },
+     "session": {}
+    }
+   }
+  },
+  "tokens_captured": [
+   "admin_a",
+   "student_a",
+   "student_b",
+   "teacher_a",
+   "teacher_b"
+  ]
+ },
+ "schema_deviations": [
+  [
+   "users",
+   "account_status",
+   "status"
+  ],
+  [
+   "auth_sessions",
+   "revoke_reason",
+   "(absent; has client_hint)"
+  ],
+  [
+   "auth_login_attempts",
+   "success",
+   "succeeded"
+  ],
+  [
+   "auth_login_attempts",
+   "attempted_at",
+   "created_at"
+  ],
+  [
+   "auth_login_attempts",
+   "ip_digest",
+   "(absent; has reason/client_hint)"
+  ]
+ ],
+ "identity_password_note": "五个身份是 src/auth/seed.py 的合成测试身份，固定测试密码 仅用于本地/CI；不是真实凭据。",
+ "summary": {
+  "steps_total": 25,
+  "steps_ok": 25,
+  "steps_fail": 0,
+  "steps_not_implemented": 0,
+  "steps_not_performed": 0,
+  "checks_total": 3,
+  "checks_ok": 3,
+  "checks_fail": 0,
+  "checks_not_implemented": 0,
+  "checks_not_performed": 0,
+  "all_green": true,
+  "exit_code": 0
+ },
+ "db_snapshot": {
+  "label": "after_e2e",
+  "db": "biz.db",
+  "counts": {
+   "users": 5,
+   "auth_sessions": 13,
+   "auth_login_attempts": 15,
+   "published_tasks": 2,
+   "task_claims": 1,
+   "training_progress_events": 2,
+   "training_runs": 3,
+   "audit_records": 30,
+   "enrollments": 8,
+   "difficulty_records": 0
+  }
+ },
+ "steps": [
+  {
+   "kind": "step",
+   "id": "1",
+   "name": "admin_a 真实登录 -> 200",
+   "entry": "POST /api/auth/login",
+   "identity": "admin_a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 79.7,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "返回 token",
+     "pass": true,
+     "detail": "top-level.token"
+    },
+    {
+     "name": "user.user_id == U-ADMIN-A",
+     "pass": true,
+     "detail": "U-ADMIN-A"
+    },
+    {
+     "name": "user.role == admin",
+     "pass": true,
+     "detail": "admin"
+    },
+    {
+     "name": "响应不含 password_hash/哈希片段",
+     "pass": true,
+     "detail": []
+    },
+    {
+     "name": "响应不含明文密码",
+     "pass": true,
+     "detail": "searched"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "token": "ZmCOj4H2mEc8Ar1AN0REfhjMLs9H-996uBgbZRVK7lo",
+    "token_type": "opaque",
+    "session_id": "SES-e636fe7272704895",
+    "expires_at": "2026-11-13T00:58:11+00:00",
+    "header": "X-Session-Token",
+    "identity": {
+     "user_id": "U-ADMIN-A",
+     "username": "admin_a",
+     "user_hash": "492d6c9006dd",
+     "role": "admin",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [],
+     "display_name": ""
+    },
+    "user": {
+     "user_id": "U-ADMIN-A",
+     "username": "admin_a",
+     "user_hash": "492d6c9006dd",
+     "role": "admin",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [],
+     "display_name": ""
+    }
+   },
+   "extra": {
+    "session": {}
+   }
+  },
+  {
+   "kind": "step",
+   "id": "2",
+   "name": "teacher_a 真实登录 -> 200",
+   "entry": "POST /api/auth/login",
+   "identity": "teacher_a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 76.3,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "返回 token",
+     "pass": true,
+     "detail": "top-level.token"
+    },
+    {
+     "name": "user.user_id == U-TEACH-A",
+     "pass": true,
+     "detail": "U-TEACH-A"
+    },
+    {
+     "name": "user.role == teacher",
+     "pass": true,
+     "detail": "teacher"
+    },
+    {
+     "name": "响应不含 password_hash/哈希片段",
+     "pass": true,
+     "detail": []
+    },
+    {
+     "name": "响应不含明文密码",
+     "pass": true,
+     "detail": "searched"
+    },
+    {
+     "name": "class_scope_ids 含 C1-SYN",
+     "pass": true,
+     "detail": [
+      "C1-SYN"
+     ]
+    }
+   ],
+   "response": {
+    "ok": true,
+    "token": "TPSYInpyOfHkXxBNbJ7FDR4xKxJzDIJO9IzxyFUWnWQ",
+    "token_type": "opaque",
+    "session_id": "SES-132d2083116e45b9",
+    "expires_at": "2026-11-13T00:58:11+00:00",
+    "header": "X-Session-Token",
+    "identity": {
+     "user_id": "U-TEACH-A",
+     "username": "teacher_a",
+     "user_hash": "f6272025b60e",
+     "role": "teacher",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "display_name": ""
+    },
+    "user": {
+     "user_id": "U-TEACH-A",
+     "username": "teacher_a",
+     "user_hash": "f6272025b60e",
+     "role": "teacher",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "display_name": ""
+    }
+   },
+   "extra": {
+    "session": {}
+   }
+  },
+  {
+   "kind": "step",
+   "id": "3",
+   "name": "teacher_b 真实登录 -> 200",
+   "entry": "POST /api/auth/login",
+   "identity": "teacher_b",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 67.2,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "返回 token",
+     "pass": true,
+     "detail": "top-level.token"
+    },
+    {
+     "name": "user.user_id == U-TEACH-B",
+     "pass": true,
+     "detail": "U-TEACH-B"
+    },
+    {
+     "name": "user.role == teacher",
+     "pass": true,
+     "detail": "teacher"
+    },
+    {
+     "name": "响应不含 password_hash/哈希片段",
+     "pass": true,
+     "detail": []
+    },
+    {
+     "name": "响应不含明文密码",
+     "pass": true,
+     "detail": "searched"
+    },
+    {
+     "name": "class_scope_ids 含 C2-SYN",
+     "pass": true,
+     "detail": [
+      "C2-SYN"
+     ]
+    }
+   ],
+   "response": {
+    "ok": true,
+    "token": "C2_uWtYzJLe1NbIjgdnLlK8qf2pw7lABdyVi8uuTYBc",
+    "token_type": "opaque",
+    "session_id": "SES-e76c5cf0cb804061",
+    "expires_at": "2026-11-13T00:58:11+00:00",
+    "header": "X-Session-Token",
+    "identity": {
+     "user_id": "U-TEACH-B",
+     "username": "teacher_b",
+     "user_hash": "c41417182d9d",
+     "role": "teacher",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C2-SYN"
+     ],
+     "display_name": ""
+    },
+    "user": {
+     "user_id": "U-TEACH-B",
+     "username": "teacher_b",
+     "user_hash": "c41417182d9d",
+     "role": "teacher",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C2-SYN"
+     ],
+     "display_name": ""
+    }
+   },
+   "extra": {
+    "session": {}
+   }
+  },
+  {
+   "kind": "step",
+   "id": "4",
+   "name": "student_a 真实登录 -> 200",
+   "entry": "POST /api/auth/login",
+   "identity": "student_a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 71.3,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "返回 token",
+     "pass": true,
+     "detail": "top-level.token"
+    },
+    {
+     "name": "user.user_id == U-STUD-A",
+     "pass": true,
+     "detail": "U-STUD-A"
+    },
+    {
+     "name": "user.role == student",
+     "pass": true,
+     "detail": "student"
+    },
+    {
+     "name": "响应不含 password_hash/哈希片段",
+     "pass": true,
+     "detail": []
+    },
+    {
+     "name": "响应不含明文密码",
+     "pass": true,
+     "detail": "searched"
+    },
+    {
+     "name": "class_scope_ids 含 C1-SYN",
+     "pass": true,
+     "detail": [
+      "C1-SYN"
+     ]
+    }
+   ],
+   "response": {
+    "ok": true,
+    "token": "SGoufKuJYTItP01B3APNAGiy2zyocMR1YuW0QmJLZOE",
+    "token_type": "opaque",
+    "session_id": "SES-b6eb08fe21584a82",
+    "expires_at": "2026-11-13T00:58:11+00:00",
+    "header": "X-Session-Token",
+    "identity": {
+     "user_id": "U-STUD-A",
+     "username": "student_a",
+     "user_hash": "c7821712b076",
+     "role": "student",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "display_name": ""
+    },
+    "user": {
+     "user_id": "U-STUD-A",
+     "username": "student_a",
+     "user_hash": "c7821712b076",
+     "role": "student",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "display_name": ""
+    }
+   },
+   "extra": {
+    "session": {}
+   }
+  },
+  {
+   "kind": "step",
+   "id": "5",
+   "name": "student_b 真实登录 -> 200",
+   "entry": "POST /api/auth/login",
+   "identity": "student_b",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 78.2,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "返回 token",
+     "pass": true,
+     "detail": "top-level.token"
+    },
+    {
+     "name": "user.user_id == U-STUD-B",
+     "pass": true,
+     "detail": "U-STUD-B"
+    },
+    {
+     "name": "user.role == student",
+     "pass": true,
+     "detail": "student"
+    },
+    {
+     "name": "响应不含 password_hash/哈希片段",
+     "pass": true,
+     "detail": []
+    },
+    {
+     "name": "响应不含明文密码",
+     "pass": true,
+     "detail": "searched"
+    },
+    {
+     "name": "class_scope_ids 含 C2-SYN",
+     "pass": true,
+     "detail": [
+      "C2-SYN"
+     ]
+    }
+   ],
+   "response": {
+    "ok": true,
+    "token": "QwvQkbkMIvPqovrr6AbymBFFjLTpiIJHnycpTVk8J0A",
+    "token_type": "opaque",
+    "session_id": "SES-acce8b7f0587474b",
+    "expires_at": "2026-11-13T00:58:11+00:00",
+    "header": "X-Session-Token",
+    "identity": {
+     "user_id": "U-STUD-B",
+     "username": "student_b",
+     "user_hash": "2d6833ef90ac",
+     "role": "student",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C2-SYN"
+     ],
+     "display_name": ""
+    },
+    "user": {
+     "user_id": "U-STUD-B",
+     "username": "student_b",
+     "user_hash": "2d6833ef90ac",
+     "role": "student",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C2-SYN"
+     ],
+     "display_name": ""
+    }
+   },
+   "extra": {
+    "session": {}
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S0a",
+   "name": "sqlite 直读 users 表确有五个真实账号",
+   "entry": "sqlite: select * from users",
+   "identity": "(direct db)",
+   "expected_status": 5,
+   "actual_status": 200,
+   "latency_ms": null,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "users 行数==5",
+     "pass": true,
+     "detail": 5
+    },
+    {
+     "name": "五个 user_id 齐全",
+     "pass": true,
+     "detail": [
+      "U-ADMIN-A",
+      "U-STUD-A",
+      "U-STUD-B",
+      "U-TEACH-A",
+      "U-TEACH-B"
+     ]
+    },
+    {
+     "name": "密码是真实 KDF 哈希（不是明文）",
+     "pass": true,
+     "detail": "argon2id/scrypt"
+    }
+   ],
+   "response": {
+    "n": 5
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S0b",
+   "name": "契约 §4 与实现的列名偏差（记录，供 Lead 核对）",
+   "entry": "PRAGMA table_info",
+   "identity": "(direct db)",
+   "expected_status": "n/a",
+   "actual_status": 200,
+   "latency_ms": null,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "已记录 5 处偏差",
+     "pass": true,
+     "detail": 5
+    }
+   ],
+   "response": [
+    [
+     "users",
+     "account_status",
+     "status"
+    ],
+    [
+     "auth_sessions",
+     "revoke_reason",
+     "(absent; has client_hint)"
+    ],
+    [
+     "auth_login_attempts",
+     "success",
+     "succeeded"
+    ],
+    [
+     "auth_login_attempts",
+     "attempted_at",
+     "created_at"
+    ],
+    [
+     "auth_login_attempts",
+     "ip_digest",
+     "(absent; has reason/client_hint)"
+    ]
+   ]
+  },
+  {
+   "kind": "step",
+   "id": "6",
+   "name": "teacher_a 班级列表只含 C1-SYN（不含 C2-SYN）",
+   "entry": "GET /api/teacher/dashboard/classes",
+   "identity": "teacher_a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 57.3,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "响应含本班 C1-SYN",
+     "pass": true,
+     "detail": "C1-SYN"
+    },
+    {
+     "name": "响应不含他班 C2-SYN",
+     "pass": true,
+     "detail": "C2-SYN"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "contract_version": "dashboard-v1",
+    "class_count": 1,
+    "classes": [
+     {
+      "class_id": "C1-SYN",
+      "aliases": [
+       "C1-SYN",
+       "CLASS-SYN-BUS-1"
+      ],
+      "student_count": 2,
+      "task_count": 1,
+      "published_count": 1,
+      "overdue_count": 0,
+      "student_hashes": [
+       "ccec4bcbb4a2",
+       "c7821712b076"
+      ],
+      "metrics": [
+       {
+        "name": "M1_authorized_classes",
+        "numerator": 1,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "授权班级 = 服务端注入的 class_scope_ids",
+        "rule": "直接取 ctx.class_scope_ids，不从数据库猜、不从 query 读",
+        "source_table": "TrustedContext.class_scope_ids (session table)",
+        "scope": "本身即权限边界"
+       },
+       {
+        "name": "M2_class_students",
+        "numerator": null,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "在册学生 = enrollments.role='student'",
+        "rule": "COUNT(enrollments) WHERE class_id IN scope AND role='student'",
+        "source_table": "enrollments",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+       },
+       {
+        "name": "class_task_count",
+        "numerator": 1,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "本班全部任务（含 draft/published/archived）",
+        "rule": "COUNT(published_tasks) WHERE class_id IN scope",
+        "source_table": "published_tasks",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+       },
+       {
+        "name": "class_published_count",
+        "numerator": 1,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "本班已发布任务",
+        "rule": "COUNT(published_tasks) WHERE class_id IN scope AND status='published'",
+        "source_table": "published_tasks",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+       },
+       {
+        "name": "M9_overdue",
+        "numerator": 0,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "逾期 = deadline 非空 且 已过 且 status='published'",
+        "rule": "逐个任务按 UTC 比较 deadline；deadline 为空不算逾期",
+        "source_table": "published_tasks",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+       }
+      ]
+     }
+    ],
+    "verified_source": "database",
+    "metrics": [
+     {
+      "name": "M1_authorized_classes",
+      "numerator": 1,
+      "denominator": null,
+      "rate": null,
+      "status_definition": "授权班级 = 服务端注入的 class_scope_ids",
+      "rule": "len(unique(canonical(c) for c in ctx.class_scope_ids))",
+      "source_table": "TrustedContext.class_scope_ids (session table)",
+      "scope": "本身即权限边界"
+     }
+    ]
+   },
+   "extra": {
+    "tried": [
+     {
+      "path": "/api/teacher/dashboard/classes",
+      "status": 200
+     }
+    ]
+   }
+  },
+  {
+   "kind": "step",
+   "id": "7",
+   "name": "teacher_b 班级列表只含 C2-SYN（不含 C1-SYN）",
+   "entry": "GET /api/teacher/dashboard/classes",
+   "identity": "teacher_b",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 43.4,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "响应含本班 C2-SYN",
+     "pass": true,
+     "detail": "C2-SYN"
+    },
+    {
+     "name": "响应不含他班 C1-SYN",
+     "pass": true,
+     "detail": "C1-SYN"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "contract_version": "dashboard-v1",
+    "class_count": 1,
+    "classes": [
+     {
+      "class_id": "C2-SYN",
+      "aliases": [
+       "C2-SYN",
+       "CLASS-SYN-BUS-2"
+      ],
+      "student_count": 2,
+      "task_count": 0,
+      "published_count": 0,
+      "overdue_count": 0,
+      "student_hashes": [
+       "19b3cb787ac6",
+       "2d6833ef90ac"
+      ],
+      "metrics": [
+       {
+        "name": "M1_authorized_classes",
+        "numerator": 1,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "授权班级 = 服务端注入的 class_scope_ids",
+        "rule": "直接取 ctx.class_scope_ids，不从数据库猜、不从 query 读",
+        "source_table": "TrustedContext.class_scope_ids (session table)",
+        "scope": "本身即权限边界"
+       },
+       {
+        "name": "M2_class_students",
+        "numerator": null,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "在册学生 = enrollments.role='student'",
+        "rule": "COUNT(enrollments) WHERE class_id IN scope AND role='student'",
+        "source_table": "enrollments",
+        "scope": "class_id IN (C2-SYN, CLASS-SYN-BUS-2)"
+       },
+       {
+        "name": "class_task_count",
+        "numerator": 0,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "本班全部任务（含 draft/published/archived）",
+        "rule": "COUNT(published_tasks) WHERE class_id IN scope",
+        "source_table": "published_tasks",
+        "scope": "class_id IN (C2-SYN, CLASS-SYN-BUS-2)"
+       },
+       {
+        "name": "class_published_count",
+        "numerator": 0,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "本班已发布任务",
+        "rule": "COUNT(published_tasks) WHERE class_id IN scope AND status='published'",
+        "source_table": "published_tasks",
+        "scope": "class_id IN (C2-SYN, CLASS-SYN-BUS-2)"
+       },
+       {
+        "name": "M9_overdue",
+        "numerator": 0,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "逾期 = deadline 非空 且 已过 且 status='published'",
+        "rule": "逐个任务按 UTC 比较 deadline；deadline 为空不算逾期",
+        "source_table": "published_tasks",
+        "scope": "class_id IN (C2-SYN, CLASS-SYN-BUS-2)"
+       }
+      ]
+     }
+    ],
+    "verified_source": "database",
+    "metrics": [
+     {
+      "name": "M1_authorized_classes",
+      "numerator": 1,
+      "denominator": null,
+      "rate": null,
+      "status_definition": "授权班级 = 服务端注入的 class_scope_ids",
+      "rule": "len(unique(canonical(c) for c in ctx.class_scope_ids))",
+      "source_table": "TrustedContext.class_scope_ids (session table)",
+      "scope": "本身即权限边界"
+     }
+    ]
+   },
+   "extra": {
+    "tried": [
+     {
+      "path": "/api/teacher/dashboard/classes",
+      "status": 200
+     }
+    ]
+   }
+  },
+  {
+   "kind": "step",
+   "id": "8",
+   "name": "教师A查看本班任务统计 -> 200",
+   "entry": "GET /api/teacher/dashboard/tasks?class_id=C1-SYN",
+   "identity": "teacher_a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 25.4,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "带 metrics/tasks 结构",
+     "pass": true,
+     "detail": [
+      "ok",
+      "contract_version",
+      "filters",
+      "verified_source",
+      "totals",
+      "tasks"
+     ]
+    },
+    {
+     "name": "响应不含 C2 标记",
+     "pass": true,
+     "detail": []
+    }
+   ],
+   "response": {
+    "ok": true,
+    "contract_version": "dashboard-v1",
+    "filters": {
+     "class_id": "C1-SYN",
+     "task_id": "",
+     "status": "",
+     "date_from": "",
+     "date_to": ""
+    },
+    "verified_source": "database",
+    "totals": {
+     "task_count": 1,
+     "total_students": 2,
+     "claimed_count": 0,
+     "in_progress_count": 0,
+     "submitted_count": 0,
+     "verified_count": 0,
+     "rejected_count": 0,
+     "reviewed_count": 0,
+     "completed_count": 0,
+     "overdue_count": 0,
+     "inconsistent_task_count": 0
+    },
+    "tasks": [
+     {
+      "task_version_id": "TV-SYN-001",
+      "task_id": "TASK-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "class_id": "C1-SYN",
+      "title": "离线编程第二步：轨迹规划",
+      "status": "published",
+      "version": 1,
+      "deadline": "",
+      "created_at": "2026-11-01T00:00:00+00:00",
+      "published_at": "2026-11-01T00:00:00+00:00",
+      "total_students": 2,
+      "claimed_count": 0,
+      "in_progress_count": 0,
+      "submitted_count": 0,
+      "verified_count": 0,
+      "rejected_count": 0,
+      "reviewed_count": 0,
+      "completed_count": 0,
+      "claim_rate": 0,
+      "submit_rate": 0,
+      "verify_rate": 0,
+      "completion_rate": 0,
+      "data_inconsistent": false,
+      "verified_source": "database",
+      "is_overdue": false,
+      "deadline_utc": "",
+      "days_overdue": 0,
+      "metrics": [
+       {
+        "name": "M2_class_students",
+        "numerator": null,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "在册学生 = enrollments.role='student'",
+        "rule": "COUNT(enrollments) WHERE class_id IN scope AND role='student'；UNIQUE(user_id, class_id) 保证不重复；这是所有率的分母",
+        "source_table": "enrollments",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+       },
+       {
+        "name": "M3_claimed",
+        "numerator": 0,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "存在 task_claims 行即算已领取",
+        "rule": "COUNT(DISTINCT claim_id) WHERE task_version_id=tv",
+        "source_table": "task_claims",
+        "scope": "task_version_id=TV-SYN-001"
+       },
+       {
+        "name": "M4_claim_rate",
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0,
+        "status_definition": "已领取 / 应参与学生数",
+        "rule": "round(已领取 * 100 / 应参与)，封顶 100；分母为 0 -> 0（不是 100）",
+        "source_table": "task_claims / enrollments",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)",
+        "over_100": false,
+        "note": ""
+       },
+       {
+        "name": "M5_in_progress",
+        "numerator": 0,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "claimed = 已领取未提交",
+        "rule": "COUNT(task_claims) WHERE task_version_id=tv AND status='claimed'",
+        "source_table": "task_claims",
+        "scope": "task_version_id=TV-SYN-001"
+       },
+       {
+        "name": "M6_submitted",
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0,
+        "status_definition": "submitted = 已提交待核验",
+        "rule": "COUNT(task_claims) WHERE task_version_id=tv AND status='submitted'；提交率 = 已提交 / 应参与，封顶 100",
+        "source_table": "task_claims / enrollments",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)",
+        "over_100": false,
+        "note": ""
+       },
+       {
+        "name": "M7_verified",
+        "numerator": 0,
+        "denominator": 0,
+        "rate": 0,
+        "status_definition": "已核验 = task_review_records.verdict='verified'",
+        "rule": "COUNT(task_review_records) WHERE verdict='verified' AND claim_id IN 本任务 claims；核验率 = 已核验 / 已提交（分母是提交数，不是学生数）；另有 rejected_count=0（退回）与 reviewed_count=0（全部核验行），两者相加即已处理总数",
+        "source_table": "task_review_records",
+        "scope": "claim_id IN 本任务 claims"
+       },
+       {
+        "name": "M8_completion_rate",
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0,
+        "status_definition": "完成 = 学生已提交（教师核验是质量环节，不是完成条件）",
+        "rule": "round((已提交 ∪ 已核验) * 100 / 应参与学生数)，封顶 100；与领取率分列，绝不混用",
+        "source_table": "task_claims / task_review_records / enrollments",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)",
+        "over_100": false,
+        "note": ""
+       },
+       {
+        "name": "M9_overdue",
+        "numerator": 0,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "逾期 = deadline 非空 且 已过当前时刻 且 status='published'",
+        "rule": "deadline 为空不算逾期；时间一律按 UTC 比较（无时区串按 UTC 解释）",
+        "source_table": "published_tasks",
+        "scope": "task_version_id=TV-SYN-001"
+       }
+      ]
+     }
+    ],
+    "metrics": [
+     {
+      "name": "M4_claim_rate",
+      "numerator": 0,
+      "denominator": 2,
+      "rate": null,
+      "status_definition": "已领取 / 应参与学生数",
+      "rule": "逐任务计算后按任务汇总；跨任务相加仅用于展示，不作为率的分母",
+      "source_table": "task_claims / enrollments",
+      "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+     },
+     {
+      "name": "M8_completion_rate",
+      "numerator": 0,
+      "denominator": 2,
+      "rate": null,
+      "status_definition": "完成 = 学生已提交（核验不是完成条件）",
+      "rule": "逐任务 round((已提交 ∪ 已核验) * 100 / 应参与)；绝不与领取率混用",
+      "source_table": "task_claims / task_review_records / enrollments",
+      "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+     },
+     {
+      "name": "M9_overdue",
+      "numerator": 0,
+      "denominator": null,
+      "rate": null,
+      "status_definition": "逾期 = deadline 非空 且 已过 且 status='published'",
+      "rule": "deadline 为空不算逾期；UTC 比较",
+      "source_table": "published_tasks",
+      "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "step",
+   "id": "9",
+   "name": "teacher_a 访问 C2-SYN -> 403（跨班必须 403，不得退化成 404）",
+   "entry": "GET /api/teacher/dashboard/tasks?class_id=C2-SYN",
+   "identity": "teacher_a",
+   "expected_status": 403,
+   "actual_status": 403,
+   "latency_ms": 15.0,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==403",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "fail_code==FAIL_AUTHZ",
+     "pass": true,
+     "detail": "FAIL_AUTHZ"
+    },
+    {
+     "name": "不是 404（不得用不存在掩盖越权）",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "响应体数据区不含他班数据",
+     "pass": true,
+     "detail": [
+      "C2-SYN"
+     ]
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "class_id is not in the teacher's class_scope_ids",
+    "detail": {
+     "class_id": "C2-SYN"
+    }
+   }
+  },
+  {
+   "kind": "step",
+   "id": "10",
+   "name": "teacher_b 访问 C1-SYN -> 403（跨班必须 403，不得退化成 404）",
+   "entry": "GET /api/teacher/dashboard/tasks?class_id=C1-SYN",
+   "identity": "teacher_b",
+   "expected_status": 403,
+   "actual_status": 403,
+   "latency_ms": 12.5,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==403",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "fail_code==FAIL_AUTHZ",
+     "pass": true,
+     "detail": "FAIL_AUTHZ"
+    },
+    {
+     "name": "不是 404（不得用不存在掩盖越权）",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "响应体数据区不含他班数据",
+     "pass": true,
+     "detail": []
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "class_id is not in the teacher's class_scope_ids",
+    "detail": {
+     "class_id": "C1-SYN"
+    }
+   }
+  },
+  {
+   "kind": "step",
+   "id": "11",
+   "name": "学生A查看自己任务 -> 200",
+   "entry": "GET /api/student/tasks",
+   "identity": "student_a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 33.0,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "响应不含 C2 标记",
+     "pass": true,
+     "detail": []
+    }
+   ],
+   "response": {
+    "ok": true,
+    "tasks": [
+     {
+      "task_id": "TASK-SYN-001",
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "class_id": "C1-SYN",
+      "title": "离线编程第二步：轨迹规划",
+      "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+      "course_code": "ROB-OFL",
+      "requirements": "在仿真软件中完成路径绘制并导出程序",
+      "deadline": "",
+      "status": "published",
+      "version": 1,
+      "steps": [
+       {
+        "step_no": 1,
+        "title": "读取任务书",
+        "detail": "确认工件坐标系"
+       },
+       {
+        "step_no": 2,
+        "title": "轨迹规划",
+        "detail": "在仿真软件中绘制路径"
+       },
+       {
+        "step_no": 3,
+        "title": "提交结果",
+        "detail": "导出程序并保存"
+       }
+      ],
+      "created_at": "2026-11-01T00:00:00+00:00",
+      "published_at": "2026-11-01T00:00:00+00:00"
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "kind": "step",
+   "id": "12",
+   "name": "学生B不能读学生A的数据 -> 403/404（不得 200 拿到别人的记录）",
+   "entry": "GET /api/my/records + /api/progress",
+   "identity": "student_b",
+   "expected_status": "403/404",
+   "actual_status": 403,
+   "latency_ms": 56.9,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "student_b 的 /api/my/records 与 /api/progress 都不返回 200 之外的内容",
+     "pass": true,
+     "detail": "403/403"
+    },
+    {
+     "name": "/api/my/records 不得含 student_a 的 claim",
+     "pass": true,
+     "detail": 0
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "not owner and not an authorised teacher",
+    "detail": {}
+   },
+   "extra": {
+    "my_records_status": 403,
+    "progress_status": 403,
+    "student_a_claims_in_db": 0
+   }
+  },
+  {
+   "kind": "step",
+   "id": "13",
+   "name": "教师A发布任务到 C1 -> 201",
+   "entry": "POST /api/teacher/tasks + /publish",
+   "identity": "teacher_a",
+   "expected_status": "200/201",
+   "actual_status": 201,
+   "latency_ms": 37.0,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "创建成功",
+     "pass": true,
+     "detail": 201
+    },
+    {
+     "name": "拿到 task_version_id",
+     "pass": true,
+     "detail": "TV-29d5725256e6"
+    },
+    {
+     "name": "published_tasks 直读有该行",
+     "pass": true,
+     "detail": "TV-29d5725256e6"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "created": true,
+    "task_id": "T-3bb6a3b7b824",
+    "task_version_id": "TV-29d5725256e6",
+    "published_task_id": "PT-6fa5ec8c5ded",
+    "class_id": "C1-SYN",
+    "status": "published",
+    "version": 2,
+    "published_at": "2026-11-12T16:58:11+00:00"
+   },
+   "extra": {
+    "task_id": "T-3bb6a3b7b824",
+    "create_status": 201
+   }
+  },
+  {
+   "kind": "step",
+   "id": "14",
+   "name": "教师A发布任务到 C2 -> 403",
+   "entry": "POST /api/teacher/tasks (class_id=C2-SYN)",
+   "identity": "teacher_a",
+   "expected_status": 403,
+   "actual_status": 403,
+   "latency_ms": 11.9,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==403",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "fail_code==FAIL_AUTHZ",
+     "pass": true,
+     "detail": "FAIL_AUTHZ"
+    },
+    {
+     "name": "未新增 C2 任务（前后行数差为 0）",
+     "pass": true,
+     "detail": "before=0 after=0"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "class_id is not in the teacher's class_scope_ids",
+    "detail": {}
+   },
+   "extra": {
+    "c2_published_rows": 0
+   }
+  },
+  {
+   "kind": "step",
+   "id": "15",
+   "name": "学生A领取 C1 任务 -> 201",
+   "entry": "POST /api/student/tasks/TV-29d5725256e6/claim",
+   "identity": "student_a",
+   "expected_status": "200/201",
+   "actual_status": 201,
+   "latency_ms": 44.7,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "领取成功",
+     "pass": true,
+     "detail": 201
+    },
+    {
+     "name": "拿到 claim_id",
+     "pass": true,
+     "detail": "CLM-d6d7a804a1db"
+    },
+    {
+     "name": "task_claims 直读有该行",
+     "pass": true,
+     "detail": "CLM-d6d7a804a1db"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "claim_id": "CLM-d6d7a804a1db",
+    "training_run_id": "TR-ea95d4fb8132",
+    "task_version_id": "TV-29d5725256e6",
+    "published_task_id": "PT-6fa5ec8c5ded",
+    "class_id": "C1-SYN",
+    "status": "claimed",
+    "claimed_at": "2026-11-12T16:58:11+00:00",
+    "created": true
+   }
+  },
+  {
+   "kind": "step",
+   "id": "16",
+   "name": "学生A提交 -> 201",
+   "entry": "POST /api/student/tasks/TV-29d5725256e6/submit",
+   "identity": "student_a",
+   "expected_status": "200/201",
+   "actual_status": 201,
+   "latency_ms": 55.2,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "提交成功",
+     "pass": true,
+     "detail": 201
+    },
+    {
+     "name": "库中 status=submitted",
+     "pass": true,
+     "detail": "submitted"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "claim_id": "CLM-d6d7a804a1db",
+    "training_run_id": "TR-ea95d4fb8132",
+    "task_version_id": "TV-29d5725256e6",
+    "status": "submitted",
+    "submitted_at": "2026-11-12T16:58:11+00:00",
+    "created": true
+   }
+  },
+  {
+   "kind": "step",
+   "id": "17",
+   "name": "教师A看板待核验出现该记录",
+   "entry": "GET /api/teacher/dashboard/pending?class_id=C1-SYN",
+   "identity": "teacher_a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 39.4,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "待核验列表含 claim CLM-d6d7a804a1db",
+     "pass": true,
+     "detail": [
+      "CLM-d6d7a804a1db"
+     ]
+    },
+    {
+     "name": "待核验行数与直读库一致",
+     "pass": true,
+     "detail": 1
+    }
+   ],
+   "response": {
+    "ok": true,
+    "contract_version": "dashboard-v1",
+    "verified_source": "database",
+    "total": 1,
+    "returned": 1,
+    "truncated": false,
+    "limit": 200,
+    "records": [
+     {
+      "claim_id": "CLM-d6d7a804a1db",
+      "task_version_id": "TV-29d5725256e6",
+      "task_id": "T-3bb6a3b7b824",
+      "task_title": "D04C C1 任务",
+      "class_id": "C1-SYN",
+      "user_hash": "c7821712b076",
+      "status": "submitted",
+      "submitted_at": "2026-11-12T16:58:11+00:00",
+      "claimed_at": "2026-11-12T16:58:11+00:00"
+     }
+    ],
+    "metrics": [
+     {
+      "name": "M10_pending_review",
+      "numerator": 1,
+      "denominator": null,
+      "rate": null,
+      "status_definition": "已提交且尚无任何核验行",
+      "rule": "COUNT(task_claims) WHERE status='submitted' AND claim_id NOT IN (SELECT claim_id FROM task_review_records)",
+      "source_table": "task_claims LEFT JOIN task_review_records",
+      "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+     },
+     {
+      "name": "M6_submitted",
+      "numerator": 1,
+      "denominator": null,
+      "rate": null,
+      "status_definition": "submitted = 已提交待核验",
+      "rule": "本班已提交 claim 总数（含已核验的），用于核对待核验口径",
+      "source_table": "task_claims",
+      "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "step",
+   "id": "18",
+   "name": "教师A批量核验 -> success",
+   "entry": "POST /api/teacher/reviews/batch",
+   "identity": "teacher_a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 46.7,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "返回 results 且非空",
+     "pass": true,
+     "detail": 1
+    },
+    {
+     "name": "task_review_records 直读有核验行",
+     "pass": true,
+     "detail": 1
+    }
+   ],
+   "response": {
+    "ok": true,
+    "batch_id": "BT-5be9efeb96e05dca",
+    "operation_id": "OP-D04C-REVIEW-1",
+    "replayed": false,
+    "total": 1,
+    "success": 1,
+    "already_processed": 0,
+    "permission_denied": 0,
+    "status_conflict": 0,
+    "failed": 0,
+    "items": [
+     {
+      "claim_id": "CLM-d6d7a804a1db",
+      "result": "success",
+      "verdict": "verified",
+      "review_id": "RV-7bd8de9f4bd6",
+      "reviewer_hash": "f6272025b60e",
+      "message": ""
+     }
+    ]
+   }
+  },
+  {
+   "kind": "step",
+   "id": "19",
+   "name": "学生B看不到 C1 的核验结果",
+   "entry": "GET /api/my/records",
+   "identity": "student_b",
+   "expected_status": "无 C1 数据",
+   "actual_status": 403,
+   "latency_ms": 26.7,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "响应不含 C1-SYN",
+     "pass": true,
+     "detail": false
+    },
+    {
+     "name": "响应不含学生A的 claim_id",
+     "pass": true,
+     "detail": "CLM-d6d7a804a1db"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "not owner and not an authorised teacher",
+    "detail": {}
+   },
+   "extra": {
+    "leaked": [],
+    "status": 403
+   }
+  },
+  {
+   "kind": "step",
+   "id": "20",
+   "name": "登出后旧 token 立即失效",
+   "entry": "POST /api/auth/logout -> GET /api/auth/me",
+   "identity": "teacher_b",
+   "expected_status": "200 then 401",
+   "actual_status": 401,
+   "latency_ms": 26.8,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "logout status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "登出后 /api/auth/me -> 401（认证失败）",
+     "pass": true,
+     "detail": 401
+    },
+    {
+     "name": "fail_code==FAIL_AUTHZ",
+     "pass": true,
+     "detail": "FAIL_AUTHZ"
+    },
+    {
+     "name": "库中该会话已 revoked",
+     "pass": true,
+     "detail": 1
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "invalid or expired session; please log in again",
+    "detail": {
+     "unauthenticated": true
+    }
+   },
+   "extra": {
+    "logout_body": {
+     "ok": true,
+     "logged_out": true
+    }
+   }
+  },
+  {
+   "kind": "step",
+   "id": "21",
+   "name": "重复登出幂等（不报错）",
+   "entry": "POST /api/auth/logout (again)",
+   "identity": "teacher_b",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 5.9,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "不产生 5xx",
+     "pass": true,
+     "detail": 200
+    }
+   ],
+   "response": {
+    "ok": true,
+    "logged_out": true
+   }
+  },
+  {
+   "kind": "step",
+   "id": "22",
+   "name": "会话过期后失效（改库 expires_at -> 过期）",
+   "entry": "sqlite update expires_at + GET /api/auth/me",
+   "identity": "student_a",
+   "expected_status": "401 after",
+   "actual_status": 401,
+   "latency_ms": 5.9,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "过期前可用",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "过期后 -> 401",
+     "pass": true,
+     "detail": 401
+    },
+    {
+     "name": "fail_code==FAIL_AUTHZ",
+     "pass": true,
+     "detail": "FAIL_AUTHZ"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "invalid or expired session; please log in again",
+    "detail": {
+     "unauthenticated": true
+    }
+   },
+   "extra": {
+    "rows_touched": 10
+   }
+  },
+  {
+   "kind": "step",
+   "id": "23",
+   "name": "禁用账号后既有 token **立即**失效（不是等 TTL）",
+   "entry": "python -m src.auth.cli disable-user --username teacher_a",
+   "identity": "teacher_a",
+   "expected_status": "401/403",
+   "actual_status": 401,
+   "latency_ms": 5.4,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "禁用前可用",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "CLI exit==0",
+     "pass": true,
+     "detail": 0
+    },
+    {
+     "name": "库中 status=disabled",
+     "pass": true,
+     "detail": "disabled"
+    },
+    {
+     "name": "旧 token 立即 401/403",
+     "pass": true,
+     "detail": 401
+    },
+    {
+     "name": "无需等待（<1500ms 内判定）",
+     "pass": true,
+     "detail": "6.0ms"
+    },
+    {
+     "name": "该用户会话全部被撤销",
+     "pass": true,
+     "detail": 0
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "invalid or expired session; please log in again",
+    "detail": {
+     "unauthenticated": true
+    }
+   },
+   "extra": {
+    "cli_stdout": "{\n  \"ok\": true,\n  \"username\": \"teacher_a\",\n  \"user_id\": \"U-TEACH-A\",\n  \"account_status\": \"disabled\",\n  \"revoked_sessions\": 4\n}\n",
+    "cli_json": {
+     "ok": true,
+     "username": "teacher_a",
+     "user_id": "U-TEACH-A",
+     "account_status": "disabled",
+     "revoked_sessions": 4
+    },
+    "waited_ms": 6.0
+   }
+  },
+  {
+   "kind": "step",
+   "id": "24",
+   "name": "恢复教师A -> 可重新登录",
+   "entry": "python -m src.auth.cli enable-user + POST /api/auth/login",
+   "identity": "teacher_a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 65.8,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "CLI exit==0",
+     "pass": true,
+     "detail": 0
+    },
+    {
+     "name": "库中 status=active",
+     "pass": true,
+     "detail": "active"
+    },
+    {
+     "name": "重新登录 200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "拿到新 token",
+     "pass": true,
+     "detail": "top-level.token"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "token": "o6Ytcx0Hu-_D6_-WnpaM4rR1TURGUErrFRfJgRJdmyw",
+    "token_type": "opaque",
+    "session_id": "SES-50795a6f107a40ac",
+    "expires_at": "2026-11-13T00:58:15+00:00",
+    "header": "X-Session-Token",
+    "identity": {
+     "user_id": "U-TEACH-A",
+     "username": "teacher_a",
+     "user_hash": "f6272025b60e",
+     "role": "teacher",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "display_name": ""
+    },
+    "user": {
+     "user_id": "U-TEACH-A",
+     "username": "teacher_a",
+     "user_hash": "f6272025b60e",
+     "role": "teacher",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "display_name": ""
+    }
+   }
+  },
+  {
+   "kind": "step",
+   "id": "25",
+   "name": "给教师A分配额外班级 C2 -> 无需重新登录立即生效",
+   "entry": "python -m src.auth.cli grant-class --class C2-SYN",
+   "identity": "teacher_a",
+   "expected_status": "before 403 / after 200",
+   "actual_status": 200,
+   "latency_ms": 34.9,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "授权前访问 C2 -> 403",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "CLI exit==0",
+     "pass": true,
+     "detail": 0
+    },
+    {
+     "name": "enrollments 直读有该行",
+     "pass": true,
+     "detail": 1
+    },
+    {
+     "name": "同一旧 token 立即可访问 C2 -> 200",
+     "pass": true,
+     "detail": 200
+    }
+   ],
+   "response": {
+    "ok": true,
+    "contract_version": "dashboard-v1",
+    "filters": {
+     "class_id": "C2-SYN",
+     "task_id": "",
+     "status": "",
+     "date_from": "",
+     "date_to": ""
+    },
+    "verified_source": "database",
+    "totals": {
+     "task_count": 0,
+     "total_students": 0,
+     "claimed_count": 0,
+     "in_progress_count": 0,
+     "submitted_count": 0,
+     "verified_count": 0,
+     "rejected_count": 0,
+     "reviewed_count": 0,
+     "completed_count": 0,
+     "overdue_count": 0,
+     "inconsistent_task_count": 0
+    },
+    "tasks": [],
+    "metrics": [
+     {
+      "name": "M4_claim_rate",
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "status_definition": "已领取 / 应参与学生数",
+      "rule": "逐任务计算后按任务汇总；跨任务相加仅用于展示，不作为率的分母",
+      "source_table": "task_claims / enrollments",
+      "scope": "class_id IN (C2-SYN, CLASS-SYN-BUS-2)"
+     },
+     {
+      "name": "M8_completion_rate",
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "status_definition": "完成 = 学生已提交（核验不是完成条件）",
+      "rule": "逐任务 round((已提交 ∪ 已核验) * 100 / 应参与)；绝不与领取率混用",
+      "source_table": "task_claims / task_review_records / enrollments",
+      "scope": "class_id IN (C2-SYN, CLASS-SYN-BUS-2)"
+     },
+     {
+      "name": "M9_overdue",
+      "numerator": 0,
+      "denominator": null,
+      "rate": null,
+      "status_definition": "逾期 = deadline 非空 且 已过 且 status='published'",
+      "rule": "deadline 为空不算逾期；UTC 比较",
+      "source_table": "published_tasks",
+      "scope": "class_id IN (C2-SYN, CLASS-SYN-BUS-2)"
+     }
+    ]
+   },
+   "extra": {
+    "cli_stdout": "{\n  \"ok\": true,\n  \"username\": \"teacher_a\",\n  \"class_id\": \"C2-SYN\",\n  \"granted\": true,\n  \"enrollment_role\": \"teacher\"\n}\n",
+    "before_status": 403,
+    "after_status": 200
+   }
+  },
+  {
+   "kind": "check",
+   "id": "26",
+   "name": "审计一致性：直读 sqlite 对账（LOGIN/LOGOUT/LOGIN_FAILED + 会话）",
+   "entry": "sqlite: audit_records / auth_sessions / auth_login_attempts",
+   "identity": "(direct db)",
+   "expected_status": "consistent",
+   "actual_status": 200,
+   "latency_ms": null,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "AUTH_LOGIN 有记录",
+     "pass": true,
+     "detail": 13
+    },
+    {
+     "name": "AUTH_LOGOUT 有记录",
+     "pass": true,
+     "detail": 1
+    },
+    {
+     "name": "AUTH_LOGIN_FAILED 有记录（探测时有失败）",
+     "pass": true,
+     "detail": 2
+    },
+    {
+     "name": "auth_sessions 有行",
+     "pass": true,
+     "detail": 13
+    },
+    {
+     "name": "登录尝试表有行",
+     "pass": true,
+     "detail": 15
+    },
+    {
+     "name": "users==5",
+     "pass": true,
+     "detail": 5
+    },
+    {
+     "name": "活会话数 <= 会话总数",
+     "pass": true,
+     "detail": "8<=13"
+    }
+   ],
+   "response": {
+    "audit_actions": [
+     {
+      "action": "AUTH_ADMIN_CLASS_GRANTED",
+      "n": 1
+     },
+     {
+      "action": "AUTH_ADMIN_USER_DISABLED",
+      "n": 1
+     },
+     {
+      "action": "AUTH_ADMIN_USER_ENABLED",
+      "n": 1
+     },
+     {
+      "action": "AUTH_LOGIN",
+      "n": 13
+     },
+     {
+      "action": "AUTH_LOGIN_FAILED",
+      "n": 2
+     },
+     {
+      "action": "AUTH_LOGOUT",
+      "n": 1
+     },
+     {
+      "action": "AUTH_SESSION_REVOKED:unspecified",
+      "n": 4
+     },
+     {
+      "action": "STUDENT_CLAIM_TASK",
+      "n": 1
+     },
+     {
+      "action": "STUDENT_PROGRESS_EVENT",
+      "n": 2
+     },
+     {
+      "action": "STUDENT_SUBMIT_TASK",
+      "n": 1
+     },
+     {
+      "action": "TEACHER_CREATE_TASK",
+      "n": 1
+     },
+     {
+      "action": "TEACHER_PUBLISH_TASK",
+      "n": 1
+     },
+     {
+      "action": "TEACHER_REVIEW_TASK",
+      "n": 1
+     }
+    ],
+    "live_sessions": 8,
+    "session_total": 13,
+    "users": 5,
+    "login_attempts": 15
+   },
+   "extra": {
+    "audit_actions": [
+     {
+      "action": "AUTH_ADMIN_CLASS_GRANTED",
+      "n": 1
+     },
+     {
+      "action": "AUTH_ADMIN_USER_DISABLED",
+      "n": 1
+     },
+     {
+      "action": "AUTH_ADMIN_USER_ENABLED",
+      "n": 1
+     },
+     {
+      "action": "AUTH_LOGIN",
+      "n": 13
+     },
+     {
+      "action": "AUTH_LOGIN_FAILED",
+      "n": 2
+     },
+     {
+      "action": "AUTH_LOGOUT",
+      "n": 1
+     },
+     {
+      "action": "AUTH_SESSION_REVOKED:unspecified",
+      "n": 4
+     },
+     {
+      "action": "STUDENT_CLAIM_TASK",
+      "n": 1
+     },
+     {
+      "action": "STUDENT_PROGRESS_EVENT",
+      "n": 2
+     },
+     {
+      "action": "STUDENT_SUBMIT_TASK",
+      "n": 1
+     },
+     {
+      "action": "TEACHER_CREATE_TASK",
+      "n": 1
+     },
+     {
+      "action": "TEACHER_PUBLISH_TASK",
+      "n": 1
+     },
+     {
+      "action": "TEACHER_REVIEW_TASK",
+      "n": 1
+     }
+    ]
+   }
+  }
+ ]
+}

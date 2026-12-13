@@ -1,0 +1,878 @@
+{
+  "tag": "v1",
+  "target_identity": "C2-SYN",
+  "n_subs": 20,
+  "answer_mode": "grounded",
+  "as_c1": {
+    "n": 20,
+    "n_answerable": 13,
+    "class_distribution": {
+      "L2_GROUNDED_CORRECT": 10,
+      "L0_CITATION_ONLY": 9,
+      "L1_PARTIAL": 1
+    },
+    "grounded_answer_rate": {
+      "value": 0.4615,
+      "numerator": 6,
+      "denominator": 13
+    },
+    "gt_support_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 13
+    },
+    "total_citations": 51,
+    "avg_citations_per_sub": 2.55,
+    "latency_p50": 522.9
+  },
+  "as_c2": {
+    "n": 20,
+    "n_answerable": 13,
+    "class_distribution": {
+      "L2_GROUNDED_CORRECT": 17,
+      "L0_CITATION_ONLY": 2,
+      "L1_PARTIAL": 1
+    },
+    "grounded_answer_rate": {
+      "value": 0.7692,
+      "numerator": 10,
+      "denominator": 13
+    },
+    "gt_support_rate": {
+      "value": 0.5385,
+      "numerator": 7,
+      "denominator": 13
+    },
+    "total_citations": 45,
+    "avg_citations_per_sub": 2.25,
+    "latency_p50": 473.5
+  },
+  "delta": {
+    "grounded_answer_rate": {
+      "as_c1": 0.4615,
+      "as_c2": 0.7692,
+      "delta": 0.3077
+    },
+    "gt_support_rate": {
+      "as_c1": 0.0,
+      "as_c2": 0.5385,
+      "delta": 0.5385
+    }
+  },
+  "rows": [
+    {
+      "sample_id": "R20-D-019",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别？",
+      "query": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别，另外本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-15"
+      ],
+      "AS_C1": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_c02f00e15a6e05a4-10",
+          "REAL-doc_99a8bc2667be009b-59",
+          "REAL-doc_1b2417ca19390b41-95"
+        ],
+        "latency_ms": 1580.2,
+        "answer": "2.可变量PERS。PERS表示存储类型为可变量，特点。PERS表示存储类型为可变量。\n（依据：robot-teaching-assistant/data/candidate/ppt_selected/5-4程序数据类型与分类.pptx · 程序数据的存储类型（第10张幻灯片（unit_index=10）））",
+        "support": {
+          "supported": false,
+          "n_frags": 0,
+          "sample_frags": [],
+          "n_gt_ctx": 1
+        }
+      },
+      "AS_C2": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_d53efe9e977434e0-15",
+          "REAL-doc_3056de1c6dd5cf92-15",
+          "REAL-doc_4c9041c572140bdc-14"
+        ],
+        "latency_ms": 911.4,
+        "answer": "VAR。PERS。CONST。[过渡] VAR、PERS、CONST最容易混淆。可以这样记：VAR是草稿纸，PERS是记事本，CONST是印刷好的说明书。要点：①VAR可能重置 ②PERS保持最新值 ③CONST程序内不可改。\n（依据：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 数据的三种存储类型（第15张幻灯片（unit_index=15）））",
+        "support": {
+          "supported": true,
+          "n_frags": 3,
+          "sample_frags": [
+            "[过渡]VAR、PERS",
+            "过渡]VAR、PERS、",
+            "渡]VAR、PERS、C"
+          ],
+          "n_gt_ctx": 1
+        }
+      }
+    },
+    {
+      "sample_id": "R20-D-019",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+      "query": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别，另外本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-16"
+      ],
+      "AS_C1": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_7e49d7b5ee67c68f-10",
+          "REAL-doc_7e49d7b5ee67c68f-2",
+          "REAL-doc_043a6e5bd8d51274-217"
+        ],
+        "latency_ms": 1235.6,
+        "answer": "资料缺口：已授权资料里找不到与本问题相关的「范围」具体数值，只检索到该主题的相邻内容，因此不作答以免编造。",
+        "support": {
+          "supported": false,
+          "n_frags": 0,
+          "sample_frags": [],
+          "n_gt_ctx": 1
+        }
+      },
+      "AS_C2": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_d53efe9e977434e0-16",
+          "REAL-doc_3056de1c6dd5cf92-16",
+          "REAL-doc_26361a4092c49218-156"
+        ],
+        "latency_ms": 829.5,
+        "answer": "资料缺口：已授权资料里找不到与本问题相关的「范围」具体数值，只检索到该主题的相邻内容，因此不作答以免编造。",
+        "support": {
+          "supported": false,
+          "n_frags": 0,
+          "sample_frags": [],
+          "n_gt_ctx": 1
+        }
+      }
+    },
+    {
+      "sample_id": "R20-D-020",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "RAPID 程序架构由哪几部分组成，为什么只能有一个主程序？",
+      "query": "RAPID 程序架构由哪几部分组成、为什么只能有一个主程序，还有程序调不通时应该按什么顺序排查、原则是什么？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-5"
+      ],
+      "AS_C1": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_1b2417ca19390b41-19",
+          "REAL-doc_b47f106af6477a93-6",
+          "REAL-doc_043a6e5bd8d51274-1125"
+        ],
+        "latency_ms": 575.6,
+        "answer": "7、在Rapid程序中，只有一个主程序main，必须存放在第一个程序模块中，并作为整个Rapid程序执行的起点。需要注意的是，与一般的计算机语言不一样，RAPID 语言只有一个主程序 main，这也就意味，编写的其他程序需要通过主程序进行调用。\n（依据：robot-teaching-assistant/data/active/question_bank/机器人编程(判断).docx（第6段（Word 段落 unit_index=6））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx（第1125段（Word 段落 unit_index=1125）））",
+        "support": {
+          "supported": false,
+          "n_frags": 0,
+          "sample_frags": [],
+          "n_gt_ctx": 1
+        }
+      },
+      "AS_C2": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_d53efe9e977434e0-5",
+          "REAL-doc_3056de1c6dd5cf92-5",
+          "REAL-doc_4c9041c572140bdc-25"
+        ],
+        "latency_ms": 475.4,
+        "answer": "RAPID 程序架构：数据支撑动作。RAPID程序。[过渡] RAPID程序可以看成从底向上搭积木：数据支撑指令，指令组成例行程序，例行程序放在模块中。需要注意的是，与一般的计算机语言不一样，RAPID 语言只有一个主程序 main，这也就意味，编写的其他程序需要通过主程序进行调用。\n（依据：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · RAPID 程序架构：数据支撑动作（第5张幻灯片（unit_index=5））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx（第25段（Word 段落 unit_index=25）））",
+        "support": {
+          "supported": true,
+          "n_frags": 3,
+          "sample_frags": [
+            "RAPID程序架构：数据",
+            "APID程序架构：数据支",
+            "PID程序架构：数据支撑"
+          ],
+          "n_gt_ctx": 1
+        }
+      }
+    },
+    {
+      "sample_id": "R20-D-020",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "程序调不通时应该按什么顺序排查，原则是什么？",
+      "query": "RAPID 程序架构由哪几部分组成、为什么只能有一个主程序，还有程序调不通时应该按什么顺序排查、原则是什么？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-36"
+      ],
+      "AS_C1": {
+        "cls": "L0_CITATION_ONLY",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_f4913014bc4ea356-206",
+          "REAL-doc_1f12a60247e7d61e-109",
+          "REAL-doc_6a5ff70f5a655c07-33"
+        ],
+        "latency_ms": 563.7,
+        "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/safety/机电工程学院学生实训安全教育手册.docx · 3、预防事故的原则是什么？（第206段（Word 段落 unit_index=206））；robot-teaching-assistant/data/active/question_bank/机器人编程(单选).docx · 55、机器人示教器在不使用时应该放置在（ A  ）。（第109段（Word 段落 unit_index=109））；PPT/01_上课文件/第2周/第2周_课件预览.pdf · 0.7 V 到底是什么意思？（第33页（PDF 页码 unit_index=33））",
+        "support": {
+          "supported": false,
+          "reason": "EMPTY_BODY"
+        }
+      },
+      "AS_C2": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_07951ac9f780657c-28",
+          "REAL-doc_d53efe9e977434e0-36",
+          "REAL-doc_3056de1c6dd5cf92-36"
+        ],
+        "latency_ms": 483.9,
+        "answer": "调不通时，按这个顺序排查。[过渡] 遇到问题按从“程序”到“设备”的顺序排查。\n（依据：PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · 调不通时，按这个顺序排查（第28张幻灯片（unit_index=28））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 调不通时，按这个顺序排查（第36张幻灯片（unit_index=36）））",
+        "support": {
+          "supported": true,
+          "n_frags": 3,
+          "sample_frags": [
+            "调不通时，按这个顺序排查",
+            "[过渡]遇到问题按从“程",
+            "过渡]遇到问题按从“程序"
+          ],
+          "n_gt_ctx": 1
+        }
+      }
+    },
+    {
+      "sample_id": "R20-D-021",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "只判断一次、多分支、条件重复、次数已知、按值分多路，分别该选哪条逻辑指令？",
+      "query": "只判断一次、多分支、条件重复、次数已知、按值分多路分别该选哪条逻辑指令，同时每个逻辑程序都要回答哪三个问题？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_07951ac9f780657c-13"
+      ],
+      "AS_C1": {
+        "cls": "L0_CITATION_ONLY",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_7e49d7b5ee67c68f-1",
+          "REAL-doc_043a6e5bd8d51274-1707",
+          "REAL-doc_e119721aaec55aa7-44"
+        ],
+        "latency_ms": 1155.0,
+        "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/candidate/ppt_selected/5-6机器人的逻辑判断指令.pptx · 1/11（第1张幻灯片（unit_index=1））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx（第1707段（Word 段落 unit_index=1707））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/原始文件备份_2026-09-18/《工业机器人操作与编程2》教案（2026-2027-1）.docx · 章节（或项目） | 第6周  项目五：多种逻辑判断指令综合编程（第44段（Word 段落 unit_index=44））",
+        "support": {
+          "supported": false,
+          "reason": "EMPTY_BODY"
+        }
+      },
+      "AS_C2": {
+        "cls": "L0_CITATION_ONLY",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_07951ac9f780657c-13",
+          "REAL-doc_07951ac9f780657c-9",
+          "REAL-doc_07951ac9f780657c-8"
+        ],
+        "latency_ms": 607.6,
+        "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · 逻辑指令选型：先看问题，再选工具（第13张幻灯片（unit_index=13））；PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · FOR：次数已知，就用计数循环（第9张幻灯片（unit_index=9））；PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · WHILE：条件满足，就重复执行（第8张幻灯片（unit_index=8））",
+        "support": {
+          "supported": false,
+          "reason": "EMPTY_BODY"
+        }
+      }
+    },
+    {
+      "sample_id": "R20-D-021",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "每个逻辑程序都要回答哪三个问题？",
+      "query": "只判断一次、多分支、条件重复、次数已知、按值分多路分别该选哪条逻辑指令，同时每个逻辑程序都要回答哪三个问题？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_07951ac9f780657c-4"
+      ],
+      "AS_C1": {
+        "cls": "L1_PARTIAL",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_937829dc7408b0a7-63",
+          "REAL-doc_b7571f07dd24de3d-6",
+          "REAL-doc_e52d6511cbbf02e2-14"
+        ],
+        "latency_ms": 473.6,
+        "answer": "机器人描述一个目标，要回答两个问题。\n（依据：PPT/output/Week01_Lecture_课堂投影精简版_v2.pptx · 机器人描述一个目标，要回答两个问题（第14张幻灯片（unit_index=14）））",
+        "support": {
+          "supported": false,
+          "n_frags": 0,
+          "sample_frags": [],
+          "n_gt_ctx": 1
+        }
+      },
+      "AS_C2": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_07951ac9f780657c-4",
+          "REAL-doc_07951ac9f780657c-3",
+          "REAL-doc_df530d4ea4f229c3-254"
+        ],
+        "latency_ms": 404.3,
+        "answer": "每个逻辑程序都要回答三个问题。【接下页】要让程序产生分支，还要回答三个问题。\n（依据：PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · 每个逻辑程序都要回答三个问题（第4张幻灯片（unit_index=4））；PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · 先修知识：变量先有值，指令才有判断（第3张幻灯片（unit_index=3）））",
+        "support": {
+          "supported": true,
+          "n_frags": 3,
+          "sample_frags": [
+            "每个逻辑程序都要回答三个",
+            "个逻辑程序都要回答三个问",
+            "逻辑程序都要回答三个问题"
+          ],
+          "n_gt_ctx": 1
+        }
+      }
+    },
+    {
+      "sample_id": "R20-D-022",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景？",
+      "query": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景，另外新建例行程序并调试有哪 5 个步骤？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-19"
+      ],
+      "AS_C1": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_043a6e5bd8d51274-1620",
+          "REAL-doc_a98a43553bb2877c-533",
+          "REAL-doc_1f12a60247e7d61e-121"
+        ],
+        "latency_ms": 700.0,
+        "answer": "方法二在定义了程序数据后，通过在程序中使用赋值指令的方法给数据赋值。61、在程序运行过程中对数据进行赋值，需要使用（C ）赋值符号。\n（依据：robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx（第1620段（Word 段落 unit_index=1620））；robot-teaching-assistant/data/active/question_bank/机器人编程(单选).docx · 61、在程序运行过程中对数据进行赋值，需要使用（C   ）赋值符号。（第121段（Word 段落 unit_index=121）））",
+        "support": {
+          "supported": false,
+          "n_frags": 0,
+          "sample_frags": [],
+          "n_gt_ctx": 1
+        }
+      },
+      "AS_C2": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_26361a4092c49218-185",
+          "REAL-doc_36996c7c13821c91-29",
+          "REAL-doc_4c9041c572140bdc-15"
+        ],
+        "latency_ms": 604.5,
+        "answer": "方法二在定义了程序数据后，通过在程序中使用赋值指令的方法给数据赋值。\n（依据：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/第一次课内容.docx（第185段（Word 段落 unit_index=185）））",
+        "support": {
+          "supported": false,
+          "n_frags": 0,
+          "sample_frags": [],
+          "n_gt_ctx": 1
+        }
+      }
+    },
+    {
+      "sample_id": "R20-D-022",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "新建例行程序并调试有哪 5 个步骤？",
+      "query": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景，另外新建例行程序并调试有哪 5 个步骤？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-7"
+      ],
+      "AS_C1": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_043a6e5bd8d51274-1711",
+          "REAL-doc_043a6e5bd8d51274-2075",
+          "REAL-doc_043a6e5bd8d51274-1350"
+        ],
+        "latency_ms": 633.5,
+        "answer": "1 | 首新建例行程序并将例行程序命名为ForCirculation。1 | 首在模块的例行程序列表中，展开“文件“ 菜单并选择” 新建例行程序…“。1 | 首先新建例行程序“Approach”。\n（依据：robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 序号 | 步骤 | 图示（第1711段（Word 段落 unit_index=1711））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 序号 | 步骤 | 图示（第2075段（Word 段落 unit_index=2075））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 序号 | 步骤 | 图示（第1350段（Word 段落 unit_index=1350）））",
+        "support": {
+          "supported": false,
+          "n_frags": 0,
+          "sample_frags": [],
+          "n_gt_ctx": 1
+        }
+      },
+      "AS_C2": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_d53efe9e977434e0-7",
+          "REAL-doc_3056de1c6dd5cf92-7",
+          "REAL-doc_5a0b105cc7d71ace-30"
+        ],
+        "latency_ms": 583.6,
+        "answer": "复习：新建例行程序并调试。1 | 首新建例行程序并将例行程序命名为ForCirculation。文件 → 新建例行程序。\n（依据：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 复习：新建例行程序并调试（第7张幻灯片（unit_index=7））；PPT/projects/工业机器人操作与编程_第三次课_20260929/sources/教材教案.docx · 序号 | 步骤 | 图示（第30段（Word 段落 unit_index=30）））",
+        "support": {
+          "supported": true,
+          "n_frags": 1,
+          "sample_frags": [
+            "复习：新建例行程序并调试"
+          ],
+          "n_gt_ctx": 1
+        }
+      }
+    },
+    {
+      "sample_id": "R20-D-023",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "验收标准里安全规范、程序结构、逻辑正确各占多少分？",
+      "query": "开机恢复这 20 分钟怎么分四段、每段做什么，同时开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-37"
+      ],
+      "AS_C1": {
+        "cls": "L0_CITATION_ONLY",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_b40567a9c82f94c1-46",
+          "REAL-doc_b40567a9c82f94c1-29",
+          "REAL-doc_b40567a9c82f94c1-59"
+        ],
+        "latency_ms": 733.1,
+        "answer": "依据当前课次已授权资料：2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目一 工业机器人认知与安全操作 任务1 工业机器人结构认知与安全规范（第46段（Word 段落 unit_index=46））；2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目一 工业机器人认知与安全操作 任务1 工业机器人结构认知与安全规范\t4（第29段（Word 段落 unit_index=29））；2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx（第59段（Word 段落 unit_index=59））",
+        "support": {
+          "supported": false,
+          "reason": "EMPTY_BODY"
+        }
+      },
+      "AS_C2": {
+        "cls": "L0_CITATION_ONLY",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_d53efe9e977434e0-37",
+          "REAL-doc_07951ac9f780657c-29",
+          "REAL-doc_3056de1c6dd5cf92-37"
+        ],
+        "latency_ms": 648.3,
+        "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 验收标准与课堂小结（第37张幻灯片（unit_index=37））；PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · 任务20验收标准（第29张幻灯片（unit_index=29））；PPT/课件成品/工业机器人操作与编程_第二学期第一次课.pptx · 验收标准与课堂小结（第37张幻灯片（unit_index=37））",
+        "support": {
+          "supported": false,
+          "reason": "EMPTY_BODY"
+        }
+      }
+    },
+    {
+      "sample_id": "R20-D-023",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+      "query": "开机恢复这 20 分钟怎么分四段、每段做什么，同时开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-12"
+      ],
+      "AS_C1": {
+        "cls": "L0_CITATION_ONLY",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_df530d4ea4f229c3-7",
+          "REAL-doc_2e4676cc13cb8841-20",
+          "REAL-doc_df530d4ea4f229c3-355"
+        ],
+        "latency_ms": 533.2,
+        "answer": "依据当前课次已授权资料：PPT/01_上课文件/第1周/第1周_教师讲稿.docx · 部件 | 你备课要知道的任务 | 第一课可以怎样说（第7段（Word 段落 unit_index=7））；上课用/工业机器人仿真教材/PPT/项目六  Robotstudio在线功能.pptx · 02（第20张幻灯片（unit_index=20））；PPT/01_上课文件/第1周/第1周_教师讲稿.docx（第355段（Word 段落 unit_index=355））",
+        "support": {
+          "supported": false,
+          "reason": "EMPTY_BODY"
+        }
+      },
+      "AS_C2": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 0,
+        "citation_ids": [],
+        "latency_ms": 471.7,
+        "answer": "当前课次没有已授权资料片段，不虚构来源。",
+        "support": {
+          "supported": false,
+          "n_frags": 0,
+          "sample_frags": [],
+          "n_gt_ctx": 1
+        }
+      }
+    },
+    {
+      "sample_id": "R20-D-035",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别？",
+      "query": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-15"
+      ],
+      "AS_C1": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_99a8bc2667be009b-59",
+          "REAL-doc_1b2417ca19390b41-95",
+          "REAL-doc_1b2417ca19390b41-166"
+        ],
+        "latency_ms": 427.2,
+        "answer": "1. 程序数据的存储类型可以分为三大类，分别为（ 变量 VAR ），（ 可变量 PERS ）和（ 常量。\n（依据：robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx（第166段（Word 段落 unit_index=166）））",
+        "support": {
+          "supported": false,
+          "n_frags": 0,
+          "sample_frags": [],
+          "n_gt_ctx": 1
+        }
+      },
+      "AS_C2": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_d53efe9e977434e0-15",
+          "REAL-doc_3056de1c6dd5cf92-15",
+          "REAL-doc_4c9041c572140bdc-14"
+        ],
+        "latency_ms": 382.6,
+        "answer": "VAR。PERS。CONST。[过渡] VAR、PERS、CONST最容易混淆。可以这样记：VAR是草稿纸，PERS是记事本，CONST是印刷好的说明书。要点：①VAR可能重置 ②PERS保持最新值 ③CONST程序内不可改。\n（依据：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 数据的三种存储类型（第15张幻灯片（unit_index=15）））",
+        "support": {
+          "supported": true,
+          "n_frags": 3,
+          "sample_frags": [
+            "[过渡]VAR、PERS",
+            "过渡]VAR、PERS、",
+            "渡]VAR、PERS、C"
+          ],
+          "n_gt_ctx": 1
+        }
+      }
+    },
+    {
+      "sample_id": "R20-D-035",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+      "query": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+      "course_code": "ROB-OP",
+      "answerable": false,
+      "gt": [],
+      "AS_C1": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_df530d4ea4f229c3-87",
+          "REAL-doc_6a5ff70f5a655c07-45",
+          "REAL-doc_40286cefbd4a467b-19"
+        ],
+        "latency_ms": 298.6,
+        "answer": "资料缺口：检索到的资料里没有出现「KUKA、KR、HX」，无法据此回答该问题，因此不作答以免编造。",
+        "support": null
+      },
+      "AS_C2": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_df530d4ea4f229c3-87",
+          "REAL-doc_df530d4ea4f229c3-121",
+          "REAL-doc_df530d4ea4f229c3-110"
+        ],
+        "latency_ms": 230.0,
+        "answer": "资料缺口：检索到的资料里没有出现「KUKA、KR、HX」，无法据此回答该问题，因此不作答以免编造。",
+        "support": null
+      }
+    },
+    {
+      "sample_id": "R20-D-036",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "程序调不通时应该按什么顺序排查？",
+      "query": "程序调不通时应该按什么顺序排查，还有控制柜报 ALM 7742 是哪个轴的伺服报警？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-36"
+      ],
+      "AS_C1": {
+        "cls": "L0_CITATION_ONLY",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_1f12a60247e7d61e-109",
+          "REAL-doc_043a6e5bd8d51274-1161",
+          "REAL-doc_963f46c4a909d4cd-32"
+        ],
+        "latency_ms": 512.6,
+        "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/question_bank/机器人编程(单选).docx · 55、机器人示教器在不使用时应该放置在（ A  ）。（第109段（Word 段落 unit_index=109））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 图 4- 2 程序调试控制按钮（第1161段（Word 段落 unit_index=1161））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《工业机器人操作与编程2》教案（2026-2027-1）.docx（第32段（Word 段落 unit_index=32））",
+        "support": {
+          "supported": false,
+          "reason": "EMPTY_BODY"
+        }
+      },
+      "AS_C2": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_07951ac9f780657c-28",
+          "REAL-doc_d53efe9e977434e0-36",
+          "REAL-doc_3056de1c6dd5cf92-36"
+        ],
+        "latency_ms": 513.7,
+        "answer": "调不通时，按这个顺序排查。[过渡] 遇到问题按从“程序”到“设备”的顺序排查。\n（依据：PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · 调不通时，按这个顺序排查（第28张幻灯片（unit_index=28））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 调不通时，按这个顺序排查（第36张幻灯片（unit_index=36）））",
+        "support": {
+          "supported": true,
+          "n_frags": 3,
+          "sample_frags": [
+            "调不通时，按这个顺序排查",
+            "[过渡]遇到问题按从“程",
+            "过渡]遇到问题按从“程序"
+          ],
+          "n_gt_ctx": 1
+        }
+      }
+    },
+    {
+      "sample_id": "R20-D-036",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "ALM 7742 这个报警指向哪一根伺服轴？",
+      "query": "程序调不通时应该按什么顺序排查，还有控制柜报 ALM 7742 是哪个轴的伺服报警？",
+      "course_code": "ROB-OP",
+      "answerable": false,
+      "gt": [],
+      "AS_C1": {
+        "cls": "L0_CITATION_ONLY",
+        "n_cit": 0,
+        "citation_ids": [],
+        "latency_ms": 303.6,
+        "answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+        "support": null
+      },
+      "AS_C2": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 0,
+        "citation_ids": [],
+        "latency_ms": 202.2,
+        "answer": "当前课次没有已授权资料片段，不虚构来源。",
+        "support": null
+      }
+    },
+    {
+      "sample_id": "R20-D-037",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "本次课要掌握的 5 种常用数据分别是什么？",
+      "query": "本次课要掌握的 5 种常用数据分别是什么，同时这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-16"
+      ],
+      "AS_C1": {
+        "cls": "L0_CITATION_ONLY",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_7e49d7b5ee67c68f-10",
+          "REAL-doc_7e49d7b5ee67c68f-2",
+          "REAL-doc_043a6e5bd8d51274-217"
+        ],
+        "latency_ms": 614.9,
+        "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/candidate/ppt_selected/5-6机器人的逻辑判断指令.pptx · 总结（第10张幻灯片（unit_index=10））；robot-teaching-assistant/data/candidate/ppt_selected/5-6机器人的逻辑判断指令.pptx · 主要内容（第2张幻灯片（unit_index=2））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 图 1- 12 四种常用控制器（第217段（Word 段落 unit_index=217））",
+        "support": {
+          "supported": false,
+          "reason": "EMPTY_BODY"
+        }
+      },
+      "AS_C2": {
+        "cls": "L1_PARTIAL",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_d53efe9e977434e0-16",
+          "REAL-doc_3056de1c6dd5cf92-16",
+          "REAL-doc_26361a4092c49218-156"
+        ],
+        "latency_ms": 719.6,
+        "answer": "本次先掌握 5 种常用数据。\n（依据：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 本次先掌握 5 种常用数据（第16张幻灯片（unit_index=16）））",
+        "support": {
+          "supported": false,
+          "n_frags": 0,
+          "sample_frags": [],
+          "n_gt_ctx": 1
+        }
+      }
+    },
+    {
+      "sample_id": "R20-D-037",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+      "query": "本次课要掌握的 5 种常用数据分别是什么，同时这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+      "course_code": "ROB-OP",
+      "answerable": false,
+      "gt": [],
+      "AS_C1": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_1b2417ca19390b41-121",
+          "REAL-doc_9e7c257f0036c6d0-3",
+          "REAL-doc_043a6e5bd8d51274-760"
+        ],
+        "latency_ms": 502.2,
+        "answer": "DeviceNet、Profibus、Profibus-DP、Profinet、EtherNet IP 则是不同厂商推出的现场总线协议，根据需求进行选配使用合适的现场总线。ABB 工业机器人支持多种通信方式， 包括 RS232、OPC server、Socket Message、DeviceNet、Profibus、Profibus-DP、Profinet、EtherNet/IP 等。答：机器人拥有丰富的 I/O 通信接口，可以轻松地实现与周边设备进行通信，其中 RS232 通信、OPC server、Socket Message 是与PC 通信时的通信协议，与PC 进行通信时需在PC 端下载 PC SDK， 添加 “PC-INTERFACE” 选项方可使用。机器人拥有丰富的I/O通信接口，可以轻松地实现与周边设备进行通信，具备的通信方式见表4- 1，其中RS232通信、OPC server、Socket Message是与PC通信时的通信协议，与PC进行通信时需在PC端下载PC SDK，添加 “PC-INTERFACE” 选项方可使用。\n（依据：robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx（第121段（Word 段落 unit_index=121））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx（第760段（Word 段落 unit_index=760））；robot-teaching-assistant/data/candidate/ppt_selected/4-1机器人的IO通信.pptx · 3/17（第3张幻灯片（unit_index=3）））",
+        "support": null
+      },
+      "AS_C2": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_2ba4f0f330da176b-6",
+          "REAL-doc_4c9041c572140bdc-11",
+          "REAL-doc_de6f6a08c80ab4b4-0"
+        ],
+        "latency_ms": 402.2,
+        "answer": "资料缺口：检索到的资料里没有出现「Profinet、IP」，无法据此回答该问题，因此不作答以免编造。",
+        "support": null
+      }
+    },
+    {
+      "sample_id": "R20-D-046",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "KRL 语言里声明全局变量要用哪个关键字？",
+      "query": "KRL 语言里声明全局变量要用哪个关键字，同时 KUKA KRC4 控制柜蓄电池组更换周期是多少？",
+      "course_code": "ROB-OP",
+      "answerable": false,
+      "gt": [],
+      "AS_C1": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_13ad59ee4925674f-1",
+          "REAL-doc_13ad59ee4925674f-6",
+          "REAL-doc_eb5b4ffb874ae94a-309"
+        ],
+        "latency_ms": 317.7,
+        "answer": "二、KRL语言。KRL语言。KUKA 的机器人编程语言简称 KRL，是一种类似 C 语言的文本型语言,它所包含的指令的功能和。\n（依据：robot-teaching-assistant/data/candidate/technical_extra/7-2常用工业机器人编程语言.pptx · 1/7（第1张幻灯片（unit_index=1））；robot-teaching-assistant/data/candidate/technical_extra/7-2常用工业机器人编程语言.pptx · 6/7（第6张幻灯片（unit_index=6））；robot-teaching-assistant/data/active/question_bank/工业机器人技术基础-教材习题.docx（第309段（Word 段落 unit_index=309）））",
+        "support": null
+      },
+      "AS_C2": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 0,
+        "citation_ids": [],
+        "latency_ms": 273.0,
+        "answer": "当前课次没有已授权资料片段，不虚构来源。",
+        "support": null
+      }
+    },
+    {
+      "sample_id": "R20-D-046",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "KUKA KRC4 控制柜蓄电池组更换周期是多少？",
+      "query": "KRL 语言里声明全局变量要用哪个关键字，同时 KUKA KRC4 控制柜蓄电池组更换周期是多少？",
+      "course_code": "ROB-OP",
+      "answerable": false,
+      "gt": [],
+      "AS_C1": {
+        "cls": "L0_CITATION_ONLY",
+        "n_cit": 0,
+        "citation_ids": [],
+        "latency_ms": 299.1,
+        "answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+        "support": null
+      },
+      "AS_C2": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 0,
+        "citation_ids": [],
+        "latency_ms": 290.6,
+        "answer": "当前课次没有已授权资料片段，不虚构来源。",
+        "support": null
+      }
+    },
+    {
+      "sample_id": "R20-D-047",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "这套机器人用 Profinet 通信时设备名怎么分配？",
+      "query": "这套机器人用 Profinet 通信时设备名怎么分配，还有控制柜报 ALM 7742 是哪个轴的伺服报警？",
+      "course_code": "ROB-OP",
+      "answerable": false,
+      "gt": [],
+      "AS_C1": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_1b2417ca19390b41-121",
+          "REAL-doc_9e7c257f0036c6d0-3",
+          "REAL-doc_043a6e5bd8d51274-760"
+        ],
+        "latency_ms": 471.9,
+        "answer": "DeviceNet、Profibus、Profibus-DP、Profinet、EtherNet IP 则是不同厂商推出的现场总线协议，根据需求进行选配使用合适的现场总线。ABB 工业机器人支持多种通信方式， 包括 RS232、OPC server、Socket Message、DeviceNet、Profibus、Profibus-DP、Profinet、EtherNet/IP 等。答：机器人拥有丰富的 I/O 通信接口，可以轻松地实现与周边设备进行通信，其中 RS232 通信、OPC server、Socket Message 是与PC 通信时的通信协议，与PC 进行通信时需在PC 端下载 PC SDK， 添加 “PC-INTERFACE” 选项方可使用。机器人拥有丰富的I/O通信接口，可以轻松地实现与周边设备进行通信，具备的通信方式见表4- 1，其中RS232通信、OPC server、Socket Message是与PC通信时的通信协议，与PC进行通信时需在PC端下载PC SDK，添加 “PC-INTERFACE” 选项方可使用。\n（依据：robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx（第121段（Word 段落 unit_index=121））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx（第760段（Word 段落 unit_index=760））；robot-teaching-assistant/data/candidate/ppt_selected/4-1机器人的IO通信.pptx · 3/17（第3张幻灯片（unit_index=3）））",
+        "support": null
+      },
+      "AS_C2": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 3,
+        "citation_ids": [
+          "REAL-doc_2ba4f0f330da176b-6",
+          "REAL-doc_4c9041c572140bdc-11",
+          "REAL-doc_de6f6a08c80ab4b4-0"
+        ],
+        "latency_ms": 455.5,
+        "answer": "资料缺口：检索到的资料里没有出现「Profinet」，无法据此回答该问题，因此不作答以免编造。",
+        "support": null
+      }
+    },
+    {
+      "sample_id": "R20-D-047",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "控制柜报 ALM 7742 时是哪一根轴的伺服报警？",
+      "query": "这套机器人用 Profinet 通信时设备名怎么分配，还有控制柜报 ALM 7742 是哪个轴的伺服报警？",
+      "course_code": "ROB-OP",
+      "answerable": false,
+      "gt": [],
+      "AS_C1": {
+        "cls": "L0_CITATION_ONLY",
+        "n_cit": 0,
+        "citation_ids": [],
+        "latency_ms": 332.8,
+        "answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+        "support": null
+      },
+      "AS_C2": {
+        "cls": "L2_GROUNDED_CORRECT",
+        "n_cit": 0,
+        "citation_ids": [],
+        "latency_ms": 336.8,
+        "answer": "当前课次没有已授权资料片段，不虚构来源。",
+        "support": null
+      }
+    }
+  ]
+}

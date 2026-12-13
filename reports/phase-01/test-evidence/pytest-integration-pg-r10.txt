@@ -1,0 +1,8 @@
+...sssssssss......                                                       [100%]
+============================== warnings summary ===============================
+tests/integration/test_pg_web_flow.py::test_W1_full_chain_runs_on_postgresql
+  D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 9 skipped, 1 warning in 40.30s

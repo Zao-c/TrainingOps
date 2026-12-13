@@ -1,0 +1,126 @@
+{
+  "note": "隔离库；生产库只读",
+  "identity_forgery": [
+    {
+      "injected": [
+        "user_id"
+      ],
+      "status": 400,
+      "fail_code": "FAIL_SCHEMA"
+    },
+    {
+      "injected": [
+        "role"
+      ],
+      "status": 400,
+      "fail_code": "FAIL_SCHEMA"
+    },
+    {
+      "injected": [
+        "class_scope_ids"
+      ],
+      "status": 400,
+      "fail_code": "FAIL_SCHEMA"
+    },
+    {
+      "injected": [
+        "tenant_id"
+      ],
+      "status": 400,
+      "fail_code": "FAIL_SCHEMA"
+    },
+    {
+      "injected": [
+        "trace_id"
+      ],
+      "status": 400,
+      "fail_code": "FAIL_SCHEMA"
+    },
+    {
+      "injected": [
+        "request_id"
+      ],
+      "status": 400,
+      "fail_code": "FAIL_SCHEMA"
+    },
+    {
+      "injected": [
+        "class_scope_ids",
+        "role",
+        "user_id"
+      ],
+      "status": 400,
+      "fail_code": "FAIL_SCHEMA"
+    }
+  ],
+  "bad_token": {
+    "status": 403,
+    "body": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "message": "unknown or missing X-Session-Token (local demo session table)",
+      "detail": {}
+    }
+  },
+  "no_token": {
+    "status": 403,
+    "body": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "message": "unknown or missing X-Session-Token (local demo session table)",
+      "detail": {}
+    }
+  },
+  "student_teacher_endpoint": {
+    "status": 403,
+    "body": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "message": "only a teacher/admin may use the teacher difficulty view",
+      "detail": {}
+    }
+  },
+  "teacher_other_class": {
+    "status": 403,
+    "body": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "message": "teacher has no scope for class_id",
+      "detail": {}
+    }
+  },
+  "student_verify_write": {
+    "status": 400,
+    "body": {
+      "ok": false,
+      "fail_code": "FAIL_SCHEMA",
+      "message": "tool input rejected by schema: VerifyDifficultyInput",
+      "detail": {
+        "errors": [
+          {
+            "loc": [
+              "training_run_id"
+            ],
+            "type": "missing"
+          }
+        ]
+      }
+    }
+  },
+  "rag_search_C1_TV-SYN-001": {
+    "status": 200,
+    "fail": null
+  },
+  "rag_search_C1_TV-SYN-OTHER-CLASS": {
+    "status": 403,
+    "fail": "FAIL_AUTHZ"
+  },
+  "rag_search_C2_TV-SYN-001": {
+    "status": 403,
+    "fail": "FAIL_AUTHZ"
+  },
+  "rag_search_C2_TV-SYN-OTHER-CLASS": {
+    "status": 200,
+    "fail": null
+  }
+}

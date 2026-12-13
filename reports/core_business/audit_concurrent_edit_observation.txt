@@ -1,0 +1,28 @@
+# Agent A / task-5 audit: concurrent-edit observation (2026-11-13)
+# Baseline for this audit = git HEAD 3c74c9f (D-05 closeout), clean tree at claim time.
+# During the audit, Agent B (task-6) began landing the new booking chain as UNCOMMITTED edits.
+#
+# git status --porcelain observed mid-audit:
+#   M src/business/models.py   (39 lines added: BookingRow.task_version_id /
+#     training_run_id / started_at / finished_at / released_at / cancelled_at /
+#     ix_booking_status; NEW TimeSlotRow table)
+#   M src/business/seed.py     (synthetic TimeSlot seeds)
+#   ?? src/business/booking_slots.py
+#   ?? scripts/core_business_e2e_booking.py
+#   ?? docs/specs/CORE-BUSINESS-CONTRACT.md   (Lead's contract ruling)
+#   ?? reports/core_business/  (Agent A + Agent C deliverables in progress)
+#
+# IMPORTANT for evidence interpretation:
+#   * The static "baseline" findings in CORE-BUSINESS-AUDIT.md describe HEAD 3c74c9f
+#     (EquipmentRow 4 columns, BookingRow.time_slot free string, NO TimeSlot entity,
+#      NO cancel/in_use/completed/released, NO task linkage) - this is what was
+#     committed when the rebase round started.
+#   * The real-HTTP audit (reports/core_business/audit_http_booking.log) was executed
+#     against the working tree AFTER B's model edits had landed, but through the
+#     ORIGINAL 5 /api/booking/* routes in src/api/extended.py (unchanged at that
+#     moment). Responses therefore still show the original pending/approved/rejected
+#     lifecycle and no /cancel route (404), i.e. the new columns were NOT yet wired
+#     into the HTTP routes/services.
+#   * B's new work is IN-FLIGHT at audit time and is NOT counted as "已验收" in the
+#     traceability matrix; it is marked 待开发/在途（Agent B task-6） with a note.
+#   * Agent A did NOT modify any src/ file (write scope respected).

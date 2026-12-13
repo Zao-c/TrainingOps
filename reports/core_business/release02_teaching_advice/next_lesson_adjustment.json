@@ -1,0 +1,225 @@
+{
+  "generated_by": "scripts/release02_teaching_advice.py",
+  "rule_source": "synthetic（非真实校规/学情模型）",
+  "generator": "deterministic-rule-v1 (no LLM)",
+  "requires_teacher_confirmation": true,
+  "cases": [
+    {
+      "lesson_title": "第1周【任务1：RobotStudio 快速体验】",
+      "task_version_id": "TV-SYN-EMPTY",
+      "status": "insufficient_data",
+      "summary": "无足够数据：该任务未定义步骤或学生尚未开始，建议人工判断后制定调整方案。",
+      "evidence": [
+        {
+          "item": "完成步数",
+          "value": 0,
+          "basis": "training_progress_events(step_done)"
+        },
+        {
+          "item": "总步数",
+          "value": 0,
+          "basis": "published_tasks.steps_json"
+        },
+        {
+          "item": "完成率",
+          "value": 0.0,
+          "basis": "done/total 派生（不落库）"
+        },
+        {
+          "item": "提交状态",
+          "value": "claimed",
+          "basis": "task_claims.status"
+        },
+        {
+          "item": "自报困难条数",
+          "value": 0,
+          "basis": "difficulty_records（学生自报，未经教师核验）"
+        }
+      ],
+      "advice": [],
+      "risks": [
+        "数据不足，任何自动结论都不可靠"
+      ],
+      "requires_teacher_confirmation": true,
+      "generator": "deterministic-rule-v1 (no LLM)",
+      "case_id": "SYN-NO-DATA",
+      "case_note": "场景0：无进度数据 -> 明确拒绝自动结论"
+    },
+    {
+      "lesson_title": "第4周【任务3：目标点与运动指令】",
+      "task_version_id": "TV-SYN-001",
+      "status": "ok",
+      "completion_rate": 0.333,
+      "summary": "完成率 33%（1/3），提交状态 未提交，自报困难 2 条。",
+      "evidence": [
+        {
+          "item": "完成步数",
+          "value": 1,
+          "basis": "training_progress_events(step_done)"
+        },
+        {
+          "item": "总步数",
+          "value": 3,
+          "basis": "published_tasks.steps_json"
+        },
+        {
+          "item": "完成率",
+          "value": 0.333,
+          "basis": "done/total 派生（不落库）"
+        },
+        {
+          "item": "提交状态",
+          "value": "claimed",
+          "basis": "task_claims.status"
+        },
+        {
+          "item": "自报困难条数",
+          "value": 2,
+          "basis": "difficulty_records（学生自报，未经教师核验）"
+        }
+      ],
+      "advice": [
+        {
+          "action": "下次课先用 15 分钟补上一次课的基础步骤，再引入新任务",
+          "reason": "完成率 33% 低于 40% 阈值",
+          "basis": "steps_done=1 / steps_total=3",
+          "confidence": "medium"
+        },
+        {
+          "action": "把'如何提交'纳入下次课开场检查清单，逐个确认已提交",
+          "reason": "该任务仍处于 claimed 状态，未提交",
+          "basis": "task_claims.status=claimed",
+          "confidence": "high"
+        },
+        {
+          "action": "下次课针对学生自报困难做集中讲评（不点名，按类别讲）",
+          "reason": "存在 2 条学生自报困难",
+          "basis": "difficulty_records.summary（未经教师核验）",
+          "confidence": "medium"
+        }
+      ],
+      "risks": [
+        "基础未达标的同学直接进入新任务，大概率在同一处再次卡住",
+        "未提交不等于未完成，但也可能是完成后忘了提交，需当面核对",
+        "自报困难尚未经教师核验，讲评前需先判断哪些是共性、哪些是个别"
+      ],
+      "rule_source": "synthetic（合成教学规则，非真实校规/学情模型）",
+      "requires_teacher_confirmation": true,
+      "generator": "deterministic-rule-v1 (no LLM)",
+      "case_id": "SYN-LOW-PROGRESS",
+      "case_note": "场景1：学生只完成 1/3 步且未提交（对应真实种子 TR-SYN-A / TV-SYN-001）"
+    },
+    {
+      "lesson_title": "第4周【任务3：目标点与运动指令】",
+      "task_version_id": "TV-SYN-001",
+      "status": "ok",
+      "completion_rate": 1.0,
+      "summary": "完成率 100%（3/3），提交状态 已提交，自报困难 0 条。",
+      "evidence": [
+        {
+          "item": "完成步数",
+          "value": 3,
+          "basis": "training_progress_events(step_done)"
+        },
+        {
+          "item": "总步数",
+          "value": 3,
+          "basis": "published_tasks.steps_json"
+        },
+        {
+          "item": "完成率",
+          "value": 1.0,
+          "basis": "done/total 派生（不落库）"
+        },
+        {
+          "item": "提交状态",
+          "value": "submitted",
+          "basis": "task_claims.status"
+        },
+        {
+          "item": "自报困难条数",
+          "value": 0,
+          "basis": "difficulty_records（学生自报，未经教师核验）"
+        }
+      ],
+      "advice": [
+        {
+          "action": "为已完成的学生追加 1 个拓展任务（改变约束条件重做一遍）",
+          "reason": "完成率 100% 达到 85% 阈值",
+          "basis": "steps_done=3 / steps_total=3",
+          "confidence": "high"
+        }
+      ],
+      "risks": [],
+      "rule_source": "synthetic（合成教学规则，非真实校规/学情模型）",
+      "requires_teacher_confirmation": true,
+      "generator": "deterministic-rule-v1 (no LLM)",
+      "case_id": "SYN-HIGH-PROGRESS",
+      "case_note": "场景2：已完成全部步骤并提交（证明规则不是单向的）"
+    },
+    {
+      "lesson_title": "第5周【任务4：程序模块与例行程序】",
+      "task_version_id": "TV-SYN-001",
+      "status": "ok",
+      "completion_rate": 0.667,
+      "summary": "完成率 67%（2/3），提交状态 未提交，自报困难 1 条。",
+      "evidence": [
+        {
+          "item": "完成步数",
+          "value": 2,
+          "basis": "training_progress_events(step_done)"
+        },
+        {
+          "item": "总步数",
+          "value": 3,
+          "basis": "published_tasks.steps_json"
+        },
+        {
+          "item": "完成率",
+          "value": 0.667,
+          "basis": "done/total 派生（不落库）"
+        },
+        {
+          "item": "提交状态",
+          "value": "claimed",
+          "basis": "task_claims.status"
+        },
+        {
+          "item": "自报困难条数",
+          "value": 1,
+          "basis": "difficulty_records（学生自报，未经教师核验）"
+        }
+      ],
+      "advice": [
+        {
+          "action": "把'如何提交'纳入下次课开场检查清单，逐个确认已提交",
+          "reason": "该任务仍处于 claimed 状态，未提交",
+          "basis": "task_claims.status=claimed",
+          "confidence": "high"
+        },
+        {
+          "action": "下次课针对学生自报困难做集中讲评（不点名，按类别讲）",
+          "reason": "存在 1 条学生自报困难",
+          "basis": "difficulty_records.summary（未经教师核验）",
+          "confidence": "medium"
+        },
+        {
+          "action": "下次课改为仿真/桌面推演方案，或提前调整设备检修安排",
+          "reason": "目标时段可用设备时段为 0",
+          "basis": "bookings/equipment/time_slots（业务域，合成数据）",
+          "confidence": "high"
+        }
+      ],
+      "risks": [
+        "未提交不等于未完成，但也可能是完成后忘了提交，需当面核对",
+        "自报困难尚未经教师核验，讲评前需先判断哪些是共性、哪些是个别",
+        "设备不可用会直接导致实训环节无法开展"
+      ],
+      "rule_source": "synthetic（合成教学规则，非真实校规/学情模型）",
+      "requires_teacher_confirmation": true,
+      "generator": "deterministic-rule-v1 (no LLM)",
+      "case_id": "SYN-NO-EQUIPMENT",
+      "case_note": "场景3：设备全被占用/检修 -> 实训环节需改方案"
+    }
+  ]
+}

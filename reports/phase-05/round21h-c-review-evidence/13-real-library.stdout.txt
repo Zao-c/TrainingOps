@@ -1,0 +1,80 @@
+{
+  "per_identity_summary": {
+    "C1": {
+      "示教器": 5,
+      "轨迹规划": 5,
+      "电子技术 三极管": 5,
+      "工业机器人": 5,
+      "工件坐标系": 5,
+      "碰撞检测": 5,
+      "PLC": 5,
+      "焊接": 5
+    },
+    "C2": {
+      "示教器": 5,
+      "轨迹规划": 3,
+      "电子技术 三极管": 5,
+      "工业机器人": 5,
+      "工件坐标系": 5,
+      "碰撞检测": 5,
+      "PLC": 5,
+      "焊接": 5
+    }
+  },
+  "leaks": [],
+  "tables_with_chunk": [
+    "assets"
+  ],
+  "cols": {
+    "assets": [
+      "asset_id",
+      "sha256",
+      "ext",
+      "content_type",
+      "byte_count",
+      "width_px",
+      "height_px",
+      "store_path",
+      "first_doc_id",
+      "created_at"
+    ],
+    "assets_fts": [
+      "doc_id",
+      "unit_index",
+      "heading",
+      "body",
+      "notes",
+      "kp",
+      "label"
+    ],
+    "documents": [
+      "doc_id",
+      "source_root",
+      "rel_path",
+      "abs_path",
+      "file_class",
+      "ext",
+      "size_bytes",
+      "mtime",
+      "sha256",
+      "course_code",
+      "course_name",
+      "title",
+      "slide_count",
+      "page_count",
+      "image_occurrences",
+      "unique_images",
+      "rendered_slides",
+      "text_slides",
+      "extract_status",
+      "sensitive_status",
+      "sensitive_hits",
+      "warnings",
+      "indexed_at",
+      "usage_scope",
+      "metric_eligible"
+    ]
+  }
+}
+
+WROTE <ASSET_BASE>\training-ai-platform-v2\reports\phase-05\round21h-c-review-evidence\13-real-library-crossclass.json

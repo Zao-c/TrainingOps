@@ -1,0 +1,51 @@
+============================= test session starts =============================
+platform win32 -- Python 3.9.13, pytest-8.4.2, pluggy-1.6.0 -- D:\work\2026第一学期\training-ai-platform-v2\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\work\2026第一学期\training-ai-platform-v2
+configfile: pytest.ini
+plugins: anyio-4.12.1, langsmith-0.4.37
+collecting ... collected 2 items
+
+tests/integration/test_d05_pg_checkpoint.py::test_D05_C1_interrupt_checkpoint_resume_same_process_new_connection 
+[EVIDENCE] start_next = ['human_confirm']
+
+[EVIDENCE] start_operation_id = OP-SYN-bd3ddeee049a
+
+[EVIDENCE] checkpoints_rows_for_thread = [('D05-CKPT-INPROC', ''), ('D05-CKPT-INPROC', ''), ('D05-CKPT-INPROC', ''), ('D05-CKPT-INPROC', ''), ('D05-CKPT-INPROC', '')]
+
+[EVIDENCE] resume_operation_id = OP-SYN-bd3ddeee049a
+
+[EVIDENCE] resume_created = True
+
+[EVIDENCE] resume_readback_found = True
+
+[EVIDENCE] resume_difficulty_count = 1
+PASSED
+tests/integration/test_d05_pg_checkpoint.py::test_D05_C2_interrupt_checkpoint_resume_across_two_processes 
+[EVIDENCE] subprocess_rc = 0
+
+[EVIDENCE] procA_next = ['human_confirm']
+
+[EVIDENCE] procA_operation_id = OP-SYN-88c5d35222de
+
+[EVIDENCE] checkpoints_rows_between_processes = [('D05-CKPT-2PROC', ''), ('D05-CKPT-2PROC', ''), ('D05-CKPT-2PROC', ''), ('D05-CKPT-2PROC', ''), ('D05-CKPT-2PROC', '')]
+
+[EVIDENCE] subprocess_rc = 0
+
+[EVIDENCE] procB_operation_id = OP-SYN-88c5d35222de
+
+[EVIDENCE] procB_created = True
+
+[EVIDENCE] procB_readback_found = True
+
+[EVIDENCE] local_ckpt_files_created = []
+PASSED
+
+============================== warnings summary ===============================
+tests/integration/test_d05_pg_checkpoint.py::test_D05_C1_interrupt_checkpoint_resume_same_process_new_connection
+  D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 2 passed, 1 warning in 10.91s ========================
+EXIT_CODE=0

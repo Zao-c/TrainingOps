@@ -1,0 +1,2468 @@
+{
+ "schema_version": "rag-round07-eval/1",
+ "generated_at": "2026-11-10T20:15:41+08:00",
+ "split": "dev",
+ "purpose": "development",
+ "contract_version": "rag-round07-equiv/1",
+ "k": 5,
+ "db": "library.db",
+ "n_samples": 58,
+ "identity": [
+  "C1-SYN",
+  "C2-SYN"
+ ],
+ "allowed_courses": [
+  "ELEC",
+  "ROB-OFL",
+  "RAG-V1",
+  "PLAN-918",
+  "ROB-OP"
+ ],
+ "equivalence_stats": {
+  "contract_version": "rag-round07-equiv/1",
+  "n_groups": 14723,
+  "n_multi_member_groups": 2658,
+  "size_histogram": {
+   "1": 12065,
+   "2": 2013,
+   "3": 215,
+   "4": 276,
+   "5": 29,
+   "6": 18,
+   "7": 43,
+   "8": 27,
+   "9": 1,
+   "10": 4,
+   "12": 3,
+   "13": 1,
+   "14": 1,
+   "15": 1,
+   "16": 6,
+   "17": 2,
+   "18": 1,
+   "19": 1,
+   "21": 2,
+   "22": 2,
+   "25": 1,
+   "28": 3,
+   "31": 3,
+   "32": 3,
+   "62": 1,
+   "63": 1
+  },
+  "multi_member_groups_by_course": {
+   "PLAN-918": 62,
+   "RAG-V1": 310,
+   "ELEC": 1683,
+   "ROB-OP": 314,
+   "ROB-OFL": 289
+  },
+  "n_chunks": 19413
+ },
+ "modes": {
+  "baseline": {
+   "available": true,
+   "reason": ""
+  },
+  "improved": {
+   "available": true,
+   "reason": ""
+  },
+  "multipath": {
+   "available": true,
+   "reason": ""
+  }
+ },
+ "aggregates": {
+  "baseline": {
+   "3": {
+    "k": 3,
+    "n_samples": 58,
+    "n_positive": 47,
+    "n_negative": 3,
+    "n_unanswerable": 8,
+    "recall_at_k_mean": 0.5957446808510638,
+    "precision_at_k_mean": 0.19858156028368792,
+    "mrr": 0.5319148936170213,
+    "positive_full_recall_rate": 0.5957446808510638,
+    "irrelevant_citation_rate_micro": 0.8095238095238095,
+    "irrelevant_citation_rate_macro": 0.6839080459770117,
+    "total_returned_citations": 147,
+    "total_irrelevant_citations": 119,
+    "cross_course_error_citations_total": 0,
+    "course_mismatch_citations_total": 26,
+    "samples_with_cross_course_error": 0,
+    "abstain_accuracy_on_no_answer": 0.5454545454545454,
+    "false_citation_rate_on_no_answer": 0.45454545454545453,
+    "no_answer_samples": 11,
+    "latency_ms_mean": 598.0373793103448,
+    "latency_ms_p50": 537.552749999998,
+    "latency_ms_p95": 1042.5069450000005,
+    "latency_ms_max": 2096.688,
+    "n_failures": 24,
+    "recall_at_k_mean_equivalent": 0.5957446808510638,
+    "recall_at_k_mean_exact": 0.5957446808510638,
+    "equivalent_minus_exact": 0.0,
+    "precision_at_k_mean_equivalent": 0.29787234042553196,
+    "near_miss_total": 105,
+    "near_miss_by_reason": {
+     "content_not_equivalent": 75,
+     "course_mismatch": 26,
+     "unresolved_chunk": 4
+    },
+    "positive_false_rejection_rate": 0.06382978723404255,
+    "cross_course_error_citations": 0,
+    "course_mismatch_citations": 26,
+    "n_no_answer": 11
+   },
+   "5": {
+    "k": 5,
+    "n_samples": 58,
+    "n_positive": 47,
+    "n_negative": 3,
+    "n_unanswerable": 8,
+    "recall_at_k_mean": 0.6808510638297872,
+    "precision_at_k_mean": 0.1361702127659575,
+    "mrr": 0.551063829787234,
+    "positive_full_recall_rate": 0.6808510638297872,
+    "irrelevant_citation_rate_micro": 0.8693877551020408,
+    "irrelevant_citation_rate_macro": 0.7344827586206898,
+    "total_returned_citations": 245,
+    "total_irrelevant_citations": 213,
+    "cross_course_error_citations_total": 0,
+    "course_mismatch_citations_total": 51,
+    "samples_with_cross_course_error": 0,
+    "abstain_accuracy_on_no_answer": 0.5454545454545454,
+    "false_citation_rate_on_no_answer": 0.45454545454545453,
+    "no_answer_samples": 11,
+    "latency_ms_mean": 598.0373793103448,
+    "latency_ms_p50": 537.552749999998,
+    "latency_ms_p95": 1042.5069450000005,
+    "latency_ms_max": 2096.688,
+    "n_failures": 20,
+    "recall_at_k_mean_equivalent": 0.7021276595744681,
+    "recall_at_k_mean_exact": 0.6808510638297872,
+    "equivalent_minus_exact": 0.02127659574468085,
+    "precision_at_k_mean_equivalent": 0.21276595744680848,
+    "near_miss_total": 195,
+    "near_miss_by_reason": {
+     "content_not_equivalent": 135,
+     "course_mismatch": 51,
+     "unresolved_chunk": 9
+    },
+    "positive_false_rejection_rate": 0.06382978723404255,
+    "cross_course_error_citations": 0,
+    "course_mismatch_citations": 51,
+    "n_no_answer": 11
+   }
+  },
+  "improved": {
+   "3": {
+    "k": 3,
+    "n_samples": 58,
+    "n_positive": 47,
+    "n_negative": 3,
+    "n_unanswerable": 8,
+    "recall_at_k_mean": 0.5319148936170213,
+    "precision_at_k_mean": 0.17730496453900704,
+    "mrr": 0.4858156028368794,
+    "positive_full_recall_rate": 0.5319148936170213,
+    "irrelevant_citation_rate_micro": 0.8299319727891157,
+    "irrelevant_citation_rate_macro": 0.7011494252873566,
+    "total_returned_citations": 147,
+    "total_irrelevant_citations": 122,
+    "cross_course_error_citations_total": 0,
+    "course_mismatch_citations_total": 26,
+    "samples_with_cross_course_error": 0,
+    "abstain_accuracy_on_no_answer": 0.5454545454545454,
+    "false_citation_rate_on_no_answer": 0.45454545454545453,
+    "no_answer_samples": 11,
+    "latency_ms_mean": 514.8445465517253,
+    "latency_ms_p50": 463.156000000005,
+    "latency_ms_p95": 967.1160650000082,
+    "latency_ms_max": 1297.2435000000075,
+    "n_failures": 27,
+    "recall_at_k_mean_equivalent": 0.5531914893617021,
+    "recall_at_k_mean_exact": 0.5319148936170213,
+    "equivalent_minus_exact": 0.02127659574468085,
+    "precision_at_k_mean_equivalent": 0.28368794326241137,
+    "near_miss_total": 107,
+    "near_miss_by_reason": {
+     "content_not_equivalent": 78,
+     "course_mismatch": 26,
+     "unresolved_chunk": 3
+    },
+    "positive_false_rejection_rate": 0.06382978723404255,
+    "cross_course_error_citations": 0,
+    "course_mismatch_citations": 26,
+    "n_no_answer": 11
+   },
+   "5": {
+    "k": 5,
+    "n_samples": 58,
+    "n_positive": 47,
+    "n_negative": 3,
+    "n_unanswerable": 8,
+    "recall_at_k_mean": 0.5957446808510638,
+    "precision_at_k_mean": 0.11914893617021281,
+    "mrr": 0.500709219858156,
+    "positive_full_recall_rate": 0.5957446808510638,
+    "irrelevant_citation_rate_micro": 0.8857142857142857,
+    "irrelevant_citation_rate_macro": 0.7482758620689656,
+    "total_returned_citations": 245,
+    "total_irrelevant_citations": 217,
+    "cross_course_error_citations_total": 0,
+    "course_mismatch_citations_total": 48,
+    "samples_with_cross_course_error": 0,
+    "abstain_accuracy_on_no_answer": 0.5454545454545454,
+    "false_citation_rate_on_no_answer": 0.45454545454545453,
+    "no_answer_samples": 11,
+    "latency_ms_mean": 514.8445465517253,
+    "latency_ms_p50": 463.156000000005,
+    "latency_ms_p95": 967.1160650000082,
+    "latency_ms_max": 1297.2435000000075,
+    "n_failures": 24,
+    "recall_at_k_mean_equivalent": 0.6382978723404256,
+    "recall_at_k_mean_exact": 0.5957446808510638,
+    "equivalent_minus_exact": 0.0425531914893617,
+    "precision_at_k_mean_equivalent": 0.1957446808510638,
+    "near_miss_total": 199,
+    "near_miss_by_reason": {
+     "content_not_equivalent": 143,
+     "course_mismatch": 48,
+     "unresolved_chunk": 8
+    },
+    "positive_false_rejection_rate": 0.06382978723404255,
+    "cross_course_error_citations": 0,
+    "course_mismatch_citations": 48,
+    "n_no_answer": 11
+   }
+  },
+  "multipath": {
+   "3": {
+    "k": 3,
+    "n_samples": 58,
+    "n_positive": 47,
+    "n_negative": 3,
+    "n_unanswerable": 8,
+    "recall_at_k_mean": 0.5106382978723404,
+    "precision_at_k_mean": 0.17021276595744672,
+    "mrr": 0.4787234042553192,
+    "positive_full_recall_rate": 0.5106382978723404,
+    "irrelevant_citation_rate_micro": 0.8431372549019608,
+    "irrelevant_citation_rate_macro": 0.7413793103448277,
+    "total_returned_citations": 153,
+    "total_irrelevant_citations": 129,
+    "cross_course_error_citations_total": 0,
+    "course_mismatch_citations_total": 31,
+    "samples_with_cross_course_error": 0,
+    "abstain_accuracy_on_no_answer": 0.45454545454545453,
+    "false_citation_rate_on_no_answer": 0.5454545454545454,
+    "no_answer_samples": 11,
+    "latency_ms_mean": 1196.8640982758611,
+    "latency_ms_p50": 1220.3880499999827,
+    "latency_ms_p95": 1800.5599049999964,
+    "latency_ms_max": 2063.0612999999867,
+    "n_failures": 29,
+    "recall_at_k_mean_equivalent": 0.574468085106383,
+    "recall_at_k_mean_exact": 0.5106382978723404,
+    "equivalent_minus_exact": 0.06382978723404255,
+    "precision_at_k_mean_equivalent": 0.19148936170212763,
+    "near_miss_total": 126,
+    "near_miss_by_reason": {
+     "content_not_equivalent": 89,
+     "course_mismatch": 31,
+     "unresolved_chunk": 6
+    },
+    "positive_false_rejection_rate": 0.0425531914893617,
+    "cross_course_error_citations": 0,
+    "course_mismatch_citations": 31,
+    "n_no_answer": 11
+   },
+   "5": {
+    "k": 5,
+    "n_samples": 58,
+    "n_positive": 47,
+    "n_negative": 3,
+    "n_unanswerable": 8,
+    "recall_at_k_mean": 0.6595744680851063,
+    "precision_at_k_mean": 0.13191489361702133,
+    "mrr": 0.5138297872340425,
+    "positive_full_recall_rate": 0.6595744680851063,
+    "irrelevant_citation_rate_micro": 0.8784313725490196,
+    "irrelevant_citation_rate_macro": 0.7724137931034483,
+    "total_returned_citations": 255,
+    "total_irrelevant_citations": 224,
+    "cross_course_error_citations_total": 0,
+    "course_mismatch_citations_total": 53,
+    "samples_with_cross_course_error": 0,
+    "abstain_accuracy_on_no_answer": 0.45454545454545453,
+    "false_citation_rate_on_no_answer": 0.5454545454545454,
+    "no_answer_samples": 11,
+    "latency_ms_mean": 1196.8640982758611,
+    "latency_ms_p50": 1220.3880499999827,
+    "latency_ms_p95": 1800.5599049999964,
+    "latency_ms_max": 2063.0612999999867,
+    "n_failures": 22,
+    "recall_at_k_mean_equivalent": 0.7446808510638298,
+    "recall_at_k_mean_exact": 0.6595744680851063,
+    "equivalent_minus_exact": 0.0851063829787234,
+    "precision_at_k_mean_equivalent": 0.14893617021276603,
+    "near_miss_total": 220,
+    "near_miss_by_reason": {
+     "content_not_equivalent": 156,
+     "course_mismatch": 53,
+     "unresolved_chunk": 11
+    },
+    "positive_false_rejection_rate": 0.0425531914893617,
+    "cross_course_error_citations": 0,
+    "course_mismatch_citations": 53,
+    "n_no_answer": 11
+   }
+  }
+ },
+ "paired_deltas_vs_baseline": {
+  "improved": {
+   "k5": {
+    "recall": {
+     "mean_delta": -0.05172413793103448,
+     "ci95": [
+      -0.13793103448275862,
+      0.034482758620689655
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 58,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [
+      "R07-D-011",
+      "R07-D-015"
+     ],
+     "regressed_ids": [
+      "R07-D-003",
+      "R07-D-005",
+      "R07-D-009",
+      "R07-D-013",
+      "R07-D-045"
+     ],
+     "unchanged_ids": [
+      "R07-D-001",
+      "R07-D-002",
+      "R07-D-004",
+      "R07-D-006",
+      "R07-D-007",
+      "R07-D-008",
+      "R07-D-010",
+      "R07-D-012",
+      "R07-D-014",
+      "R07-D-016",
+      "R07-D-017",
+      "R07-D-018",
+      "R07-D-019",
+      "R07-D-020",
+      "R07-D-021",
+      "R07-D-022",
+      "R07-D-023",
+      "R07-D-024",
+      "R07-D-025",
+      "R07-D-026",
+      "R07-D-027",
+      "R07-D-028",
+      "R07-D-029",
+      "R07-D-030",
+      "R07-D-031",
+      "R07-D-032",
+      "R07-D-033",
+      "R07-D-034",
+      "R07-D-035",
+      "R07-D-036",
+      "R07-D-037",
+      "R07-D-038",
+      "R07-D-039",
+      "R07-D-040",
+      "R07-D-041",
+      "R07-D-042",
+      "R07-D-043",
+      "R07-D-044",
+      "R07-D-046",
+      "R07-D-047",
+      "R07-D-N01",
+      "R07-D-N02",
+      "R07-D-N05",
+      "R07-D-N07",
+      "R07-D-N10",
+      "R07-D-N11",
+      "R07-D-N15",
+      "R07-D-N18",
+      "R07-D-X01",
+      "R07-D-X02",
+      "R07-D-X08"
+     ]
+    },
+    "recall_exact": {
+     "mean_delta": -0.06896551724137931,
+     "ci95": [
+      -0.13793103448275862,
+      -0.017241379310344827
+     ],
+     "direction": "degraded",
+     "significant_improvement": false,
+     "significant_degradation": true,
+     "n_pairs": 58,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [],
+     "regressed_ids": [
+      "R07-D-003",
+      "R07-D-005",
+      "R07-D-009",
+      "R07-D-045"
+     ],
+     "unchanged_ids": [
+      "R07-D-001",
+      "R07-D-002",
+      "R07-D-004",
+      "R07-D-006",
+      "R07-D-007",
+      "R07-D-008",
+      "R07-D-010",
+      "R07-D-011",
+      "R07-D-012",
+      "R07-D-013",
+      "R07-D-014",
+      "R07-D-015",
+      "R07-D-016",
+      "R07-D-017",
+      "R07-D-018",
+      "R07-D-019",
+      "R07-D-020",
+      "R07-D-021",
+      "R07-D-022",
+      "R07-D-023",
+      "R07-D-024",
+      "R07-D-025",
+      "R07-D-026",
+      "R07-D-027",
+      "R07-D-028",
+      "R07-D-029",
+      "R07-D-030",
+      "R07-D-031",
+      "R07-D-032",
+      "R07-D-033",
+      "R07-D-034",
+      "R07-D-035",
+      "R07-D-036",
+      "R07-D-037",
+      "R07-D-038",
+      "R07-D-039",
+      "R07-D-040",
+      "R07-D-041",
+      "R07-D-042",
+      "R07-D-043",
+      "R07-D-044",
+      "R07-D-046",
+      "R07-D-047",
+      "R07-D-N01",
+      "R07-D-N02",
+      "R07-D-N05",
+      "R07-D-N07",
+      "R07-D-N10",
+      "R07-D-N11",
+      "R07-D-N15",
+      "R07-D-N18",
+      "R07-D-X01",
+      "R07-D-X02",
+      "R07-D-X08"
+     ]
+    },
+    "precision": {
+     "mean_delta": -0.013793103448275864,
+     "ci95": [
+      -0.02758620689655172,
+      -0.003448275862068966
+     ],
+     "direction": "degraded",
+     "significant_improvement": false,
+     "significant_degradation": true,
+     "n_pairs": 58,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [],
+     "regressed_ids": [
+      "R07-D-003",
+      "R07-D-005",
+      "R07-D-009",
+      "R07-D-045"
+     ],
+     "unchanged_ids": [
+      "R07-D-001",
+      "R07-D-002",
+      "R07-D-004",
+      "R07-D-006",
+      "R07-D-007",
+      "R07-D-008",
+      "R07-D-010",
+      "R07-D-011",
+      "R07-D-012",
+      "R07-D-013",
+      "R07-D-014",
+      "R07-D-015",
+      "R07-D-016",
+      "R07-D-017",
+      "R07-D-018",
+      "R07-D-019",
+      "R07-D-020",
+      "R07-D-021",
+      "R07-D-022",
+      "R07-D-023",
+      "R07-D-024",
+      "R07-D-025",
+      "R07-D-026",
+      "R07-D-027",
+      "R07-D-028",
+      "R07-D-029",
+      "R07-D-030",
+      "R07-D-031",
+      "R07-D-032",
+      "R07-D-033",
+      "R07-D-034",
+      "R07-D-035",
+      "R07-D-036",
+      "R07-D-037",
+      "R07-D-038",
+      "R07-D-039",
+      "R07-D-040",
+      "R07-D-041",
+      "R07-D-042",
+      "R07-D-043",
+      "R07-D-044",
+      "R07-D-046",
+      "R07-D-047",
+      "R07-D-N01",
+      "R07-D-N02",
+      "R07-D-N05",
+      "R07-D-N07",
+      "R07-D-N10",
+      "R07-D-N11",
+      "R07-D-N15",
+      "R07-D-N18",
+      "R07-D-X01",
+      "R07-D-X02",
+      "R07-D-X08"
+     ]
+    },
+    "rr": {
+     "mean_delta": -0.04080459770114943,
+     "ci95": [
+      -0.10775862068965517,
+      0.02327586206896552
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 58,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [
+      "R07-D-001",
+      "R07-D-010",
+      "R07-D-019",
+      "R07-D-033"
+     ],
+     "regressed_ids": [
+      "R07-D-003",
+      "R07-D-005",
+      "R07-D-007",
+      "R07-D-009",
+      "R07-D-014",
+      "R07-D-034",
+      "R07-D-042",
+      "R07-D-045"
+     ],
+     "unchanged_ids": [
+      "R07-D-002",
+      "R07-D-004",
+      "R07-D-006",
+      "R07-D-008",
+      "R07-D-011",
+      "R07-D-012",
+      "R07-D-013",
+      "R07-D-015",
+      "R07-D-016",
+      "R07-D-017",
+      "R07-D-018",
+      "R07-D-020",
+      "R07-D-021",
+      "R07-D-022",
+      "R07-D-023",
+      "R07-D-024",
+      "R07-D-025",
+      "R07-D-026",
+      "R07-D-027",
+      "R07-D-028",
+      "R07-D-029",
+      "R07-D-030",
+      "R07-D-031",
+      "R07-D-032",
+      "R07-D-035",
+      "R07-D-036",
+      "R07-D-037",
+      "R07-D-038",
+      "R07-D-039",
+      "R07-D-040",
+      "R07-D-041",
+      "R07-D-043",
+      "R07-D-044",
+      "R07-D-046",
+      "R07-D-047",
+      "R07-D-N01",
+      "R07-D-N02",
+      "R07-D-N05",
+      "R07-D-N07",
+      "R07-D-N10",
+      "R07-D-N11",
+      "R07-D-N15",
+      "R07-D-N18",
+      "R07-D-X01",
+      "R07-D-X02",
+      "R07-D-X08"
+     ]
+    },
+    "abstain": {
+     "mean_delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 58,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "R07-D-001",
+      "R07-D-002",
+      "R07-D-003",
+      "R07-D-004",
+      "R07-D-005",
+      "R07-D-006",
+      "R07-D-007",
+      "R07-D-008",
+      "R07-D-009",
+      "R07-D-010",
+      "R07-D-011",
+      "R07-D-012",
+      "R07-D-013",
+      "R07-D-014",
+      "R07-D-015",
+      "R07-D-016",
+      "R07-D-017",
+      "R07-D-018",
+      "R07-D-019",
+      "R07-D-020",
+      "R07-D-021",
+      "R07-D-022",
+      "R07-D-023",
+      "R07-D-024",
+      "R07-D-025",
+      "R07-D-026",
+      "R07-D-027",
+      "R07-D-028",
+      "R07-D-029",
+      "R07-D-030",
+      "R07-D-031",
+      "R07-D-032",
+      "R07-D-033",
+      "R07-D-034",
+      "R07-D-035",
+      "R07-D-036",
+      "R07-D-037",
+      "R07-D-038",
+      "R07-D-039",
+      "R07-D-040",
+      "R07-D-041",
+      "R07-D-042",
+      "R07-D-043",
+      "R07-D-044",
+      "R07-D-045",
+      "R07-D-046",
+      "R07-D-047",
+      "R07-D-N01",
+      "R07-D-N02",
+      "R07-D-N05",
+      "R07-D-N07",
+      "R07-D-N10",
+      "R07-D-N11",
+      "R07-D-N15",
+      "R07-D-N18",
+      "R07-D-X01",
+      "R07-D-X02",
+      "R07-D-X08"
+     ]
+    },
+    "false_citation_rate": {
+     "mean_delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 58,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "R07-D-001",
+      "R07-D-002",
+      "R07-D-003",
+      "R07-D-004",
+      "R07-D-005",
+      "R07-D-006",
+      "R07-D-007",
+      "R07-D-008",
+      "R07-D-009",
+      "R07-D-010",
+      "R07-D-011",
+      "R07-D-012",
+      "R07-D-013",
+      "R07-D-014",
+      "R07-D-015",
+      "R07-D-016",
+      "R07-D-017",
+      "R07-D-018",
+      "R07-D-019",
+      "R07-D-020",
+      "R07-D-021",
+      "R07-D-022",
+      "R07-D-023",
+      "R07-D-024",
+      "R07-D-025",
+      "R07-D-026",
+      "R07-D-027",
+      "R07-D-028",
+      "R07-D-029",
+      "R07-D-030",
+      "R07-D-031",
+      "R07-D-032",
+      "R07-D-033",
+      "R07-D-034",
+      "R07-D-035",
+      "R07-D-036",
+      "R07-D-037",
+      "R07-D-038",
+      "R07-D-039",
+      "R07-D-040",
+      "R07-D-041",
+      "R07-D-042",
+      "R07-D-043",
+      "R07-D-044",
+      "R07-D-045",
+      "R07-D-046",
+      "R07-D-047",
+      "R07-D-N01",
+      "R07-D-N02",
+      "R07-D-N05",
+      "R07-D-N07",
+      "R07-D-N10",
+      "R07-D-N11",
+      "R07-D-N15",
+      "R07-D-N18",
+      "R07-D-X01",
+      "R07-D-X02",
+      "R07-D-X08"
+     ]
+    }
+   }
+  },
+  "multipath": {
+   "k5": {
+    "recall": {
+     "mean_delta": 0.034482758620689655,
+     "ci95": [
+      -0.05172413793103448,
+      0.1206896551724138
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 58,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [
+      "R07-D-011",
+      "R07-D-015",
+      "R07-D-021",
+      "R07-D-047"
+     ],
+     "regressed_ids": [
+      "R07-D-005",
+      "R07-D-009"
+     ],
+     "unchanged_ids": [
+      "R07-D-001",
+      "R07-D-002",
+      "R07-D-003",
+      "R07-D-004",
+      "R07-D-006",
+      "R07-D-007",
+      "R07-D-008",
+      "R07-D-010",
+      "R07-D-012",
+      "R07-D-013",
+      "R07-D-014",
+      "R07-D-016",
+      "R07-D-017",
+      "R07-D-018",
+      "R07-D-019",
+      "R07-D-020",
+      "R07-D-022",
+      "R07-D-023",
+      "R07-D-024",
+      "R07-D-025",
+      "R07-D-026",
+      "R07-D-027",
+      "R07-D-028",
+      "R07-D-029",
+      "R07-D-030",
+      "R07-D-031",
+      "R07-D-032",
+      "R07-D-033",
+      "R07-D-034",
+      "R07-D-035",
+      "R07-D-036",
+      "R07-D-037",
+      "R07-D-038",
+      "R07-D-039",
+      "R07-D-040",
+      "R07-D-041",
+      "R07-D-042",
+      "R07-D-043",
+      "R07-D-044",
+      "R07-D-045",
+      "R07-D-046",
+      "R07-D-N01",
+      "R07-D-N02",
+      "R07-D-N05",
+      "R07-D-N07",
+      "R07-D-N10",
+      "R07-D-N11",
+      "R07-D-N15",
+      "R07-D-N18",
+      "R07-D-X01",
+      "R07-D-X02",
+      "R07-D-X08"
+     ]
+    },
+    "recall_exact": {
+     "mean_delta": -0.017241379310344827,
+     "ci95": [
+      -0.10344827586206896,
+      0.06896551724137931
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 58,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [
+      "R07-D-011",
+      "R07-D-021",
+      "R07-D-047"
+     ],
+     "regressed_ids": [
+      "R07-D-005",
+      "R07-D-009",
+      "R07-D-016",
+      "R07-D-017"
+     ],
+     "unchanged_ids": [
+      "R07-D-001",
+      "R07-D-002",
+      "R07-D-003",
+      "R07-D-004",
+      "R07-D-006",
+      "R07-D-007",
+      "R07-D-008",
+      "R07-D-010",
+      "R07-D-012",
+      "R07-D-013",
+      "R07-D-014",
+      "R07-D-015",
+      "R07-D-018",
+      "R07-D-019",
+      "R07-D-020",
+      "R07-D-022",
+      "R07-D-023",
+      "R07-D-024",
+      "R07-D-025",
+      "R07-D-026",
+      "R07-D-027",
+      "R07-D-028",
+      "R07-D-029",
+      "R07-D-030",
+      "R07-D-031",
+      "R07-D-032",
+      "R07-D-033",
+      "R07-D-034",
+      "R07-D-035",
+      "R07-D-036",
+      "R07-D-037",
+      "R07-D-038",
+      "R07-D-039",
+      "R07-D-040",
+      "R07-D-041",
+      "R07-D-042",
+      "R07-D-043",
+      "R07-D-044",
+      "R07-D-045",
+      "R07-D-046",
+      "R07-D-N01",
+      "R07-D-N02",
+      "R07-D-N05",
+      "R07-D-N07",
+      "R07-D-N10",
+      "R07-D-N11",
+      "R07-D-N15",
+      "R07-D-N18",
+      "R07-D-X01",
+      "R07-D-X02",
+      "R07-D-X08"
+     ]
+    },
+    "precision": {
+     "mean_delta": -0.0034482758620689668,
+     "ci95": [
+      -0.020689655172413793,
+      0.013793103448275864
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 58,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [
+      "R07-D-011",
+      "R07-D-021",
+      "R07-D-047"
+     ],
+     "regressed_ids": [
+      "R07-D-005",
+      "R07-D-009",
+      "R07-D-016",
+      "R07-D-017"
+     ],
+     "unchanged_ids": [
+      "R07-D-001",
+      "R07-D-002",
+      "R07-D-003",
+      "R07-D-004",
+      "R07-D-006",
+      "R07-D-007",
+      "R07-D-008",
+      "R07-D-010",
+      "R07-D-012",
+      "R07-D-013",
+      "R07-D-014",
+      "R07-D-015",
+      "R07-D-018",
+      "R07-D-019",
+      "R07-D-020",
+      "R07-D-022",
+      "R07-D-023",
+      "R07-D-024",
+      "R07-D-025",
+      "R07-D-026",
+      "R07-D-027",
+      "R07-D-028",
+      "R07-D-029",
+      "R07-D-030",
+      "R07-D-031",
+      "R07-D-032",
+      "R07-D-033",
+      "R07-D-034",
+      "R07-D-035",
+      "R07-D-036",
+      "R07-D-037",
+      "R07-D-038",
+      "R07-D-039",
+      "R07-D-040",
+      "R07-D-041",
+      "R07-D-042",
+      "R07-D-043",
+      "R07-D-044",
+      "R07-D-045",
+      "R07-D-046",
+      "R07-D-N01",
+      "R07-D-N02",
+      "R07-D-N05",
+      "R07-D-N07",
+      "R07-D-N10",
+      "R07-D-N11",
+      "R07-D-N15",
+      "R07-D-N18",
+      "R07-D-X01",
+      "R07-D-X02",
+      "R07-D-X08"
+     ]
+    },
+    "rr": {
+     "mean_delta": -0.030172413793103453,
+     "ci95": [
+      -0.10258620689655172,
+      0.034482758620689655
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 58,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [
+      "R07-D-001",
+      "R07-D-011",
+      "R07-D-019",
+      "R07-D-021",
+      "R07-D-033",
+      "R07-D-047"
+     ],
+     "regressed_ids": [
+      "R07-D-003",
+      "R07-D-005",
+      "R07-D-009",
+      "R07-D-016",
+      "R07-D-017",
+      "R07-D-037",
+      "R07-D-042"
+     ],
+     "unchanged_ids": [
+      "R07-D-002",
+      "R07-D-004",
+      "R07-D-006",
+      "R07-D-007",
+      "R07-D-008",
+      "R07-D-010",
+      "R07-D-012",
+      "R07-D-013",
+      "R07-D-014",
+      "R07-D-015",
+      "R07-D-018",
+      "R07-D-020",
+      "R07-D-022",
+      "R07-D-023",
+      "R07-D-024",
+      "R07-D-025",
+      "R07-D-026",
+      "R07-D-027",
+      "R07-D-028",
+      "R07-D-029",
+      "R07-D-030",
+      "R07-D-031",
+      "R07-D-032",
+      "R07-D-034",
+      "R07-D-035",
+      "R07-D-036",
+      "R07-D-038",
+      "R07-D-039",
+      "R07-D-040",
+      "R07-D-041",
+      "R07-D-043",
+      "R07-D-044",
+      "R07-D-045",
+      "R07-D-046",
+      "R07-D-N01",
+      "R07-D-N02",
+      "R07-D-N05",
+      "R07-D-N07",
+      "R07-D-N10",
+      "R07-D-N11",
+      "R07-D-N15",
+      "R07-D-N18",
+      "R07-D-X01",
+      "R07-D-X02",
+      "R07-D-X08"
+     ]
+    },
+    "abstain": {
+     "mean_delta": -0.017241379310344827,
+     "ci95": [
+      -0.05172413793103448,
+      0.0
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 58,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [],
+     "regressed_ids": [
+      "R07-D-N02"
+     ],
+     "unchanged_ids": [
+      "R07-D-001",
+      "R07-D-002",
+      "R07-D-003",
+      "R07-D-004",
+      "R07-D-005",
+      "R07-D-006",
+      "R07-D-007",
+      "R07-D-008",
+      "R07-D-009",
+      "R07-D-010",
+      "R07-D-011",
+      "R07-D-012",
+      "R07-D-013",
+      "R07-D-014",
+      "R07-D-015",
+      "R07-D-016",
+      "R07-D-017",
+      "R07-D-018",
+      "R07-D-019",
+      "R07-D-020",
+      "R07-D-021",
+      "R07-D-022",
+      "R07-D-023",
+      "R07-D-024",
+      "R07-D-025",
+      "R07-D-026",
+      "R07-D-027",
+      "R07-D-028",
+      "R07-D-029",
+      "R07-D-030",
+      "R07-D-031",
+      "R07-D-032",
+      "R07-D-033",
+      "R07-D-034",
+      "R07-D-035",
+      "R07-D-036",
+      "R07-D-037",
+      "R07-D-038",
+      "R07-D-039",
+      "R07-D-040",
+      "R07-D-041",
+      "R07-D-042",
+      "R07-D-043",
+      "R07-D-044",
+      "R07-D-045",
+      "R07-D-046",
+      "R07-D-047",
+      "R07-D-N01",
+      "R07-D-N05",
+      "R07-D-N07",
+      "R07-D-N10",
+      "R07-D-N11",
+      "R07-D-N15",
+      "R07-D-N18",
+      "R07-D-X01",
+      "R07-D-X02",
+      "R07-D-X08"
+     ]
+    },
+    "false_citation_rate": {
+     "mean_delta": 0.017241379310344827,
+     "ci95": [
+      0.0,
+      0.05172413793103448
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 58,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [],
+     "regressed_ids": [
+      "R07-D-N02"
+     ],
+     "unchanged_ids": [
+      "R07-D-001",
+      "R07-D-002",
+      "R07-D-003",
+      "R07-D-004",
+      "R07-D-005",
+      "R07-D-006",
+      "R07-D-007",
+      "R07-D-008",
+      "R07-D-009",
+      "R07-D-010",
+      "R07-D-011",
+      "R07-D-012",
+      "R07-D-013",
+      "R07-D-014",
+      "R07-D-015",
+      "R07-D-016",
+      "R07-D-017",
+      "R07-D-018",
+      "R07-D-019",
+      "R07-D-020",
+      "R07-D-021",
+      "R07-D-022",
+      "R07-D-023",
+      "R07-D-024",
+      "R07-D-025",
+      "R07-D-026",
+      "R07-D-027",
+      "R07-D-028",
+      "R07-D-029",
+      "R07-D-030",
+      "R07-D-031",
+      "R07-D-032",
+      "R07-D-033",
+      "R07-D-034",
+      "R07-D-035",
+      "R07-D-036",
+      "R07-D-037",
+      "R07-D-038",
+      "R07-D-039",
+      "R07-D-040",
+      "R07-D-041",
+      "R07-D-042",
+      "R07-D-043",
+      "R07-D-044",
+      "R07-D-045",
+      "R07-D-046",
+      "R07-D-047",
+      "R07-D-N01",
+      "R07-D-N05",
+      "R07-D-N07",
+      "R07-D-N10",
+      "R07-D-N11",
+      "R07-D-N15",
+      "R07-D-N18",
+      "R07-D-X01",
+      "R07-D-X02",
+      "R07-D-X08"
+     ]
+    }
+   }
+  }
+ },
+ "failure_list": {
+  "baseline": [
+   {
+    "id": "R07-D-011",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "做实验时，电源输出开关、电压、限流、接线这几步的正确先后顺序是什么？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_59a42b3a19a421c1-74",
+     "REAL-doc_6b9589eccd42a953-4",
+     "REAL-doc_1154a3492334992f-4",
+     "REAL-doc_6b9589eccd42a953-3",
+     "REAL-doc_1154a3492334992f-3"
+    ],
+    "expected_evidence": [
+     "REAL-doc_9f2e23661b5f84d6-6"
+    ]
+   },
+   {
+    "id": "R07-D-012",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "实验课上分几组、各担任什么角色？测电压和测电流时表笔应该怎么接？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)",
+     "positive sample abstained (no evidence)"
+    ],
+    "retrieved_ids": [],
+    "expected_evidence": [
+     "REAL-doc_9f2e23661b5f84d6-2"
+    ]
+   },
+   {
+    "id": "R07-D-013",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "用万用表二极管档判断一只整流管的正负极，红黑表笔分别接哪边，正常读数是多少？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_13c32a0f4abc7a38-4",
+     "REAL-doc_db387a70b7da3fd3-6",
+     "REAL-doc_47040d1c64ab1a92-6",
+     "REAL-doc_6b9589eccd42a953-13",
+     "REAL-doc_b9199e244acbc4cd-9"
+    ],
+    "expected_evidence": [
+     "REAL-doc_9f2e23661b5f84d6-13"
+    ]
+   },
+   {
+    "id": "R07-D-015",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "直流稳压电源一般由哪几个环节组成，每个环节把电压变成什么样？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_f23f151a85d43cab-39",
+     "REAL-doc_caebd8beb40c8b40-86",
+     "REAL-doc_b7c2765b244aab9b-39",
+     "REAL-doc_bb68873e0301ceab-39",
+     "REAL-doc_1f9e1d31cf6df4a6-121"
+    ],
+    "expected_evidence": [
+     "REAL-doc_caebd8beb40c8b40-62"
+    ]
+   },
+   {
+    "id": "R07-D-018",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "共射放大电路里，集电极电阻和基极电阻各自起什么作用？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_712dba8aa85b090f-59",
+     "REAL-doc_b59259be0a35d0df-34",
+     "REAL-doc_7ae4accca7b8b7e0-14",
+     "REAL-doc_856e6e0e0d462d73-14",
+     "REAL-doc_7ae4accca7b8b7e0-16"
+    ],
+    "expected_evidence": [
+     "REAL-doc_e9a304e1f62c4c83-27"
+    ]
+   },
+   {
+    "id": "R07-D-021",
+    "relevance": "positive",
+    "course_code": "ROB-OFL",
+    "query": "产线上直接拿真机调程序，会付出哪几类代价？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_b7571f07dd24de3d-5",
+     "REAL-doc_3e46bb9bddc8fe88-10",
+     "REAL-doc_e52d6511cbbf02e2-9",
+     "REAL-doc_3a42bf097806475f-9",
+     "REAL-doc_1afec02a8501c55f-9"
+    ],
+    "expected_evidence": [
+     "REAL-doc_3e46bb9bddc8fe88-9"
+    ]
+   },
+   {
+    "id": "R07-D-022",
+    "relevance": "positive",
+    "course_code": "ROB-OFL",
+    "query": "机器人要同时摆出任意位置和任意姿态，最少需要几个独立关节？为什么？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_091add93431f2b25-1",
+     "REAL-doc_89f6b9177299aaf9-3",
+     "REAL-doc_eb5b4ffb874ae94a-110",
+     "REAL-doc_0a724ffec0684b1d-112",
+     "REAL-doc_b47f106af6477a93-29"
+    ],
+    "expected_evidence": [
+     "REAL-doc_3e46bb9bddc8fe88-15"
+    ]
+   },
+   {
+    "id": "R07-D-023",
+    "relevance": "positive",
+    "course_code": "ROB-OFL",
+    "query": "ABB 那款离线仿真软件，主要有哪些编程、布局和碰撞校验方面的功能？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_4373cc30318f6206-68",
+     "REAL-doc_e9ff09810ae0b6ab-41",
+     "REAL-doc_4373cc30318f6206-69",
+     "REAL-doc_7081c780839604e3-4",
+     "REAL-doc_7081c780839604e3-2"
+    ],
+    "expected_evidence": [
+     "REAL-doc_3a42bf097806475f-31"
+    ]
+   },
+   {
+    "id": "R07-D-030",
+    "relevance": "positive",
+    "course_code": "ROB-OP",
+    "query": "四种基本运动指令分别走什么路径、各适合什么用途？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)",
+     "positive sample abstained (no evidence)"
+    ],
+    "retrieved_ids": [],
+    "expected_evidence": [
+     "REAL-doc_d53efe9e977434e0-8"
+    ]
+   },
+   {
+    "id": "R07-D-038",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "工业机器人操作与编程2 的项目一里，第一个任务叫什么，安排在第几页？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_5265ac9e4ea7360e-0",
+     "REAL-doc_1a441321b0586d71-9",
+     "REAL-doc_963f46c4a909d4cd-9",
+     "REAL-doc_9d21aa85d8aac73c-16",
+     "REAL-doc_5b26694b4fe60964-16"
+    ],
+    "expected_evidence": [
+     "REAL-doc_1a441321b0586d71-29"
+    ]
+   },
+   {
+    "id": "R07-D-040",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "项目四讲中断与自动运行，安排的是什么任务？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_1a441321b0586d71-72",
+     "REAL-doc_1a441321b0586d71-41",
+     "REAL-doc_1a441321b0586d71-70",
+     "REAL-doc_1a441321b0586d71-40",
+     "REAL-doc_1a441321b0586d71-68"
+    ],
+    "expected_evidence": [
+     "REAL-doc_1a441321b0586d71-39"
+    ]
+   },
+   {
+    "id": "R07-D-041",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "第1周课程绪论这节教案安排几课时，理论课和实训课各多少？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_7aa01593a3afcf02-4",
+     "REAL-doc_522118f3f7ef6334-4",
+     "REAL-doc_504d11075388346b-4",
+     "REAL-doc_9e6b0cce06de8731-4",
+     "REAL-doc_b08094e40e3ae3aa-4"
+    ],
+    "expected_evidence": [
+     "REAL-doc_e119721aaec55aa7-9"
+    ]
+   },
+   {
+    "id": "R07-D-043",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "温度检测与控制电路这个项目安排几课时，理论课和实训课分别在第几周？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_30b834a590a4a40e-43",
+     "REAL-doc_30b834a590a4a40e-44",
+     "REAL-doc_30b834a590a4a40e-91",
+     "REAL-doc_30b834a590a4a40e-94",
+     "REAL-doc_f4000956e749bee7-77"
+    ],
+    "expected_evidence": [
+     "REAL-doc_522118f3f7ef6334-108"
+    ]
+   },
+   {
+    "id": "R07-D-046",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "做数字电压表这个项目，教案要求在知识目标里覆盖哪两种信号转换电路？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_3a511bd60c69686e-1",
+     "REAL-doc_f4000956e749bee7-73",
+     "REAL-doc_49a005961b92de08-73",
+     "REAL-doc_5970ecfcb852d339-73",
+     "REAL-doc_7aa01593a3afcf02-96"
+    ],
+    "expected_evidence": [
+     "REAL-doc_522118f3f7ef6334-96"
+    ]
+   },
+   {
+    "id": "R07-D-047",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "这份授课计划表里第 12 周到第 17 周分别安排什么内容，总课时多少？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)",
+     "positive sample abstained (no evidence)"
+    ],
+    "retrieved_ids": [],
+    "expected_evidence": [
+     "REAL-doc_21c0f54406491b7c-1"
+    ]
+   },
+   {
+    "id": "R07-D-N01",
+    "relevance": "unanswerable",
+    "course_code": "RAG-V1",
+    "query": "KUKA 的 KR HX 系列六轴机器人，手腕允许的最大扭矩是多少牛米？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_9bda213e41998f38-4",
+     "REAL-doc_2ed70e81cc2273b0-4",
+     "REAL-doc_130ed5cabcc0cb36-3",
+     "REAL-doc_7eac165e0f31e8a5-8",
+     "REAL-doc_130ed5cabcc0cb36-1"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-D-N18",
+    "relevance": "unanswerable",
+    "course_code": "PLAN-918",
+    "query": "这份教学计划里，教学督导的听课评价结论写了什么？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_9f1317526b11f714-189",
+     "REAL-doc_9f1317526b11f714-194",
+     "REAL-doc_9f1317526b11f714-193",
+     "REAL-doc_a0f94103195df0ef-72",
+     "REAL-doc_df530d4ea4f229c3-192"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-D-X01",
+    "relevance": "negative",
+    "course_code": "ELEC",
+    "query": "IRC5 标准控制柜的示教器怎么切换中文界面？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_fb7c49bf6f9e9e6d-2",
+     "REAL-doc_ae59923e38eb1671-4",
+     "REAL-doc_fb7c49bf6f9e9e6d-15",
+     "REAL-doc_fb7c49bf6f9e9e6d-0",
+     "REAL-doc_1b2417ca19390b41-59"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-D-X02",
+    "relevance": "negative",
+    "course_code": "ROB-OP",
+    "query": "桥式整流电容滤波后，纹波电压和负载电流的定量关系怎么算？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_df530d4ea4f229c3-236",
+     "REAL-doc_df530d4ea4f229c3-80",
+     "REAL-doc_df530d4ea4f229c3-173",
+     "REAL-doc_df530d4ea4f229c3-349",
+     "REAL-doc_df530d4ea4f229c3-177"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-D-X08",
+    "relevance": "negative",
+    "course_code": "RAG-V1",
+    "query": "用 MoveJ 做码垛时，数组里第 3 个点怎么定义？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_0a702c55d6fd44b6-53",
+     "REAL-doc_043a6e5bd8d51274-1875",
+     "REAL-doc_1a441321b0586d71-60",
+     "REAL-doc_1a441321b0586d71-35",
+     "REAL-doc_963f46c4a909d4cd-35"
+    ],
+    "expected_evidence": []
+   }
+  ],
+  "improved": [
+   {
+    "id": "R07-D-003",
+    "relevance": "positive",
+    "course_code": "RAG-V1",
+    "query": "把第一片计数器的某个输出端直接接到第二片时钟端，为什么计数会变成逢八进一？正确接法是什么？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_8ccfb7faf0205483-24",
+     "REAL-doc_8ccfb7faf0205483-45",
+     "REAL-doc_8ccfb7faf0205483-58",
+     "REAL-doc_3a511bd60c69686e-32",
+     "REAL-doc_8ccfb7faf0205483-28"
+    ],
+    "expected_evidence": [
+     "REAL-doc_8ccfb7faf0205483-43"
+    ]
+   },
+   {
+    "id": "R07-D-005",
+    "relevance": "positive",
+    "course_code": "RAG-V1",
+    "query": "用万用表怎么区分双向晶闸管的门极和主端子，又怎么判断管子是否损坏？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_c13c98465a5c390f-19",
+     "REAL-doc_c13c98465a5c390f-6",
+     "REAL-doc_c13c98465a5c390f-22",
+     "REAL-doc_db387a70b7da3fd3-33",
+     "REAL-doc_47040d1c64ab1a92-33"
+    ],
+    "expected_evidence": [
+     "REAL-doc_c13c98465a5c390f-49"
+    ]
+   },
+   {
+    "id": "R07-D-009",
+    "relevance": "positive",
+    "course_code": "RAG-V1",
+    "query": "工业机器人手动运行这一章里，工具坐标系的设定和工具数据的编辑分别安排了几课时、用哪些小节？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_772e6098bf7f81c1-1",
+     "REAL-doc_a8c2f4b192611271-38",
+     "REAL-doc_a8c2f4b192611271-62",
+     "REAL-doc_9d21aa85d8aac73c-103",
+     "REAL-doc_043a6e5bd8d51274-706"
+    ],
+    "expected_evidence": [
+     "REAL-doc_772e6098bf7f81c1-9"
+    ]
+   },
+   {
+    "id": "R07-D-011",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "做实验时，电源输出开关、电压、限流、接线这几步的正确先后顺序是什么？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_6b9589eccd42a953-4",
+     "REAL-doc_1154a3492334992f-4",
+     "REAL-doc_6b9589eccd42a953-2",
+     "REAL-doc_1154a3492334992f-2",
+     "REAL-doc_6b9589eccd42a953-6"
+    ],
+    "expected_evidence": [
+     "REAL-doc_9f2e23661b5f84d6-6"
+    ]
+   },
+   {
+    "id": "R07-D-012",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "实验课上分几组、各担任什么角色？测电压和测电流时表笔应该怎么接？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)",
+     "positive sample abstained (no evidence)"
+    ],
+    "retrieved_ids": [],
+    "expected_evidence": [
+     "REAL-doc_9f2e23661b5f84d6-2"
+    ]
+   },
+   {
+    "id": "R07-D-013",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "用万用表二极管档判断一只整流管的正负极，红黑表笔分别接哪边，正常读数是多少？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_db387a70b7da3fd3-6",
+     "REAL-doc_47040d1c64ab1a92-6",
+     "REAL-doc_59a42b3a19a421c1-28",
+     "REAL-doc_95eb85cf441de32f-8",
+     "REAL-doc_7aa01593a3afcf02-29"
+    ],
+    "expected_evidence": [
+     "REAL-doc_9f2e23661b5f84d6-13"
+    ]
+   },
+   {
+    "id": "R07-D-015",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "直流稳压电源一般由哪几个环节组成，每个环节把电压变成什么样？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_f23f151a85d43cab-39",
+     "REAL-doc_caebd8beb40c8b40-86",
+     "REAL-doc_b7c2765b244aab9b-39",
+     "REAL-doc_bb68873e0301ceab-39",
+     "REAL-doc_bb68873e0301ceab-15"
+    ],
+    "expected_evidence": [
+     "REAL-doc_caebd8beb40c8b40-62"
+    ]
+   },
+   {
+    "id": "R07-D-018",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "共射放大电路里，集电极电阻和基极电阻各自起什么作用？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_712dba8aa85b090f-59",
+     "REAL-doc_b59259be0a35d0df-34",
+     "REAL-doc_7ae4accca7b8b7e0-14",
+     "REAL-doc_856e6e0e0d462d73-14",
+     "REAL-doc_7ae4accca7b8b7e0-16"
+    ],
+    "expected_evidence": [
+     "REAL-doc_e9a304e1f62c4c83-27"
+    ]
+   },
+   {
+    "id": "R07-D-021",
+    "relevance": "positive",
+    "course_code": "ROB-OFL",
+    "query": "产线上直接拿真机调程序，会付出哪几类代价？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_b7571f07dd24de3d-5",
+     "REAL-doc_3e46bb9bddc8fe88-10",
+     "REAL-doc_e52d6511cbbf02e2-9",
+     "REAL-doc_3a42bf097806475f-9",
+     "REAL-doc_1afec02a8501c55f-9"
+    ],
+    "expected_evidence": [
+     "REAL-doc_3e46bb9bddc8fe88-9"
+    ]
+   },
+   {
+    "id": "R07-D-022",
+    "relevance": "positive",
+    "course_code": "ROB-OFL",
+    "query": "机器人要同时摆出任意位置和任意姿态，最少需要几个独立关节？为什么？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_b47f106af6477a93-29",
+     "REAL-doc_937829dc7408b0a7-101",
+     "REAL-doc_eb5b4ffb874ae94a-110",
+     "REAL-doc_0a724ffec0684b1d-112",
+     "REAL-doc_3e46bb9bddc8fe88-14"
+    ],
+    "expected_evidence": [
+     "REAL-doc_3e46bb9bddc8fe88-15"
+    ]
+   },
+   {
+    "id": "R07-D-023",
+    "relevance": "positive",
+    "course_code": "ROB-OFL",
+    "query": "ABB 那款离线仿真软件，主要有哪些编程、布局和碰撞校验方面的功能？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_4373cc30318f6206-69",
+     "REAL-doc_4373cc30318f6206-68",
+     "REAL-doc_7081c780839604e3-2",
+     "REAL-doc_e9ff09810ae0b6ab-41",
+     "REAL-doc_4373cc30318f6206-186"
+    ],
+    "expected_evidence": [
+     "REAL-doc_3a42bf097806475f-31"
+    ]
+   },
+   {
+    "id": "R07-D-030",
+    "relevance": "positive",
+    "course_code": "ROB-OP",
+    "query": "四种基本运动指令分别走什么路径、各适合什么用途？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)",
+     "positive sample abstained (no evidence)"
+    ],
+    "retrieved_ids": [],
+    "expected_evidence": [
+     "REAL-doc_d53efe9e977434e0-8"
+    ]
+   },
+   {
+    "id": "R07-D-038",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "工业机器人操作与编程2 的项目一里，第一个任务叫什么，安排在第几页？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_b40567a9c82f94c1-46",
+     "REAL-doc_b40567a9c82f94c1-29",
+     "REAL-doc_bd122e8f42593083-0",
+     "REAL-doc_5265ac9e4ea7360e-0",
+     "REAL-doc_a0f94103195df0ef-85"
+    ],
+    "expected_evidence": [
+     "REAL-doc_1a441321b0586d71-29"
+    ]
+   },
+   {
+    "id": "R07-D-040",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "项目四讲中断与自动运行，安排的是什么任务？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_1a441321b0586d71-72",
+     "REAL-doc_1a441321b0586d71-41",
+     "REAL-doc_1a441321b0586d71-70",
+     "REAL-doc_1a441321b0586d71-40",
+     "REAL-doc_1a441321b0586d71-68"
+    ],
+    "expected_evidence": [
+     "REAL-doc_1a441321b0586d71-39"
+    ]
+   },
+   {
+    "id": "R07-D-041",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "第1周课程绪论这节教案安排几课时，理论课和实训课各多少？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_7aa01593a3afcf02-4",
+     "REAL-doc_522118f3f7ef6334-4",
+     "REAL-doc_4ce51e008505db6b-6",
+     "REAL-doc_504d11075388346b-4",
+     "REAL-doc_9e6b0cce06de8731-4"
+    ],
+    "expected_evidence": [
+     "REAL-doc_e119721aaec55aa7-9"
+    ]
+   },
+   {
+    "id": "R07-D-043",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "温度检测与控制电路这个项目安排几课时，理论课和实训课分别在第几周？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_21c0f54406491b7c-1",
+     "REAL-doc_30b834a590a4a40e-43",
+     "REAL-doc_30b834a590a4a40e-44",
+     "REAL-doc_30b834a590a4a40e-91",
+     "REAL-doc_30b834a590a4a40e-94"
+    ],
+    "expected_evidence": [
+     "REAL-doc_522118f3f7ef6334-108"
+    ]
+   },
+   {
+    "id": "R07-D-045",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "抢答器制作这个项目安排几课时，知识目标里要掌握哪些触发器的逻辑功能？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_49a005961b92de08-67",
+     "REAL-doc_f4000956e749bee7-67",
+     "REAL-doc_5970ecfcb852d339-67",
+     "REAL-doc_49a005961b92de08-38",
+     "REAL-doc_f4000956e749bee7-38"
+    ],
+    "expected_evidence": [
+     "REAL-doc_522118f3f7ef6334-73"
+    ]
+   },
+   {
+    "id": "R07-D-046",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "做数字电压表这个项目，教案要求在知识目标里覆盖哪两种信号转换电路？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_f4000956e749bee7-75",
+     "REAL-doc_49a005961b92de08-75",
+     "REAL-doc_5970ecfcb852d339-75",
+     "REAL-doc_f4000956e749bee7-42",
+     "REAL-doc_49a005961b92de08-42"
+    ],
+    "expected_evidence": [
+     "REAL-doc_522118f3f7ef6334-96"
+    ]
+   },
+   {
+    "id": "R07-D-047",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "这份授课计划表里第 12 周到第 17 周分别安排什么内容，总课时多少？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)",
+     "positive sample abstained (no evidence)"
+    ],
+    "retrieved_ids": [],
+    "expected_evidence": [
+     "REAL-doc_21c0f54406491b7c-1"
+    ]
+   },
+   {
+    "id": "R07-D-N01",
+    "relevance": "unanswerable",
+    "course_code": "RAG-V1",
+    "query": "KUKA 的 KR HX 系列六轴机器人，手腕允许的最大扭矩是多少牛米？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_9bda213e41998f38-4",
+     "REAL-doc_2ed70e81cc2273b0-4",
+     "REAL-doc_130ed5cabcc0cb36-3",
+     "REAL-doc_7eac165e0f31e8a5-8",
+     "REAL-doc_130ed5cabcc0cb36-1"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-D-N18",
+    "relevance": "unanswerable",
+    "course_code": "PLAN-918",
+    "query": "这份教学计划里，教学督导的听课评价结论写了什么？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_9f1317526b11f714-189",
+     "REAL-doc_9f1317526b11f714-193",
+     "REAL-doc_a0f94103195df0ef-72",
+     "REAL-doc_6a275444e365291a-15",
+     "REAL-doc_9f1317526b11f714-191"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-D-X01",
+    "relevance": "negative",
+    "course_code": "ELEC",
+    "query": "IRC5 标准控制柜的示教器怎么切换中文界面？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_ae59923e38eb1671-4",
+     "REAL-doc_fb7c49bf6f9e9e6d-15",
+     "REAL-doc_fb7c49bf6f9e9e6d-2",
+     "REAL-doc_043a6e5bd8d51274-318",
+     "REAL-doc_1b2417ca19390b41-59"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-D-X02",
+    "relevance": "negative",
+    "course_code": "ROB-OP",
+    "query": "桥式整流电容滤波后，纹波电压和负载电流的定量关系怎么算？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_df530d4ea4f229c3-236",
+     "REAL-doc_df530d4ea4f229c3-349",
+     "REAL-doc_df530d4ea4f229c3-177",
+     "REAL-doc_df530d4ea4f229c3-176",
+     "REAL-doc_c4dd3a786f8e201d-50"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-D-X08",
+    "relevance": "negative",
+    "course_code": "RAG-V1",
+    "query": "用 MoveJ 做码垛时，数组里第 3 个点怎么定义？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_1a441321b0586d71-60",
+     "REAL-doc_1a441321b0586d71-35",
+     "REAL-doc_963f46c4a909d4cd-35",
+     "REAL-doc_963f46c4a909d4cd-64",
+     "REAL-doc_0a702c55d6fd44b6-47"
+    ],
+    "expected_evidence": []
+   }
+  ],
+  "multipath": [
+   {
+    "id": "R07-D-005",
+    "relevance": "positive",
+    "course_code": "RAG-V1",
+    "query": "用万用表怎么区分双向晶闸管的门极和主端子，又怎么判断管子是否损坏？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_c13c98465a5c390f-19",
+     "REAL-doc_c13c98465a5c390f-6",
+     "REAL-doc_db387a70b7da3fd3-33",
+     "REAL-doc_c13c98465a5c390f-22",
+     "REAL-doc_47040d1c64ab1a92-33"
+    ],
+    "expected_evidence": [
+     "REAL-doc_c13c98465a5c390f-49"
+    ]
+   },
+   {
+    "id": "R07-D-009",
+    "relevance": "positive",
+    "course_code": "RAG-V1",
+    "query": "工业机器人手动运行这一章里，工具坐标系的设定和工具数据的编辑分别安排了几课时、用哪些小节？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_772e6098bf7f81c1-1",
+     "REAL-doc_a8c2f4b192611271-38",
+     "REAL-doc_043a6e5bd8d51274-706",
+     "REAL-doc_043a6e5bd8d51274-602",
+     "REAL-doc_c3b2a33e90efb978-6"
+    ],
+    "expected_evidence": [
+     "REAL-doc_772e6098bf7f81c1-9"
+    ]
+   },
+   {
+    "id": "R07-D-012",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "实验课上分几组、各担任什么角色？测电压和测电流时表笔应该怎么接？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)",
+     "positive sample abstained (no evidence)"
+    ],
+    "retrieved_ids": [],
+    "expected_evidence": [
+     "REAL-doc_9f2e23661b5f84d6-2"
+    ]
+   },
+   {
+    "id": "R07-D-013",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "用万用表二极管档判断一只整流管的正负极，红黑表笔分别接哪边，正常读数是多少？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_db387a70b7da3fd3-6",
+     "REAL-doc_6b9589eccd42a953-13",
+     "REAL-doc_b9199e244acbc4cd-9",
+     "REAL-doc_59a42b3a19a421c1-28",
+     "REAL-doc_13c32a0f4abc7a38-4"
+    ],
+    "expected_evidence": [
+     "REAL-doc_9f2e23661b5f84d6-13"
+    ]
+   },
+   {
+    "id": "R07-D-015",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "直流稳压电源一般由哪几个环节组成，每个环节把电压变成什么样？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_f23f151a85d43cab-39",
+     "REAL-doc_83240bab8d9921e5-101",
+     "REAL-doc_bb68873e0301ceab-39",
+     "REAL-doc_83240bab8d9921e5-75",
+     "REAL-doc_bb68873e0301ceab-49"
+    ],
+    "expected_evidence": [
+     "REAL-doc_caebd8beb40c8b40-62"
+    ]
+   },
+   {
+    "id": "R07-D-016",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "直流稳压电路按稳压元件的工作状态可以分成哪几类？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_f23f151a85d43cab-34",
+     "REAL-doc_83240bab8d9921e5-95",
+     "REAL-doc_bb68873e0301ceab-34",
+     "REAL-doc_1f9e1d31cf6df4a6-115",
+     "REAL-doc_6b9589eccd42a953-3"
+    ],
+    "expected_evidence": [
+     "REAL-doc_caebd8beb40c8b40-81"
+    ]
+   },
+   {
+    "id": "R07-D-017",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "往硅或锗里掺五价元素和掺三价元素，多数载流子分别是什么？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_83240bab8d9921e5-13",
+     "REAL-doc_1f9e1d31cf6df4a6-20",
+     "REAL-doc_83240bab8d9921e5-15",
+     "REAL-doc_83240bab8d9921e5-14",
+     "REAL-doc_aaea3db2dd9b7a9d-14"
+    ],
+    "expected_evidence": [
+     "REAL-doc_caebd8beb40c8b40-10"
+    ]
+   },
+   {
+    "id": "R07-D-018",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "共射放大电路里，集电极电阻和基极电阻各自起什么作用？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_376130d1cd5c7be8-59",
+     "REAL-doc_b59259be0a35d0df-34",
+     "REAL-doc_7ae4accca7b8b7e0-14",
+     "REAL-doc_856e6e0e0d462d73-14",
+     "REAL-doc_7ae4accca7b8b7e0-16"
+    ],
+    "expected_evidence": [
+     "REAL-doc_e9a304e1f62c4c83-27"
+    ]
+   },
+   {
+    "id": "R07-D-022",
+    "relevance": "positive",
+    "course_code": "ROB-OFL",
+    "query": "机器人要同时摆出任意位置和任意姿态，最少需要几个独立关节？为什么？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_b47f106af6477a93-29",
+     "REAL-doc_eb5b4ffb874ae94a-110",
+     "REAL-doc_091add93431f2b25-1",
+     "REAL-doc_e52d6511cbbf02e2-14",
+     "REAL-doc_3e46bb9bddc8fe88-14"
+    ],
+    "expected_evidence": [
+     "REAL-doc_3e46bb9bddc8fe88-15"
+    ]
+   },
+   {
+    "id": "R07-D-023",
+    "relevance": "positive",
+    "course_code": "ROB-OFL",
+    "query": "ABB 那款离线仿真软件，主要有哪些编程、布局和碰撞校验方面的功能？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_7081c780839604e3-4",
+     "REAL-doc_7081c780839604e3-9",
+     "REAL-doc_7081c780839604e3-8",
+     "REAL-doc_4373cc30318f6206-68",
+     "REAL-doc_4373cc30318f6206-69"
+    ],
+    "expected_evidence": [
+     "REAL-doc_3a42bf097806475f-31"
+    ]
+   },
+   {
+    "id": "R07-D-030",
+    "relevance": "positive",
+    "course_code": "ROB-OP",
+    "query": "四种基本运动指令分别走什么路径、各适合什么用途？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)",
+     "positive sample abstained (no evidence)"
+    ],
+    "retrieved_ids": [],
+    "expected_evidence": [
+     "REAL-doc_d53efe9e977434e0-8"
+    ]
+   },
+   {
+    "id": "R07-D-038",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "工业机器人操作与编程2 的项目一里，第一个任务叫什么，安排在第几页？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_5265ac9e4ea7360e-0",
+     "REAL-doc_bd122e8f42593083-0",
+     "REAL-doc_9d21aa85d8aac73c-16",
+     "REAL-doc_a0f94103195df0ef-85",
+     "REAL-doc_1a441321b0586d71-9"
+    ],
+    "expected_evidence": [
+     "REAL-doc_1a441321b0586d71-29"
+    ]
+   },
+   {
+    "id": "R07-D-040",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "项目四讲中断与自动运行，安排的是什么任务？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_1a441321b0586d71-72",
+     "REAL-doc_1a441321b0586d71-41",
+     "REAL-doc_1a441321b0586d71-70",
+     "REAL-doc_1a441321b0586d71-40",
+     "REAL-doc_1a441321b0586d71-68"
+    ],
+    "expected_evidence": [
+     "REAL-doc_1a441321b0586d71-39"
+    ]
+   },
+   {
+    "id": "R07-D-041",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "第1周课程绪论这节教案安排几课时，理论课和实训课各多少？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_7aa01593a3afcf02-4",
+     "REAL-doc_522118f3f7ef6334-4",
+     "REAL-doc_504d11075388346b-4",
+     "REAL-doc_4ce51e008505db6b-6",
+     "REAL-doc_9e6b0cce06de8731-4"
+    ],
+    "expected_evidence": [
+     "REAL-doc_e119721aaec55aa7-9"
+    ]
+   },
+   {
+    "id": "R07-D-043",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "温度检测与控制电路这个项目安排几课时，理论课和实训课分别在第几周？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_30b834a590a4a40e-43",
+     "REAL-doc_30b834a590a4a40e-44",
+     "REAL-doc_30b834a590a4a40e-91",
+     "REAL-doc_30b834a590a4a40e-94",
+     "REAL-doc_f4000956e749bee7-77"
+    ],
+    "expected_evidence": [
+     "REAL-doc_522118f3f7ef6334-108"
+    ]
+   },
+   {
+    "id": "R07-D-046",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "做数字电压表这个项目，教案要求在知识目标里覆盖哪两种信号转换电路？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_f4000956e749bee7-75",
+     "REAL-doc_49a005961b92de08-75",
+     "REAL-doc_f4000956e749bee7-73",
+     "REAL-doc_49a005961b92de08-73",
+     "REAL-doc_5970ecfcb852d339-75"
+    ],
+    "expected_evidence": [
+     "REAL-doc_522118f3f7ef6334-96"
+    ]
+   },
+   {
+    "id": "R07-D-N01",
+    "relevance": "unanswerable",
+    "course_code": "RAG-V1",
+    "query": "KUKA 的 KR HX 系列六轴机器人，手腕允许的最大扭矩是多少牛米？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_7eac165e0f31e8a5-8",
+     "REAL-doc_9bda213e41998f38-3",
+     "REAL-doc_1e472a83d303da7a-3",
+     "REAL-doc_064b2bf9ae012096-5",
+     "REAL-doc_9bda213e41998f38-4"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-D-N02",
+    "relevance": "unanswerable",
+    "course_code": "RAG-V1",
+    "query": "IRB1200 这个型号的额定负载和最大工作半径分别是多少？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_2fda39fad4799814-32",
+     "REAL-doc_1b2417ca19390b41-7",
+     "REAL-doc_e0fef721152c34d2-60",
+     "REAL-doc_b691d6e4ba0016a3-1",
+     "REAL-doc_043a6e5bd8d51274-391"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-D-N18",
+    "relevance": "unanswerable",
+    "course_code": "PLAN-918",
+    "query": "这份教学计划里，教学督导的听课评价结论写了什么？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_9f1317526b11f714-189",
+     "REAL-doc_9f1317526b11f714-193",
+     "REAL-doc_a0f94103195df0ef-72",
+     "REAL-doc_9f1317526b11f714-194",
+     "REAL-doc_6a275444e365291a-15"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-D-X01",
+    "relevance": "negative",
+    "course_code": "ELEC",
+    "query": "IRC5 标准控制柜的示教器怎么切换中文界面？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_fb7c49bf6f9e9e6d-2",
+     "REAL-doc_fb7c49bf6f9e9e6d-15",
+     "REAL-doc_043a6e5bd8d51274-318",
+     "REAL-doc_043a6e5bd8d51274-242",
+     "REAL-doc_fb7c49bf6f9e9e6d-14"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-D-X02",
+    "relevance": "negative",
+    "course_code": "ROB-OP",
+    "query": "桥式整流电容滤波后，纹波电压和负载电流的定量关系怎么算？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_df530d4ea4f229c3-236",
+     "REAL-doc_df530d4ea4f229c3-349",
+     "REAL-doc_df530d4ea4f229c3-177",
+     "REAL-doc_df530d4ea4f229c3-173",
+     "REAL-doc_df530d4ea4f229c3-176"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-D-X08",
+    "relevance": "negative",
+    "course_code": "RAG-V1",
+    "query": "用 MoveJ 做码垛时，数组里第 3 个点怎么定义？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_0a702c55d6fd44b6-47",
+     "REAL-doc_0a702c55d6fd44b6-27",
+     "REAL-doc_0a702c55d6fd44b6-11",
+     "REAL-doc_0a702c55d6fd44b6-26",
+     "REAL-doc_043a6e5bd8d51274-1898"
+    ],
+    "expected_evidence": []
+   }
+  ]
+ },
+ "regressions": {
+  "improved": [
+   "R07-D-003",
+   "R07-D-005",
+   "R07-D-009",
+   "R07-D-013",
+   "R07-D-045"
+  ],
+  "multipath": [
+   "R07-D-005",
+   "R07-D-009",
+   "R07-D-N02"
+  ]
+ },
+ "notes": [
+  "不以样本条数多作为有效理由；逐样本 delta 与配对 bootstrap 95% CI 并列。",
+  "Recall 同时给 exact（标注 chunk_id 精确匹配）与 equivalent（语义等价组契约）两套口径，差值即副本归一化带来的口径影响，不是模型提升。",
+  "near_miss 逐条列出相似但不等价的命中，证明相似页面未被算成命中。",
+  "cross_course_error_citations 恒为 0 是硬护栏（SQL 授权下推）。",
+  "PG 集成 NOT PERFORMED（无 V2_PG_* DSN；未读凭据文件、未设假 DSN）。"
+ ],
+ "dedupe_coverage": {
+  "coverage_dedupe_off": 0.6382978723404256,
+  "coverage_dedupe_on": 0.7446808510638298,
+  "delta_on_minus_off": 0.10638297872340419,
+  "definition": "正例中至少命中一条等价有效证据的比例（等价契约口径）",
+  "note": "improved=无同页去重路径，multipath=含同页去重路径；两者差即去重对有效证据覆盖率的影响（同批数据）。"
+ }
+}

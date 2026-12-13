@@ -1,0 +1,89 @@
+{
+ "task": "RAG-EVIDENCE-IMPLEMENT-03",
+ "checks": [
+  {
+   "name": "默认真实库 rag_source=library",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "默认检索模式仍是 baseline（不擅自升级）",
+   "ok": true,
+   "detail": "baseline"
+  },
+  {
+   "name": "默认态知识问句全部 HIT（3/3）",
+   "ok": true,
+   "detail": "{'hit': 3}"
+  },
+  {
+   "name": "默认态写意图全部 REQUEST_DIFFICULTY（2/2）",
+   "ok": true,
+   "detail": "{'ok': 2}"
+  },
+  {
+   "name": "默认态多问题能拆分并分段回答",
+   "ok": true,
+   "detail": "{'n_subs': 3}"
+  },
+  {
+   "name": "灰度态知识问句仍全部 HIT（3/3）",
+   "ok": true,
+   "detail": "{'hit': 3}"
+  },
+  {
+   "name": "灰度态引用数可超过 3（answer_k=10 生效）",
+   "ok": true,
+   "detail": "{'n_citations': 3}"
+  },
+  {
+   "name": "灰度态写意图不受影响（2/2）",
+   "ok": true,
+   "detail": "{'ok': 2}"
+  },
+  {
+   "name": "灰度态引用逐条可回查",
+   "ok": true,
+   "detail": "{'REAL-doc_1b2417ca19390b41-59': 'RESOLVED', 'REAL-doc_1b2417ca19390b41-22': 'RESOLVED', 'REAL-doc_043a6e5bd8d51274-241': 'RESOLVED'}"
+  }
+ ],
+ "modes": {
+  "default": [
+   {
+    "query": "示教器是什么",
+    "n_citations": 3,
+    "retrieval_status": "HIT"
+   },
+   {
+    "query": "二极管为啥只能一个方向通电",
+    "n_citations": 3,
+    "retrieval_status": "HIT"
+   },
+   {
+    "query": "9V 电源点亮 LED 压降按多少算",
+    "n_citations": 3,
+    "retrieval_status": "HIT"
+   }
+  ],
+  "gray": [
+   {
+    "query": "示教器是什么",
+    "n_citations": 3
+   },
+   {
+    "query": "二极管为啥只能一个方向通电",
+    "n_citations": 3
+   },
+   {
+    "query": "9V 电源点亮 LED 压降按多少算",
+    "n_citations": 3
+   }
+  ]
+ },
+ "summary": {
+  "checks": 9,
+  "passed": 9,
+  "failed": 0,
+  "failed_names": []
+ }
+}

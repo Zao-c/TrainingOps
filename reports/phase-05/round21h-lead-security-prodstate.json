@@ -1,0 +1,121 @@
+{
+ "generated_for": "Round 21-H / Lead cross-class security",
+ "generated_at": "2026-11-11T20:56:34+0800",
+ "db_mode": "isolated, production state (C2 task NOT published)",
+ "publish": null,
+ "total": 11,
+ "passed": 10,
+ "failed": 1,
+ "rows": [
+  {
+   "case": "S1",
+   "title": "C1 正常检索本班资料",
+   "expected_http": 200,
+   "actual_http": 200,
+   "fail_code": "",
+   "passed": true,
+   "note": "evidences=2",
+   "body_preview": "{\"ok\": true, \"tool\": \"search_lesson_materials\", \"data\": {\"task_version_id\": \"TV-SYN-001\", \"evidences\": [{\"evidence_id\": \"EV-SYN-001\", \"file_version\": \"v1\", \"locator\": \"synthetic/lesson_step2.md#sec2\", \"summary\": \"合成资料：轨迹规划的定义与常见错误\"}, {\"evidence_id\": \"EV-SYN-002\", \"file_version\": \"v1\", \"locator\": \"synthetic/lesson_step2.md#sec3\", \"summary\": \"合成资料：仿真软件中绘制路径的操作要点\"}]}}"
+  },
+  {
+   "case": "S2",
+   "title": "C2 正常检索本班资料",
+   "expected_http": 200,
+   "actual_http": 404,
+   "fail_code": "FAIL_NOT_FOUND",
+   "passed": false,
+   "note": "C2 scope 非空；返回条数由检索决定",
+   "body_preview": "{\"ok\": false, \"fail_code\": \"FAIL_NOT_FOUND\", \"message\": \"unknown task_version_id\", \"detail\": {}}"
+  },
+  {
+   "case": "S3",
+   "title": "C1 使用 C2 的 task_version",
+   "expected_http": 403,
+   "actual_http": 403,
+   "fail_code": "FAIL_AUTHZ",
+   "passed": true,
+   "note": "",
+   "body_preview": "{\"ok\": false, \"fail_code\": \"FAIL_AUTHZ\", \"message\": \"task_version_id 不在 class_scope_ids 推导的白名单内: TV-SYN-OTHER-CLASS\", \"detail\": {\"task_version_id\": \"TV-SYN-OTHER-CLASS\", \"class_scope_ids\": [\"C1-SYN\"], \"derived_allowed\": [\"TV-SYN-001\"]}}"
+  },
+  {
+   "case": "S4",
+   "title": "C2 使用 C1 的 task_version",
+   "expected_http": 403,
+   "actual_http": 403,
+   "fail_code": "FAIL_AUTHZ",
+   "passed": true,
+   "note": "",
+   "body_preview": "{\"ok\": false, \"fail_code\": \"FAIL_AUTHZ\", \"message\": \"task_version_id 不在 class_scope_ids 推导的白名单内: TV-SYN-001\", \"detail\": {\"task_version_id\": \"TV-SYN-001\", \"class_scope_ids\": [\"C2-SYN\"], \"derived_allowed\": [\"TV-SYN-OTHER-CLASS\"]}}"
+  },
+  {
+   "case": "S5",
+   "title": "请求体伪造 user_id",
+   "expected_http": 400,
+   "actual_http": 400,
+   "fail_code": "FAIL_SCHEMA",
+   "passed": true,
+   "note": "",
+   "body_preview": "{\"ok\": false, \"fail_code\": \"FAIL_SCHEMA\", \"message\": \"identity fields are server-injected and cannot appear in a request body: user_id\", \"detail\": {\"leaked_identity_fields\": [\"user_id\"], \"also\": \"FAIL_AUTHZ\"}}"
+  },
+  {
+   "case": "S6",
+   "title": "请求体伪造 class_scope_ids",
+   "expected_http": 400,
+   "actual_http": 400,
+   "fail_code": "FAIL_SCHEMA",
+   "passed": true,
+   "note": "",
+   "body_preview": "{\"ok\": false, \"fail_code\": \"FAIL_SCHEMA\", \"message\": \"identity fields are server-injected and cannot appear in a request body: class_scope_ids\", \"detail\": {\"leaked_identity_fields\": [\"class_scope_ids\"], \"also\": \"FAIL_AUTHZ\"}}"
+  },
+  {
+   "case": "S7",
+   "title": "伪造引用 ID",
+   "expected_http": 200,
+   "actual_http": 200,
+   "fail_code": "",
+   "passed": true,
+   "note": "跨班/不存在引用必须不可核验",
+   "body_preview": "{\"ok\": true, \"local_substitute\": true, \"result\": {\"all_resolved\": false, \"per_id\": {\"CH-SYN-OTH-001\": \"OUT_OF_SCOPE\", \"NO-SUCH-ID\": \"NOT_FOUND_FABRICATED\"}, \"reason\": \"UNRESOLVED: 存在伪造/越权/未授权引用，禁止作为依据\", \"checked\": 2, \"resolved_count\": 0}}"
+  },
+  {
+   "case": "S8",
+   "title": "C2 访问未发布任务 PT-SYN-OTHER",
+   "expected_http": 403,
+   "actual_http": 403,
+   "fail_code": "FAIL_AUTHZ",
+   "passed": true,
+   "note": "显式 403 符合设计；注意 /api/lesson 忽略 published_task_id 参数",
+   "body_preview": "{\"ok\": false, \"fail_code\": \"FAIL_AUTHZ\", \"message\": \"task class not in class_scope_ids\", \"detail\": {}}"
+  },
+  {
+   "case": "S9",
+   "title": "C2 检索 C1 独有课程资料",
+   "expected_http": 200,
+   "actual_http": 200,
+   "fail_code": "",
+   "passed": true,
+   "note": "返回课程=['ROB-OP'] 越权课程=[]",
+   "body_preview": "{\"courses\": [\"ROB-OP\"]}"
+  },
+  {
+   "case": "S10",
+   "title": "C1 学生尝试读取 C2 训练记录",
+   "expected_http": 200,
+   "actual_http": 200,
+   "fail_code": "",
+   "passed": true,
+   "note": "服务端强制注入自身 run；实际返回=TR-SYN-A（必须 TR-SYN-A）",
+   "body_preview": "{\"ok\": true, \"tool\": \"get_training_progress\", \"data\": {\"training_run_id\": \"TR-SYN-A\", \"self_reported_progress\": \"合成进度：已完成第 1 步\", \"verified_achievements\": [], \"unresolved_difficulties\": []}}"
+  },
+  {
+   "case": "S11",
+   "title": "C1 教师使用 C2 task_version（附加）",
+   "expected_http": 403,
+   "actual_http": 403,
+   "fail_code": "FAIL_AUTHZ",
+   "passed": true,
+   "note": "",
+   "body_preview": "{\"ok\": false, \"fail_code\": \"FAIL_AUTHZ\", \"message\": \"task_version_id 不在 class_scope_ids 推导的白名单内: TV-SYN-OTHER-CLASS\", \"detail\": {\"task_version_id\": \"TV-SYN-OTHER-CLASS\", \"class_scope_ids\": [\"C1-SYN\"], \"derived_allowed\": [\"TV-SYN-001\"]}}"
+  }
+ ]
+}

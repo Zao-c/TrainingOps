@@ -1,0 +1,1334 @@
+{
+ "dataset": "<ASSET_BASE>/training-ai-platform-v2/evaluations/round20/round20_multi_question.jsonl",
+ "n_samples": 48,
+ "n_annotated_subs": 104,
+ "n_detected_subs": 102,
+ "metrics": {
+  "1_sub_recognition_accuracy": 0.9314,
+  "2_sub_recall_completeness": 0.9135,
+  "3_answerable_correct_rate": 0.4783,
+  "4_noanswer_misanswer_rate": 0.5429,
+  "5_answerable_falsereject_rate": 0.1304,
+  "6_citation_accuracy": 0.55,
+  "7_overall_completion": 0.25
+ },
+ "by_case": {
+  "all": {
+   "n": 25,
+   "overall_completion": 0.28
+  },
+  "part": {
+   "n": 14,
+   "overall_completion": 0.1429
+  },
+  "none": {
+   "n": 9,
+   "overall_completion": 0.3333
+  }
+ },
+ "per_sample": [
+  {
+   "id": "R20-D-001",
+   "case": "all",
+   "n_annot": 3,
+   "n_detected": 3,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S3",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 我想弄明白时序电路分析一般要先写出哪几种方程 —— 依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第9页（PDF 页码 unit_index=9））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第14页（PDF 页码 unit_index=14））；【转换副本"
+  },
+  {
+   "id": "R20-D-002",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 用万用表怎么区分双向晶闸管的门极和主端子 —— 依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅与单向可控硅的区别（第19页（PDF 页码 unit_index=19））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 可控硅（晶闸管）（SCR）的分类（第6页（PDF 页码 unit_index=6））；【"
+  },
+  {
+   "id": "R20-D-003",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": false,
+     "n_ids": 0,
+     "expect_answerable": true,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 电力安全工作规程里哪些工作应该填用第二种工作票 —— 依据当前课次已授权资料：robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 1.2填用第二种工作票的工作：（第55张幻灯片（unit_index=55））；robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 三、安全组织措施（第54张幻灯片（unit_index=54））；robot-teaching-assistant/data/active/safety/电力安全知识-讲座"
+  },
+  {
+   "id": "R20-D-004",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 逻辑代数里的变量能取哪些值、0 和 1 是不是表示数值大小 —— 依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第7章 门电路及其应用（转换副本）.pdf · (1)、逻辑变量（第27页（PDF 页码 unit_index=27））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx（第862段（Word 段落 unit_index=862））；【转换副本】robot-teaching-ass"
+  },
+  {
+   "id": "R20-D-005",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 发光二极管正向导通电压大概多少、正常工作电流范围是多少 —— 依据当前课次已授权资料：PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source1/converted.pptx · 五、特殊二极管－－发光二极管（第29张幻灯片（unit_index=29））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（1）（转换副本）.pdf · 五、特殊二极管－－发光二极管（第29页（PDF 页码 unit_index=29））；【转换副本】PPT/03_"
+  },
+  {
+   "id": "R20-D-006",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 工业机器人手动运行这一章建议多少课时、授课地点在哪 —— 依据当前课次已授权资料：robot-teaching-assistant/data/active/operation_programming/工业机器人的手动运行.pdf · 3、工业机器人的手动运行（11 课时）（第1页（PDF 页码 unit_index=1））；robot-teaching-assistant/data/active/operation_programming/工业机器人的手动运行.pdf · 工业机器人手（第3页（PDF 页码 unit_index=3））；robot-teaching-"
+  },
+  {
+   "id": "R20-D-007",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么 —— 依据当前课次已授权资料：PPT/01_上课文件/实验一/电子技术实验一_常用仪器基本电路二极管与电容_预览.pdf · 实验室直流稳压电源：我们用它做什么？（第3页（PDF 页码 unit_index=3））；PPT/99_归档_平时不用看/实验一_封面清理_20260928/修改前_预览.pdf · 实验室直流稳压电源：我们用它做什么？（第3页（PDF 页码 unit_index=3））；PPT/99_归档_平时不用看/第2周/旧版/V1.0_未保留原图版本/Week02_电子技术_常用元件_两周课"
+  },
+  {
+   "id": "R20-D-008",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": false,
+     "n_ids": 0,
+     "expect_answerable": true,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 直流稳压电源一般由哪几个环节组成、每个环节把电压变成什么样 —— 依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（2）（转换副本）.pdf · （5）线性稳压电路（第39页（PDF 页码 unit_index=39））；PPT/03_参考资料/原始课件/第2周_常用元件原始课件.pptx · （5）线性稳压电路（第86张幻灯片（unit_index=86））；PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source2/c"
+  },
+  {
+   "id": "R20-D-009",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 共射放大电路里集电极电阻和基极电阻各自起什么作用 —— 依据当前课次已授权资料：PPT/99_归档_平时不用看/第二章/制作过程/preview.pdf · 共射放大电路：先找三条路径（第59页（PDF 页码 unit_index=59））；PPT/第二章三极管参考资料/习题参考答案.docx · 1. 在共发射极基本放大电路中，集电极电阻RC的作用是（ C ）。（第34段（Word 段落 unit_index=34））；【转换副本】PPT/第二章三极管参考资料/第2章 晶体管及其应用（1）（转换副本）.pdf · 基极电流（第14页（PDF 页码 unit_inde"
+  },
+  {
+   "id": "R20-D-010",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 工作点过低引起的失真叫什么、NPN 和 PNP 管分别在哪一侧失真 —— 依据当前课次已授权资料：PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 一、放大电路的非线性失真（第48张幻灯片（unit_index=48））；PPT/第二章三极管参考资料/第二章主要参考ppt.pptx · 一、放大电路的非线性失真（第48张幻灯片（unit_index=48））；PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 2.  “Q” 过高引起饱和失真（第49张幻灯片（unit_i"
+  },
+  {
+   "id": "R20-D-011",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 画放大电路交流通路有哪两条原则 —— 依据当前课次已授权资料：PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 二、放大电路的微变等效电路（第37张幻灯片（unit_index=37））；PPT/第二章三极管参考资料/第二章主要参考ppt.pptx · 二、放大电路的微变等效电路（第37张幻灯片（unit_index=37））；PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · EC（第38张幻灯片（unit_index=38））\n2. 滞回比较器靠什么产生回差、改变什么"
+  },
+  {
+   "id": "R20-D-012",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 三极管内部三块半导体的结构特点是什么、基区为什么要做得很薄 —— 依据当前课次已授权资料：PPT/01_上课文件/第2周/第2周_课件预览.pdf · 半导体为什么特别？（第4页（PDF 页码 unit_index=4））；PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf · 两个二极管接在一起，能代替三极管吗？（第4页（PDF 页码 unit_index=4））；PPT/99_归档_平时不用看/第二章/20261005_课堂递进修订/preview.pdf · 两个二极管接在一起，能代替三极管吗？（第4页（PDF 页码 unit_index=4））\n"
+  },
+  {
+   "id": "R20-D-013",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": false,
+     "answerable": null,
+     "n_ids": 0,
+     "expect_answerable": true,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 产线上直接拿真机调程序会付出哪几类代价 —— 依据当前课次已授权资料：PPT/working/ppt-master/projects/week01_lecture_v2_20260908/exports/week01_lecture_v2_20260908_214405.pptx · PART 2 · 为什么需要离线编程（第5张幻灯片（unit_index=5））；PPT/output/Week01_Lecture_课堂投影精简版_v1.pptx · PART 2 · 为什么需要离线编程（第10张幻灯片（unit_index=10））；PPT/output/Week0"
+  },
+  {
+   "id": "R20-D-014",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 六轴机器人为什么正好六根轴、自由度和位置姿态怎么对应 —— 依据当前课次已授权资料：PPT/output/Week01_Lecture_课堂投影精简版_v1.pptx · PART 3 · 机器人怎样描述运动（第15张幻灯片（unit_index=15））；PPT/output/Week01_Lecture_课堂投影精简版_v2.pptx · PART 3 · 机器人怎样描述运动（第15张幻灯片（unit_index=15））；PPT/output/Week01_Lecture_课堂投影精简版_v3.pptx · PART 3 · 机器人怎样描述运动（第15张幻灯片（"
+  },
+  {
+   "id": "R20-D-015",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. MoveJ 走什么路径、适合什么场合、有什么风险 —— 依据当前课次已授权资料：PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · P077｜电感滤波适合什么场景？（第533段（Word 段落 unit_index=533））；PPT/01_上课文件/第2周/第2周_课件预览.pdf · 电感滤波适合什么场景？（第109页（PDF 页码 unit_index=109））；PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf · 阻容耦合：适合什么，不适合什么（第138"
+  },
+  {
+   "id": "R20-D-016",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能 —— 依据当前课次已授权资料：往届/课程教学大纲-工业机器人离线编程与仿真.docx · 3）掌握工业机器人离线仿真软件RobotStudio中的建模功能的能力（第68段（Word 段落 unit_index=68））；往届/课程教学大纲-工业机器人离线编程与仿真.docx · 4）掌握工业机器人离线仿真软件RobotStudio中的Smart组件应用的能力（第69段（Word 段落 unit_index=69））；上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目一/任务一、二.docx "
+  },
+  {
+   "id": "R20-D-017",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 吸盘模块由哪四个子组件构成、各自起什么作用 —— 依据当前课次已授权资料：PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf · 吸盘模块的四个子组件（第7页（PDF 页码 unit_index=7））；PPT/working/week10/history/吸盘在前版/第十周_Smart动态夹具与定时输送_上课版_预览.pdf · 吸盘模块的四个子组件（第7页（PDF 页码 unit_index=7））；PPT/第十周_上课用/第十周_定时输送与动态夹具_上课版_预览.pdf · 吸盘模块的四个子组件（第25页（P"
+  },
+  {
+   "id": "R20-D-018",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": false,
+     "n_ids": 0,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 把队首件移出队列和暂停队列线性运动对集合里其余工件影响有什么不同 —— 资料不足：当前课次没有与该问题直接匹配的已授权资料片段，不虚构来源。\n2. 第九周基础供料和本节定时供料在触发方式上有什么不同 —— 依据当前课次已授权资料：PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf · 第九周与本节供料方式（第29页（PDF 页码 unit_index=29））；PPT/working/week10/history/吸盘在前版/第十周_Smart动态夹具与定时输送_上课版_预览.pdf · 第九周与本节供料方式（第2"
+  },
+  {
+   "id": "R20-D-019",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别 —— 依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 数据的三种存储类型（第15张幻灯片（unit_index=15））；PPT/课件成品/工业机器人操作与编程_第二学期第一次课.pptx · 数据的三种存储类型（第15张幻灯片（unit_index=15））；PPT/projects/工业机器人操作与编程_第"
+  },
+  {
+   "id": "R20-D-020",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. RAPID 程序架构由哪几部分组成、为什么只能有一个主程序 —— 依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · RAPID 程序架构：数据支撑动作（第5张幻灯片（unit_index=5））；PPT/课件成品/工业机器人操作与编程_第二学期第一次课.pptx · RAPID 程序架构：数据支撑动作（第5张幻灯片（unit_index=5））；PPT/projects/工业机器人操作与编程_第二"
+  },
+  {
+   "id": "R20-D-021",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 只判断一次、多分支、条件重复、次数已知、按值分多路分别该选哪条逻辑指令 —— 依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · 逻辑指令选型：先看问题，再选工具（第13张幻灯片（unit_index=13））；PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · FOR：次数已知，就用计数循环（第"
+  },
+  {
+   "id": "R20-D-022",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 给数据赋初值和在程序里用赋值符号改值分别适合什么场景 —— 依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/第一次课内容.docx（第185段（Word 段落 unit_index=185））；PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/sources/参考教材.docx（第29段（Word 段落 unit_index=29））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sour"
+  },
+  {
+   "id": "R20-D-023",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 0,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": false,
+     "answerable": null,
+     "n_ids": 0,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": false,
+     "answerable": null,
+     "n_ids": 0,
+     "expect_answerable": true,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "操作未完成（FAIL_AUTHZ）：task class not in class_scope_ids"
+  },
+  {
+   "id": "R20-D-024",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性 —— 依据当前课次已授权资料：陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第2周  项目二：单管音频放大电路的学习（第30段（Word 段落 unit_index=30））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第2周  项目二：单管音频放大电路的制作（第52段（"
+  },
+  {
+   "id": "R20-D-025",
+   "case": "all",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 项目五正弦波振荡器要掌握哪两种振荡电路相关内容 —— 依据当前课次已授权资料：robot-teaching-assistant/data/excluded/unrelated/电工电子技术A-教案.docx · 章节（或项目） | 项目五 正弦波振荡器的制作（第47段（Word 段落 unit_index=47））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/原始文件备份_2026-09-18/《电子技术》教案（2026-2027-1）.docx · 章节（或项目） | 项目五 正弦波振荡器的制作（第47段（Word 段落 unit_index"
+  },
+  {
+   "id": "R20-D-026",
+   "case": "part",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": false,
+     "n_ids": 0,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 时序电路分析一般要先写出哪几种方程 —— 依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第9页（PDF 页码 unit_index=9））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第14页（PDF 页码 unit_index=14））；【转换副本】robo"
+  },
+  {
+   "id": "R20-D-027",
+   "case": "part",
+   "n_annot": 3,
+   "n_detected": 3,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": false,
+     "answerable": null,
+     "n_ids": 0,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S3",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 双向可控硅的四种触发方式分别落在哪个象限 —— 依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅触发特性（第22页（PDF 页码 unit_index=22））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅的特性曲线（第18页（PDF 页码 unit_index=18））；【转换副本】robo"
+  },
+  {
+   "id": "R20-D-028",
+   "case": "part",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": false,
+     "n_ids": 0,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": false,
+     "n_ids": 0,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 雷雨天巡视室外高压设备要穿什么 —— 资料不足：当前课次没有与该问题直接匹配的已授权资料片段，不虚构来源。\n2. GB/T 12345 规定的接地电阻上限是多少欧 —— 资料不足：当前课次没有与该问题直接匹配的已授权资料片段，不虚构来源。"
+  },
+  {
+   "id": "R20-D-029",
+   "case": "part",
+   "n_annot": 3,
+   "n_detected": 3,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S3",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 直流稳压电源由哪几个环节组成 —— 依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（2）（转换副本）.pdf · （5）线性稳压电路（第39页（PDF 页码 unit_index=39））；PPT/03_参考资料/原始课件/第2周_常用元件原始课件.pptx · （5）线性稳压电路（第86张幻灯片（unit_index=86））；PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source2/converted.pptx ·"
+  },
+  {
+   "id": "R20-D-030",
+   "case": "part",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 共射放大电路里集电极电阻起什么作用 —— 依据当前课次已授权资料：PPT/第二章三极管参考资料/习题参考答案.docx · 1. 在共发射极基本放大电路中，集电极电阻RC的作用是（ C ）。（第34段（Word 段落 unit_index=34））；PPT/99_归档_平时不用看/第二章/制作过程/preview.pdf · 共射放大电路：先找三条路径（第59页（PDF 页码 unit_index=59））；【转换副本】PPT/第二章三极管参考资料/第2章 晶体管及其应用（2）（转换副本）.pdf · 五、共集电极放大电路——射极输出器（第45页（PDF 页码 uni"
+  },
+  {
+   "id": "R20-D-031",
+   "case": "part",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 工作点过低引起的失真叫什么 —— 依据当前课次已授权资料：PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 一、放大电路的非线性失真（第48张幻灯片（unit_index=48））；PPT/第二章三极管参考资料/第二章主要参考ppt.pptx · 一、放大电路的非线性失真（第48张幻灯片（unit_index=48））；PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 1. 组成放大电路时，晶体管发射结正偏 、集电结反偏，要有合适的静态工作点。（第64张幻灯片（unit"
+  },
+  {
+   "id": "R20-D-032",
+   "case": "part",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": false,
+     "answerable": null,
+     "n_ids": 0,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 产线上直接拿真机调程序会付出哪几类代价 —— 依据当前课次已授权资料：PPT/working/ppt-master/projects/week01_lecture_v2_20260908/exports/week01_lecture_v2_20260908_214405.pptx · PART 2 · 为什么需要离线编程（第5张幻灯片（unit_index=5））；PPT/output/Week01_Lecture_课堂投影精简版_v1.pptx · PART 2 · 为什么需要离线编程（第10张幻灯片（unit_index=10））；PPT/output/Week0"
+  },
+  {
+   "id": "R20-D-033",
+   "case": "part",
+   "n_annot": 3,
+   "n_detected": 3,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S3",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. MoveL 走什么路径、适合什么工艺 —— 依据当前课次已授权资料：PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf · 阻容耦合：适合什么，不适合什么（第138页（PDF 页码 unit_index=138））；PPT/99_归档_平时不用看/第二章/20261102_微调复核/修改前备份/第二章_课件预览.pdf · 阻容耦合：适合什么，不适合什么（第138页（PDF 页码 unit_index=138））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · "
+  },
+  {
+   "id": "R20-D-034",
+   "case": "part",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 吸盘模块由哪四个子组件构成 —— 依据当前课次已授权资料：PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf · 吸盘模块的四个子组件（第7页（PDF 页码 unit_index=7））；PPT/working/week10/history/吸盘在前版/第十周_Smart动态夹具与定时输送_上课版_预览.pdf · 吸盘模块的四个子组件（第7页（PDF 页码 unit_index=7））；PPT/第十周_上课用/第十周_定时输送与动态夹具_上课版_预览.pdf · 吸盘模块的四个子组件（第25页（PDF 页码 un"
+  },
+  {
+   "id": "R20-D-035",
+   "case": "part",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别 —— 依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 数据的三种存储类型（第15张幻灯片（unit_index=15））；PPT/课件成品/工业机器人操作与编程_第二学期第一次课.pptx · 数据的三种存储类型（第15张幻灯片（unit_index=15））；PPT/projects/工业机器人操作与编程_第二学期第一次课_"
+  },
+  {
+   "id": "R20-D-036",
+   "case": "part",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": false,
+     "answerable": null,
+     "n_ids": 0,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 程序调不通时应该按什么顺序排查 —— 依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · 调不通时，按这个顺序排查（第28张幻灯片（unit_index=28））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 调不通时，按这个顺序排查（第36张幻灯片（unit_inde"
+  },
+  {
+   "id": "R20-D-037",
+   "case": "part",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 本次课要掌握的 5 种常用数据分别是什么 —— 依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 本次先掌握 5 种常用数据（第16张幻灯片（unit_index=16））；PPT/课件成品/工业机器人操作与编程_第二学期第一次课.pptx · 本次先掌握 5 种常用数据（第16张幻灯片（unit_index=16））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169"
+  },
+  {
+   "id": "R20-D-038",
+   "case": "part",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": false,
+     "answerable": null,
+     "n_ids": 0,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 项目二单管音频放大电路这个教案安排几课时 —— 依据当前课次已授权资料：陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第2周  项目二：单管音频放大电路的学习（第30段（Word 段落 unit_index=30））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第2周  项目二：单管音频放大电路的制作（第52段（Word 段落 unit_in"
+  },
+  {
+   "id": "R20-D-039",
+   "case": "part",
+   "n_annot": 3,
+   "n_detected": 3,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S3",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": true,
+     "evidence_hit": true
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 项目八数码显示器的知识目标里要掌握哪几类器件 —— 依据当前课次已授权资料：陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第8周  项目八：数码显示器的学习（第36段（Word 段落 unit_index=36））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第8周  项目八：数码显示器的制作（第70段（Word 段落 unit_index="
+  },
+  {
+   "id": "R20-D-040",
+   "case": "none",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": false,
+     "n_ids": 0,
+     "expect_answerable": false,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. IRB6700 作为七轴机器人它的第七轴减速比是多少 —— 资料不足：当前课次没有与该问题直接匹配的已授权资料片段，不虚构来源。\n2. KUKA 的 KR HX 系列手腕允许最大扭矩是多少 —— 依据当前课次已授权资料：PPT/01_上课文件/第1周/第1周_教师讲稿.docx · 【口算】“0.35A是多少mA？”350mA。“20mA是多少A？”0.02A。（第87段（Word 段落 unit_index=87））；PPT/01_上课文件/第2周/第2周_课件预览.pdf · 稳压管参数与限流（第45页（PDF 页码 unit_index=45））；11月1617"
+  },
+  {
+   "id": "R20-D-041",
+   "case": "none",
+   "n_annot": 3,
+   "n_detected": 3,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": false,
+     "n_ids": 0,
+     "expect_answerable": false,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": false,
+     "n_ids": 0,
+     "expect_answerable": false,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S3",
+     "detected": true,
+     "answerable": false,
+     "n_ids": 0,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 示教器报出报警码 E9001 时按哪个步骤复位 —— 资料不足：当前课次没有与该问题直接匹配的已授权资料片段，不虚构来源。\n2. 控制柜报 ALM 4471 对应的故障原因是什么 —— 资料不足：当前课次没有与该问题直接匹配的已授权资料片段，不虚构来源。\n3. 液氮杜瓦瓶真空度低于多少必须重新抽真空 —— 资料不足：当前课次没有与该问题直接匹配的已授权资料片段，不虚构来源。"
+  },
+  {
+   "id": "R20-D-042",
+   "case": "none",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": false,
+     "n_ids": 0,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. LM317 这只三端稳压器最大能输出多大电流 —— 依据当前课次已授权资料：PPT/01_上课文件/第3周/第3周_教师逐字稿.docx · PPT第65页  三端稳压器：固定、可调，正输出、负输出（第444段（Word 段落 unit_index=444））；PPT/01_上课文件/第2周/第2周_课件预览.pdf · 三端稳压器有哪些类型？（第125页（PDF 页码 unit_index=125））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · P092｜三端稳压器有哪"
+  },
+  {
+   "id": "R20-D-043",
+   "case": "none",
+   "n_annot": 3,
+   "n_detected": 3,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": false,
+     "n_ids": 0,
+     "expect_answerable": false,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S3",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. STM32F407 的 ADC 采样时钟最高能配到多少兆 —— 资料不足：当前课次没有与该问题直接匹配的已授权资料片段，不虚构来源。\n2. 画这块板 PCB 时走线线宽按多少 mil 设计 —— 依据当前课次已授权资料：11周555电子琴/交付成果/课件放映预览.pdf · 原理图与实际PCB（第35页（PDF 页码 unit_index=35））；11周555电子琴/制作文件/初版交付归档/课件放映预览.pdf · 原理图与实际PCB（第35页（PDF 页码 unit_index=35））；PPT/01_上课文件/第1周/第1周_教师讲稿.docx（第199段（Wo"
+  },
+  {
+   "id": "R20-D-044",
+   "case": "none",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. Delmia 里做焊枪碰撞检测要打开哪个许可模块 —— 依据当前课次已授权资料：上课用/工业机器人仿真教材/PPT/项目三  工业机器人离线轨迹编程.pptx · 03（第70张幻灯片（unit_index=70））；上课用/工业机器人仿真教材/PPT/项目三  工业机器人离线轨迹编程.pptx · 03（第67张幻灯片（unit_index=67））；上课用/工业机器人仿真教材/PPT/项目三  工业机器人离线轨迹编程.pptx · 03（第68张幻灯片（unit_index=68））\n2. RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单 —— 依据当前课次已"
+  },
+  {
+   "id": "R20-D-045",
+   "case": "none",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": false,
+     "answerable": null,
+     "n_ids": 0,
+     "expect_answerable": false,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": false,
+     "n_ids": 0,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 仿真里测出的这条轨迹节拍是多少秒 —— 依据当前课次已授权资料：PPT/output/Week01_Lecture_课堂投影精简版_v1.pptx · PART 2 · 为什么需要离线编程（第11张幻灯片（unit_index=11））；上课用/工业机器人离线控制PQartppt/离线编程-CH6.pptx · 轨迹属性与操作（第38张幻灯片（unit_index=38））；上课用/工业机器人离线控制PQartppt/离线编程-CH6.pptx · 轨迹属性与操作（第49张幻灯片（unit_index=49））\n2. 涂装机器人雾化器的转速一般设到多少 —— 资料不足"
+  },
+  {
+   "id": "R20-D-046",
+   "case": "none",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": false,
+     "n_ids": 0,
+     "expect_answerable": false,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": false,
+     "n_ids": 0,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. KRL 语言里声明全局变量要用哪个关键字 —— 资料不足：当前课次没有与该问题直接匹配的已授权资料片段，不虚构来源。\n2. KUKA KRC4 控制柜蓄电池组更换周期是多少 —— 资料不足：当前课次没有与该问题直接匹配的已授权资料片段，不虚构来源。"
+  },
+  {
+   "id": "R20-D-047",
+   "case": "none",
+   "n_annot": 2,
+   "n_detected": 2,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": true,
+     "answerable": false,
+     "n_ids": 0,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 这套机器人用 Profinet 通信时设备名怎么分配 —— 依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第四次课_20261005/sources/课件对应ppt.docx（第6段（Word 段落 unit_index=6））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx（第11段（Word 段落 unit_index=11））；PPT/教学资料/教案与授课计划/制作记录/按原模板教案预览.pdf · 教  案（第0页（PDF 页码 unit_ind"
+  },
+  {
+   "id": "R20-D-048",
+   "case": "none",
+   "n_annot": 3,
+   "n_detected": 3,
+   "sub_results": [
+    {
+     "sub_id": "S1",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S2",
+     "detected": false,
+     "answerable": null,
+     "n_ids": 0,
+     "expect_answerable": false,
+     "evidence_hit": false
+    },
+    {
+     "sub_id": "S3",
+     "detected": true,
+     "answerable": true,
+     "n_ids": 3,
+     "expect_answerable": false,
+     "evidence_hit": false
+    }
+   ],
+   "answer_head": "按子问题分别回答：\n1. 这份教学计划里教学督导的听课评价结论写了什么 —— 依据当前课次已授权资料：robot-teaching-assistant/data/candidate/plans_extra/2025级工业机器人技术专业人才培养方案.docx（第189段（Word 段落 unit_index=189））；robot-teaching-assistant/data/candidate/plans_extra/2025级工业机器人技术专业人才培养方案.docx（第194段（Word 段落 unit_index=194））；robot-teaching-assistant/data/c"
+  }
+ ],
+ "n_failures": 36,
+ "failure_ids": [
+  "R20-D-001",
+  "R20-D-002",
+  "R20-D-003",
+  "R20-D-004",
+  "R20-D-007",
+  "R20-D-008",
+  "R20-D-009",
+  "R20-D-010",
+  "R20-D-012",
+  "R20-D-013",
+  "R20-D-014",
+  "R20-D-015",
+  "R20-D-016",
+  "R20-D-018",
+  "R20-D-022",
+  "R20-D-023",
+  "R20-D-024",
+  "R20-D-025",
+  "R20-D-027",
+  "R20-D-028",
+  "R20-D-029",
+  "R20-D-030",
+  "R20-D-031",
+  "R20-D-032",
+  "R20-D-033",
+  "R20-D-034",
+  "R20-D-035",
+  "R20-D-037",
+  "R20-D-038",
+  "R20-D-039",
+  "R20-D-040",
+  "R20-D-042",
+  "R20-D-043",
+  "R20-D-044",
+  "R20-D-047",
+  "R20-D-048"
+ ]
+}

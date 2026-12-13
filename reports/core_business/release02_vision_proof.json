@@ -1,0 +1,42 @@
+{
+  "generated_by": "scripts/release02_vision_proof.py",
+  "task": "视觉 LLM 实际接入证明（含 DSF1017 核查）",
+  "findings": {
+    "dsf1017_mentions": {
+      "count": 0,
+      "files": [],
+      "conclusion": "仓库内无任何 DSF1017 引用"
+    },
+    "vision_client": {
+      "module": "src/vision/client.py",
+      "default_model": "deepseek-flash",
+      "endpoint": "chat/completions（真实 HTTP，非 mock）",
+      "image_encoding": "data:image/png;base64,<b64>",
+      "swap_png_only": true,
+      "note": "客户端本身是真实实现；能否验收取决于凭据与真实图片。",
+      "credential_file_mechanism": "--credential-file，运行时读取 experimental_bearer_token"
+    },
+    "credential": {
+      "searched": [
+        "（标准位置均不存在）"
+      ],
+      "found_with_bearer_token": [],
+      "conclusion": "本机未找到 experimental_bearer_token 凭据文件"
+    },
+    "real_images": {
+      "directories_scanned": [
+        "工业机器人操作与编程",
+        "工业机器人离线编程"
+      ],
+      "image_files_found": 12166,
+      "authorization_status": "未取得书面授权（原始教学资料安全边界：本轮不外传、不作为验收素材）",
+      "conclusion": "存在真实教学图片，但**未获授权**，按既有安全边界不得送入外部模型"
+    }
+  },
+  "real_call": {
+    "attempted": false,
+    "reason": "no_credential_file",
+    "note": "无 experimental_bearer_token 凭据，无法发起真实模型调用。按项目判定口径，本轮视觉 LLM 结论为 NOT PERFORMED。"
+  },
+  "verdict": "NOT_PERFORMED"
+}

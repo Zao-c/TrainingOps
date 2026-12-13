@@ -1,0 +1,27 @@
+LEAD INDEPENDENT MECHANISM EVIDENCE — Q10 (real library, bm25 order)
+query: 9V 电源点亮一颗 LED，串进去的那个电阻是干嘛用的、压降该按多少算？
+
+baseline top-10:
+  1 doc_40286c u4 -40.829
+  2 doc_5dd4df u4 -40.829
+  3 doc_2a7773 u4 -33.971
+  4 doc_75d4b1 u4 -33.971
+  5 doc_99a8bc u5 -32.753  <== CORRECT EVIDENCE (hit)
+  6 doc_a418fea u37 -32.557
+  7 doc_a418fea u53 -29.666
+  8 doc_77ed120 u16 -28.677
+  9 doc_8c2696 u16 -28.677
+ 10 doc_77ed120 u80 -27.381
+  duplicates: doc_a418fea x2 (ranks 6,7), doc_77ed120 x2 (ranks 8,10); 8 distinct docs
+
+improved top-10:
+  5 doc_a418fea u37 -32.557  <== teacher transcript steals slot 5
+  6 doc_99a8bc u5 -30.515   <== CORRECT EVIDENCE pushed to rank 6 (gap only 2.04)
+  duplicates: doc_77ed120 x2, doc_8c2696 x2; 8 distinct docs
+
+CONCLUSION:
+- Q10 is NOT a recall failure: the evidence is in the candidate set.
+- Two causes combine: (a) same-document units consume multiple slots
+  (doc_a418fea occupies 2 of top-10), (b) slot 5 is taken by a higher-bm25 transcript.
+- Minimal fix: dedupe by doc_id (keep the highest-scoring unit) in an OPT-IN mode,
+  which frees slots and should lift the evidence into top-5. baseline path must stay byte-identical.

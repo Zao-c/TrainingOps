@@ -1,0 +1,4 @@
+# cwd = training-ai-platform-v2
+PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe -m pytest tests/integration -q -o addopts="" -rs
+# 环境未提供 V2_PG_ITEST / V2_PG_MIG_DSN / V2_PG_CORE_DSN / V2_PG_BIZ_DSN / V2_PG_CKPT_DSN
+# -> 全部 skip，reason 逐字写 NOT PERFORMED；未用 SQLite 结果冒充 PostgreSQL 证据

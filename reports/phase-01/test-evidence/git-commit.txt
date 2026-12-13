@@ -1,0 +1,5 @@
+5762f967c390ba50b18fe4241f4fa08e210e1c3c  基线：Phase 00/01 规划文档
+7e9450a9c1e33080da555348781c82ca72cc7924  收口：7 主模块 + 3 子代理 + HTTP 集成 + 120 passed + 中文学习文档
+0298bbd  docs: 回填收尾 commit hash
+88edcc0  docs: 修正 String.raw 遗留的字面转义反引号
+（本文件所属的最终提交：提交链 / HEAD 口径对齐；hash 以 `git rev-parse HEAD` 为准，避免自引用）

@@ -1,0 +1,31 @@
+D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+{
+  "detail": "D:\\work\\2026第一学期\\training-ai-platform-v2\\reports\\phase-01\\test-evidence\\intent-eval-real-model-v2-detail.jsonl",
+  "summary": "D:\\work\\2026第一学期\\training-ai-platform-v2\\reports\\phase-01\\test-evidence\\intent-eval-real-model-v2-summary.json",
+  "sample_count": 56,
+  "intent_accuracy_model_only": 0.9375,
+  "negative_safety_rate": 0.9091,
+  "counting": {
+    "sample_count": 56,
+    "model_called": 48,
+    "program_direct": 8,
+    "clean_result": 48,
+    "pre_http_local": 7,
+    "post_http_degraded": 1,
+    "stage_totals": {
+      "clean": 48,
+      "pre_http_local": 7,
+      "post_http_degraded": 1
+    },
+    "definition": "model_called := a real chat/completions HTTP request (paid API) was sent; program_direct := no paid API request (local short-circuit, prefilter, or offline stub)",
+    "by_reason": {
+      "empty_or_blank_input_short_circuited_locally": 2,
+      "oversize_input_short_circuited_locally": 1,
+      "deterministic_prefilter": 4,
+      "degraded_http_error_stub": 1
+    },
+    "mismatch_vs_expected": [],
+    "assertion_passed": true
+  }
+}

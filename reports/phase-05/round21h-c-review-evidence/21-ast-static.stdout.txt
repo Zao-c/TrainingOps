@@ -1,0 +1,76 @@
+{
+  "scripts/eval_round21h_answers.py": {
+    "exists": true,
+    "module_level_identity_constants": [],
+    "all_identity_constants": [],
+    "hardcoded_session_headers": [
+      {
+        "line": 170,
+        "value": [
+          "application/json"
+        ]
+      },
+      {
+        "line": 196,
+        "value": []
+      }
+    ],
+    "fallback_in_except": []
+  },
+  "scripts/round21h_seed_c2_task.py": {
+    "exists": true,
+    "module_level_identity_constants": [],
+    "all_identity_constants": [
+      {
+        "line": 109,
+        "name": "C2_TOKEN",
+        "value": "demo-student-b"
+      }
+    ],
+    "hardcoded_session_headers": [
+      {
+        "line": 293,
+        "value": [
+          "demo-student-a"
+        ]
+      },
+      {
+        "line": 255,
+        "value": []
+      }
+    ],
+    "fallback_in_except": []
+  },
+  "scripts/eval_round21e_answers_v2.py": {
+    "exists": true,
+    "module_level_identity_constants": [
+      {
+        "line": 10,
+        "name": "SA",
+        "value": {
+          "X-Session-Token": "demo-student-a"
+        }
+      }
+    ],
+    "all_identity_constants": [
+      {
+        "line": 10,
+        "name": "SA",
+        "value": {
+          "X-Session-Token": "demo-student-a"
+        }
+      }
+    ],
+    "hardcoded_session_headers": [
+      {
+        "line": 10,
+        "value": [
+          "demo-student-a"
+        ]
+      }
+    ],
+    "fallback_in_except": []
+  }
+}
+
+WROTE <ASSET_BASE>\training-ai-platform-v2\reports\phase-05\round21h-c-review-evidence\21-ast-static-check.json

@@ -1,0 +1,368 @@
+{
+ "authorization_json": {
+  "path": "<ASSET_BASE>/training-ai-platform-v2/assets/real/authorization.json",
+  "sha256": "e5039ced19c4f56ae1139a414a142061a6558a46315b9377a14259c11120e98d",
+  "base_dir": "<ASSET_BASE>/training-ai-platform-v2",
+  "authorization_ref": "user-message-2026-11-09-v2-asset-authorization",
+  "generated_at": "2026-11-09 04:49:31+0800"
+ },
+ "repo": "<ASSET_BASE>/training-ai-platform-v2",
+ "repo_parent": "<ASSET_BASE>",
+ "default_registry_base_dir": "<ASSET_BASE>/training-ai-platform-v2",
+ "V2_SOURCE_BASE_env": null,
+ "registry_exists_on_disk": {
+  "918制教学计划表及教案": false,
+  "Rag class": false,
+  "电子技术": false,
+  "工业机器人操作与编程": false,
+  "工业机器人离线编程": false
+ },
+ "roots": [
+  {
+   "root_name": "918制教学计划表及教案",
+   "declared_root_path": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-001",
+   "declared_exists_on_disk": false,
+   "resolved_path": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-001",
+   "exists_at_resolved": false,
+   "actual_locations": [
+    {
+     "label": "仓库父目录",
+     "path": "<ASSET_BASE>/CORPUS-001",
+     "n_files": 25
+    }
+   ],
+   "actual_top_children": [
+    "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+    "《XXXXX》授课计划表 （2026版）.doc",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表.rar",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表_新版模板.zip"
+   ],
+   "n_courseware_files": 21,
+   "courseware_sample": [
+    "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+    "《XXXXX》授课计划表 （2026版）.doc",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\《工业机器人操作与编程2》授课计划表（2026-2027-1）.docx",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\《工业机器人操作与编程2》教案（2026-2027-1）.docx",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\《工业机器人离线编程》授课计划表（2026-2027-1）.docx",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\《工业机器人离线编程》教案（2026-2027-1）.docx",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\《电子技术》授课计划表（2026-2027-1）(2).docx",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\《电子技术》授课计划表（2026-2027-1）.docx",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\《电子技术》教案（2026-2027-1）.docx",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\上一版备份_2026-09-19\\《工业机器人操作与编程2》授课计划表（2026-2027-1）.docx",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\上一版备份_2026-09-19\\《工业机器人操作与编程2》教案（2026-2027-1）.docx",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\上一版备份_2026-09-19\\《工业机器人离线编程》授课计划表（2026-2027-1）.docx",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\上一版备份_2026-09-19\\《工业机器人离线编程》教案（2026-2027-1）.docx",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\上一版备份_2026-09-19\\《电子技术》授课计划表（2026-2027-1）.docx",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\上一版备份_2026-09-19\\《电子技术》教案（2026-2027-1）.docx",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\原始文件备份_2026-09-18\\《工业机器人操作与编程2》授课计划表（2026-2027-1）.docx",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\原始文件备份_2026-09-18\\《工业机器人操作与编程2》教案（2026-2027-1）.docx",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\原始文件备份_2026-09-18\\《工业机器人离线编程》授课计划表（2026-2027-1）.docx",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\原始文件备份_2026-09-18\\《工业机器人离线编程》教案（2026-2027-1）.docx",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\原始文件备份_2026-09-18\\《电子技术》授课计划表（2026-2027-1）.docx",
+    "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表\\原始文件备份_2026-09-18\\《电子技术》教案（2026-2027-1）.docx"
+   ],
+   "permission": [
+    "local_read",
+    "inventory",
+    "parse",
+    "extract_image",
+    "index",
+    "asset_library"
+   ],
+   "denied_permission": [
+    "modify",
+    "move",
+    "delete",
+    "overwrite",
+    "v1_repo_write"
+   ],
+   "sensitive_check_status": "未检查（按文件逐个检查，见 sensitive_check）",
+   "authorization_status": "已授权（本地只读）",
+   "authorized_at": "2026-11-09 04:49:31+0800",
+   "notes": "用户明确授权本地只读盘点/解析/索引/资产库开发；禁止修改原始资料与 V1 仓库。"
+  },
+  {
+   "root_name": "Rag class",
+   "declared_root_path": "<ASSET_BASE>/training-ai-platform-v2/Rag class",
+   "declared_exists_on_disk": false,
+   "resolved_path": "<ASSET_BASE>/training-ai-platform-v2/Rag class",
+   "exists_at_resolved": false,
+   "actual_locations": [
+    {
+     "label": "仓库父目录",
+     "path": "<ASSET_BASE>/Rag class",
+     "n_files": 3125
+    }
+   ],
+   "actual_top_children": [
+    "AGENTS.md",
+    "MODULAR-RAG-MCP-SERVER-main",
+    "robot-teaching-assistant"
+   ],
+   "n_courseware_files": 80,
+   "courseware_sample": [
+    "MODULAR-RAG-MCP-SERVER-main\\MODULAR-RAG-MCP-SERVER-main\\tests\\fixtures\\sample_documents\\blogger_intro.pdf",
+    "MODULAR-RAG-MCP-SERVER-main\\MODULAR-RAG-MCP-SERVER-main\\tests\\fixtures\\sample_documents\\chinese_long_doc.pdf",
+    "MODULAR-RAG-MCP-SERVER-main\\MODULAR-RAG-MCP-SERVER-main\\tests\\fixtures\\sample_documents\\chinese_table_chart_doc.pdf",
+    "MODULAR-RAG-MCP-SERVER-main\\MODULAR-RAG-MCP-SERVER-main\\tests\\fixtures\\sample_documents\\chinese_technical_doc.pdf",
+    "MODULAR-RAG-MCP-SERVER-main\\MODULAR-RAG-MCP-SERVER-main\\tests\\fixtures\\sample_documents\\complex_technical_doc.pdf",
+    "MODULAR-RAG-MCP-SERVER-main\\MODULAR-RAG-MCP-SERVER-main\\tests\\fixtures\\sample_documents\\simple.pdf",
+    "MODULAR-RAG-MCP-SERVER-main\\MODULAR-RAG-MCP-SERVER-main\\tests\\fixtures\\sample_documents\\with_images.pdf",
+    "robot-teaching-assistant\\data\\active\\core_docs\\工业机器人技术基础第1章.pdf",
+    "robot-teaching-assistant\\data\\active\\core_docs\\工业机器人技术基础第2章.pdf",
+    "robot-teaching-assistant\\data\\active\\core_docs\\工业机器人技术基础第3章.pdf",
+    "robot-teaching-assistant\\data\\active\\core_docs\\工业机器人技术基础第4章.pdf",
+    "robot-teaching-assistant\\data\\active\\core_docs\\工业机器人技术基础第5章.pdf",
+    "robot-teaching-assistant\\data\\active\\core_docs\\工业机器人技术基础第6章.pdf",
+    "robot-teaching-assistant\\data\\active\\core_docs\\工业机器人技术基础第7章.pdf",
+    "robot-teaching-assistant\\data\\active\\core_docs\\工业机器人技术基础第8章.pdf",
+    "robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+    "robot-teaching-assistant\\data\\active\\operation_programming\\1-工业机器人基本认识及行业应用.docx",
+    "robot-teaching-assistant\\data\\active\\operation_programming\\2-2示教器操作环境的基本配置.docx",
+    "robot-teaching-assistant\\data\\active\\operation_programming\\2-工业机器人的启动和关闭.docx",
+    "robot-teaching-assistant\\data\\active\\operation_programming\\3-工业机器人的日常维护.docx",
+    "robot-teaching-assistant\\data\\active\\operation_programming\\4-工业机器人的手动运行.docx",
+    "robot-teaching-assistant\\data\\active\\operation_programming\\5-工业机器人的IO通信设置.docx",
+    "robot-teaching-assistant\\data\\active\\operation_programming\\6-工业机器人基础示教编程与调试.docx",
+    "robot-teaching-assistant\\data\\active\\operation_programming\\工业机器人基础示教编程与调试.pdf",
+    "robot-teaching-assistant\\data\\active\\operation_programming\\工业机器人操作与编程-教案.docx"
+   ],
+   "permission": [
+    "local_read",
+    "inventory",
+    "parse",
+    "extract_image",
+    "index",
+    "asset_library"
+   ],
+   "denied_permission": [
+    "modify",
+    "move",
+    "delete",
+    "overwrite",
+    "v1_repo_write"
+   ],
+   "sensitive_check_status": "未检查（按文件逐个检查，见 sensitive_check）",
+   "authorization_status": "已授权（本地只读）",
+   "authorized_at": "2026-11-09 04:49:31+0800",
+   "notes": "用户明确授权本地只读盘点/解析/索引/资产库开发；禁止修改原始资料与 V1 仓库。"
+  },
+  {
+   "root_name": "电子技术",
+   "declared_root_path": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-003",
+   "declared_exists_on_disk": false,
+   "resolved_path": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-003",
+   "exists_at_resolved": false,
+   "actual_locations": [
+    {
+     "label": "仓库父目录",
+     "path": "<ASSET_BASE>/CORPUS-003",
+     "n_files": 11459
+    }
+   ],
+   "actual_top_children": [
+    ".claude",
+    "01_最终文件",
+    "03_E-Lab课堂仿真",
+    "11周555电子琴",
+    "11月1617ppt四件套",
+    "99_归档_平时不用看",
+    "PPT",
+    "先看这里.md",
+    "耗材报销"
+   ],
+   "n_courseware_files": 80,
+   "courseware_sample": [
+    "01_最终文件\\电子技术_制冷1班签到表.pdf",
+    "01_最终文件\\电子技术_完整教案.docx",
+    "01_最终文件\\电子技术_完整教案_预览.pdf",
+    "01_最终文件\\电子技术_授课计划表.docx",
+    "01_最终文件\\电子技术_授课计划表_兼容版.doc",
+    "01_最终文件\\电子技术_第3周教案.docx",
+    "11周555电子琴\\交付成果\\第11周_电子技术_NE555简易电子琴_项目化课堂PPT.pptx",
+    "11周555电子琴\\交付成果\\课件放映预览.pdf",
+    "11周555电子琴\\制作文件\\candidate.pptx",
+    "11周555电子琴\\制作文件\\candidate_v2.pptx",
+    "11周555电子琴\\制作文件\\MF47排版检查前_保留.pptx",
+    "11周555电子琴\\制作文件\\MF47讲解加入前_保留.pptx",
+    "11周555电子琴\\制作文件\\修订前_内部归档.pptx",
+    "11周555电子琴\\制作文件\\修订版_末次检查前.pptx",
+    "11周555电子琴\\制作文件\\修订版_校验前.pptx",
+    "11周555电子琴\\制作文件\\视频对齐前_保留.pptx",
+    "11周555电子琴\\制作文件\\assets\\TI_NE555.pdf",
+    "11周555电子琴\\制作文件\\初版交付归档\\第11周_电子技术_NE555简易电子琴_项目化课堂PPT.pptx",
+    "11周555电子琴\\制作文件\\初版交付归档\\课件放映预览.pdf",
+    "11月1617ppt四件套\\2025级制冷与空调技术专业《电子技术》课程标准.docx",
+    "11月1617ppt四件套\\《电子技术》授课计划表（2026-2027-1）(2).docx",
+    "11月1617ppt四件套\\《电子技术》教案（2026-2027-1）.docx",
+    "11月1617ppt四件套\\第11章.ppt",
+    "11月1617ppt四件套\\第3周_上课课件.pptx",
+    "11月1617ppt四件套\\第3周_二极管原始课件_2.ppt"
+   ],
+   "permission": [
+    "local_read",
+    "inventory",
+    "parse",
+    "extract_image",
+    "index",
+    "asset_library"
+   ],
+   "denied_permission": [
+    "modify",
+    "move",
+    "delete",
+    "overwrite",
+    "v1_repo_write"
+   ],
+   "sensitive_check_status": "未检查（按文件逐个检查，见 sensitive_check）",
+   "authorization_status": "已授权（本地只读）",
+   "authorized_at": "2026-11-09 04:49:31+0800",
+   "notes": "用户明确授权本地只读盘点/解析/索引/资产库开发；禁止修改原始资料与 V1 仓库。"
+  },
+  {
+   "root_name": "工业机器人操作与编程",
+   "declared_root_path": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-004",
+   "declared_exists_on_disk": false,
+   "resolved_path": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-004",
+   "exists_at_resolved": false,
+   "actual_locations": [
+    {
+     "label": "仓库父目录",
+     "path": "<ASSET_BASE>/CORPUS-004",
+     "n_files": 19863
+    }
+   ],
+   "actual_top_children": [
+    "PPT",
+    "工业机器人操作与编程2授课计划表_2026-2027第一学期.docx",
+    "往届"
+   ],
+   "n_courseware_files": 70,
+   "courseware_sample": [
+    "工业机器人操作与编程2授课计划表_2026-2027第一学期.docx",
+    "PPT\\projects\\工业机器人操作与编程_第三次课_20260929\\build\\candidate.pptx",
+    "PPT\\projects\\工业机器人操作与编程_第三次课_20260929\\build\\candidate_任务ABC.pptx",
+    "PPT\\projects\\工业机器人操作与编程_第三次课_20260929\\build\\prototype.pptx",
+    "PPT\\projects\\工业机器人操作与编程_第三次课_20260929\\build\\history\\20260929_旧题号授课版.pptx",
+    "PPT\\projects\\工业机器人操作与编程_第三次课_20260929\\build\\history\\20260930_任务ABC首稿.pptx",
+    "PPT\\projects\\工业机器人操作与编程_第三次课_20260929\\build\\history\\内部首版.pptx",
+    "PPT\\projects\\工业机器人操作与编程_第三次课_20260929\\exports\\工业机器人操作与编程_第三次课_授课版.pptx",
+    "PPT\\projects\\工业机器人操作与编程_第三次课_20260929\\sources\\教材教案.docx",
+    "PPT\\projects\\工业机器人操作与编程_第三次课_20260929\\sources\\题库.docx",
+    "PPT\\projects\\工业机器人操作与编程_第二学期第一次课_ppt169_20260915\\exports\\工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx",
+    "PPT\\projects\\工业机器人操作与编程_第二学期第一次课_ppt169_20260915\\exports\\工业机器人操作与编程_第二学期第一次课_20260915_192103_svg.pptx",
+    "PPT\\projects\\工业机器人操作与编程_第二学期第一次课_ppt169_20260915\\sources\\上学期期末.docx",
+    "PPT\\projects\\工业机器人操作与编程_第二学期第一次课_ppt169_20260915\\sources\\可用实训内容.docx",
+    "PPT\\projects\\工业机器人操作与编程_第二学期第一次课_ppt169_20260915\\sources\\复习上课内容.docx",
+    "PPT\\projects\\工业机器人操作与编程_第二学期第一次课_ppt169_20260915\\sources\\复习实训内容.docx",
+    "PPT\\projects\\工业机器人操作与编程_第二学期第一次课_ppt169_20260915\\sources\\第一次课内容.docx",
+    "PPT\\projects\\工业机器人操作与编程_第二次课_ppt169_20260921\\exports\\工业机器人操作与编程_第二学期第二次课_20260921.pptx",
+    "PPT\\projects\\工业机器人操作与编程_第二次课_ppt169_20260921\\sources\\参考实训库.docx",
+    "PPT\\projects\\工业机器人操作与编程_第二次课_ppt169_20260921\\sources\\参考教材.docx",
+    "PPT\\projects\\工业机器人操作与编程_第五次课_20261014\\ABB_RAPID_RW6.pdf",
+    "PPT\\projects\\工业机器人操作与编程_第五次课_20261014\\build\\candidate_r1.pptx",
+    "PPT\\projects\\工业机器人操作与编程_第五次课_20261014\\build\\candidate_r2.pptx",
+    "PPT\\projects\\工业机器人操作与编程_第五次课_20261014\\exports\\工业机器人操作与编程_第五次课_数组与码垛_r1.pptx",
+    "PPT\\projects\\工业机器人操作与编程_第五次课_20261014\\exports\\工业机器人操作与编程_第五次课_数组与码垛_r2.pptx"
+   ],
+   "permission": [
+    "local_read",
+    "inventory",
+    "parse",
+    "extract_image",
+    "index",
+    "asset_library"
+   ],
+   "denied_permission": [
+    "modify",
+    "move",
+    "delete",
+    "overwrite",
+    "v1_repo_write"
+   ],
+   "sensitive_check_status": "未检查（按文件逐个检查，见 sensitive_check）",
+   "authorization_status": "已授权（本地只读）",
+   "authorized_at": "2026-11-09 04:49:31+0800",
+   "notes": "用户明确授权本地只读盘点/解析/索引/资产库开发；禁止修改原始资料与 V1 仓库。"
+  },
+  {
+   "root_name": "工业机器人离线编程",
+   "declared_root_path": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-005",
+   "declared_exists_on_disk": false,
+   "resolved_path": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-005",
+   "exists_at_resolved": false,
+   "actual_locations": [
+    {
+     "label": "仓库父目录",
+     "path": "<ASSET_BASE>/CORPUS-005",
+     "n_files": 58617
+    }
+   ],
+   "actual_top_children": [
+    ".claude",
+    "PPT",
+    "_work_2026",
+    "visual_asset_library",
+    "上课用",
+    "工业机器人专业技术《工业机器人离线编程》授课计划表（2026-2027学年第1学期）.doc",
+    "工业机器人专业技术《工业机器人离线编程》授课计划表（2026-2027学年第1学期）.docx",
+    "工业机器人技术专业《工业机器人离线编程》教案（2026版·第4周起反思留空）.doc",
+    "工业机器人技术专业《工业机器人离线编程》教案（2026版）.doc",
+    "工业机器人技术专业《工业机器人离线编程》教案（2026版）.docx",
+    "工业机器人离线编程课程封面.png",
+    "往届"
+   ],
+   "n_courseware_files": 80,
+   "courseware_sample": [
+    "工业机器人专业技术《工业机器人离线编程》授课计划表（2026-2027学年第1学期）.doc",
+    "工业机器人专业技术《工业机器人离线编程》授课计划表（2026-2027学年第1学期）.docx",
+    "工业机器人技术专业《工业机器人离线编程》教案（2026版·第4周起反思留空）.doc",
+    "工业机器人技术专业《工业机器人离线编程》教案（2026版）.doc",
+    "工业机器人技术专业《工业机器人离线编程》教案（2026版）.docx",
+    "PPT\\s44430-025-00012-2.pdf",
+    "PPT\\output\\Week01_Lecture_加入机器人前沿15分钟.pptx",
+    "PPT\\output\\Week01_Lecture_图片资产增强版.pptx",
+    "PPT\\output\\Week01_Lecture_图片资产增强版_定稿.pptx",
+    "PPT\\output\\Week01_Lecture_图片资产增强版_最终版.pptx",
+    "PPT\\output\\Week01_Lecture_图片资产增强版_最终版_v2.pptx",
+    "PPT\\output\\Week01_Lecture_精简版.pptx",
+    "PPT\\output\\Week01_Lecture_让工业机器人按照我的想法运动.pptx",
+    "PPT\\output\\Week01_Lecture_课堂投影精简版_v1.pptx",
+    "PPT\\output\\Week01_Lecture_课堂投影精简版_v2.pptx",
+    "PPT\\output\\Week01_Lecture_课堂投影精简版_v3.pptx",
+    "PPT\\output\\Week01_让工业机器人按照我的想法运动.pptx",
+    "PPT\\working\\array_chapter\\ABB_RAPID_RW6.pdf",
+    "PPT\\working\\array_chapter\\build\\candidate_r1.pptx",
+    "PPT\\working\\array_chapter\\build\\candidate_r2.pptx",
+    "PPT\\working\\array_chapter\\exports\\工业机器人操作与编程_第五次课_数组与码垛_r1.pptx",
+    "PPT\\working\\array_chapter\\exports\\工业机器人操作与编程_第五次课_数组与码垛_r2.pptx",
+    "PPT\\working\\array_chapter\\user_edit\\build\\candidate_r1.pptx",
+    "PPT\\working\\array_chapter\\user_edit\\build\\candidate_r2.pptx",
+    "PPT\\working\\array_chapter\\user_edit\\build\\candidate_r3.pptx"
+   ],
+   "permission": [
+    "local_read",
+    "inventory",
+    "parse",
+    "extract_image",
+    "index",
+    "asset_library"
+   ],
+   "denied_permission": [
+    "modify",
+    "move",
+    "delete",
+    "overwrite",
+    "v1_repo_write"
+   ],
+   "sensitive_check_status": "未检查（按文件逐个检查，见 sensitive_check）",
+   "authorization_status": "已授权（本地只读）",
+   "authorized_at": "2026-11-09 04:49:31+0800",
+   "notes": "用户明确授权本地只读盘点/解析/索引/资产库开发；禁止修改原始资料与 V1 仓库。"
+  }
+ ],
+ "n_roots": 5,
+ "n_inconsistent": 5,
+ "verdict": "5/5 声明路径指向仓库内部且不存在；真实资料在仓库父目录；registry 字段全 False"
+}

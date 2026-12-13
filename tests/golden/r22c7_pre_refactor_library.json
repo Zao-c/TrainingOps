@@ -1,0 +1,3014 @@
+{
+ "git_head": "38c8682978be7ab79cab675a731df60ca5e1b582",
+ "git_subject": "38c8682 refactor(R22C6-W6-1): split rag retrieval.py into four responsibility modules",
+ "library_service_lines": 1447,
+ "library_service_sha256": "d5fef4eb634986088a82bf86e75a71fc9c3d45b1ea5e8b4bfd8be03c0a5fa442",
+ "matrix": {
+  "authz": {
+   "empty_controlled_internal": false,
+   "empty_empty": true,
+   "empty_forged_internal": true,
+   "empty_none": true,
+   "empty_normal": false,
+   "empty_one_course": false,
+   "reason_empty": "empty material scope (fail closed): 0 course / 0 doc / 0 shared grant visible to this ctx -> 0 hits, not allow-all",
+   "reason_forged_internal": "empty material scope (fail closed): 0 course / 0 doc / 0 shared grant visible to this ctx -> 0 hits, not allow-all",
+   "reason_none": "material_scope is None (fail closed): no authorization was injected, so 0 hits rather than the whole library",
+   "reason_normal": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+   "reason_one_course": "material scope material-scope-v1: 1 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+   "unfiltered_controlled_internal": true
+  },
+  "config": {
+   "ANSWER_CITATION_K": 3,
+   "DEFAULT_ANSWER_CITATION_K": 3,
+   "DEFAULT_CANDIDATE_K": 3,
+   "DEFAULT_DB": "<ASSET_BASE>/training-ai-platform-v2/assets/real/library.db",
+   "DEFAULT_EXCLUDE_ARCHIVE": false,
+   "DEFAULT_QUERY_MODE": "baseline",
+   "DEFAULT_REQUIRE_PUBLISHED_TASK": false,
+   "DEFAULT_STUDENT_QA_ONLY": false,
+   "ENV_ANSWER_CITATION_K": "V2_RAG_ANSWER_CITATION_K",
+   "ENV_CANDIDATE_K": "V2_RAG_CANDIDATE_K",
+   "ENV_EXCLUDE_ARCHIVE": "V2_RAG_EXCLUDE_ARCHIVE",
+   "ENV_QUERY_MODE": "V2_RAG_QUERY_MODE",
+   "ENV_REQUIRE_PUBLISHED_TASK": "V2_RAG_REQUIRE_PUBLISHED_TASK",
+   "ENV_STUDENT_QA_ONLY": "V2_RAG_STUDENT_QA_ONLY",
+   "REPO_ROOT": "<ASSET_BASE>/training-ai-platform-v2",
+   "VALID_ANSWER_CITATION_KS": [
+    3,
+    4,
+    5,
+    10
+   ],
+   "VALID_CANDIDATE_KS": [
+    3,
+    5,
+    10
+   ],
+   "VALID_QUERY_MODES": [
+    "baseline",
+    "improved",
+    "multipath"
+   ],
+   "env_overrides": {
+    "answer_k": 4,
+    "candidate_k": 5,
+    "query_mode": "multipath"
+   },
+   "resolve_answer_citation_k": [
+    {
+     "in": "None",
+     "out": 3
+    },
+    {
+     "in": "3",
+     "out": 3
+    },
+    {
+     "in": "4",
+     "out": 4
+    },
+    {
+     "in": "5",
+     "out": 5
+    },
+    {
+     "in": "10",
+     "out": 10
+    },
+    {
+     "in": "'3'",
+     "out": 3
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_ANSWER_CITATION_K / answer_citation_k must be one of 3, 4, 5, 10, got: abc",
+     "in": "'abc'"
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_ANSWER_CITATION_K / answer_citation_k must be one of 3, 4, 5, 10, got: ",
+     "in": "''"
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_ANSWER_CITATION_K / answer_citation_k must be one of 3, 4, 5, 10, got: 4 ",
+     "in": "'4 '"
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_ANSWER_CITATION_K / answer_citation_k must be one of 3, 4, 5, 10, got: 7",
+     "in": "'7'"
+    }
+   ],
+   "resolve_candidate_k": [
+    {
+     "in": "None",
+     "out": 3
+    },
+    {
+     "in": "3",
+     "out": 3
+    },
+    {
+     "in": "5",
+     "out": 5
+    },
+    {
+     "in": "10",
+     "out": 10
+    },
+    {
+     "in": "'3'",
+     "out": 3
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_CANDIDATE_K / candidate_k must be one of 3, 5, 10, got: abc",
+     "in": "'abc'"
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_CANDIDATE_K / candidate_k must be one of 3, 5, 10, got: ",
+     "in": "''"
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_CANDIDATE_K / candidate_k must be one of 3, 5, 10, got: 10 ",
+     "in": "'10 '"
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_CANDIDATE_K / candidate_k must be one of 3, 5, 10, got: 7",
+     "in": "'7'"
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_CANDIDATE_K / candidate_k must be one of 3, 5, 10, got: 0",
+     "in": "0"
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_CANDIDATE_K / candidate_k must be one of 3, 5, 10, got: -1",
+     "in": "-1"
+    }
+   ],
+   "resolve_exclude_archive": [
+    {
+     "in": "None",
+     "out": false
+    },
+    {
+     "in": "True",
+     "out": true
+    },
+    {
+     "in": "False",
+     "out": false
+    },
+    {
+     "in": "'1'",
+     "out": true
+    },
+    {
+     "in": "'0'",
+     "out": false
+    },
+    {
+     "in": "'yes'",
+     "out": true
+    },
+    {
+     "in": "'off'",
+     "out": false
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_EXCLUDE_ARCHIVE must be one of 1, true, yes, on, 0, false, no, off, got: maybe",
+     "in": "'maybe'"
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_EXCLUDE_ARCHIVE must be one of 1, true, yes, on, 0, false, no, off, got:  1",
+     "in": "' 1'"
+    }
+   ],
+   "resolve_query_mode": [
+    {
+     "in": "None",
+     "out": "baseline"
+    },
+    {
+     "in": "'baseline'",
+     "out": "baseline"
+    },
+    {
+     "in": "'improved'",
+     "out": "improved"
+    },
+    {
+     "in": "'multipath'",
+     "out": "multipath"
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_QUERY_MODE / query_mode must be one of baseline, improved, multipath, got: ",
+     "in": "''"
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_QUERY_MODE / query_mode must be one of baseline, improved, multipath, got: bogus",
+     "in": "'bogus'"
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_QUERY_MODE / query_mode must be one of baseline, improved, multipath, got: improved ",
+     "in": "'improved '"
+    }
+   ],
+   "resolve_require_published_task": [
+    {
+     "in": "None",
+     "out": false
+    },
+    {
+     "in": "True",
+     "out": true
+    },
+    {
+     "in": "False",
+     "out": false
+    },
+    {
+     "in": "'1'",
+     "out": true
+    },
+    {
+     "in": "'0'",
+     "out": false
+    },
+    {
+     "in": "'true'",
+     "out": true
+    },
+    {
+     "in": "'no'",
+     "out": false
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_REQUIRE_PUBLISHED_TASK must be one of 1, true, yes, on, 0, false, no, off, got: maybe",
+     "in": "'maybe'"
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_REQUIRE_PUBLISHED_TASK must be one of 1, true, yes, on, 0, false, no, off, got: ",
+     "in": "''"
+    }
+   ],
+   "resolve_student_qa_only": [
+    {
+     "in": "None",
+     "out": false
+    },
+    {
+     "in": "True",
+     "out": true
+    },
+    {
+     "in": "False",
+     "out": false
+    },
+    {
+     "in": "'1'",
+     "out": true
+    },
+    {
+     "in": "'0'",
+     "out": false
+    },
+    {
+     "in": "'yes'",
+     "out": true
+    },
+    {
+     "in": "'off'",
+     "out": false
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_STUDENT_QA_ONLY must be one of 1, true, yes, on, 0, false, no, off, got: maybe",
+     "in": "'maybe'"
+    },
+    {
+     "error": "ContractError:[FAIL_SCHEMA] V2_RAG_STUDENT_QA_ONLY must be one of 1, true, yes, on, 0, false, no, off, got:  1",
+     "in": "' 1'"
+    }
+   ]
+  },
+  "search": {
+   "answer_k_4": {
+    "answer_citation_k": 4,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC",
+      "RAG-V1",
+      "ROB-OP",
+      "PLAN-918",
+      "ROB-OFL"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_1b2417ca19390b41-59",
+     "REAL-doc_1b2417ca19390b41-22",
+     "REAL-doc_043a6e5bd8d51274-241",
+     "REAL-doc_b47f106af6477a93-34",
+     "REAL-doc_bd3ea35344812dfb-3"
+    ],
+    "candidate_k": 5,
+    "citations": [
+     {
+      "chunk_id": "REAL-doc_1b2417ca19390b41-59",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_1b2417ca19390b41",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第59段（Word 段落 unit_index=59）",
+      "page_index": null,
+      "paragraph_index": 59,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+      "score": -26.171550641944002,
+      "section": "任务",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "original_document",
+      "title": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx · 1.\t示教器操作界面的初始语言是什么？如何设置成中文或其他语言？",
+      "unit_index": 59,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_1b2417ca19390b41-22",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_1b2417ca19390b41",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第22段（Word 段落 unit_index=22）",
+      "page_index": null,
+      "paragraph_index": 22,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+      "score": -22.996376195152195,
+      "section": "安全",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "original_document",
+      "title": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+      "unit_index": 22,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-241",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_043a6e5bd8d51274",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第241段（Word 段落 unit_index=241）",
+      "page_index": null,
+      "paragraph_index": 241,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "score": -20.524536152565226,
+      "section": "任务",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "original_document",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "unit_index": 241,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_b47f106af6477a93-34",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_b47f106af6477a93",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第34段（Word 段落 unit_index=34）",
+      "page_index": null,
+      "paragraph_index": 34,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "robot-teaching-assistant/data/active/question_bank/机器人编程(判断).docx",
+      "score": -20.18215595988439,
+      "section": "未分章",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "original_document",
+      "title": "robot-teaching-assistant/data/active/question_bank/机器人编程(判断).docx",
+      "unit_index": 34,
+      "unit_kind": "paragraph"
+     }
+    ],
+    "data_source": "real_teaching_library",
+    "mp_abstain": {
+     "abstain": false,
+     "anchors": [
+      "FlexPendant"
+     ],
+     "code": "HAS_EVIDENCE",
+     "detail": null,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "n_hits": 5,
+     "no_answer_marker_hit": false,
+     "reason": "HAS_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": null,
+    "n_candidates": 5,
+    "n_citations": 4,
+    "provenance_n": 4,
+    "query": "示教器是什么？",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "OK",
+    "resolved": true
+   },
+   "available": true,
+   "citation_locator": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC",
+      "RAG-V1",
+      "ROB-OP",
+      "PLAN-918",
+      "ROB-OFL"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_b40567a9c82f94c1-64",
+     "REAL-doc_b40567a9c82f94c1-35",
+     "REAL-doc_4c9041c572140bdc-278"
+    ],
+    "candidate_k": 3,
+    "citations": [
+     {
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-64",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "doc_id": "doc_b40567a9c82f94c1",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第64段（Word 段落 unit_index=64）",
+      "page_index": null,
+      "paragraph_index": 64,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "score": -37.28932961353753,
+      "section": "项目",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "918制教学计划表及教案",
+      "source_type": "original_document",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "unit_index": 64,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-35",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "doc_id": "doc_b40567a9c82f94c1",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第35段（Word 段落 unit_index=35）",
+      "page_index": null,
+      "paragraph_index": 35,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "score": -36.86344110010171,
+      "section": "项目",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "918制教学计划表及教案",
+      "source_type": "original_document",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "unit_index": 35,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_4c9041c572140bdc-278",
+      "course_code": "ROB-OP",
+      "course_name": "工业机器人操作与编程",
+      "doc_id": "doc_4c9041c572140bdc",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第278段（Word 段落 unit_index=278）",
+      "page_index": null,
+      "paragraph_index": 278,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "score": -34.35880077556951,
+      "section": "任务",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "工业机器人操作与编程",
+      "source_type": "original_document",
+      "title": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx · （1）大地坐标系\t（2）工件坐标系图 4- 17 大地坐标系与工件坐标系",
+      "unit_index": 278,
+      "unit_kind": "paragraph"
+     }
+    ],
+    "data_source": "real_teaching_library",
+    "mp_abstain": {
+     "abstain": false,
+     "anchors": [
+      "工件坐标系"
+     ],
+     "code": "HAS_EVIDENCE",
+     "detail": null,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "n_hits": 3,
+     "no_answer_marker_hit": false,
+     "reason": "HAS_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": null,
+    "n_candidates": 3,
+    "n_citations": 3,
+    "provenance_n": 3,
+    "query": "工件坐标系如何标定？",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "OK",
+    "resolved": true
+   },
+   "fabricated": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC",
+      "RAG-V1",
+      "ROB-OP",
+      "PLAN-918",
+      "ROB-OFL"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_f4913014bc4ea356-70",
+     "REAL-doc_f4913014bc4ea356-71",
+     "REAL-doc_043a6e5bd8d51274-2153"
+    ],
+    "candidate_k": 3,
+    "citations": [],
+    "data_source": "none",
+    "mp_abstain": {
+     "abstain": true,
+     "anchors": [],
+     "code": "ENTITY_NOT_IN_CORPUS",
+     "detail": [
+      "xyz-9999",
+      "e999"
+     ],
+     "entities": [
+      "xyz-9999",
+      "e999"
+     ],
+     "entity_df": {
+      "e999": 0,
+      "xyz-9999": 0
+     },
+     "entity_in_candidates": {
+      "e999": false,
+      "xyz-9999": false
+     },
+     "model_phrases": [
+      "xyz-9999",
+      "e999"
+     ],
+     "n_hits": 3,
+     "no_answer_marker_hit": false,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": null,
+    "n_candidates": 3,
+    "n_citations": 0,
+    "provenance_n": 0,
+    "query": "XYZ-9999 报警 E999 怎么处理",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "resolved": false
+   },
+   "improved_normal": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC",
+      "RAG-V1",
+      "ROB-OP",
+      "PLAN-918",
+      "ROB-OFL"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_043a6e5bd8d51274-245",
+     "REAL-doc_043a6e5bd8d51274-347",
+     "REAL-doc_043a6e5bd8d51274-349"
+    ],
+    "candidate_k": 3,
+    "citations": [
+     {
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-245",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_043a6e5bd8d51274",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第245段（Word 段落 unit_index=245）",
+      "page_index": null,
+      "paragraph_index": 245,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "score": -24.10444622533872,
+      "section": "任务",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "original_document",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 图 1- 16 FlexPendant 示教器的结构",
+      "unit_index": 245,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-347",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_043a6e5bd8d51274",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第347段（Word 段落 unit_index=347）",
+      "page_index": null,
+      "paragraph_index": 347,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "score": -23.8975568423366,
+      "section": "安全",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "original_document",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 图 1- 21 FlexPendant 示教器实体按键",
+      "unit_index": 347,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-349",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_043a6e5bd8d51274",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第349段（Word 段落 unit_index=349）",
+      "page_index": null,
+      "paragraph_index": 349,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "score": -23.494477922459343,
+      "section": "安全",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "original_document",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 表 1- 10 FlexPendant 示教器实体按键功能",
+      "unit_index": 349,
+      "unit_kind": "paragraph"
+     }
+    ],
+    "data_source": "real_teaching_library",
+    "mp_abstain": {
+     "abstain": false,
+     "anchors": [
+      "FlexPendant"
+     ],
+     "code": "HAS_EVIDENCE",
+     "detail": null,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "n_hits": 3,
+     "no_answer_marker_hit": false,
+     "reason": "HAS_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": null,
+    "n_candidates": 3,
+    "n_citations": 3,
+    "provenance_n": 3,
+    "query": "示教器是什么？",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "improved",
+    "rag_require_published_task": false,
+    "reason": "OK",
+    "resolved": true
+   },
+   "mp_no_match": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC",
+      "RAG-V1",
+      "ROB-OP",
+      "PLAN-918",
+      "ROB-OFL"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [],
+    "candidate_k": 3,
+    "citations": [],
+    "data_source": "none",
+    "mp_abstain": {
+     "abstain": true,
+     "anchors": [],
+     "code": "NOVEL_TERM_NOT_IN_CORPUS",
+     "detail": [
+      "量子纠缠焊接机"
+     ],
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "n_hits": 28,
+     "no_answer_marker_hit": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": {
+     "by_chunk_dropped": 0,
+     "by_content_merged": 3,
+     "content_groups": [
+      {
+       "body": "桥式波形：频率翻倍 50hz输入 → 100hz脉动输出；负载中的电流方向保持一致 输出频率为何是输入的两倍？ 26 / 78",
+       "course_code": "ELEC",
+       "equivalent_doc_ids": [
+        "doc_99a8bc2667be009b",
+        "doc_2a77730c69476f88"
+       ],
+       "heading": "桥式波形：频率翻倍",
+       "n_duplicates": 2,
+       "representative_chunk_id": "REAL-doc_2a77730c69476f88-25",
+       "representative_doc_id": "doc_2a77730c69476f88"
+      },
+      {
+       "body": "讲稿第18页 【课堂动作 约60秒】独立追踪35秒；与同桌互相复述完整回路25秒。先不由教师宣布导通管。 我们沿本图核对：次级下端此刻为正，电流经过d2，进入负",
+       "course_code": "ELEC",
+       "equivalent_doc_ids": [
+        "doc_84449c892b24ebf6",
+        "doc_f9510ae5ad0e26cb"
+       ],
+       "heading": "讲稿第18页",
+       "n_duplicates": 1,
+       "representative_chunk_id": "REAL-doc_84449c892b24ebf6-17",
+       "representative_doc_id": "doc_84449c892b24ebf6"
+      }
+     ],
+     "n_representatives": 28
+    },
+    "n_candidates": 0,
+    "n_citations": 0,
+    "provenance_n": 0,
+    "query": "量子纠缠焊接机的脉冲频率是多少",
+    "rag_fusion": "rrf",
+    "rag_multipath": true,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "multipath",
+    "rag_require_published_task": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "resolved": false
+   },
+   "mp_normal": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC",
+      "RAG-V1",
+      "ROB-OP",
+      "PLAN-918",
+      "ROB-OFL"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_26361a4092c49218-48",
+     "REAL-doc_043a6e5bd8d51274-245",
+     "REAL-doc_043a6e5bd8d51274-347",
+     "REAL-doc_043a6e5bd8d51274-349",
+     "REAL-doc_043a6e5bd8d51274-233",
+     "REAL-doc_043a6e5bd8d51274-242",
+     "REAL-doc_043a6e5bd8d51274-1483",
+     "REAL-doc_043a6e5bd8d51274-253",
+     "REAL-doc_043a6e5bd8d51274-247",
+     "REAL-doc_043a6e5bd8d51274-272",
+     "REAL-doc_043a6e5bd8d51274-318",
+     "REAL-doc_043a6e5bd8d51274-254",
+     "REAL-doc_043a6e5bd8d51274-2067",
+     "REAL-doc_043a6e5bd8d51274-312",
+     "REAL-doc_bd3ea35344812dfb-0",
+     "REAL-doc_043a6e5bd8d51274-240",
+     "REAL-doc_ae59923e38eb1671-0",
+     "REAL-doc_043a6e5bd8d51274-486",
+     "REAL-doc_e79b5dc85e7e6571-224",
+     "REAL-doc_e79b5dc85e7e6571-215",
+     "REAL-doc_043a6e5bd8d51274-333",
+     "REAL-doc_043a6e5bd8d51274-344",
+     "REAL-doc_3054f297af9dfa4f-70",
+     "REAL-doc_043a6e5bd8d51274-303",
+     "REAL-doc_043a6e5bd8d51274-331",
+     "REAL-doc_1b2417ca19390b41-36",
+     "REAL-doc_1f12a60247e7d61e-110",
+     "REAL-doc_3054f297af9dfa4f-40",
+     "REAL-doc_1b2417ca19390b41-33",
+     "REAL-doc_043a6e5bd8d51274-295",
+     "REAL-doc_1b2417ca19390b41-59",
+     "REAL-doc_1b2417ca19390b41-22",
+     "REAL-doc_043a6e5bd8d51274-241",
+     "REAL-doc_b47f106af6477a93-34",
+     "REAL-doc_bd3ea35344812dfb-3",
+     "REAL-doc_ba6cdd21c3abfa64-1",
+     "REAL-doc_ba18220632edd74a-1",
+     "REAL-doc_56073434ac8af854-1",
+     "REAL-doc_f4913014bc4ea356-206",
+     "REAL-doc_043a6e5bd8d51274-322"
+    ],
+    "candidate_k": 3,
+    "citations": [
+     {
+      "chunk_id": "REAL-doc_26361a4092c49218-48",
+      "course_code": "ROB-OP",
+      "course_name": "工业机器人操作与编程",
+      "doc_id": "doc_26361a4092c49218",
+      "equivalent_doc_ids": [
+       "doc_26361a4092c49218"
+      ],
+      "exact_match": true,
+      "extract_status": "indexed",
+      "fusion_score": 0.5293236301369864,
+      "is_converted_copy": false,
+      "locator": "第48段（Word 段落 unit_index=48）",
+      "merged_from_count": 1,
+      "page_index": null,
+      "paragraph_index": 48,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/第一次课内容.docx",
+      "retrieval_routes": [
+       "baseline_or",
+       "improved_terms"
+      ],
+      "score": -15.767846476809108,
+      "section": "任务",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "工业机器人操作与编程",
+      "source_type": "original_document",
+      "title": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/第一次课内容.docx",
+      "unit_index": 48,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-245",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_043a6e5bd8d51274",
+      "equivalent_doc_ids": [
+       "doc_043a6e5bd8d51274"
+      ],
+      "exact_match": true,
+      "extract_status": "indexed",
+      "fusion_score": 0.5285885645741704,
+      "is_converted_copy": false,
+      "locator": "第245段（Word 段落 unit_index=245）",
+      "merged_from_count": 1,
+      "page_index": null,
+      "paragraph_index": 245,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "retrieval_routes": [
+       "baseline_or",
+       "improved_terms"
+      ],
+      "score": -15.158690997448037,
+      "section": "任务",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "original_document",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 图 1- 16 FlexPendant 示教器的结构",
+      "unit_index": 245,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-347",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_043a6e5bd8d51274",
+      "equivalent_doc_ids": [
+       "doc_043a6e5bd8d51274"
+      ],
+      "exact_match": true,
+      "extract_status": "indexed",
+      "fusion_score": 0.5274926686217009,
+      "is_converted_copy": false,
+      "locator": "第347段（Word 段落 unit_index=347）",
+      "merged_from_count": 1,
+      "page_index": null,
+      "paragraph_index": 347,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "retrieval_routes": [
+       "baseline_or",
+       "improved_terms"
+      ],
+      "score": -15.01368595383545,
+      "section": "安全",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "original_document",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 图 1- 21 FlexPendant 示教器实体按键",
+      "unit_index": 347,
+      "unit_kind": "paragraph"
+     }
+    ],
+    "data_source": "real_teaching_library",
+    "mp_abstain": {
+     "abstain": false,
+     "anchors": [
+      "FlexPendant"
+     ],
+     "code": "HAS_EVIDENCE",
+     "detail": null,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "n_hits": 40,
+     "no_answer_marker_hit": false,
+     "reason": "HAS_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": {
+     "by_chunk_dropped": 0,
+     "by_content_merged": 0,
+     "content_groups": [],
+     "n_representatives": 40
+    },
+    "n_candidates": 40,
+    "n_citations": 3,
+    "provenance_n": 3,
+    "query": "示教器是什么？",
+    "rag_fusion": "rrf",
+    "rag_multipath": true,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "multipath",
+    "rag_require_published_task": false,
+    "reason": "OK",
+    "resolved": true
+   },
+   "no_match": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC",
+      "RAG-V1",
+      "ROB-OP",
+      "PLAN-918",
+      "ROB-OFL"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_a98a43553bb2877c-474",
+     "REAL-doc_a418fea4ab78483f-540",
+     "REAL-doc_a418fea4ab78483f-195"
+    ],
+    "candidate_k": 3,
+    "citations": [],
+    "data_source": "none",
+    "mp_abstain": {
+     "abstain": true,
+     "anchors": [],
+     "code": "NOVEL_TERM_NOT_IN_CORPUS",
+     "detail": [
+      "量子纠缠焊接机"
+     ],
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "n_hits": 3,
+     "no_answer_marker_hit": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": null,
+    "n_candidates": 3,
+    "n_citations": 0,
+    "provenance_n": 0,
+    "query": "量子纠缠焊接机的脉冲频率是多少",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "resolved": false
+   },
+   "no_match2": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC",
+      "RAG-V1",
+      "ROB-OP",
+      "PLAN-918",
+      "ROB-OFL"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_8f79b7eb859ccc2d-105",
+     "REAL-doc_7081c780839604e3-114",
+     "REAL-doc_8f79b7eb859ccc2d-69"
+    ],
+    "candidate_k": 3,
+    "citations": [],
+    "data_source": "none",
+    "mp_abstain": {
+     "abstain": true,
+     "anchors": [],
+     "code": "TERM_NOT_IN_CORPUS",
+     "detail": [
+      "液氮杜瓦瓶"
+     ],
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "n_hits": 3,
+     "no_answer_marker_hit": false,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "unknown_terms": [
+      "液氮杜瓦瓶"
+     ]
+    },
+    "mp_dedupe": null,
+    "n_candidates": 3,
+    "n_citations": 0,
+    "provenance_n": 0,
+    "query": "液氮杜瓦瓶的真空度低于多少要返厂检漏",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "resolved": false
+   },
+   "scope_all": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC",
+      "RAG-V1",
+      "ROB-OP",
+      "PLAN-918",
+      "ROB-OFL"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_1b2417ca19390b41-59",
+     "REAL-doc_1b2417ca19390b41-22",
+     "REAL-doc_043a6e5bd8d51274-241",
+     "REAL-doc_b47f106af6477a93-34",
+     "REAL-doc_bd3ea35344812dfb-3"
+    ],
+    "candidate_k": 5,
+    "citations": [
+     {
+      "chunk_id": "REAL-doc_1b2417ca19390b41-59",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_1b2417ca19390b41",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第59段（Word 段落 unit_index=59）",
+      "page_index": null,
+      "paragraph_index": 59,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+      "score": -26.171550641944002,
+      "section": "任务",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "original_document",
+      "title": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx · 1.\t示教器操作界面的初始语言是什么？如何设置成中文或其他语言？",
+      "unit_index": 59,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_1b2417ca19390b41-22",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_1b2417ca19390b41",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第22段（Word 段落 unit_index=22）",
+      "page_index": null,
+      "paragraph_index": 22,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+      "score": -22.996376195152195,
+      "section": "安全",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "original_document",
+      "title": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+      "unit_index": 22,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-241",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_043a6e5bd8d51274",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第241段（Word 段落 unit_index=241）",
+      "page_index": null,
+      "paragraph_index": 241,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "score": -20.524536152565226,
+      "section": "任务",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "original_document",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "unit_index": 241,
+      "unit_kind": "paragraph"
+     }
+    ],
+    "data_source": "real_teaching_library",
+    "mp_abstain": {
+     "abstain": false,
+     "anchors": [
+      "FlexPendant"
+     ],
+     "code": "HAS_EVIDENCE",
+     "detail": null,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "n_hits": 5,
+     "no_answer_marker_hit": false,
+     "reason": "HAS_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": null,
+    "n_candidates": 5,
+    "n_citations": 3,
+    "provenance_n": 3,
+    "query": "示教器是什么？",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "OK",
+    "resolved": true
+   },
+   "scope_elec_only": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 1 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_def5827a4b1d77f7-38",
+     "REAL-doc_916b4d3abcb46097-38",
+     "REAL-doc_8954fb49155a2384-38",
+     "REAL-doc_9d0bea6e394ec4cb-38",
+     "REAL-doc_ca51542e78fe5232-38"
+    ],
+    "candidate_k": 5,
+    "citations": [],
+    "data_source": "none",
+    "mp_abstain": {
+     "abstain": true,
+     "anchors": [
+      "FlexPendant"
+     ],
+     "code": "NOVEL_TERM_NOT_IN_CORPUS",
+     "detail": [
+      "示教器"
+     ],
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "n_hits": 5,
+     "no_answer_marker_hit": false,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": null,
+    "n_candidates": 5,
+    "n_citations": 0,
+    "provenance_n": 0,
+    "query": "示教器是什么？",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "resolved": false
+   },
+   "scope_empty": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "empty material scope (fail closed): 0 course / 0 doc / 0 shared grant visible to this ctx -> 0 hits, not allow-all",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [],
+     "doc_ids": [],
+     "empty": true,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [],
+    "candidate_k": 5,
+    "citations": [],
+    "data_source": "none",
+    "mp_abstain": null,
+    "mp_dedupe": null,
+    "n_candidates": 0,
+    "n_citations": 0,
+    "provenance_n": 0,
+    "query": "示教器是什么？",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "resolved": false
+   },
+   "scope_none": {
+    "answer_citation_k": 3,
+    "authz_contract_version": null,
+    "authz_enforced": false,
+    "authz_reason": "material_scope is None (fail closed): no authorization was injected, so 0 hits rather than the whole library",
+    "authz_scope": null,
+    "candidate_ids": [],
+    "candidate_k": 5,
+    "citations": [],
+    "data_source": "none",
+    "mp_abstain": null,
+    "mp_dedupe": null,
+    "n_candidates": 0,
+    "n_citations": 0,
+    "provenance_n": 0,
+    "query": "示教器是什么？",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "resolved": false
+   },
+   "scope_robop_only": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 1 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ROB-OP"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_ba18220632edd74a-1",
+     "REAL-doc_56073434ac8af854-1",
+     "REAL-doc_26361a4092c49218-48",
+     "REAL-doc_e79b5dc85e7e6571-224",
+     "REAL-doc_e79b5dc85e7e6571-215"
+    ],
+    "candidate_k": 5,
+    "citations": [
+     {
+      "chunk_id": "REAL-doc_ba18220632edd74a-1",
+      "course_code": "ROB-OP",
+      "course_name": "工业机器人操作与编程",
+      "doc_id": "doc_ba18220632edd74a",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第1页（PDF 页码 unit_index=1）",
+      "page_index": 1,
+      "paragraph_index": null,
+      "reason": "FTS5 BM25 · SAFE · original_pdf",
+      "rel_path": "PPT/教学资料/教案与授课计划/制作记录/原教案模板预览.pdf",
+      "score": -16.43259415299844,
+      "section": "项目",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "工业机器人操作与编程",
+      "source_type": "original_pdf",
+      "title": "PPT/教学资料/教案与授课计划/制作记录/原教案模板预览.pdf · 章节（或项目） 工业机器人的认识与示教器操作环境的基本配置",
+      "unit_index": 1,
+      "unit_kind": "page"
+     },
+     {
+      "chunk_id": "REAL-doc_56073434ac8af854-1",
+      "course_code": "ROB-OP",
+      "course_name": "工业机器人操作与编程",
+      "doc_id": "doc_56073434ac8af854",
+      "extract_status": "indexed",
+      "is_converted_copy": true,
+      "locator": "第1页（PDF 页码 unit_index=1）",
+      "page_index": 1,
+      "paragraph_index": null,
+      "reason": "FTS5 BM25 · SAFE · office_conversion_copy",
+      "rel_path": "往届/《工业机器人操作与编程课程》教案（转换副本）.pdf",
+      "score": -16.43259415299844,
+      "section": "项目",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "工业机器人操作与编程",
+      "source_type": "office_conversion_copy",
+      "title": "【转换副本】往届/《工业机器人操作与编程课程》教案（转换副本）.pdf · 章节（或项目） 工业机器人的认识与示教器操作环境的基本配置",
+      "unit_index": 1,
+      "unit_kind": "page"
+     },
+     {
+      "chunk_id": "REAL-doc_26361a4092c49218-48",
+      "course_code": "ROB-OP",
+      "course_name": "工业机器人操作与编程",
+      "doc_id": "doc_26361a4092c49218",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第48段（Word 段落 unit_index=48）",
+      "page_index": null,
+      "paragraph_index": 48,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/第一次课内容.docx",
+      "score": -15.767846476809108,
+      "section": "任务",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "工业机器人操作与编程",
+      "source_type": "original_document",
+      "title": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/第一次课内容.docx",
+      "unit_index": 48,
+      "unit_kind": "paragraph"
+     }
+    ],
+    "data_source": "real_teaching_library",
+    "mp_abstain": {
+     "abstain": false,
+     "anchors": [
+      "FlexPendant"
+     ],
+     "code": "HAS_EVIDENCE",
+     "detail": null,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "n_hits": 5,
+     "no_answer_marker_hit": false,
+     "reason": "HAS_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": null,
+    "n_candidates": 5,
+    "n_citations": 3,
+    "provenance_n": 3,
+    "query": "示教器是什么？",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "OK",
+    "resolved": true
+   },
+   "student_cjk": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC",
+      "RAG-V1",
+      "ROB-OP",
+      "PLAN-918",
+      "ROB-OFL"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_a98a43553bb2877c-595",
+     "REAL-doc_a98a43553bb2877c-607",
+     "REAL-doc_a418fea4ab78483f-44"
+    ],
+    "candidate_k": 3,
+    "citations": [
+     {
+      "chunk_id": "REAL-doc_a98a43553bb2877c-595",
+      "course_code": "ELEC",
+      "course_name": "电子技术",
+      "doc_id": "doc_a98a43553bb2877c",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第595段（Word 段落 unit_index=595）",
+      "page_index": null,
+      "paragraph_index": 595,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx",
+      "score": -23.84437077963363,
+      "section": "复习",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "电子技术",
+      "source_type": "original_document",
+      "title": "PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · P087｜选稳压管与限流电阻",
+      "unit_index": 595,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_a98a43553bb2877c-607",
+      "course_code": "ELEC",
+      "course_name": "电子技术",
+      "doc_id": "doc_a98a43553bb2877c",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第607段（Word 段落 unit_index=607）",
+      "page_index": null,
+      "paragraph_index": 607,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx",
+      "score": -23.025101840598204,
+      "section": "复习",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "电子技术",
+      "source_type": "original_document",
+      "title": "PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · P089｜24V输入、12V稳压：限流电阻承担多少？",
+      "unit_index": 607,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_a418fea4ab78483f-44",
+      "course_code": "ELEC",
+      "course_name": "电子技术",
+      "doc_id": "doc_a418fea4ab78483f",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第44段（Word 段落 unit_index=44）",
+      "page_index": null,
+      "paragraph_index": 44,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "PPT/01_上课文件/第3周/第3周_教师逐字稿.docx",
+      "score": -22.732461192225013,
+      "section": "任务",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "电子技术",
+      "source_type": "original_document",
+      "title": "PPT/01_上课文件/第3周/第3周_教师逐字稿.docx · PPT第06页  限流电阻：先算阻值，再检查功率",
+      "unit_index": 44,
+      "unit_kind": "paragraph"
+     }
+    ],
+    "data_source": "real_teaching_library",
+    "mp_abstain": {
+     "abstain": false,
+     "anchors": [
+      "限流电阻"
+     ],
+     "code": "HAS_EVIDENCE",
+     "detail": null,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "n_hits": 3,
+     "no_answer_marker_hit": false,
+     "reason": "HAS_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": null,
+    "n_candidates": 3,
+    "n_citations": 3,
+    "provenance_n": 3,
+    "query": "限流电阻",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "OK",
+    "resolved": true
+   },
+   "student_multi": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC",
+      "RAG-V1",
+      "ROB-OP",
+      "PLAN-918",
+      "ROB-OFL"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_d0f8765903d39e76-30",
+     "REAL-doc_6a9c027b235df9c5-30",
+     "REAL-doc_a8b8642ea125a53b-30"
+    ],
+    "candidate_k": 3,
+    "citations": [
+     {
+      "chunk_id": "REAL-doc_d0f8765903d39e76-30",
+      "course_code": "ELEC",
+      "course_name": "电子技术",
+      "doc_id": "doc_d0f8765903d39e76",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第30张幻灯片（unit_index=30）",
+      "page_index": null,
+      "paragraph_index": null,
+      "reason": "FTS5 BM25 · SAFE · original_presentation",
+      "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source1/converted.pptx",
+      "score": -35.72657136690293,
+      "section": "未分章",
+      "sensitive_status": "SAFE",
+      "slide_index": 30,
+      "source_root": "电子技术",
+      "source_type": "original_presentation",
+      "title": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source1/converted.pptx · 五、特殊二极管－－发光二极管",
+      "unit_index": 30,
+      "unit_kind": "slide"
+     },
+     {
+      "chunk_id": "REAL-doc_6a9c027b235df9c5-30",
+      "course_code": "ELEC",
+      "course_name": "电子技术",
+      "doc_id": "doc_6a9c027b235df9c5",
+      "extract_status": "indexed",
+      "is_converted_copy": true,
+      "locator": "第30页（PDF 页码 unit_index=30）",
+      "page_index": 30,
+      "paragraph_index": null,
+      "reason": "FTS5 BM25 · SAFE · office_conversion_copy",
+      "rel_path": "PPT/03_参考资料/原始课件/第3周_二极管原始课件_1（转换副本）.pdf",
+      "score": -35.00964504322648,
+      "section": "未分章",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "电子技术",
+      "source_type": "office_conversion_copy",
+      "title": "【转换副本】PPT/03_参考资料/原始课件/第3周_二极管原始课件_1（转换副本）.pdf · 五、特殊二极管－－发光二极管",
+      "unit_index": 30,
+      "unit_kind": "page"
+     },
+     {
+      "chunk_id": "REAL-doc_a8b8642ea125a53b-30",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_a8b8642ea125a53b",
+      "extract_status": "indexed",
+      "is_converted_copy": true,
+      "locator": "第30页（PDF 页码 unit_index=30）",
+      "page_index": 30,
+      "paragraph_index": null,
+      "reason": "FTS5 BM25 · SAFE · office_conversion_copy",
+      "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（1）（转换副本）.pdf",
+      "score": -34.84474508769669,
+      "section": "未分章",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "office_conversion_copy",
+      "title": "【转换副本】robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（1）（转换副本）.pdf · 五、特殊二极管－－发光二极管",
+      "unit_index": 30,
+      "unit_kind": "page"
+     }
+    ],
+    "data_source": "real_teaching_library",
+    "mp_abstain": {
+     "abstain": false,
+     "anchors": [
+      "限流电阻",
+      "二极管"
+     ],
+     "code": "HAS_EVIDENCE",
+     "detail": null,
+     "entities": [
+      "9v"
+     ],
+     "entity_df": {
+      "9v": 144
+     },
+     "entity_in_candidates": {
+      "9v": false
+     },
+     "model_phrases": [
+      "9v"
+     ],
+     "n_hits": 3,
+     "no_answer_marker_hit": false,
+     "reason": "HAS_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": null,
+    "n_candidates": 3,
+    "n_citations": 3,
+    "provenance_n": 3,
+    "query": "二极管 限流电阻 9V 电源",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "OK",
+    "resolved": true
+   },
+   "student_normal": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC",
+      "RAG-V1",
+      "ROB-OP",
+      "PLAN-918",
+      "ROB-OFL"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_1b2417ca19390b41-59",
+     "REAL-doc_1b2417ca19390b41-22",
+     "REAL-doc_043a6e5bd8d51274-241"
+    ],
+    "candidate_k": 3,
+    "citations": [
+     {
+      "chunk_id": "REAL-doc_1b2417ca19390b41-59",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_1b2417ca19390b41",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第59段（Word 段落 unit_index=59）",
+      "page_index": null,
+      "paragraph_index": 59,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+      "score": -26.171550641944002,
+      "section": "任务",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "original_document",
+      "title": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx · 1.\t示教器操作界面的初始语言是什么？如何设置成中文或其他语言？",
+      "unit_index": 59,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_1b2417ca19390b41-22",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_1b2417ca19390b41",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第22段（Word 段落 unit_index=22）",
+      "page_index": null,
+      "paragraph_index": 22,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+      "score": -22.996376195152195,
+      "section": "安全",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "original_document",
+      "title": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+      "unit_index": 22,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-241",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_043a6e5bd8d51274",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第241段（Word 段落 unit_index=241）",
+      "page_index": null,
+      "paragraph_index": 241,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "score": -20.524536152565226,
+      "section": "任务",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "original_document",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "unit_index": 241,
+      "unit_kind": "paragraph"
+     }
+    ],
+    "data_source": "real_teaching_library",
+    "mp_abstain": {
+     "abstain": false,
+     "anchors": [
+      "FlexPendant"
+     ],
+     "code": "HAS_EVIDENCE",
+     "detail": null,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "n_hits": 3,
+     "no_answer_marker_hit": false,
+     "reason": "HAS_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": null,
+    "n_candidates": 3,
+    "n_citations": 3,
+    "provenance_n": 3,
+    "query": "示教器是什么？",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "OK",
+    "resolved": true
+   },
+   "student_term": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC",
+      "RAG-V1",
+      "ROB-OP",
+      "PLAN-918",
+      "ROB-OFL"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_def5827a4b1d77f7-52",
+     "REAL-doc_916b4d3abcb46097-52",
+     "REAL-doc_8954fb49155a2384-52"
+    ],
+    "candidate_k": 3,
+    "citations": [
+     {
+      "chunk_id": "REAL-doc_def5827a4b1d77f7-52",
+      "course_code": "ELEC",
+      "course_name": "电子技术",
+      "doc_id": "doc_def5827a4b1d77f7",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第52页（PDF 页码 unit_index=52）",
+      "page_index": 52,
+      "paragraph_index": null,
+      "reason": "FTS5 BM25 · SAFE · original_pdf",
+      "rel_path": "PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf",
+      "score": -39.27187223661234,
+      "section": "任务",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "电子技术",
+      "source_type": "original_pdf",
+      "title": "PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf · 续流二极管为什么平时“接反”？",
+      "unit_index": 52,
+      "unit_kind": "page"
+     },
+     {
+      "chunk_id": "REAL-doc_916b4d3abcb46097-52",
+      "course_code": "ELEC",
+      "course_name": "电子技术",
+      "doc_id": "doc_916b4d3abcb46097",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第52页（PDF 页码 unit_index=52）",
+      "page_index": 52,
+      "paragraph_index": null,
+      "reason": "FTS5 BM25 · SAFE · original_pdf",
+      "rel_path": "PPT/99_归档_平时不用看/第二章/20261005_课堂递进修订/preview.pdf",
+      "score": -39.27187223661234,
+      "section": "任务",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "电子技术",
+      "source_type": "original_pdf",
+      "title": "PPT/99_归档_平时不用看/第二章/20261005_课堂递进修订/preview.pdf · 续流二极管为什么平时“接反”？",
+      "unit_index": 52,
+      "unit_kind": "page"
+     },
+     {
+      "chunk_id": "REAL-doc_8954fb49155a2384-52",
+      "course_code": "ELEC",
+      "course_name": "电子技术",
+      "doc_id": "doc_8954fb49155a2384",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第52页（PDF 页码 unit_index=52）",
+      "page_index": 52,
+      "paragraph_index": null,
+      "reason": "FTS5 BM25 · SAFE · original_pdf",
+      "rel_path": "PPT/99_归档_平时不用看/第二章/20261008_科普故事修订/preview.pdf",
+      "score": -39.27187223661234,
+      "section": "任务",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "电子技术",
+      "source_type": "original_pdf",
+      "title": "PPT/99_归档_平时不用看/第二章/20261008_科普故事修订/preview.pdf · 续流二极管为什么平时“接反”？",
+      "unit_index": 52,
+      "unit_kind": "page"
+     }
+    ],
+    "data_source": "real_teaching_library",
+    "mp_abstain": {
+     "abstain": false,
+     "anchors": [
+      "二极管"
+     ],
+     "code": "HAS_EVIDENCE",
+     "detail": null,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "n_hits": 3,
+     "no_answer_marker_hit": false,
+     "reason": "HAS_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": null,
+    "n_candidates": 3,
+    "n_citations": 3,
+    "provenance_n": 3,
+    "query": "二极管为什么只能一个方向通电？",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "OK",
+    "resolved": true
+   },
+   "teacher_normal": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC",
+      "RAG-V1",
+      "ROB-OP",
+      "PLAN-918",
+      "ROB-OFL"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_1b2417ca19390b41-59",
+     "REAL-doc_1b2417ca19390b41-22",
+     "REAL-doc_043a6e5bd8d51274-241"
+    ],
+    "candidate_k": 3,
+    "citations": [
+     {
+      "chunk_id": "REAL-doc_1b2417ca19390b41-59",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_1b2417ca19390b41",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第59段（Word 段落 unit_index=59）",
+      "page_index": null,
+      "paragraph_index": 59,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+      "score": -26.171550641944002,
+      "section": "任务",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "original_document",
+      "title": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx · 1.\t示教器操作界面的初始语言是什么？如何设置成中文或其他语言？",
+      "unit_index": 59,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_1b2417ca19390b41-22",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_1b2417ca19390b41",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第22段（Word 段落 unit_index=22）",
+      "page_index": null,
+      "paragraph_index": 22,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+      "score": -22.996376195152195,
+      "section": "安全",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "original_document",
+      "title": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+      "unit_index": 22,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-241",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "doc_id": "doc_043a6e5bd8d51274",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第241段（Word 段落 unit_index=241）",
+      "page_index": null,
+      "paragraph_index": 241,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "score": -20.524536152565226,
+      "section": "任务",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "Rag class",
+      "source_type": "original_document",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "unit_index": 241,
+      "unit_kind": "paragraph"
+     }
+    ],
+    "data_source": "real_teaching_library",
+    "mp_abstain": {
+     "abstain": false,
+     "anchors": [
+      "FlexPendant"
+     ],
+     "code": "HAS_EVIDENCE",
+     "detail": null,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "n_hits": 3,
+     "no_answer_marker_hit": false,
+     "reason": "HAS_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": null,
+    "n_candidates": 3,
+    "n_citations": 3,
+    "provenance_n": 3,
+    "query": "示教器是什么？",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "OK",
+    "resolved": true
+   },
+   "teacher_term": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC",
+      "RAG-V1",
+      "ROB-OP",
+      "PLAN-918",
+      "ROB-OFL"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_b40567a9c82f94c1-64",
+     "REAL-doc_b40567a9c82f94c1-35",
+     "REAL-doc_4c9041c572140bdc-278"
+    ],
+    "candidate_k": 3,
+    "citations": [
+     {
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-64",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "doc_id": "doc_b40567a9c82f94c1",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第64段（Word 段落 unit_index=64）",
+      "page_index": null,
+      "paragraph_index": 64,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "score": -37.28932961353753,
+      "section": "项目",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "918制教学计划表及教案",
+      "source_type": "original_document",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "unit_index": 64,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-35",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "doc_id": "doc_b40567a9c82f94c1",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第35段（Word 段落 unit_index=35）",
+      "page_index": null,
+      "paragraph_index": 35,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "score": -36.86344110010171,
+      "section": "项目",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "918制教学计划表及教案",
+      "source_type": "original_document",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "unit_index": 35,
+      "unit_kind": "paragraph"
+     },
+     {
+      "chunk_id": "REAL-doc_4c9041c572140bdc-278",
+      "course_code": "ROB-OP",
+      "course_name": "工业机器人操作与编程",
+      "doc_id": "doc_4c9041c572140bdc",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第278段（Word 段落 unit_index=278）",
+      "page_index": null,
+      "paragraph_index": 278,
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "score": -34.35880077556951,
+      "section": "任务",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "工业机器人操作与编程",
+      "source_type": "original_document",
+      "title": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx · （1）大地坐标系\t（2）工件坐标系图 4- 17 大地坐标系与工件坐标系",
+      "unit_index": 278,
+      "unit_kind": "paragraph"
+     }
+    ],
+    "data_source": "real_teaching_library",
+    "mp_abstain": {
+     "abstain": false,
+     "anchors": [
+      "工件坐标系"
+     ],
+     "code": "HAS_EVIDENCE",
+     "detail": null,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "n_hits": 3,
+     "no_answer_marker_hit": false,
+     "reason": "HAS_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": null,
+    "n_candidates": 3,
+    "n_citations": 3,
+    "provenance_n": 3,
+    "query": "工件坐标系如何标定？",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "OK",
+    "resolved": true
+   },
+   "topk_10": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC",
+      "RAG-V1",
+      "ROB-OP",
+      "PLAN-918",
+      "ROB-OFL"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_caebd8beb40c8b40-78",
+     "REAL-doc_b7c2765b244aab9b-31",
+     "REAL-doc_bb68873e0301ceab-31",
+     "REAL-doc_f23f151a85d43cab-31",
+     "REAL-doc_eb5b4ffb874ae94a-183",
+     "REAL-doc_0a724ffec0684b1d-185",
+     "REAL-doc_83240bab8d9921e5-92",
+     "REAL-doc_55bcccafb8062321-109",
+     "REAL-doc_95eb85cf441de32f-32",
+     "REAL-doc_1f9e1d31cf6df4a6-112"
+    ],
+    "candidate_k": 10,
+    "citations": [
+     {
+      "chunk_id": "REAL-doc_caebd8beb40c8b40-78",
+      "course_code": "ELEC",
+      "course_name": "电子技术",
+      "doc_id": "doc_caebd8beb40c8b40",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第78张幻灯片（unit_index=78）",
+      "page_index": null,
+      "paragraph_index": null,
+      "reason": "FTS5 BM25 · SAFE · original_presentation",
+      "rel_path": "PPT/03_参考资料/原始课件/第2周_常用元件原始课件.pptx",
+      "score": -40.40258680817486,
+      "section": "总结",
+      "sensitive_status": "SAFE",
+      "slide_index": 78,
+      "source_root": "电子技术",
+      "source_type": "original_presentation",
+      "title": "PPT/03_参考资料/原始课件/第2周_常用元件原始课件.pptx · 3、稳压电路",
+      "unit_index": 78,
+      "unit_kind": "slide"
+     },
+     {
+      "chunk_id": "REAL-doc_b7c2765b244aab9b-31",
+      "course_code": "ELEC",
+      "course_name": "电子技术",
+      "doc_id": "doc_b7c2765b244aab9b",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第31张幻灯片（unit_index=31）",
+      "page_index": null,
+      "paragraph_index": null,
+      "reason": "FTS5 BM25 · SAFE · original_presentation",
+      "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source2/converted.pptx",
+      "score": -40.40258680817486,
+      "section": "总结",
+      "sensitive_status": "SAFE",
+      "slide_index": 31,
+      "source_root": "电子技术",
+      "source_type": "original_presentation",
+      "title": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source2/converted.pptx · 3、稳压电路",
+      "unit_index": 31,
+      "unit_kind": "slide"
+     },
+     {
+      "chunk_id": "REAL-doc_bb68873e0301ceab-31",
+      "course_code": "ELEC",
+      "course_name": "电子技术",
+      "doc_id": "doc_bb68873e0301ceab",
+      "extract_status": "indexed",
+      "is_converted_copy": true,
+      "locator": "第31页（PDF 页码 unit_index=31）",
+      "page_index": 31,
+      "paragraph_index": null,
+      "reason": "FTS5 BM25 · SAFE · office_conversion_copy",
+      "rel_path": "11月1617ppt四件套/第3周_二极管原始课件_2（转换副本）.pdf",
+      "score": -40.40258680817486,
+      "section": "总结",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "电子技术",
+      "source_type": "office_conversion_copy",
+      "title": "【转换副本】11月1617ppt四件套/第3周_二极管原始课件_2（转换副本）.pdf · 3、稳压电路",
+      "unit_index": 31,
+      "unit_kind": "page"
+     }
+    ],
+    "data_source": "real_teaching_library",
+    "mp_abstain": {
+     "abstain": false,
+     "anchors": [
+      "整流",
+      "稳压"
+     ],
+     "code": "HAS_EVIDENCE",
+     "detail": null,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "n_hits": 10,
+     "no_answer_marker_hit": false,
+     "reason": "HAS_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": null,
+    "n_candidates": 10,
+    "n_citations": 3,
+    "provenance_n": 3,
+    "query": "整流转稳压电路的作用是什么？",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "OK",
+    "resolved": true
+   },
+   "topk_3": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC",
+      "RAG-V1",
+      "ROB-OP",
+      "PLAN-918",
+      "ROB-OFL"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_caebd8beb40c8b40-78",
+     "REAL-doc_b7c2765b244aab9b-31",
+     "REAL-doc_bb68873e0301ceab-31"
+    ],
+    "candidate_k": 3,
+    "citations": [
+     {
+      "chunk_id": "REAL-doc_caebd8beb40c8b40-78",
+      "course_code": "ELEC",
+      "course_name": "电子技术",
+      "doc_id": "doc_caebd8beb40c8b40",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第78张幻灯片（unit_index=78）",
+      "page_index": null,
+      "paragraph_index": null,
+      "reason": "FTS5 BM25 · SAFE · original_presentation",
+      "rel_path": "PPT/03_参考资料/原始课件/第2周_常用元件原始课件.pptx",
+      "score": -40.40258680817486,
+      "section": "总结",
+      "sensitive_status": "SAFE",
+      "slide_index": 78,
+      "source_root": "电子技术",
+      "source_type": "original_presentation",
+      "title": "PPT/03_参考资料/原始课件/第2周_常用元件原始课件.pptx · 3、稳压电路",
+      "unit_index": 78,
+      "unit_kind": "slide"
+     },
+     {
+      "chunk_id": "REAL-doc_b7c2765b244aab9b-31",
+      "course_code": "ELEC",
+      "course_name": "电子技术",
+      "doc_id": "doc_b7c2765b244aab9b",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第31张幻灯片（unit_index=31）",
+      "page_index": null,
+      "paragraph_index": null,
+      "reason": "FTS5 BM25 · SAFE · original_presentation",
+      "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source2/converted.pptx",
+      "score": -40.40258680817486,
+      "section": "总结",
+      "sensitive_status": "SAFE",
+      "slide_index": 31,
+      "source_root": "电子技术",
+      "source_type": "original_presentation",
+      "title": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source2/converted.pptx · 3、稳压电路",
+      "unit_index": 31,
+      "unit_kind": "slide"
+     },
+     {
+      "chunk_id": "REAL-doc_bb68873e0301ceab-31",
+      "course_code": "ELEC",
+      "course_name": "电子技术",
+      "doc_id": "doc_bb68873e0301ceab",
+      "extract_status": "indexed",
+      "is_converted_copy": true,
+      "locator": "第31页（PDF 页码 unit_index=31）",
+      "page_index": 31,
+      "paragraph_index": null,
+      "reason": "FTS5 BM25 · SAFE · office_conversion_copy",
+      "rel_path": "11月1617ppt四件套/第3周_二极管原始课件_2（转换副本）.pdf",
+      "score": -40.40258680817486,
+      "section": "总结",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "电子技术",
+      "source_type": "office_conversion_copy",
+      "title": "【转换副本】11月1617ppt四件套/第3周_二极管原始课件_2（转换副本）.pdf · 3、稳压电路",
+      "unit_index": 31,
+      "unit_kind": "page"
+     }
+    ],
+    "data_source": "real_teaching_library",
+    "mp_abstain": {
+     "abstain": false,
+     "anchors": [
+      "整流",
+      "稳压"
+     ],
+     "code": "HAS_EVIDENCE",
+     "detail": null,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "n_hits": 3,
+     "no_answer_marker_hit": false,
+     "reason": "HAS_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": null,
+    "n_candidates": 3,
+    "n_citations": 3,
+    "provenance_n": 3,
+    "query": "整流转稳压电路的作用是什么？",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "OK",
+    "resolved": true
+   },
+   "topk_5": {
+    "answer_citation_k": 3,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_reason": "material scope material-scope-v1: 5 course_code(s), 0 doc grant(s), 0 shared doc(s)",
+    "authz_scope": {
+     "class_ids": [],
+     "contract_version": "material-scope-v1",
+     "course_codes": [
+      "ELEC",
+      "RAG-V1",
+      "ROB-OP",
+      "PLAN-918",
+      "ROB-OFL"
+     ],
+     "doc_ids": [],
+     "empty": false,
+     "shared_doc_ids": []
+    },
+    "candidate_ids": [
+     "REAL-doc_caebd8beb40c8b40-78",
+     "REAL-doc_b7c2765b244aab9b-31",
+     "REAL-doc_bb68873e0301ceab-31",
+     "REAL-doc_f23f151a85d43cab-31",
+     "REAL-doc_eb5b4ffb874ae94a-183"
+    ],
+    "candidate_k": 5,
+    "citations": [
+     {
+      "chunk_id": "REAL-doc_caebd8beb40c8b40-78",
+      "course_code": "ELEC",
+      "course_name": "电子技术",
+      "doc_id": "doc_caebd8beb40c8b40",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第78张幻灯片（unit_index=78）",
+      "page_index": null,
+      "paragraph_index": null,
+      "reason": "FTS5 BM25 · SAFE · original_presentation",
+      "rel_path": "PPT/03_参考资料/原始课件/第2周_常用元件原始课件.pptx",
+      "score": -40.40258680817486,
+      "section": "总结",
+      "sensitive_status": "SAFE",
+      "slide_index": 78,
+      "source_root": "电子技术",
+      "source_type": "original_presentation",
+      "title": "PPT/03_参考资料/原始课件/第2周_常用元件原始课件.pptx · 3、稳压电路",
+      "unit_index": 78,
+      "unit_kind": "slide"
+     },
+     {
+      "chunk_id": "REAL-doc_b7c2765b244aab9b-31",
+      "course_code": "ELEC",
+      "course_name": "电子技术",
+      "doc_id": "doc_b7c2765b244aab9b",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "locator": "第31张幻灯片（unit_index=31）",
+      "page_index": null,
+      "paragraph_index": null,
+      "reason": "FTS5 BM25 · SAFE · original_presentation",
+      "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source2/converted.pptx",
+      "score": -40.40258680817486,
+      "section": "总结",
+      "sensitive_status": "SAFE",
+      "slide_index": 31,
+      "source_root": "电子技术",
+      "source_type": "original_presentation",
+      "title": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source2/converted.pptx · 3、稳压电路",
+      "unit_index": 31,
+      "unit_kind": "slide"
+     },
+     {
+      "chunk_id": "REAL-doc_bb68873e0301ceab-31",
+      "course_code": "ELEC",
+      "course_name": "电子技术",
+      "doc_id": "doc_bb68873e0301ceab",
+      "extract_status": "indexed",
+      "is_converted_copy": true,
+      "locator": "第31页（PDF 页码 unit_index=31）",
+      "page_index": 31,
+      "paragraph_index": null,
+      "reason": "FTS5 BM25 · SAFE · office_conversion_copy",
+      "rel_path": "11月1617ppt四件套/第3周_二极管原始课件_2（转换副本）.pdf",
+      "score": -40.40258680817486,
+      "section": "总结",
+      "sensitive_status": "SAFE",
+      "slide_index": null,
+      "source_root": "电子技术",
+      "source_type": "office_conversion_copy",
+      "title": "【转换副本】11月1617ppt四件套/第3周_二极管原始课件_2（转换副本）.pdf · 3、稳压电路",
+      "unit_index": 31,
+      "unit_kind": "page"
+     }
+    ],
+    "data_source": "real_teaching_library",
+    "mp_abstain": {
+     "abstain": false,
+     "anchors": [
+      "整流",
+      "稳压"
+     ],
+     "code": "HAS_EVIDENCE",
+     "detail": null,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "n_hits": 5,
+     "no_answer_marker_hit": false,
+     "reason": "HAS_EVIDENCE",
+     "unknown_terms": []
+    },
+    "mp_dedupe": null,
+    "n_candidates": 5,
+    "n_citations": 3,
+    "provenance_n": 3,
+    "query": "整流转稳压电路的作用是什么？",
+    "rag_fusion": "rrf",
+    "rag_multipath": false,
+    "rag_publish_check": {
+     "enforced": false,
+     "question_scope": "lesson_bound",
+     "reason": "GATE_DISABLED_BY_SERVER_CONFIG",
+     "task_version_id": "TV-SYN-001"
+    },
+    "rag_query_mode": "baseline",
+    "rag_require_published_task": false,
+    "reason": "OK",
+    "resolved": true
+   }
+  },
+  "sql": {
+   "CHUNK_PREFIX": "REAL-",
+   "_SQL": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?) order by bm25(assets_fts) limit ?",
+   "_SQL_HEAD": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?) ",
+   "_SQL_ORDER_ANCHOR": "order by bm25(assets_fts) limit ?",
+   "assert_head": true,
+   "query_fn": {
+    "baseline": "_fts_query",
+    "improved": "build_fts_query",
+    "multipath": "_fts_query"
+   },
+   "scoped_archive_doc_grant": {
+    "params": [
+     "doc_x"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope != 'archive') and (d.doc_id in (?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_archive_empty": {
+    "params": [],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope != 'archive') and 0 order by bm25(assets_fts) limit ?"
+   },
+   "scoped_archive_five_courses": {
+    "params": [
+     "ELEC",
+     "RAG-V1",
+     "ROB-OP",
+     "PLAN-918",
+     "ROB-OFL"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope != 'archive') and (d.course_code in (?,?,?,?,?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_archive_none": {
+    "params": [],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope != 'archive') and 0 order by bm25(assets_fts) limit ?"
+   },
+   "scoped_archive_one_course": {
+    "params": [
+     "ELEC"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope != 'archive') and (d.course_code in (?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_archive_shared_doc": {
+    "params": [
+     "doc_y"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope != 'archive') and (d.doc_id in (?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_archive_two_docs": {
+    "params": [
+     "ELEC",
+     "ROB-OP",
+     "d1",
+     "d2"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope != 'archive') and (d.course_code in (?,?) or d.doc_id in (?,?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_both_doc_grant": {
+    "params": [
+     "doc_x"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope != 'archive')  and (d.usage_scope is null or d.usage_scope = 'student_qa_ok') and (d.doc_id in (?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_both_empty": {
+    "params": [],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope != 'archive')  and (d.usage_scope is null or d.usage_scope = 'student_qa_ok') and 0 order by bm25(assets_fts) limit ?"
+   },
+   "scoped_both_five_courses": {
+    "params": [
+     "ELEC",
+     "RAG-V1",
+     "ROB-OP",
+     "PLAN-918",
+     "ROB-OFL"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope != 'archive')  and (d.usage_scope is null or d.usage_scope = 'student_qa_ok') and (d.course_code in (?,?,?,?,?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_both_none": {
+    "params": [],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope != 'archive')  and (d.usage_scope is null or d.usage_scope = 'student_qa_ok') and 0 order by bm25(assets_fts) limit ?"
+   },
+   "scoped_both_one_course": {
+    "params": [
+     "ELEC"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope != 'archive')  and (d.usage_scope is null or d.usage_scope = 'student_qa_ok') and (d.course_code in (?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_both_shared_doc": {
+    "params": [
+     "doc_y"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope != 'archive')  and (d.usage_scope is null or d.usage_scope = 'student_qa_ok') and (d.doc_id in (?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_both_two_docs": {
+    "params": [
+     "ELEC",
+     "ROB-OP",
+     "d1",
+     "d2"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope != 'archive')  and (d.usage_scope is null or d.usage_scope = 'student_qa_ok') and (d.course_code in (?,?) or d.doc_id in (?,?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_doc_grant": {
+    "params": [
+     "doc_x"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?) and (d.doc_id in (?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_empty": {
+    "params": [],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?) and 0 order by bm25(assets_fts) limit ?"
+   },
+   "scoped_five_courses": {
+    "params": [
+     "ELEC",
+     "RAG-V1",
+     "ROB-OP",
+     "PLAN-918",
+     "ROB-OFL"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?) and (d.course_code in (?,?,?,?,?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_none": {
+    "params": [],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?) and 0 order by bm25(assets_fts) limit ?"
+   },
+   "scoped_one_course": {
+    "params": [
+     "ELEC"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?) and (d.course_code in (?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_shared_doc": {
+    "params": [
+     "doc_y"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?) and (d.doc_id in (?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_student_doc_grant": {
+    "params": [
+     "doc_x"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope = 'student_qa_ok') and (d.doc_id in (?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_student_empty": {
+    "params": [],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope = 'student_qa_ok') and 0 order by bm25(assets_fts) limit ?"
+   },
+   "scoped_student_five_courses": {
+    "params": [
+     "ELEC",
+     "RAG-V1",
+     "ROB-OP",
+     "PLAN-918",
+     "ROB-OFL"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope = 'student_qa_ok') and (d.course_code in (?,?,?,?,?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_student_none": {
+    "params": [],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope = 'student_qa_ok') and 0 order by bm25(assets_fts) limit ?"
+   },
+   "scoped_student_one_course": {
+    "params": [
+     "ELEC"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope = 'student_qa_ok') and (d.course_code in (?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_student_shared_doc": {
+    "params": [
+     "doc_y"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope = 'student_qa_ok') and (d.doc_id in (?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_student_two_docs": {
+    "params": [
+     "ELEC",
+     "ROB-OP",
+     "d1",
+     "d2"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?)  and (d.usage_scope is null or d.usage_scope = 'student_qa_ok') and (d.course_code in (?,?) or d.doc_id in (?,?)) order by bm25(assets_fts) limit ?"
+   },
+   "scoped_two_docs": {
+    "params": [
+     "ELEC",
+     "ROB-OP",
+     "d1",
+     "d2"
+    ],
+    "sql": "select f.doc_id, f.unit_index,  d.source_root, d.rel_path, d.abs_path, d.ext, d.file_class, d.title, d.course_code, d.course_name, d.sensitive_status, d.extract_status, d.warnings, d.slide_count, d.page_count, c.unit_kind, c.heading, c.section, c.body_text, c.notes_text, c.prev_heading, c.next_heading, bm25(assets_fts) as rank from assets_fts f join documents d on d.doc_id=f.doc_id join contexts c on c.doc_id=f.doc_id and c.unit_index=f.unit_index where assets_fts match ?   and d.sensitive_status='SAFE'   and d.extract_status='indexed'   and d.source_root in (?,?,?,?,?) and (d.course_code in (?,?) or d.doc_id in (?,?)) order by bm25(assets_fts) limit ?"
+   },
+   "unfiltered_doc_grant": false,
+   "unfiltered_empty": false,
+   "unfiltered_five_courses": false,
+   "unfiltered_none": false,
+   "unfiltered_one_course": false,
+   "unfiltered_shared_doc": false,
+   "unfiltered_two_docs": false
+  },
+  "verify": {
+   "available": true,
+   "real_ids_count": 3,
+   "verify_bad_format": {
+    "all_resolved": false,
+    "checked": 1,
+    "per_id": {
+     "REAL-nodash": "NOT_FOUND_FABRICATED"
+    },
+    "reason": "UNRESOLVED_REAL_CITATIONS",
+    "resolved_count": 0
+   },
+   "verify_empty": {
+    "all_resolved": false,
+    "checked": 0,
+    "per_id": {},
+    "reason": "UNRESOLVED_REAL_CITATIONS",
+    "resolved_count": 0
+   },
+   "verify_empty_scope": {
+    "all_resolved": false,
+    "checked": 3,
+    "per_id": {
+     "REAL-doc_043a6e5bd8d51274-241": "NOT_FOUND_FABRICATED",
+     "REAL-doc_1b2417ca19390b41-22": "NOT_FOUND_FABRICATED",
+     "REAL-doc_1b2417ca19390b41-59": "NOT_FOUND_FABRICATED"
+    },
+    "reason": "UNRESOLVED_REAL_CITATIONS",
+    "resolved_count": 0
+   },
+   "verify_fake": {
+    "all_resolved": false,
+    "checked": 1,
+    "per_id": {
+     "REAL-fake-doc-1": "NOT_FOUND_FABRICATED"
+    },
+    "reason": "UNRESOLVED_REAL_CITATIONS",
+    "resolved_count": 0
+   },
+   "verify_garbage": {
+    "all_resolved": false,
+    "checked": 1,
+    "per_id": {
+     "not-a-chunk-id": "NOT_FOUND_FABRICATED"
+    },
+    "reason": "UNRESOLVED_REAL_CITATIONS",
+    "resolved_count": 0
+   },
+   "verify_mixed": {
+    "all_resolved": false,
+    "checked": 4,
+    "per_id": {
+     "REAL-doc_043a6e5bd8d51274-241": "RESOLVED",
+     "REAL-doc_1b2417ca19390b41-22": "RESOLVED",
+     "REAL-doc_1b2417ca19390b41-59": "RESOLVED",
+     "REAL-fake-doc-9999": "NOT_FOUND_FABRICATED"
+    },
+    "reason": "UNRESOLVED_REAL_CITATIONS",
+    "resolved_count": 3
+   },
+   "verify_real": {
+    "all_resolved": true,
+    "checked": 3,
+    "per_id": {
+     "REAL-doc_043a6e5bd8d51274-241": "RESOLVED",
+     "REAL-doc_1b2417ca19390b41-22": "RESOLVED",
+     "REAL-doc_1b2417ca19390b41-59": "RESOLVED"
+    },
+    "reason": "OK",
+    "resolved_count": 3
+   }
+  }
+ }
+}

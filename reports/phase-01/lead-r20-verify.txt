@@ -1,0 +1,24 @@
+<ASSET_BASE>\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+{"step": "HEALTH", "rag_source": "library", "rag_query_mode": "baseline"}
+{"step": "CHECK", "name": "默认真实库 rag_source=library", "ok": true, "detail": ""}
+{"step": "CHECK", "name": "默认检索模式仍是 baseline（不擅自升级）", "ok": true, "detail": "baseline"}
+{"step": "TASK_BOOK", "status": 200, "intent": "ASK_STEP_KNOWLEDGE", "retrieval_status": "HIT", "n_citations": 3, "n_subs": 3, "answer_head": "按子问题分别回答：\n1. 实验课分几组 —— 依据当前课次已授权资料：PPT/01_上课文件/第1周/第1周_教师讲稿.docx（第338段（Word 段落 unit_index=338））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx（第623段（Word 段落 unit_index=623））；【转换副"}
+{"step": "CHECK", "name": "任务书示例返回 200", "ok": true, "detail": "200"}
+{"step": "CHECK", "name": "任务书示例被识别为知识意图", "ok": true, "detail": "ASK_STEP_KNOWLEDGE"}
+{"step": "MIXED", "query": "整流滤波稳压电路的作用是什么？反重力推进器的功率是多少？", "n_citations": 3, "n_subs": 2, "retrieval_status": "HIT", "answered": true}
+{"step": "MIXED", "query": "工件坐标系如何标定？报警码 7A3F 对应的伺服驱动器故障怎么复位？", "n_citations": 3, "n_subs": 2, "retrieval_status": "HIT", "answered": true}
+{"step": "MIXED", "query": "急停按钮的作用是什么？液氮杜瓦瓶的真空度低于多少要返厂检漏？", "n_citations": 3, "n_subs": 2, "retrieval_status": "HIT", "answered": true}
+{"step": "CHECK", "name": "混合型问句不得因部分子问题无证据而整句拒绝（3/3）", "ok": true, "detail": "{'ok': 3, 'total': 3}"}
+{"step": "SINGLE", "hit": 3, "total": 3}
+{"step": "CHECK", "name": "单问题问答零回归（全部 HIT）", "ok": true, "detail": "{'hit': 3, 'total': 3}"}
+{"step": "VERIFY", "ids": ["REAL-doc_1b2417ca19390b41-59", "REAL-doc_1b2417ca19390b41-22", "REAL-doc_043a6e5bd8d51274-241"], "all_resolved": true}
+{"step": "CHECK", "name": "引用逐条可回查原始资料", "ok": true, "detail": "{'REAL-doc_1b2417ca19390b41-59': 'RESOLVED', 'REAL-doc_1b2417ca19390b41-22': 'RESOLVED', 'REAL-doc_043a6e5bd8d51274-241': 'RESOLVED'}"}
+{"step": "WRITE", "query": "第二步还不会，帮我记录", "intent": "REQUEST_DIFFICULTY", "has_proposal": true, "n_citations": 0}
+{"step": "CHECK", "name": "写意图「第二步还不会，帮我记录」仍归 REQUEST_DIFFICULTY（不被拆分）", "ok": true, "detail": "REQUEST_DIFFICULTY"}
+{"step": "WRITE", "query": "设备异响要上报异常", "intent": "REQUEST_DIFFICULTY", "has_proposal": true, "n_citations": 0}
+{"step": "CHECK", "name": "写意图「设备异响要上报异常」仍归 REQUEST_DIFFICULTY（不被拆分）", "ok": true, "detail": "REQUEST_DIFFICULTY"}
+{"step": "CROSS", "b_n": 3, "all_resolved_under_a": false}
+{"step": "CHECK", "name": "二班引用不得在一班 scope 下全部 RESOLVED", "ok": true, "detail": "{'REAL-doc_22031321e278a830-3': 'NOT_FOUND_FABRICATED', 'REAL-doc_c4dd3a786f8e201d-50': 'NOT_FOUND_FABRICATED', 'REAL-doc_c4dd3a786f8e201d-49': 'NOT_FOUND_FABRICATED'}"}
+{"SUMMARY": {"checks": 10, "passed": 10, "failed": 0, "failed_names": []}}
+{"step": "OUT", "path": "<ASSET_BASE>/training-ai-platform-v2/reports/phase-01/test-evidence/accept-round20-1794319090600.json"}

@@ -1,0 +1,26 @@
+子问题总数 104（有答案 69 / 无答案 35）
+
+A0  service  raw=0.5797(40/69) sel=0.5362(37/69) 误删GT=3 误拒=3 误答=22/35 avg=2.87/2.54
+D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+A0  agent    raw=0.5797(40/69) sel=0.5362(37/69) 误删GT=3 误拒=3 误答=22/35 avg=2.87/2.54
+A1  service  raw=0.8551(59/69) sel=0.8116(56/69) 误删GT=3 误拒=3 误答=22/35 avg=9.57/8.46
+A1  agent    raw=0.8551(59/69) sel=0.8116(56/69) 误删GT=3 误拒=3 误答=22/35 avg=9.57/8.46
+A2  service  raw=0.8551(59/69) sel=0.5362(37/69) 误删GT=22 误拒=3 误答=22/35 avg=2.87/2.54
+A2  agent    raw=0.8551(59/69) sel=0.5362(37/69) 误删GT=22 误拒=3 误答=22/35 avg=2.87/2.54
+A3  service  raw=0.8551(59/69) sel=0.7391(51/69) 误删GT=8 误拒=3 误答=22/35 avg=2.81/2.46
+A3  agent    raw=0.8551(59/69) sel=0.7391(51/69) 误删GT=8 误拒=3 误答=22/35 avg=2.81/2.46
+A4  service  raw=0.8551(59/69) sel=0.7971(55/69) 误删GT=4 误拒=3 误答=22/35 avg=4.65/4.07
+A4  agent    raw=0.8551(59/69) sel=0.7971(55/69) 误删GT=4 误拒=3 误答=22/35 avg=4.65/4.07
+
+================================================================================================
+方案对照（selected_evidence_recall，分母 69 有答案子问题）
+================================================================================================
+方案    服务层直调      Agent链路    误删GT     误拒       平均引用(69)
+A0    0.5362     0.5362     3        3        2.87    
+A1    0.8116     0.8116     3        3        9.57    
+A2    0.5362     0.5362     22       3        2.87    
+A3    0.7391     0.7391     8        3        2.81    
+A4    0.7971     0.7971     4        3        4.65    
+
+结果已写入 reports/phase-05/round21d-a-combos.json

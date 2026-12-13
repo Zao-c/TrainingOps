@@ -1,0 +1,226 @@
+{
+ "purpose": "V2-D03 最终测试前的工作区冻结快照",
+ "head": "21c094f4a8142492e7be6e62d672e88bb66d97ec",
+ "file_count": 37,
+ "files": [
+  {
+   "path": "docs/CURRENT-STATE.md",
+   "state": "M",
+   "bytes": 9350,
+   "sha256": "a24fe67c81c0222ff4f08a15818b69cf85a4d57d79c8d2a8ddd7ea581ebf9e88"
+  },
+  {
+   "path": "docs/HANDOFF.md",
+   "state": "M",
+   "bytes": 22888,
+   "sha256": "5a049d040ced5b12573dc2881060b1f7d79181e7f5c4fd5aa869afbfbbff20dd"
+  },
+  {
+   "path": "docs/handoff/INDEX.md",
+   "state": "M",
+   "bytes": 60398,
+   "sha256": "3ed8aaf2753d023d636bd85c9988f900f7ae9ebbe3a49a27c174e697f88a7650"
+  },
+  {
+   "path": "reports/phase-05/d01-c-evidence/d01-db-snapshots.json",
+   "state": "M",
+   "bytes": 3831,
+   "sha256": "1d79fbbb60803f61d9604a6a48fff30a9986804d81d8585e3aaac3d0e9fe0bcb"
+  },
+  {
+   "path": "reports/phase-05/d01-c-evidence/d01-e2e-12steps.json",
+   "state": "M",
+   "bytes": 30530,
+   "sha256": "56d813d515e08a977563272c56c74eee613f6d44a7183737206ce08f90fb7eaf"
+  },
+  {
+   "path": "src/api/app.py",
+   "state": "M",
+   "bytes": 54750,
+   "sha256": "80863f1a184c592a3c72187af19ae94e6077c3ddf79162b7294fdb081125566a"
+  },
+  {
+   "path": "src/api/pages.py",
+   "state": "M",
+   "bytes": 56271,
+   "sha256": "67f8b2104a24973c61244d6f2bcfd11b1b500b3f5d62ec4aa91bacd8491b687f"
+  },
+  {
+   "path": "src/persistence/models.py",
+   "state": "M",
+   "bytes": 18005,
+   "sha256": "b09539114f75e500aed1983a4b85d21971a824e0835d1f9211f9ff9d34c1ddea"
+  },
+  {
+   "path": "docs/D-03-FINAL.md",
+   "state": "??",
+   "bytes": 14306,
+   "sha256": "2ef9e691ddc86e4b30e1d4aca777e3d3152e229e14d050e861c4af096bcfe4b5"
+  },
+  {
+   "path": "docs/D-03-TEST-RESULTS.md",
+   "state": "??",
+   "bytes": 7912,
+   "sha256": "91817193eeeb6d2a7b2594248501cf74793d3d332da790b6fbf87bfafed9752f"
+  },
+  {
+   "path": "docs/LEARNING-D03-\\347\\231\\275\\350\\257\\235\\347\\211\\210.md",
+   "state": "??",
+   "note": "directory"
+  },
+  {
+   "path": "docs/handoff/rounds/31-v2-d03-teacher-workbench.md",
+   "state": "??",
+   "bytes": 7313,
+   "sha256": "ca84382ba6904a21a87ff089dc02840b7462f0c2bcf882d4f9085b2e84b14239"
+  },
+  {
+   "path": "docs/specs/D-03-BULK-REVIEW-CONTRACT.md",
+   "state": "??",
+   "bytes": 8359,
+   "sha256": "67bcc5ce906aef39aef74f6324db3850c21d98c63416150686f7ba8f79af204c"
+  },
+  {
+   "path": "docs/specs/D-03-DASHBOARD-CONTRACT.md",
+   "state": "??",
+   "bytes": 11948,
+   "sha256": "e84df79b060b2319fd45c4ddc5f2e7ee778901f3bdf7d5fa79a481a8429ccfb9"
+  },
+  {
+   "path": "migrations/versions/core/b8f4c2e61a07_teacher_review.py",
+   "state": "??",
+   "bytes": 3994,
+   "sha256": "d4a12cc9429b6637c3644c653a11ae54910457416ff02b148a49869a3995843b"
+  },
+  {
+   "path": "reports/phase-05/d02-audit-recheck.json",
+   "state": "??",
+   "bytes": 65211,
+   "sha256": "0ab0dd26932f3dacf6add659457227aea7b30b4daa63546fac66915ab2ab50fc"
+  },
+  {
+   "path": "reports/phase-05/d02-human-review-pack/",
+   "state": "??",
+   "note": "directory"
+  },
+  {
+   "path": "reports/phase-05/d02-metric-audit.md",
+   "state": "??",
+   "bytes": 32426,
+   "sha256": "3b08896efd6fce1d00da166bd622751e14b78fb7e1f99bfa5a3eaa2bf91a6eee"
+  },
+  {
+   "path": "reports/phase-05/d03-a-dashboard.md",
+   "state": "??",
+   "bytes": 12407,
+   "sha256": "cf2086d7f6aedf19f70fe74cef9a739efbf9b5a31d5fad36b31564422785c138"
+  },
+  {
+   "path": "reports/phase-05/d03-a-evidence.json",
+   "state": "??",
+   "bytes": 3217,
+   "sha256": "ee26906c329458ffc87e634e9db83d80c7dc358b515cedc6d43a433d765e8986"
+  },
+  {
+   "path": "reports/phase-05/d03-b-bulk-review.md",
+   "state": "??",
+   "bytes": 17986,
+   "sha256": "7c03492f9ede569c7b308c207f06380b3d1bfdcf1edc9cfdeee018deae0d690e"
+  },
+  {
+   "path": "reports/phase-05/d03-b-evidence.json",
+   "state": "??",
+   "bytes": 6050,
+   "sha256": "04b5f792f4ad1912c9100893ed2d5fc3363ee995741792c17046b6646adb8dec"
+  },
+  {
+   "path": "reports/phase-05/d03-c-e2e-report.md",
+   "state": "??",
+   "bytes": 12697,
+   "sha256": "73169dbd70f7ab36483bb340c9e49e5aa3cfe1e8e86084e5997a3963f2bc2909"
+  },
+  {
+   "path": "reports/phase-05/d03-c-evidence/",
+   "state": "??",
+   "note": "directory"
+  },
+  {
+   "path": "reports/phase-05/d03-c-security-review.md",
+   "state": "??",
+   "bytes": 11068,
+   "sha256": "2dbd365b2a1cd5d87d81628c01988ed5fb7d64a9b980a788d9a5b8ecf0db84e5"
+  },
+  {
+   "path": "scripts/d02_metric_audit.py",
+   "state": "??",
+   "bytes": 42478,
+   "sha256": "7b3c867d2f8f8a062a0fab9abf0af288d764485a253d31d87d423cd88d7dfb3d"
+  },
+  {
+   "path": "scripts/d03_build_human_review_pack.py",
+   "state": "??",
+   "bytes": 4207,
+   "sha256": "93088288f0816dd47ae67f89d4b06116b03ddec0fbf3320e9ed11714eebfd252"
+  },
+  {
+   "path": "scripts/d03_c_e2e.py",
+   "state": "??",
+   "bytes": 49210,
+   "sha256": "e2138f7a408fb6c877d388cf1aa158d47f892ea70b00682ef2bb7a02b97e93f8"
+  },
+  {
+   "path": "scripts/d03_c_lab.py",
+   "state": "??",
+   "bytes": 22476,
+   "sha256": "2812af3f8b0a4956110c4875e8e1d7bbbb22ff57a4e13df91dcd0f570dc5141e"
+  },
+  {
+   "path": "scripts/d03_c_security.py",
+   "state": "??",
+   "bytes": 25884,
+   "sha256": "ba19aa4f9bc34de84ec61d9b48c065610bd13accc534bc57044d9556d565c3e7"
+  },
+  {
+   "path": "scripts/d03_freeze_manifest.py",
+   "state": "??",
+   "bytes": 1215,
+   "sha256": "b2429184619b7973dbef2f3c78912cb2eed324a2f1cb935a163160acc213759e"
+  },
+  {
+   "path": "src/api/teacher_dashboard_routes.py",
+   "state": "??",
+   "bytes": 7244,
+   "sha256": "e3335bea2db35385f6510425568c4b676200211b7167158def135370cdffb8f6"
+  },
+  {
+   "path": "src/api/teacher_review_routes.py",
+   "state": "??",
+   "bytes": 5928,
+   "sha256": "56971b8ded7d327ae514f02065e8c682aaef53ed26aab4f8ee15d19d613db3f0"
+  },
+  {
+   "path": "src/tasks/review.py",
+   "state": "??",
+   "bytes": 21296,
+   "sha256": "fbc83d8f79fa7ad57e35fdbd0d1acd2d3a094b3a5dc5fb4a081f01cda99a0b53"
+  },
+  {
+   "path": "src/tasks/teacher_dashboard.py",
+   "state": "??",
+   "bytes": 64074,
+   "sha256": "72e6ce76c457e6e51acdaf0a60ebd610dd05394f017eefd39f2afb68dc36f29f"
+  },
+  {
+   "path": "tests/unit/test_d03_bulk_review.py",
+   "state": "??",
+   "bytes": 28237,
+   "sha256": "c8e2ea8f783019b7103d1723019fdbbed8645efc64fdb287350e4c21ebb7b633"
+  },
+  {
+   "path": "tests/unit/test_d03_dashboard.py",
+   "state": "??",
+   "bytes": 39865,
+   "sha256": "2ad7489358970631fdae029818cbf265428853a22d21e1994dfd21c13f2f41a9"
+  }
+ ]
+}

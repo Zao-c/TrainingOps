@@ -1,0 +1,5401 @@
+{
+ "docs": [
+  {
+   "doc_id": "doc_b40567a9c82f94c1",
+   "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_ab4f451c7f74a977",
+   "rel_path": "《XXXXX》授课计划表 （2026版）.doc",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_85f596cc36beb500",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/《工业机器人操作与编程2》授课计划表（2026-2027-1）.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_1a441321b0586d71",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/《工业机器人操作与编程2》教案（2026-2027-1）.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e6a316a1707af516",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/《工业机器人离线编程》授课计划表（2026-2027-1）.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_bd506e64b35848ed",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/《工业机器人离线编程》教案（2026-2027-1）.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_60ea3b233fdd8e3c",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/《电子技术》授课计划表（2026-2027-1）(2).docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_d08c574f32dabddc",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/《电子技术》授课计划表（2026-2027-1）.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_49a005961b92de08",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/《电子技术》教案（2026-2027-1）.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_1d6fbccad3b3fc4d",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《工业机器人操作与编程2》授课计划表（2026-2027-1）.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_963f46c4a909d4cd",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《工业机器人操作与编程2》教案（2026-2027-1）.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_953ffec6dc631ba4",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《工业机器人离线编程》授课计划表（2026-2027-1）.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e4a9d1212052c452",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《工业机器人离线编程》教案（2026-2027-1）.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_cc476ba1d4ee6e06",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》授课计划表（2026-2027-1）.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_30b834a590a4a40e",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_5265ac9e4ea7360e",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/原始文件备份_2026-09-18/《工业机器人操作与编程2》授课计划表（2026-2027-1）.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e119721aaec55aa7",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/原始文件备份_2026-09-18/《工业机器人操作与编程2》教案（2026-2027-1）.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_da87272ca3fc4c3a",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/原始文件备份_2026-09-18/《工业机器人离线编程》授课计划表（2026-2027-1）.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_5752eb885ca585f4",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/原始文件备份_2026-09-18/《工业机器人离线编程》教案（2026-2027-1）.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_a5398c2113875174",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/原始文件备份_2026-09-18/《电子技术》授课计划表（2026-2027-1）.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_522118f3f7ef6334",
+   "rel_path": "陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/原始文件备份_2026-09-18/《电子技术》教案（2026-2027-1）.docx",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_3414f2d9e7dc2ae3",
+   "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/blogger_intro.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_ba1a7022eb35055a",
+   "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_long_doc.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_cb73e07b5de20bfa",
+   "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_table_chart_doc.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_148b71f5c9162dd2",
+   "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_technical_doc.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_81d8141b70846425",
+   "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/complex_technical_doc.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_b6cc294aacce6c49",
+   "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/simple.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_772a579b1fe45651",
+   "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/with_images.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_6fd5a7154a9ddd02",
+   "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第1章.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "核心课件，但上游 active/ 标 no by itself"
+  },
+  {
+   "doc_id": "doc_c2596f944d25f442",
+   "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第2章.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "核心课件，但上游 active/ 标 no by itself"
+  },
+  {
+   "doc_id": "doc_c7a0b23a32eb8076",
+   "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第3章.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "核心课件，但上游 active/ 标 no by itself"
+  },
+  {
+   "doc_id": "doc_45b01282cc793ed2",
+   "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第4章.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "核心课件，但上游 active/ 标 no by itself"
+  },
+  {
+   "doc_id": "doc_9cec9fa8f4da7297",
+   "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第5章.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "核心课件，但上游 active/ 标 no by itself"
+  },
+  {
+   "doc_id": "doc_7eba39921bb8b57a",
+   "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第6章.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "核心课件，但上游 active/ 标 no by itself"
+  },
+  {
+   "doc_id": "doc_7d54275b32f8a77e",
+   "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第7章.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "核心课件，但上游 active/ 标 no by itself"
+  },
+  {
+   "doc_id": "doc_0d58909a0b34a0c7",
+   "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第8章.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "核心课件，但上游 active/ 标 no by itself"
+  },
+  {
+   "doc_id": "doc_043a6e5bd8d51274",
+   "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "核心课件，但上游 active/ 标 no by itself"
+  },
+  {
+   "doc_id": "doc_4d044e77c8508cdc",
+   "rel_path": "robot-teaching-assistant/data/active/operation_programming/1-工业机器人基本认识及行业应用.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_3f9daee6429ef63f",
+   "rel_path": "robot-teaching-assistant/data/active/operation_programming/2-2示教器操作环境的基本配置.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_97a79f1e13d76789",
+   "rel_path": "robot-teaching-assistant/data/active/operation_programming/2-工业机器人的启动和关闭.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_62d3cca2758b25d6",
+   "rel_path": "robot-teaching-assistant/data/active/operation_programming/3-工业机器人的日常维护.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_a8c2f4b192611271",
+   "rel_path": "robot-teaching-assistant/data/active/operation_programming/4-工业机器人的手动运行.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_84796119254b7982",
+   "rel_path": "robot-teaching-assistant/data/active/operation_programming/5-工业机器人的IO通信设置.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_b2df2245039c132d",
+   "rel_path": "robot-teaching-assistant/data/active/operation_programming/6-工业机器人基础示教编程与调试.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_7b9a41898ca1e042",
+   "rel_path": "robot-teaching-assistant/data/active/operation_programming/工业机器人基础示教编程与调试.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_4ce51e008505db6b",
+   "rel_path": "robot-teaching-assistant/data/active/operation_programming/工业机器人操作与编程-教案.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_93379c66a4647558",
+   "rel_path": "robot-teaching-assistant/data/active/operation_programming/工业机器人的IO通信设置.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_6f0ca51e74a7f8c6",
+   "rel_path": "robot-teaching-assistant/data/active/operation_programming/工业机器人的启动和关闭.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_772e6098bf7f81c1",
+   "rel_path": "robot-teaching-assistant/data/active/operation_programming/工业机器人的手动运行.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_cf347d2b764042cd",
+   "rel_path": "robot-teaching-assistant/data/active/operation_programming/工业机器人的日常维护.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_55bffbe83f97f8c3",
+   "rel_path": "robot-teaching-assistant/data/active/operation_programming/工业机器人的高级示教编程与调试.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_ba6cdd21c3abfa64",
+   "rel_path": "robot-teaching-assistant/data/active/operation_programming/示教器操作环境的基本配置.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_eb5b4ffb874ae94a",
+   "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人技术基础-教材习题.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_0a724ffec0684b1d",
+   "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人技术基础-教材习题答案.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_1b2417ca19390b41",
+   "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_9d21aa85d8aac73c",
+   "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程实训任务题库.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_5b26694b4fe60964",
+   "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程实训任务题库参考答案.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_53ba61d3b2a6f50c",
+   "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人视觉-课后题.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_b47f106af6477a93",
+   "rel_path": "robot-teaching-assistant/data/active/question_bank/机器人编程(判断).docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_1f12a60247e7d61e",
+   "rel_path": "robot-teaching-assistant/data/active/question_bank/机器人编程(单选).docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_3378557d09a984bd",
+   "rel_path": "robot-teaching-assistant/data/active/safety/实训室安全教育.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_e7180ddf84aa9a49",
+   "rel_path": "robot-teaching-assistant/data/active/safety/开气及调节气压的方法.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_f4913014bc4ea356",
+   "rel_path": "robot-teaching-assistant/data/active/safety/机电工程学院学生实训安全教育手册.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_418d45c42eab58c6",
+   "rel_path": "robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "本地教学运行语料"
+  },
+  {
+   "doc_id": "doc_9f1317526b11f714",
+   "rel_path": "robot-teaching-assistant/data/candidate/plans_extra/2025级工业机器人技术专业人才培养方案.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_bd122e8f42593083",
+   "rel_path": "robot-teaching-assistant/data/candidate/plans_extra/工业机器人操作与编程-教学计划.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_8be78a315287fee9",
+   "rel_path": "robot-teaching-assistant/data/candidate/plans_extra/工业机器人操作与编程-课程标准.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "NEEDS_REVIEW:student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_b6773b578e83d145",
+   "rel_path": "robot-teaching-assistant/data/candidate/plans_extra/工业机器人离线编程-授课计划-2025-2026-1.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_504d11075388346b",
+   "rel_path": "robot-teaching-assistant/data/candidate/plans_extra/工业机器人离线编程-教案.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2d20068c5b42da95",
+   "rel_path": "robot-teaching-assistant/data/candidate/plans_extra/机器人视觉及传感器技术-授课计划-2025-2026-1.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_40b28e59f2f7051d",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/1-1工业机器人概述.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_f3fa72420329d0e8",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/1-2工业机器人的分类.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_fb7c49bf6f9e9e6d",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/1-3机器人控制柜的组成.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_bd3ea35344812dfb",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/1-4认识示教器.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_ae59923e38eb1671",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/2-1示教器的基本配置.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_fdb21fd053af069e",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/2-2机器人常用信息与事件日志的查看.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_546e4b3a9211b2cc",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/2-3工业机器人的不同运行模式.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_130ed5cabcc0cb36",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/3-1单轴运动的手动操纵.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2e07684574f441c2",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/3-2坐标系的定义及机器人坐标系的分类.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_3abb6de288cb72b4",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/3-3线性运动的手动操纵.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_a58560c14d5590b7",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/3-4重定位运动的手动操纵.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_23a7d31d44fbfeaa",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/3-5机器人的停止机制.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_9e7c257f0036c6d0",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/4-1机器人的IO通信.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_0971487a67a03989",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/4-2系统输入输出与IO信号关联.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_064b2bf9ae012096",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/5-1机器人的编程语言.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_cff9adf8c865c511",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/5-2机器人运动指令.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_18bc483f6a303fed",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/5-3工件坐标数据wobjdata.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_c02f00e15a6e05a4",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/5-4程序数据类型与分类.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_cbac94618e3eadc1",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/5-5机器人的数学运算指令.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_7e49d7b5ee67c68f",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/5-6机器人的逻辑判断指令.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2c78416fd7890e78",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/5-7机器人的IO指令.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_9453dcef3742a8db",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/6-1函数功能与输入输出分析.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_c7190fa415079d58",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/6-2中断例行程序.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_20fdfee6c41eed46",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/6-3程序的手动调试和自动运行.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_dd022522949619bb",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/7-1机器人转数计数器更新.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e3c5535da9491cd2",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/7-2系统的备份与恢复.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_c002b994edbd5f95",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/P-1-A-13-170911-机器人的输入信号、输出信号与组信号.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_c3b2a33e90efb978",
+   "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/P-1-A-17-170911-工具坐标tooldata的设定.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_6195c28fc4039f2f",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/1-1工业机器人概述.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_067b7cedd30cba3b",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/1-2工业机器人的全球市场.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_33662f2332f8c5e6",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/1-3SCARA机器人.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_9bda213e41998f38",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/1-4关节型机器人.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_b3589438a262010d",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/2-1机构的构成要素.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_74306edda1393d15",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/2-2工业机器人电机驱动方式.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_201d39965a388610",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/3-1工业机器人静力和力矩的平衡.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_ba80fb86f95f8e0e",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/3-2工业机器人拉格朗日方程.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2d9b1e83b183933f",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/4-1工业机器人内部传感器.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_ccbac33cc9ab75f4",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/4-2编码器的分类.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_145e585c8770a612",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/4-3工业机器人外部传感器.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_52df0d89c1d5c17a",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/4-4常见的视觉传感器.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_7e11e4c9fe476d65",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/5-1工业机器人末端执行器的种类.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_8b1df38f4dda2c09",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/5-2专用工具应用实例.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_c25a43927124d553",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/6-1机器人控制系统分类.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_3e3794f66e3f9522",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/6-2工业机器人控制系统硬件工作分工.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e79d3ca4a6515775",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/6-3工业机器人的伺服驱动系统.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_cb13399ce70ef321",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/6-4认识运动控制器.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_d15a39cbf7a23263",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/7-1工业机器人编程语言的分类.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_13ad59ee4925674f",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/7-2常用工业机器人编程语言.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_c161e054ebc5ee6e",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/8-1工业机器人与汽车制造业的发展.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_3cd6a58fe81f11e8",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/8-2冲压工艺及生产线.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_ea3134815e7609ab",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/8-3工业机器人集成系统的组成.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_4d28f96c5d72bce1",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/8-4机器人外部轴.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_ca9f96a3caf461f1",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/8-5认识AGV.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_d33d2ba40ef12c06",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-100-180316-扰动与反馈.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_6ea609341b4bb3b1",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-101-180316-开环与闭环.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_86d798808d3235b1",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-102-180316-伺服驱动原理.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_9ad30aaf640cef9a",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-103-180316-什么是PID.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_b45f9b916d703e8e",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-104-180316-PID控制系统的参数整定.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_65dc138116ee1a73",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-105-180316-多环控制回路.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_f5651595c9421377",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-106-180316-两种主流的控制算法.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_edfde815a035af01",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-107-180316-工业机器人的IO通信.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_f989288f9c219c56",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-108-180316-IO信号与标准IO模块.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2991842391e216cd",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-109-180316-工业机器人总线通信.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_54f25242bc438536",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-111-180316-工业机器人力雅克比矩阵.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_a73d8219e51a3ca0",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-112-180316-工业机器人静力学计算.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_5a19247cf79c8da3",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-114-180316-二自由度平面关节型机构动力学方程.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_9108a163bafb7621",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-116-180316-常见的力觉传感器.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_8a23f521d9e11981",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-118-180316-磁吸式末端拾取工具的工作原理.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_d55e917476a14f56",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-119-180316-多传感器系统的定义.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_9bce973dc99f9452",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-123-180316-机械夹持式拾取工具的分类.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_aaaf8982b63ece58",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-124-180316-搅拌摩擦焊的工作原理.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_c9d0dd3b32acbe84",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-125-180316-快换装置的驱动方式.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_55e9a9348e814177",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-126-180316-末端执行器的定义.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_21f4c8d4f3f77e48",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-127-180316-其他外部传感器在工业机器人上的应用.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_6263ceaf5654b110",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-128-180316-湿度传感器的工作原理.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e9a952910824e3a8",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-129-180316-温度传感器的工作原理.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_7a3672298a66c63f",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-54-180126-MES技术及应用.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2b0ee4d59b9e4133",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-56-180126-多机器人系统.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_0038b1b733c944b1",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-59-180126-焊接工艺及生产线.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_017dc1a99e737230",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-61-180126-集成系统的总体设计思路.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2ed70e81cc2273b0",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-62-180126-喷涂工艺及生产线.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_3bea8c839c5f11ec",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-63-180126-平台化设计与生产柔性.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_7eac165e0f31e8a5",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-66-180302-工业机器人的发展史.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_36a43ccf9c48a898",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-68-180302-直角坐标机器人.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_201beb66a220d4ba",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-71-180302-Delta机器人.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_1e472a83d303da7a",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-72-180302-工业机器人控制柜内部结构.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_020a045bebfe817f",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-74-180302-分层递阶控制结构组成与工作方式.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_a783b52b23d6e7ec",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-79-180302-旋转传动方式.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_6935ed6a018ae2a0",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-80-180302-直线传动方式.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_00fb809a7c5f7b5d",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-82-180302-工业机器人液压驱动方式.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_69f2358167e0f774",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-83-180302-离线示教编程的步骤.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_b71bf019cc96cce3",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-86-180316-工业机器人的自由度.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_375cb825ecb2b1b3",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-87-180316-工业机器人工作空间.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_cee77620b0b4c7a8",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-88-180316-工业机器人运动学参数.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_b691d6e4ba0016a3",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-89-180316-工业机器人负载参数.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_07b8c6edf5b6bae6",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-90-180316-工业机器人精确度参数.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_89f6b9177299aaf9",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-91-180316-坐标系基础.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_04e4031847317faf",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-92-180316-位置与平移.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_027d53900800d652",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-93-180316-姿态与旋转.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_5082d60142138abd",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-94-180316-齐次变换.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_915afb82d581d56d",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-95-180316-Denavit-Hartenberg建模方法 .pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_8ba6db624f3c6a44",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-96-180316-正运动学问题.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_091add93431f2b25",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-97-180316-逆运动学问题.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_fc5808191f24a01e",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-98-180316-雅可比矩阵.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e8948b15bde126e6",
+   "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-99-180316-奇异点与冗余.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_eb6a7c0aed02c91a",
+   "rel_path": "robot-teaching-assistant/data/candidate/vision_extra/机器人视觉及传感器技术-教案.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_a0f94103195df0ef",
+   "rel_path": "robot-teaching-assistant/data/excluded/admin_noise/1.《工业机器人操作与编程》课程建设方案（2021-2025).docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "archive",
+   "d4_metric_eligible": "no",
+   "d4_reason": "行政噪音，非教学内容"
+  },
+  {
+   "doc_id": "doc_ea5abefd56c6abeb",
+   "rel_path": "robot-teaching-assistant/data/excluded/admin_noise/2025年工业机器人技术专业介绍.pptx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "archive",
+   "d4_metric_eligible": "no",
+   "d4_reason": "行政噪音，非教学内容"
+  },
+  {
+   "doc_id": "doc_f192a7aa824fbdab",
+   "rel_path": "robot-teaching-assistant/data/excluded/admin_noise/北职通〔2025〕45号：关于印发《北海职业学院高校教师系列职称评审条件（2025年修订稿）》的通知.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "archive",
+   "d4_metric_eligible": "no",
+   "d4_reason": "行政噪音，非教学内容"
+  },
+  {
+   "doc_id": "doc_b9837d80137d39ab",
+   "rel_path": "robot-teaching-assistant/data/excluded/admin_noise/工业机器人实训基地介绍.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "archive",
+   "d4_metric_eligible": "no",
+   "d4_reason": "行政噪音，非教学内容"
+  },
+  {
+   "doc_id": "doc_f66fe49d532b8867",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/电子技术-PPT配套-习题参考答案.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "NEEDS_REVIEW:student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_a398f62a1c6c2d6e",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/电子技术-课程标准-参考模板.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "NEEDS_REVIEW:student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_5e2e725e91efaf8f",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/电工电子技术A-授课计划-2025-2026-1.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_b08094e40e3ae3aa",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/电工电子技术A-教案.docx",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_3ffac26d3f644ea0",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用.ppt",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_df16a37553484e01",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第11章 模数、数模转换及其应用.ppt",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_30880ebd4e72bbf7",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（1）.ppt",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_094c5c46b03df937",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（2）.ppt",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_57f6bc6d064d2538",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第2章 晶体管及其应用（1）.ppt",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_f387525a9bbd7518",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第2章 晶体管及其应用（2）.ppt",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_a88666c02b56518a",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第2章 晶体管及其应用（3）.ppt",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_6ccad25f32babb9b",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第3章 集成运算放大电路及其应用（1）.ppt",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_2213197b24d62180",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第3章 集成运算放大电路及其应用（2）.ppt",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_7203f1ebca2704f0",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第4章 功率放大电路及其应用.ppt",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_d02256ce209d93e9",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第5章 正弦波振荡电路及其应用.ppt",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_cff89b5ba36c8596",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用.ppt",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_23b6be644e5d4d85",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第7章 门电路及其应用.ppt",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_18dc149c3265f03f",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第8章 组合逻辑电路及其应用.ppt",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_cda481d83fd38180",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第9章 触发器及其应用.ppt",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_4d906bb40c339679",
+   "rel_path": "01_最终文件/电子技术_制冷1班签到表.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "NEEDS_REVIEW:student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_f4000956e749bee7",
+   "rel_path": "01_最终文件/电子技术_完整教案.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_a7ee85a866cc0dc0",
+   "rel_path": "01_最终文件/电子技术_完整教案_预览.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e27937bfa4a018c4",
+   "rel_path": "01_最终文件/电子技术_授课计划表.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_8fbd3f3000bf4d61",
+   "rel_path": "01_最终文件/电子技术_授课计划表_兼容版.doc",
+   "course_code": "ELEC",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_50c59dce492a1f8f",
+   "rel_path": "01_最终文件/电子技术_第3周教案.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_997ebaf3d240b921",
+   "rel_path": "11周555电子琴/交付成果/第11周_电子技术_NE555简易电子琴_项目化课堂PPT.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_77ed120683737cdd",
+   "rel_path": "11周555电子琴/交付成果/课件放映预览.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_d254c5d6b4e86f42",
+   "rel_path": "11周555电子琴/制作文件/candidate.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_444094f44a8cd5be",
+   "rel_path": "11周555电子琴/制作文件/修订前_内部归档.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_267dd23cea18fa54",
+   "rel_path": "11周555电子琴/制作文件/修订版_末次检查前.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_74b5a009d3f345fd",
+   "rel_path": "11周555电子琴/制作文件/修订版_校验前.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_a3756e59fd06d0ba",
+   "rel_path": "11周555电子琴/制作文件/assets/TI_NE555.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_8c2696c3537b489c",
+   "rel_path": "11周555电子琴/制作文件/初版交付归档/课件放映预览.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_a86e556c9359f2c1",
+   "rel_path": "11月1617ppt四件套/2025级制冷与空调技术专业《电子技术》课程标准.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_fefaf94c5244a324",
+   "rel_path": "11月1617ppt四件套/第11章.ppt",
+   "course_code": "ELEC",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_99a8bc2667be009b",
+   "rel_path": "11月1617ppt四件套/第3周_上课课件.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_4488b27402dbeb50",
+   "rel_path": "11月1617ppt四件套/第3周_二极管原始课件_2.ppt",
+   "course_code": "ELEC",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_40286cefbd4a467b",
+   "rel_path": "11月1617ppt四件套/第3周_课件预览.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_5970ecfcb852d339",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/02_电子技术第12周_整流滤波项目化教案.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_efe1f317c46d2333",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/04_电子技术第12周_学生项目工单.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_6a275444e365291a",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/05_教学进度调整说明与待确认事项.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_18bace6c59a60c47",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/06_实验器材清单与安全操作检查表.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2fbf3e23a82fdabc",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/原稿渲染/2025级制冷与空调技术专业《电子技术》课程标准.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_9f03cea0a6171d16",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/原稿渲染/《电子技术》授课计划表（2026-2027-1）(2).pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_a1a110b35ef2bfaa",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/原稿渲染/《电子技术》教案（2026-2027-1）.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_09c3f87d8ceb8149",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/学生视角与工单投影修订/03_电子技术第12周_项目化课堂PPT.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_02432e6ffa20e994",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/学生视角与工单投影修订/07_电子技术第12周_独立教案.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_5a6853a8c364fcde",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/学生视角与工单投影修订/修订前备份/03_电子技术第12周_项目化课堂PPT.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e18ae006887855fc",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/学生视角与工单投影修订/修订前备份/07_电子技术第12周_独立教案.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_99de1c4ce1c5f992",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/学生视角与工单投影修订/成稿渲染/独立教案.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_4503b30fc37c2979",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/成稿渲染/01_电子技术授课计划_第12周拟调整稿.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_97ebd637d50039f1",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/成稿渲染/02_电子技术第12周_整流滤波项目化教案.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_13c32a0f4abc7a38",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/成稿渲染/03_课堂PPT_预览.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_3bbd6bfa6f8a316b",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/成稿渲染/04_电子技术第12周_学生项目工单.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_c5c36132072a948e",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/成稿渲染/05_教学进度调整说明与待确认事项.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_28d531cbe1e9d240",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/成稿渲染/06_实验器材清单与安全操作检查表.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_133ee008c1bb9e03",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/成稿渲染/07_电子技术第12周_独立教案.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_64b79dc5eb180106",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/紧急直流修订/原件备份/03_电子技术第12周_项目化课堂PPT.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_3916575945bec495",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/紧急直流修订/原件备份/04_电子技术第12周_学生项目工单.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2f183c3e5ea11a24",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/紧急直流修订/原件备份/07_电子技术第12周_独立教案.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_fac848dfeaa6d055",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/紧急直流修订/成稿渲染/04_电子技术第12周_学生项目工单.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2755fe631c68fe6f",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/紧急直流修订/成稿渲染/07_电子技术第12周_独立教案.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_014d8baa202e3565",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/陈子傲11月1617日上课四件套/电子技术12周ppt.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_f5ed3a06c340196b",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/陈子傲11月1617日上课四件套/电子技术12周_独立教案.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_84bc54b5b7fccc3d",
+   "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/陈子傲11月1617日上课四件套/电子技术授课计划.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_545f57fa2e346ff5",
+   "rel_path": "99_归档_平时不用看/原始文件/原始授课计划表.doc",
+   "course_code": "ELEC",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_f8657f216bf993f3",
+   "rel_path": "99_归档_平时不用看/往年资料/《制冷装置维修与检测》授课计划表（2026-2027-1）.doc",
+   "course_code": "ELEC",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_856df15dc1372e42",
+   "rel_path": "99_归档_平时不用看/往年资料/《电子技术》授课计划表（2026-2027-1）.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_cccc8e9e59ca6284",
+   "rel_path": "99_归档_平时不用看/往年资料/《电子技术课程》授课计划表（2023-2024学年第1学期）.doc",
+   "course_code": "ELEC",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_942ec779a8ea173d",
+   "rel_path": "99_归档_平时不用看/往年资料/《电子技术课程》授课计划表（2024-2025学年第1学期）.doc",
+   "course_code": "ELEC",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_3636acac327d9bca",
+   "rel_path": "99_归档_平时不用看/旧版文件/0918_修订版教案.doc",
+   "course_code": "ELEC",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_8f169560837e2e15",
+   "rel_path": "99_归档_平时不用看/旧版文件/基于旧稿的前三周重排版.doc",
+   "course_code": "ELEC",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_7aa01593a3afcf02",
+   "rel_path": "99_归档_平时不用看/旧版文件/基于旧稿的前三周重排版.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_19ce80209fab8889",
+   "rel_path": "99_归档_平时不用看/旧版文件/往年教案模板.doc",
+   "course_code": "ELEC",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_9aa5584573f69a33",
+   "rel_path": "99_归档_平时不用看/旧版文件/旧版教案.doc",
+   "course_code": "ELEC",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_9f2e23661b5f84d6",
+   "rel_path": "PPT/01_上课文件/实验一/电子技术实验一_常用仪器基本电路二极管与电容.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_6b9589eccd42a953",
+   "rel_path": "PPT/01_上课文件/实验一/电子技术实验一_常用仪器基本电路二极管与电容_预览.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_10ec9861de2eb2e2",
+   "rel_path": "PPT/01_上课文件/第1周/第1周_上课课件.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "NEEDS_REVIEW:email,student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_df530d4ea4f229c3",
+   "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_aaea3db2dd9b7a9d",
+   "rel_path": "PPT/01_上课文件/第2周/第2周_上课课件.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_6a5ff70f5a655c07",
+   "rel_path": "PPT/01_上课文件/第2周/第2周_课件预览.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_a418fea4ab78483f",
+   "rel_path": "PPT/01_上课文件/第3周/第3周_教师逐字稿.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_84449c892b24ebf6",
+   "rel_path": "PPT/01_上课文件/第3周/第3周_逐字稿预览.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_7e4efbf8cfcb9c99",
+   "rel_path": "PPT/01_上课文件/第二章_三极管/第二章_三极管及其应用_上课课件1103.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_def5827a4b1d77f7",
+   "rel_path": "PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_caebd8beb40c8b40",
+   "rel_path": "PPT/03_参考资料/原始课件/第2周_常用元件原始课件.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_4d86acb25ffdecf3",
+   "rel_path": "PPT/03_参考资料/原始课件/第3周_二极管原始课件_1.ppt",
+   "course_code": "ELEC",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_d5e99616ab4bc6d5",
+   "rel_path": "PPT/99_归档_平时不用看/实验一_制作过程/exports/electronics_lab1_20260928_200336.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_13912a1806327661",
+   "rel_path": "PPT/99_归档_平时不用看/实验一_制作过程/exports/electronics_lab1_20260928_200336_svg.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_828337bbde135b32",
+   "rel_path": "PPT/99_归档_平时不用看/实验一_制作过程/exports/electronics_lab1_20260928_200741.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_986ebf2bb45a9002",
+   "rel_path": "PPT/99_归档_平时不用看/实验一_制作过程/exports/electronics_lab1_20260928_200741_svg.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_9e0e2ee21557372c",
+   "rel_path": "PPT/99_归档_平时不用看/实验一_制作过程/exports/electronics_lab1_20260928_201136.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_0f106c328c6481ec",
+   "rel_path": "PPT/99_归档_平时不用看/实验一_制作过程/exports/electronics_lab1_20260928_201136_svg.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_b9199e244acbc4cd",
+   "rel_path": "PPT/99_归档_平时不用看/实验一_制作过程/rendered/preview.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_69b9653790116331",
+   "rel_path": "PPT/99_归档_平时不用看/实验一_封面清理_20260928/修改前_24页.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_1154a3492334992f",
+   "rel_path": "PPT/99_归档_平时不用看/实验一_封面清理_20260928/修改前_预览.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_779e68b74e44229c",
+   "rel_path": "PPT/99_归档_平时不用看/实验一_电源小节_20260928/exports/实验一_电源小节_20260928_202756.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_44138205c70c58b9",
+   "rel_path": "PPT/99_归档_平时不用看/实验一_电源小节_20260928/exports/实验一_电源小节_20260928_202756_svg.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_8be2a8a358bd3ee6",
+   "rel_path": "PPT/99_归档_平时不用看/实验一_电源小节_20260928/exports/实验一_电源小节_20260928_203442.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_c7bdc4fc4398fb98",
+   "rel_path": "PPT/99_归档_平时不用看/实验一_电源小节_20260928/exports/实验一_电源小节_20260928_203442_svg.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_a23465dfea003024",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/制作过程/V2.1/ets_pdf.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "NEEDS_REVIEW:student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_3519e833ff6160e5",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/制作过程/V2.1/mechanical_pdf.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "NEEDS_REVIEW:student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_67d0b4e5a209b195",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/制作过程/V2.1/ntc_pdf.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_5fd86589f4bafad7",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/制作过程/V2.1/run_cap_pdf.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_346a7c2012cac3d9",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/制作过程/V2.1/电源规格书.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "NEEDS_REVIEW:student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_caf7ece36245d3e3",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/制作过程/V2.1/终稿排版检查/preview.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_49f63d53fe752967",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/制作过程/V2.2/动画制作副本.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "NEEDS_REVIEW:email,student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_dbdf2208d93cdea6",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/制作过程/V2.2/终稿排版检查/preview.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_5e6701859dac7dbe",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/制作过程/制作素材/原例1.4初始电路.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_401abf16eac12530",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/制作过程/制作素材/例1.4初始预览/preview.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_abd44977a9b54046",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/制作过程/制作素材/原版预览/preview.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "NEEDS_REVIEW:email,student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_ac55584ce6e36df1",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/制作过程/教师讲稿/教师讲稿_排版预览.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_f1a8faa8145aee0b",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/旧版/旧版_103页.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_5f6415aceeb5362a",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/旧版/旧版预览.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_5b76c3e6637da317",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/旧版/V2.1_制冷课堂/Week01_电子技术_制冷专业课堂V2.1.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "NEEDS_REVIEW:email,student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_aa5f29a1c6858d0b",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/旧版/V2_课堂复盘前/第一周_上课课件.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_668123d3d0f057a4",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/旧版/原始课件/0910电路基本知识.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_6e35e22e66ff1a07",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/旧版/原始课件/原版课件_电路基本知识.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_7c4b29a3cc858260",
+   "rel_path": "PPT/99_归档_平时不用看/第1周/旧版/微调交付时预览_课件后续已修改/preview.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_ca5be493d144eaa9",
+   "rel_path": "PPT/99_归档_平时不用看/第2周/制作过程/可复用技能/检查记录/reordered_fixture.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_59a42b3a19a421c1",
+   "rel_path": "PPT/99_归档_平时不用看/第2周/旧版/V1.0_未保留原图版本/Week02_电子技术_常用元件_两周课堂版V1.0.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_83240bab8d9921e5",
+   "rel_path": "PPT/99_归档_平时不用看/第2周/旧版/V2.0_原图完整保留/Week02_电子技术_常用元件_原图完整保留V2.0.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_55bcccafb8062321",
+   "rel_path": "PPT/99_归档_平时不用看/第2周/旧版/V2.1_半导体NOW_140页/Week02_电子技术_常用元件_半导体NOW_V2.1.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_1f9e1d31cf6df4a6",
+   "rel_path": "PPT/99_归档_平时不用看/第2周/旧版/统一视觉版_课堂复盘前/Week02_03_电子技术_半导体与电源_统一视觉版.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_df26f69ee8e5432c",
+   "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/故事课堂_构建/candidate.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "NEEDS_REVIEW:student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_61d975f3446db549",
+   "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/故事课堂_构建/classroom.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_f0dbc55a8d42dbad",
+   "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/故事课堂_构建/media/US803684.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2a77730c69476f88",
+   "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/appended_78.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_75d4b130195e64e9",
+   "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/candidate.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_f9510ae5ad0e26cb",
+   "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/manuscript.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_5dd4df71255dfcfe",
+   "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/preview.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_d0f8765903d39e76",
+   "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source1/converted.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_b7c2765b244aab9b",
+   "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source2/converted.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_d73fab44c6cd2164",
+   "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/sources/blue.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_cd3abbe4d1f1ce3c",
+   "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/sources/blue_advanced.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_8271b825864af39e",
+   "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/sources/oncard.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_49391342cf3b05f8",
+   "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/sources/pins.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_a98a43553bb2877c",
+   "rel_path": "PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_eda78fa6720dc5b7",
+   "rel_path": "PPT/99_归档_平时不用看/第二章/20261005_课堂递进修订/candidate.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_916b4d3abcb46097",
+   "rel_path": "PPT/99_归档_平时不用看/第二章/20261005_课堂递进修订/preview.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_f6685ad698478c02",
+   "rel_path": "PPT/99_归档_平时不用看/第二章/20261008_科普故事修订/candidate.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_8954fb49155a2384",
+   "rel_path": "PPT/99_归档_平时不用看/第二章/20261008_科普故事修订/preview.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_c628d7ea8ea2840b",
+   "rel_path": "PPT/99_归档_平时不用看/第二章/20261102_微调复核/修改前备份/第二章_三极管及其应用_上课课件.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_9d0bea6e394ec4cb",
+   "rel_path": "PPT/99_归档_平时不用看/第二章/20261102_微调复核/修改前备份/第二章_课件预览.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_6dafc34cc491da19",
+   "rel_path": "PPT/99_归档_平时不用看/第二章/20261102_教材补强/candidate.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_ca51542e78fe5232",
+   "rel_path": "PPT/99_归档_平时不用看/第二章/20261102_教材补强/preview.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_376130d1cd5c7be8",
+   "rel_path": "PPT/99_归档_平时不用看/第二章/制作过程/candidate.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_712dba8aa85b090f",
+   "rel_path": "PPT/99_归档_平时不用看/第二章/制作过程/preview.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_48f1c7750d86a9ae",
+   "rel_path": "PPT/99_归档_平时不用看/第二章/制作过程/source1/converted.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_1da0d4211c27aac2",
+   "rel_path": "PPT/99_归档_平时不用看/第二章/制作过程/source2/converted.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_373f263d41db18b1",
+   "rel_path": "PPT/99_归档_平时不用看/第二章/制作过程/source3/converted.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e9a304e1f62c4c83",
+   "rel_path": "PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_66c52f3b2343d08a",
+   "rel_path": "PPT/99_归档_平时不用看/第二章/制作过程/sources/uln2003a.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_3c5123a9c513fe6b",
+   "rel_path": "PPT/99_归档_平时不用看/系统记录/教案改写检查文件/0919_rewrite_preview.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_b59259be0a35d0df",
+   "rel_path": "PPT/第二章三极管参考资料/习题参考答案.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_9cb5b7a51ea02d88",
+   "rel_path": "PPT/第二章三极管参考资料/第2章 晶体管及其应用（1）.ppt",
+   "course_code": "ELEC",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_75c8c935a3084659",
+   "rel_path": "PPT/第二章三极管参考资料/第2章 晶体管及其应用（2）.ppt",
+   "course_code": "ELEC",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_0ff5fa9d96e249fa",
+   "rel_path": "PPT/第二章三极管参考资料/第2章 晶体管及其应用（3）.ppt",
+   "course_code": "ELEC",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_c1cc5d5f3ff3a637",
+   "rel_path": "PPT/第二章三极管参考资料/第二章主要参考ppt.pptx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_3036d4953cb78704",
+   "rel_path": "耗材报销/所需材料/刷卡记录（参考）.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "BLOCKED:bank_card",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_39c54f99eed6b2c5",
+   "rel_path": "耗材报销/所需材料/流程.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "BLOCKED:phone_cn",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_e33f69ea9837ce58",
+   "rel_path": "耗材报销/所需材料/采购说明.docx",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_563e12932fda074f",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第三次课_20260929/exports/工业机器人操作与编程_第三次课_授课版.pptx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_5a0b105cc7d71ace",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第三次课_20260929/sources/教材教案.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_3da75a7e716dd590",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第三次课_20260929/sources/题库.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_d53efe9e977434e0",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_8f7ef82159a8867c",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103_svg.pptx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_fec2616b063ff5f9",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/上学期期末.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_3c7d861dd8b81e81",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/可用实训内容.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_4c9041c572140bdc",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_18c8d1ba1032f641",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习实训内容.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_26361a4092c49218",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/第一次课内容.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_07951ac9f780657c",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_42315241526e3389",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/sources/参考实训库.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_36996c7c13821c91",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/sources/参考教材.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_12c29a3dbc2a41a3",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第五次课_20261014/ABB_RAPID_RW6.pdf",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "NEEDS_REVIEW:student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_bc1fd4fc4eecdd2e",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第五次课_20261014/exports/工业机器人操作与编程_第五次课_数组与码垛_r1.pptx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_b547e37f061dfb56",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第五次课_20261014/exports/工业机器人操作与编程_第五次课_数组与码垛_r2.pptx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_a25c06cdc9aa6749",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第四次课_20261005/exports/工业机器人操作与编程_第四次课_r1.pptx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_83de212e251dbf89",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第四次课_20261005/exports/工业机器人操作与编程_第四次课_r2.pptx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2ba4f0f330da176b",
+   "rel_path": "PPT/projects/工业机器人操作与编程_第四次课_20261005/sources/课件对应ppt.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_21d57bd247730a27",
+   "rel_path": "PPT/教学资料/参考资料/第五次课参考资料/数组教案.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_f2213cc9c28fd7a2",
+   "rel_path": "PPT/教学资料/参考资料/第五次课参考资料/数组题库.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e79b5dc85e7e6571",
+   "rel_path": "PPT/教学资料/教案与授课计划/《工业机器人操作与编程2》教案_2026-2027学年第一学期.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2cc50bbf696af9be",
+   "rel_path": "PPT/教学资料/教案与授课计划/《工业机器人操作与编程2》教案_按原模板_2026-2027学年第一学期.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e631dd5107b6c7f2",
+   "rel_path": "PPT/教学资料/教案与授课计划/2026-2027-1_教案与授课计划表_新版模板/《工业机器人操作与编程2》授课计划表（2026-2027-1）_2026版.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_3054f297af9dfa4f",
+   "rel_path": "PPT/教学资料/教案与授课计划/2026-2027-1_教案与授课计划表_新版模板/《工业机器人操作与编程2》教案（2026-2027-1）_新版模板.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_3fa073c275a4c2f0",
+   "rel_path": "PPT/教学资料/教案与授课计划/2026-2027-1_教案与授课计划表_新版模板/《工业机器人离线编程》授课计划表（2026-2027-1）_2026版.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_b05ef3c3010c4db3",
+   "rel_path": "PPT/教学资料/教案与授课计划/2026-2027-1_教案与授课计划表_新版模板/《工业机器人离线编程》教案（2026-2027-1）_新版模板.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_6360c986997f1150",
+   "rel_path": "PPT/教学资料/教案与授课计划/2026-2027-1_教案与授课计划表_新版模板/《电子技术》授课计划表（2026-2027-1）_2026版.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_c4dd3a786f8e201d",
+   "rel_path": "PPT/教学资料/教案与授课计划/2026-2027-1_教案与授课计划表_新版模板/《电子技术》教案（2026-2027-1）_新版模板.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_0a0718ccd751099f",
+   "rel_path": "PPT/教学资料/教案与授课计划/制作记录/上学期教案_转换.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_ba18220632edd74a",
+   "rel_path": "PPT/教学资料/教案与授课计划/制作记录/原教案模板预览.pdf",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_de6f6a08c80ab4b4",
+   "rel_path": "PPT/教学资料/教案与授课计划/制作记录/按原模板教案预览.pdf",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_6f8435cafda93e09",
+   "rel_path": "PPT/教学资料/教案与授课计划/制作记录/授课计划表_2026模板.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_28291e178373874a",
+   "rel_path": "PPT/教学资料/教案与授课计划/制作记录/教案预览.pdf",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_1f0e0b4b61560b3d",
+   "rel_path": "PPT/教学资料/教案与授课计划/制作记录/render_2026/《工业机器人操作与编程2》授课计划表（2026-2027-1）_2026版.pdf",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2fe29790b2a32060",
+   "rel_path": "PPT/教学资料/教案与授课计划/制作记录/render_2026/《工业机器人操作与编程2》教案（2026-2027-1）_新版模板.pdf",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_732872540a41877f",
+   "rel_path": "PPT/教学资料/教案与授课计划/制作记录/render_2026/《工业机器人离线编程》授课计划表（2026-2027-1）_2026版.pdf",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_6af507caf15b42ef",
+   "rel_path": "PPT/教学资料/教案与授课计划/制作记录/render_2026/《工业机器人离线编程》教案（2026-2027-1）_新版模板.pdf",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_5f9403eee01f5883",
+   "rel_path": "PPT/教学资料/教案与授课计划/制作记录/render_2026/《电子技术》授课计划表（2026-2027-1）_2026版.pdf",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_22031321e278a830",
+   "rel_path": "PPT/教学资料/教案与授课计划/制作记录/render_2026/《电子技术》教案（2026-2027-1）_新版模板.pdf",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_3056de1c6dd5cf92",
+   "rel_path": "PPT/课件成品/工业机器人操作与编程_第二学期第一次课.pptx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_bb3ca1717670288d",
+   "rel_path": "PPT/课件成品/工业机器人操作与编程_第二学期第三次课.pptx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_f087cbbe26fd8980",
+   "rel_path": "往届/《工业机器人操作与编程B》授课计划表（2026至2027学年第一学期）.doc",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_229475ab7e6040be",
+   "rel_path": "往届/《工业机器人操作与编程课程》教案.doc",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_139bf3cb36c31a8f",
+   "rel_path": "往届/工业机器人操作与编程1教学计划_2025-2026第二学期.docx",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_eeb10e191cbca387",
+   "rel_path": "工业机器人专业技术《工业机器人离线编程》授课计划表（2026-2027学年第1学期）.doc",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_4a5c8d4c290445ce",
+   "rel_path": "工业机器人技术专业《工业机器人离线编程》教案（2026版·第4周起反思留空）.doc",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_715b3e993761a5a0",
+   "rel_path": "工业机器人技术专业《工业机器人离线编程》教案（2026版）.doc",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_cc0eb65be89954b2",
+   "rel_path": "工业机器人技术专业《工业机器人离线编程》教案（2026版）.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_77ba7913ebe76f61",
+   "rel_path": "PPT/s44430-025-00012-2.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_e95bbec385d2013a",
+   "rel_path": "PPT/output/Week01_Lecture_加入机器人前沿15分钟.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_7e7d7294fa623268",
+   "rel_path": "PPT/output/Week01_Lecture_图片资产增强版.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_0e1b7066add65bda",
+   "rel_path": "PPT/output/Week01_Lecture_图片资产增强版_定稿.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_62eea43aad5647b4",
+   "rel_path": "PPT/output/Week01_Lecture_图片资产增强版_最终版.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_65047ce5f8c05e01",
+   "rel_path": "PPT/output/Week01_Lecture_图片资产增强版_最终版_v2.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_26d941d0086abf92",
+   "rel_path": "PPT/output/Week01_Lecture_精简版.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_d7828fab49bfd41b",
+   "rel_path": "PPT/output/Week01_Lecture_让工业机器人按照我的想法运动.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_3e46bb9bddc8fe88",
+   "rel_path": "PPT/output/Week01_Lecture_课堂投影精简版_v1.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e52d6511cbbf02e2",
+   "rel_path": "PPT/output/Week01_Lecture_课堂投影精简版_v2.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_3a42bf097806475f",
+   "rel_path": "PPT/output/Week01_Lecture_课堂投影精简版_v3.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_c987acf56c83333c",
+   "rel_path": "PPT/output/Week01_让工业机器人按照我的想法运动.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:email,student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_0a702c55d6fd44b6",
+   "rel_path": "PPT/working/array_chapter/user_edit/output/数组与机器人码垛_课堂优化版_tool0_xp.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_5ac33416ae16e61a",
+   "rel_path": "PPT/working/asset_enrich/candidate_asset_enriched.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_558a376316a1c0f3",
+   "rel_path": "PPT/working/ppt-master/projects/week01_first_move_20260908/exports/week01_first_move_20260908_194035.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:email,student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_7081c780839604e3",
+   "rel_path": "PPT/working/ppt-master/projects/week01_first_move_20260908/sources/工业机器人离线编程与仿真PPT.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_0185e7e191543de2",
+   "rel_path": "PPT/working/ppt-master/projects/week01_first_move_20260908/sources/离线编程-CH1.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_b7571f07dd24de3d",
+   "rel_path": "PPT/working/ppt-master/projects/week01_lecture_v2_20260908/exports/week01_lecture_v2_20260908_214405.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_1afec02a8501c55f",
+   "rel_path": "PPT/working/simplify_deck/candidate_simplified.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_8c7211ae3577caf7",
+   "rel_path": "PPT/working/unify_deck/candidate_unified.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_280dd00419ef4014",
+   "rel_path": "PPT/working/week08/第八周_吸盘组件创建_制作稿.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_4e9be7b81a799946",
+   "rel_path": "PPT/working/week09/candidate.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e0485f5e5d8174a9",
+   "rel_path": "PPT/working/week09/probe.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_059e14092b603600",
+   "rel_path": "PPT/working/week10/candidate.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_0228ea150c095779",
+   "rel_path": "PPT/working/week10/candidate_reordered.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_1c6bb0596f66e0c0",
+   "rel_path": "PPT/working/week10/probe.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_77c804c75465efe3",
+   "rel_path": "PPT/working/week10/history/第十周_Smart动态夹具与定时输送.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_aa5e44091909db96",
+   "rel_path": "PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e0414e40e64f5336",
+   "rel_path": "PPT/working/week10/history/吸盘在前版/第十周_Smart动态夹具与定时输送_上课版_预览.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_58ba7a65477d6de7",
+   "rel_path": "PPT/第一次课PPT参考/项目一  仿真软件的安装与工作站的构建.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_240adcbbda7cef2d",
+   "rel_path": "PPT/第九周_上课用/第九周_Smart组件输送链_预览.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_8d2651292f6f753e",
+   "rel_path": "PPT/第九周课PPT参考/任务1-1、1-2.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_56f3827a521d8f4a",
+   "rel_path": "PPT/第九周课PPT参考/任务1-3、1-4.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_96d698b9bb8eede0",
+   "rel_path": "PPT/第九周课PPT参考/任务1-5、1-6.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2e1308a146051655",
+   "rel_path": "PPT/第九周课PPT参考/任务2-1.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_47763d0b8a3f17ae",
+   "rel_path": "PPT/第九周课PPT参考/任务2-2.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_46db8a9aa61bcee6",
+   "rel_path": "PPT/第九周课PPT参考/任务2-3.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_54129d6694f0f90c",
+   "rel_path": "PPT/第九周课PPT参考/任务2-4、2-5.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_f54917208231154e",
+   "rel_path": "PPT/第九周课PPT参考/任务2-6.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e55c9d1fcdd403c7",
+   "rel_path": "PPT/第九周课PPT参考/任务三.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_8f79b7eb859ccc2d",
+   "rel_path": "PPT/第九周课PPT参考/项目四  仿真软件的应用.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_5273d6f881c1c4ac",
+   "rel_path": "PPT/第八周_上课用/第八周_吸盘组件创建.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_59bf9580667326ee",
+   "rel_path": "PPT/第八周_上课用/第八周_吸盘组件创建_预览.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_f0b23ee368c98fcc",
+   "rel_path": "PPT/第八周课PPT参考/主要上课内容吸盘组件创建.ppt",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_e0fef721152c34d2",
+   "rel_path": "PPT/第八周课PPT参考/项目二  使用RobotStudio建模.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_4235f469e1573a0f",
+   "rel_path": "PPT/第八周课PPT参考/项目二/任务一、二.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_bd7d105278ca16a1",
+   "rel_path": "PPT/第八周课PPT参考/项目二/任务三.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_ef74cd91db24f012",
+   "rel_path": "PPT/第八周课PPT参考/项目二/任务四.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_d72ec31b6eb24941",
+   "rel_path": "PPT/第十周_上课用/第十周_定时输送与动态夹具_上课版_预览.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_92e884720317e8be",
+   "rel_path": "_work_2026/授课计划表2025原版.doc",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_293bade6def2dd5d",
+   "rel_path": "_work_2026/授课计划表2025原版.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_ecb4baffeb93b5f1",
+   "rel_path": "_work_2026/授课计划表2026新版.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_781a16b13128ce02",
+   "rel_path": "_work_2026/教案2025原版.doc",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "未检查",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_9e6b0cce06de8731",
+   "rel_path": "_work_2026/教案2025原版.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_5e1eb642b531cadd",
+   "rel_path": "上课用/Robostudio更新2025_03.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_7f98e71a24550579",
+   "rel_path": "上课用/Week01_认识工业机器人离线编程.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2fda39fad4799814",
+   "rel_path": "上课用/工业机器人仿真教材/PPT/项目七  汇邦综合实训平台离线轨迹创建并应用.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_4d66bcc320324428",
+   "rel_path": "上课用/工业机器人仿真教材/PPT/项目三  工业机器人离线轨迹编程.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_083c02c86de93f91",
+   "rel_path": "上课用/工业机器人仿真教材/PPT/项目五  机器人附加轴的应用.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2e4676cc13cb8841",
+   "rel_path": "上课用/工业机器人仿真教材/PPT/项目六  Robotstudio在线功能.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e9ff09810ae0b6ab",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目一/任务一、二.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e4d41a9507cbab31",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目一/任务三.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_df6a4cdb5caa5c36",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目一/任务五、六.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_4afad965fb2e9e12",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目一/任务四.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_f04797f69298a93b",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目七/任务一.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2d4773628f3accaf",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目七/任务三.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_d27320179fe330ac",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目七/任务二.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_82cfcda59835e9a4",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目七/任务四.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_70ee0df9dc6160b7",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目三/任务一.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_b9bb1380de5b20f3",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目三/任务三.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_8f3c5c413889f1c7",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目三/任务二.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_b620517f951a10f9",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目五/任务一.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_7bc207ca02f889ad",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目五/任务三.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_793c2a535985793f",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目五/任务二.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_83c54b7574742991",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目六/任务一.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_38e6b42ecaf184b3",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目六/任务七.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_8afb54f5917808e5",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目六/任务三.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_1273ecd9510dd8da",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目六/任务二.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_b0894645aae7305a",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目六/任务五、六.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_4cd415febf1e2156",
+   "rel_path": "上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目六/任务四.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_255a71ea1be82d41",
+   "rel_path": "上课用/工业机器人离线控制PQartppt/离线编程-CH10.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_a6206e3275c4d4d2",
+   "rel_path": "上课用/工业机器人离线控制PQartppt/离线编程-CH2.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_8b65757c3dd0c96a",
+   "rel_path": "上课用/工业机器人离线控制PQartppt/离线编程-CH3.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_9abf6d5af90c771c",
+   "rel_path": "上课用/工业机器人离线控制PQartppt/离线编程-CH4.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_faba7ea118f8dd86",
+   "rel_path": "上课用/工业机器人离线控制PQartppt/离线编程-CH5.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_8b84ae6496d6b54e",
+   "rel_path": "上课用/工业机器人离线控制PQartppt/离线编程-CH6.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_a22ed7763273d9eb",
+   "rel_path": "上课用/工业机器人离线控制PQartppt/离线编程-CH7.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_fc5c395d0752b442",
+   "rel_path": "上课用/工业机器人离线控制PQartppt/离线编程-CH8.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_f65a7dfefe1031c9",
+   "rel_path": "上课用/工业机器人离线控制PQartppt/离线编程-CH9.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_99af047ca3609d4f",
+   "rel_path": "上课用/常用手册/RAPID语言内核.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_0ee0a42c2f95bb3b",
+   "rel_path": "上课用/常用手册/RAPID语言概览.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_e45246a079951a51",
+   "rel_path": "上课用/常用手册/RS操作手册.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:email,student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_2835505fd641823b",
+   "rel_path": "上课用/常用手册/协同动作应用手册.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_63e7e9ebc7873091",
+   "rel_path": "上课用/常用手册/指令功能数据.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_dad298b4e9e3c280",
+   "rel_path": "上课用/常用手册/指令功能数据.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_e93655e2d7621140",
+   "rel_path": "上课用/常用手册/系统参数.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_51e768f1e132a6aa",
+   "rel_path": "上课用/常用手册/集成视觉应用手册.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_937829dc7408b0a7",
+   "rel_path": "上课用/拓展/智能工业机械臂发展现状与未来趋势.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_4373cc30318f6206",
+   "rel_path": "往届/课程教学大纲-工业机器人离线编程与仿真.docx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_660765cc021c43f7",
+   "rel_path": "往届/24工业机器人（1）（2）班机器人离线编程课程/工业机器人离线控制第一课轨迹绘制.pptx",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "NEEDS_REVIEW:email",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料；降级：非 SAFE 或未 indexed"
+  },
+  {
+   "doc_id": "doc_6b07ef90daa92dc3",
+   "rel_path": "PPT/第八周课PPT参考/主要上课内容吸盘组件创建（转换副本）.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_4c2fd2bf93b06ac7",
+   "rel_path": "《XXXXX》授课计划表 （2026版）（转换副本）.pdf",
+   "course_code": "PLAN-918",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_8ccfb7faf0205483",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_3a511bd60c69686e",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第11章 模数、数模转换及其应用（转换副本）.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_a8b8642ea125a53b",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（1）（转换副本）.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_f23f151a85d43cab",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（2）（转换副本）.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_856e6e0e0d462d73",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第2章 晶体管及其应用（1）（转换副本）.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_e3a0b4af3249d704",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第2章 晶体管及其应用（2）（转换副本）.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_c21fbfe65bb36a6c",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第2章 晶体管及其应用（3）（转换副本）.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_b4e3d8d54ae3673d",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第3章 集成运算放大电路及其应用（1）（转换副本）.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_76b43427b2052849",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第3章 集成运算放大电路及其应用（2）（转换副本）.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "NEEDS_REVIEW:student_no_like",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_07a2f1b6040d491d",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第4章 功率放大电路及其应用（转换副本）.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_0437260a681f015f",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第5章 正弦波振荡电路及其应用（转换副本）.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_c13c98465a5c390f",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_cc538688833ba5cf",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第7章 门电路及其应用（转换副本）.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_8c5326e8a6f886b2",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第8章 组合逻辑电路及其应用（转换副本）.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_bb562ef81b765802",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第9章 触发器及其应用（转换副本）.pdf",
+   "course_code": "RAG-V1",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "staff_only",
+   "d4_metric_eligible": "pending",
+   "d4_reason": "上游标 unrelated，但内容属电子技术课程教材，需教学方裁定"
+  },
+  {
+   "doc_id": "doc_f47b6973f6f4f93e",
+   "rel_path": "往届/《工业机器人操作与编程B》授课计划表（2026至2027学年第一学期）（转换副本）.pdf",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_56073434ac8af854",
+   "rel_path": "往届/《工业机器人操作与编程课程》教案（转换副本）.pdf",
+   "course_code": "ROB-OP",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e937a6f55f27f38a",
+   "rel_path": "_work_2026/授课计划表2025原版（转换副本）.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e6d21166fca70a16",
+   "rel_path": "_work_2026/教案2025原版（转换副本）.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_e9da8e8aa5dfb9f2",
+   "rel_path": "工业机器人专业技术《工业机器人离线编程》授课计划表（2026-2027学年第1学期）（转换副本）.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_f8daf1742e3d1993",
+   "rel_path": "工业机器人技术专业《工业机器人离线编程》教案（2026版·第4周起反思留空）（转换副本）.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_9897b5624ea36694",
+   "rel_path": "工业机器人技术专业《工业机器人离线编程》教案（2026版）（转换副本）.pdf",
+   "course_code": "ROB-OFL",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_21c0f54406491b7c",
+   "rel_path": "01_最终文件/电子技术_授课计划表_兼容版（转换副本）.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_2c962d77f84d4743",
+   "rel_path": "11月1617ppt四件套/第11章（转换副本）.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_bb68873e0301ceab",
+   "rel_path": "11月1617ppt四件套/第3周_二极管原始课件_2（转换副本）.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_b59a60ed6cb3571c",
+   "rel_path": "99_归档_平时不用看/原始文件/原始授课计划表（转换副本）.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_5e1966d994d1ab46",
+   "rel_path": "99_归档_平时不用看/往年资料/《制冷装置维修与检测》授课计划表（2026-2027-1）（转换副本）.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_d92b3d692a746f8d",
+   "rel_path": "99_归档_平时不用看/往年资料/《电子技术课程》授课计划表（2023-2024学年第1学期）（转换副本）.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_f19a7dab3428eb2c",
+   "rel_path": "99_归档_平时不用看/往年资料/《电子技术课程》授课计划表（2024-2025学年第1学期）（转换副本）.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_db387a70b7da3fd3",
+   "rel_path": "99_归档_平时不用看/旧版文件/0918_修订版教案（转换副本）.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_c4b23ec4693bbd77",
+   "rel_path": "99_归档_平时不用看/旧版文件/基于旧稿的前三周重排版（转换副本）.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_95eb85cf441de32f",
+   "rel_path": "99_归档_平时不用看/旧版文件/往年教案模板（转换副本）.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_47040d1c64ab1a92",
+   "rel_path": "99_归档_平时不用看/旧版文件/旧版教案（转换副本）.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_6a9c027b235df9c5",
+   "rel_path": "PPT/03_参考资料/原始课件/第3周_二极管原始课件_1（转换副本）.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_7ae4accca7b8b7e0",
+   "rel_path": "PPT/第二章三极管参考资料/第2章 晶体管及其应用（1）（转换副本）.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_de5d4a6fa6af4b66",
+   "rel_path": "PPT/第二章三极管参考资料/第2章 晶体管及其应用（2）（转换副本）.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  },
+  {
+   "doc_id": "doc_a7f1d13a0c1db46d",
+   "rel_path": "PPT/第二章三极管参考资料/第2章 晶体管及其应用（3）（转换副本）.pdf",
+   "course_code": "ELEC",
+   "d1_sensitive": "SAFE",
+   "d2_authorized_root": true,
+   "d3_usage_scope": "student_qa_ok",
+   "d4_metric_eligible": "yes",
+   "d4_reason": "默认：已授权根内的常规教学资料"
+  }
+ ],
+ "d3_dist": {
+  "student_qa_ok": 423,
+  "staff_only": 103,
+  "archive": 4
+ },
+ "d4_dist": {
+  "yes": 483,
+  "pending": 43,
+  "no": 4
+ },
+ "retrievable": 443,
+ "usage_violations": 20,
+ "dual_metric": {
+  "A0": {
+   "candidate_k": 3,
+   "answer_k": 3,
+   "select": false,
+   "recall_69": 0.5362,
+   "hit69": 37,
+   "recall_57": 0.5088,
+   "hit57": 29,
+   "n69": 69,
+   "n57": 57
+  },
+  "A3": {
+   "candidate_k": 10,
+   "answer_k": 3,
+   "select": true,
+   "recall_69": 0.7391,
+   "hit69": 51,
+   "recall_57": 0.7368,
+   "hit57": 42,
+   "n69": 69,
+   "n57": 57
+  },
+  "A4": {
+   "candidate_k": 10,
+   "answer_k": 5,
+   "select": true,
+   "recall_69": 0.7971,
+   "hit69": 55,
+   "recall_57": 0.7895,
+   "hit57": 45,
+   "n69": 69,
+   "n57": 57
+  }
+ },
+ "excluded_gt_subs": [
+  [
+   "R20-D-001",
+   "S1"
+  ],
+  [
+   "R20-D-001",
+   "S2"
+  ],
+  [
+   "R20-D-001",
+   "S3"
+  ],
+  [
+   "R20-D-002",
+   "S1"
+  ],
+  [
+   "R20-D-002",
+   "S2"
+  ],
+  [
+   "R20-D-004",
+   "S1"
+  ],
+  [
+   "R20-D-004",
+   "S2"
+  ],
+  [
+   "R20-D-005",
+   "S1"
+  ],
+  [
+   "R20-D-005",
+   "S2"
+  ],
+  [
+   "R20-D-026",
+   "S1"
+  ],
+  [
+   "R20-D-027",
+   "S1"
+  ],
+  [
+   "R20-D-027",
+   "S3"
+  ]
+ ]
+}

@@ -1,0 +1,46 @@
+......................F.                                                 [100%]
+================================== FAILURES ===================================
+____________ test_h4_teacher_cannot_download_other_teachers_export ____________
+
+http_server = 'http://127.0.0.1:9200'
+tmp_path = WindowsPath('C:/Users/Lenovo/AppData/Local/Temp/pytest-of-Lenovo/pytest-294/test_h4_teacher_cannot_downloa0')
+
+    def test_h4_teacher_cannot_download_other_teachers_export(http_server, tmp_path):
+        """契约 §1.2 + Lead 裁决：download「仅自己导出」，admin 也不例外。
+    
+        构造：在导出目录里放一个「属于教师B」的文件（文件名嵌 user_hash 前缀），
+        教师A 知道完整文件名也必须 404，且与「不存在」同形（不泄漏存在性）。
+        """
+        import httpx
+        from src.contracts import TrustedContext
+    
+        export_dir = tmp_path / "exports"
+        export_dir.mkdir(exist_ok=True)
+        # 教师B 的 user_hash（服务端同一算法），用于构造归属前缀
+        tb = TrustedContext.from_session(SYN["teacher_b"] if "teacher_b" in SYN else "U-T-SYN-B",
+                                         "teacher", SYN["tenant"], [SYN["class_2"]],
+                                         "TRC-TB", "REQ-TB")
+        other_name = tb.user_hash() + "-20261109-secret.pptx"
+        (export_dir / other_name).write_bytes(b"PK\x03\x04fake-pptx-of-teacher-b")
+    
+        with httpx.Client(base_url=http_server, timeout=10) as c:
+            cross = c.get("/api/library/download", params={"name": other_name}, headers=HTTP_T)
+            missing = c.get("/api/library/download",
+                            params={"name": tb.user_hash() + "-20261109-nope.pptx"},
+                            headers=HTTP_T)
+>       assert cross.status_code == 404, (
+            "教师A 不得下载教师B 的导出件（当前 %d）" % cross.status_code)
+E       AssertionError: 教师A 不得下载教师B 的导出件（当前 200）
+E       assert 200 == 404
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests\unit\test_authz_hardening.py:677: AssertionError
+============================== warnings summary ===============================
+tests/unit/test_authz_hardening.py::test_h3_forged_scope_ids_in_identity_are_rejected_by_contract
+  <ASSET_BASE>\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/test_authz_hardening.py::test_h4_teacher_cannot_download_other_teachers_export
+1 failed, 23 passed, 1 warning in 10.42s

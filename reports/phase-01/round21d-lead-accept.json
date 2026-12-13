@@ -1,0 +1,105 @@
+{
+  "round": "21-D",
+  "perf_rounds": 5,
+  "checks": [
+    {
+      "name": "S1 单问题有回答",
+      "ok": true,
+      "detail": "依据当前课次已授权资料：robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx · 1.\t示教器操作界面的初始语言是什么？如何设置成中文或其他语言？（第59段（Word 段落 unit_index=59））；"
+    },
+    {
+      "name": "S5 参数查询有回答",
+      "ok": true,
+      "detail": "按子问题分别回答：\n1. 9V 电源点亮 LED，限流电阻怎么算 —— 依据当前课次已授权资料：11周555电子琴/交付成果/课件放映预览.pdf · 任务三：5V点亮LED（第16页（PDF 页码 unit_index=16））；11周555电子琴/制作文件/初版交付归档/课件放映预览.pdf · 任务三：5V点亮LED（第16页（PDF 页码 unit_index=16））；PPT/99_归档"
+    },
+    {
+      "name": "S6 操作步骤有回答",
+      "ok": true,
+      "detail": "按子问题分别回答：\n1. 万用表测电压的时候红黑表笔应该怎么接 —— 依据当前课次已授权资料：11周555电子琴/制作文件/初版交付归档/课件放映预览.pdf · 万用表测电阻（第7页（PDF 页码 unit_index=7））；11周555电子琴/制作文件/初版交付归档/课件放映预览.pdf · 万用表确认5V直流电压（第52页（PDF 页码 unit_index=52））；11周555电子琴/"
+    },
+    {
+      "name": "S4 无答案场景被正确拒答（不得答非所问）",
+      "ok": false,
+      "detail": "citations=0 abstain_kw=False offtopic=True :: 今天的任务（TV-SYN-001）：完成工业机器人离线编程的第二步轨迹规划练习；共 3 步。"
+    },
+    {
+      "name": "S2/S3 多问题部分有答案有回答",
+      "ok": true,
+      "detail": "按子问题分别回答：\n1. 实验课分几组？每组负责什么？测电压和测电流时万用表应该怎么接 —— 依据当前课次已授权资料：PPT/01_上课文件/实验一/电子技术实验一_常用仪器基本电路二极管与电容_预览.pdf · 实验1：5V接1kΩ（第10页（PDF 页码 unit_index=10））；PPT/99_归档_平时不用看/实验一_制作过程/rendered/preview.pdf · 实验1：5V接1kΩ（第6页（PDF 页码 unit_index=6））；PPT/99_归档_平时不用看/实验一_封面清理_20260928/修改前_预览.pdf · 实验1：5V接1kΩ（第10页（PDF 页码"
+    },
+    {
+      "name": "S7 班级授权差异：两个学生都能拿到响应",
+      "ok": true,
+      "detail": "A=354字 B=295字"
+    },
+    {
+      "name": "S6子问题 负载 5 轮完成",
+      "ok": true,
+      "detail": "P50=1460.0ms P95=1764.8ms 波动=635.9ms"
+    }
+  ],
+  "perf": [
+    {
+      "round": 1,
+      "latency_ms": 1764.78,
+      "answer_chars": 1781,
+      "n_citations": 3,
+      "context_chars": 708,
+      "retrieval_status": "HIT"
+    },
+    {
+      "round": 2,
+      "latency_ms": 1589.08,
+      "answer_chars": 1781,
+      "n_citations": 3,
+      "context_chars": 708,
+      "retrieval_status": "HIT"
+    },
+    {
+      "round": 3,
+      "latency_ms": 1459.97,
+      "answer_chars": 1781,
+      "n_citations": 3,
+      "context_chars": 708,
+      "retrieval_status": "HIT"
+    },
+    {
+      "round": 4,
+      "latency_ms": 1316.16,
+      "answer_chars": 1781,
+      "n_citations": 3,
+      "context_chars": 708,
+      "retrieval_status": "HIT"
+    },
+    {
+      "round": 5,
+      "latency_ms": 1128.86,
+      "answer_chars": 1781,
+      "n_citations": 3,
+      "context_chars": 708,
+      "retrieval_status": "HIT"
+    }
+  ],
+  "perf_summary": {
+    "rounds": 5,
+    "latency_ms": [
+      1764.78,
+      1589.08,
+      1459.97,
+      1316.16,
+      1128.86
+    ],
+    "p50": 1459.97,
+    "p95": 1764.78,
+    "min": 1128.86,
+    "max": 1764.78,
+    "spread": 635.92
+  },
+  "summary": {
+    "total": 7,
+    "passed": 6,
+    "failed": [
+      "S4 无答案场景被正确拒答（不得答非所问）"
+    ]
+  }
+}

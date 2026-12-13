@@ -1,0 +1,157 @@
+{
+ "generated_at": "2026-11-09 04:49:31+0800",
+ "base_dir": "<ASSET_BASE>",
+ "authorization_ref": "user-message-2026-11-09-v2-asset-authorization",
+ "sources": [
+  {
+   "root_name": "CORPUS-001",
+   "root_path": "<ASSET_BASE>/CORPUS-001",
+   "school_year": "2026-2027-1",
+   "permission": [
+    "local_read",
+    "inventory",
+    "parse",
+    "extract_image",
+    "index",
+    "asset_library"
+   ],
+   "denied_permission": [
+    "modify",
+    "move",
+    "delete",
+    "overwrite",
+    "v1_repo_write"
+   ],
+   "sensitive_check_status": "未检查（按文件逐个检查，见 sensitive_check）",
+   "authorization_status": "已授权（本地只读）",
+   "authorized_at": "2026-11-09 04:49:31+0800",
+   "authorization_ref": "user-message-2026-11-09-v2-asset-authorization",
+   "notes": "用户明确授权本地只读盘点/解析/索引/资产库开发；禁止修改原始资料。",
+   "exists_on_disk": true,
+   "root_path_declared_before_fix": "<ASSET_BASE>/CORPUS-001",
+   "realpath": "<ASSET_BASE>/CORPUS-001",
+   "path_audit_round": "Round 21-G / RAG-RELEASE-CLOSURE-07",
+   "path_audit_note": "路径已按磁盘实况核实修正；运行时加载器不使用本字段（src/library/authz.py 用 base_dir/root_name 推导），权限与授权引用未改动。"
+  },
+  {
+   "root_name": "CORPUS-002",
+   "root_path": "<ASSET_BASE>/CORPUS-002",
+   "school_year": "2026-2027-1",
+   "permission": [
+    "local_read",
+    "inventory",
+    "parse",
+    "extract_image",
+    "index",
+    "asset_library"
+   ],
+   "denied_permission": [
+    "modify",
+    "move",
+    "delete",
+    "overwrite",
+    "v1_repo_write"
+   ],
+   "sensitive_check_status": "未检查（按文件逐个检查，见 sensitive_check）",
+   "authorization_status": "已授权（本地只读）",
+   "authorized_at": "2026-11-09 04:49:31+0800",
+   "authorization_ref": "user-message-2026-11-09-v2-asset-authorization",
+   "notes": "用户明确授权本地只读盘点/解析/索引/资产库开发；禁止修改原始资料。",
+   "exists_on_disk": true,
+   "root_path_declared_before_fix": "<ASSET_BASE>/CORPUS-002",
+   "realpath": "<ASSET_BASE>/CORPUS-002",
+   "path_audit_round": "Round 21-G / RAG-RELEASE-CLOSURE-07",
+   "path_audit_note": "路径已按磁盘实况核实修正；运行时加载器不使用本字段（src/library/authz.py 用 base_dir/root_name 推导），权限与授权引用未改动。"
+  },
+  {
+   "root_name": "CORPUS-003",
+   "root_path": "<ASSET_BASE>/CORPUS-003",
+   "school_year": "2026-2027-1",
+   "permission": [
+    "local_read",
+    "inventory",
+    "parse",
+    "extract_image",
+    "index",
+    "asset_library"
+   ],
+   "denied_permission": [
+    "modify",
+    "move",
+    "delete",
+    "overwrite",
+    "v1_repo_write"
+   ],
+   "sensitive_check_status": "未检查（按文件逐个检查，见 sensitive_check）",
+   "authorization_status": "已授权（本地只读）",
+   "authorized_at": "2026-11-09 04:49:31+0800",
+   "authorization_ref": "user-message-2026-11-09-v2-asset-authorization",
+   "notes": "用户明确授权本地只读盘点/解析/索引/资产库开发；禁止修改原始资料。",
+   "exists_on_disk": true,
+   "root_path_declared_before_fix": "<ASSET_BASE>/CORPUS-003",
+   "realpath": "<ASSET_BASE>/CORPUS-003",
+   "path_audit_round": "Round 21-G / RAG-RELEASE-CLOSURE-07",
+   "path_audit_note": "路径已按磁盘实况核实修正；运行时加载器不使用本字段（src/library/authz.py 用 base_dir/root_name 推导），权限与授权引用未改动。"
+  },
+  {
+   "root_name": "CORPUS-004",
+   "root_path": "<ASSET_BASE>/CORPUS-004",
+   "school_year": "2026-2027-1",
+   "permission": [
+    "local_read",
+    "inventory",
+    "parse",
+    "extract_image",
+    "index",
+    "asset_library"
+   ],
+   "denied_permission": [
+    "modify",
+    "move",
+    "delete",
+    "overwrite",
+    "v1_repo_write"
+   ],
+   "sensitive_check_status": "未检查（按文件逐个检查，见 sensitive_check）",
+   "authorization_status": "已授权（本地只读）",
+   "authorized_at": "2026-11-09 04:49:31+0800",
+   "authorization_ref": "user-message-2026-11-09-v2-asset-authorization",
+   "notes": "用户明确授权本地只读盘点/解析/索引/资产库开发；禁止修改原始资料。",
+   "exists_on_disk": true,
+   "root_path_declared_before_fix": "<ASSET_BASE>/CORPUS-004",
+   "realpath": "<ASSET_BASE>/CORPUS-004",
+   "path_audit_round": "Round 21-G / RAG-RELEASE-CLOSURE-07",
+   "path_audit_note": "路径已按磁盘实况核实修正；运行时加载器不使用本字段（src/library/authz.py 用 base_dir/root_name 推导），权限与授权引用未改动。"
+  },
+  {
+   "root_name": "CORPUS-005",
+   "root_path": "<ASSET_BASE>/CORPUS-005",
+   "school_year": "2026-2027-1",
+   "permission": [
+    "local_read",
+    "inventory",
+    "parse",
+    "extract_image",
+    "index",
+    "asset_library"
+   ],
+   "denied_permission": [
+    "modify",
+    "move",
+    "delete",
+    "overwrite",
+    "v1_repo_write"
+   ],
+   "sensitive_check_status": "未检查（按文件逐个检查，见 sensitive_check）",
+   "authorization_status": "已授权（本地只读）",
+   "authorized_at": "2026-11-09 04:49:31+0800",
+   "authorization_ref": "user-message-2026-11-09-v2-asset-authorization",
+   "notes": "用户明确授权本地只读盘点/解析/索引/资产库开发；禁止修改原始资料。",
+   "exists_on_disk": true,
+   "root_path_declared_before_fix": "<ASSET_BASE>/CORPUS-005",
+   "realpath": "<ASSET_BASE>/CORPUS-005",
+   "path_audit_round": "Round 21-G / RAG-RELEASE-CLOSURE-07",
+   "path_audit_note": "路径已按磁盘实况核实修正；运行时加载器不使用本字段（src/library/authz.py 用 base_dir/root_name 推导），权限与授权引用未改动。"
+  }
+ ]
+}

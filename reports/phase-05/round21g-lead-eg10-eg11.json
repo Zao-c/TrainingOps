@@ -1,0 +1,547 @@
+{
+ "generated_for": "Round 21-G / RAG-RELEASE-CLOSURE-07 (Lead)",
+ "config": "grounded，学生白名单关闭；答案正确率的依据是人工复核 v2（CORRECT 集合）",
+ "EG10_numeric_unit_correctness": {
+  "definition": "答案正文含数值+单位时，每个(值,单位)必须能在 GT 原文中找到同值同单位；全部命中才计正确",
+  "denominator": 3,
+  "numerator": 1,
+  "rate": 0.3333,
+  "note": "分母只含『答案里出现了数值+单位』的子问题；不含数值的样本不计入",
+  "detail": [
+   {
+    "sample_id": "R20-D-001",
+    "sub_id": "S1",
+    "answer_units": [
+     [
+      "70",
+      "分钟"
+     ]
+    ],
+    "gt_units": [],
+    "missing_in_gt": [
+     [
+      "70",
+      "分钟"
+     ]
+    ],
+    "ok": false
+   },
+   {
+    "sample_id": "R20-D-013",
+    "sub_id": "S2",
+    "answer_units": [
+     [
+      "5",
+      "个"
+     ]
+    ],
+    "gt_units": [
+     [
+      "4",
+      "分钟"
+     ],
+     [
+      "5",
+      "个"
+     ]
+    ],
+    "missing_in_gt": [],
+    "ok": true
+   },
+   {
+    "sample_id": "R20-D-026",
+    "sub_id": "S1",
+    "answer_units": [
+     [
+      "70",
+      "分钟"
+     ]
+    ],
+    "gt_units": [],
+    "missing_in_gt": [
+     [
+      "70",
+      "分钟"
+     ]
+    ],
+    "ok": false
+   }
+  ]
+ },
+ "EG11_multi_subquestion_completion": {
+  "definition": "样本含 >=2 个有答案子问题且**全部**判 CORRECT 才计整体完成",
+  "denominator": 29,
+  "numerator": 8,
+  "rate": 0.2759,
+  "detail": [
+   {
+    "sample_id": "R20-D-001",
+    "n_subs": 3,
+    "n_correct": 2,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": true
+     },
+     {
+      "sub_id": "S2",
+      "correct": true
+     },
+     {
+      "sub_id": "S3",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-002",
+    "n_subs": 2,
+    "n_correct": 0,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": false
+     },
+     {
+      "sub_id": "S2",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-003",
+    "n_subs": 2,
+    "n_correct": 2,
+    "complete": true,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": true
+     },
+     {
+      "sub_id": "S2",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-004",
+    "n_subs": 2,
+    "n_correct": 2,
+    "complete": true,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": true
+     },
+     {
+      "sub_id": "S2",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-005",
+    "n_subs": 2,
+    "n_correct": 1,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": false
+     },
+     {
+      "sub_id": "S2",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-006",
+    "n_subs": 2,
+    "n_correct": 2,
+    "complete": true,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": true
+     },
+     {
+      "sub_id": "S2",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-007",
+    "n_subs": 2,
+    "n_correct": 0,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": false
+     },
+     {
+      "sub_id": "S2",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-008",
+    "n_subs": 2,
+    "n_correct": 1,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": false
+     },
+     {
+      "sub_id": "S2",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-009",
+    "n_subs": 2,
+    "n_correct": 2,
+    "complete": true,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": true
+     },
+     {
+      "sub_id": "S2",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-010",
+    "n_subs": 2,
+    "n_correct": 1,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": true
+     },
+     {
+      "sub_id": "S2",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-011",
+    "n_subs": 2,
+    "n_correct": 1,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": true
+     },
+     {
+      "sub_id": "S2",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-012",
+    "n_subs": 2,
+    "n_correct": 1,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": false
+     },
+     {
+      "sub_id": "S2",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-013",
+    "n_subs": 2,
+    "n_correct": 1,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": false
+     },
+     {
+      "sub_id": "S2",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-014",
+    "n_subs": 2,
+    "n_correct": 1,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": false
+     },
+     {
+      "sub_id": "S2",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-015",
+    "n_subs": 2,
+    "n_correct": 1,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": false
+     },
+     {
+      "sub_id": "S2",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-016",
+    "n_subs": 2,
+    "n_correct": 1,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": false
+     },
+     {
+      "sub_id": "S2",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-017",
+    "n_subs": 2,
+    "n_correct": 2,
+    "complete": true,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": true
+     },
+     {
+      "sub_id": "S2",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-018",
+    "n_subs": 2,
+    "n_correct": 1,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": false
+     },
+     {
+      "sub_id": "S2",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-019",
+    "n_subs": 2,
+    "n_correct": 0,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": false
+     },
+     {
+      "sub_id": "S2",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-020",
+    "n_subs": 2,
+    "n_correct": 1,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": true
+     },
+     {
+      "sub_id": "S2",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-021",
+    "n_subs": 2,
+    "n_correct": 0,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": false
+     },
+     {
+      "sub_id": "S2",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-022",
+    "n_subs": 2,
+    "n_correct": 1,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": false
+     },
+     {
+      "sub_id": "S2",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-023",
+    "n_subs": 2,
+    "n_correct": 0,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": false
+     },
+     {
+      "sub_id": "S2",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-024",
+    "n_subs": 2,
+    "n_correct": 2,
+    "complete": true,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": true
+     },
+     {
+      "sub_id": "S2",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-025",
+    "n_subs": 2,
+    "n_correct": 2,
+    "complete": true,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": true
+     },
+     {
+      "sub_id": "S2",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-027",
+    "n_subs": 2,
+    "n_correct": 0,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": false
+     },
+     {
+      "sub_id": "S3",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-029",
+    "n_subs": 2,
+    "n_correct": 0,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": false
+     },
+     {
+      "sub_id": "S3",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-033",
+    "n_subs": 2,
+    "n_correct": 1,
+    "complete": false,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": true
+     },
+     {
+      "sub_id": "S3",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "sample_id": "R20-D-039",
+    "n_subs": 2,
+    "n_correct": 2,
+    "complete": true,
+    "subs": [
+     {
+      "sub_id": "S1",
+      "correct": true
+     },
+     {
+      "sub_id": "S3",
+      "correct": true
+     }
+    ]
+   }
+  ]
+ }
+}

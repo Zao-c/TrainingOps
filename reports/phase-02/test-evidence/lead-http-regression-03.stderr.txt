@@ -1,0 +1,12 @@
+<ASSET_BASE>\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+Traceback (most recent call last):
+  File "<ASSET_BASE>\training-ai-platform-v2\scripts\accept_rag_authz_03.py", line 429, in <module>
+    raise SystemExit(main())
+  File "<ASSET_BASE>\training-ai-platform-v2\scripts\accept_rag_authz_03.py", line 405, in main
+    run_two_class_isolation(c)
+  File "<ASSET_BASE>\training-ai-platform-v2\scripts\accept_rag_authz_03.py", line 368, in run_two_class_isolation
+    check("两班知识点集合不同（来源级过滤生效）", ka_set != kb_set,
+  File "<ASSET_BASE>\training-ai-platform-v2\scripts\accept_rag_authz_03.py", line 56, in check
+    raise AssertionError(name + ": " + detail)
+AssertionError: 两班知识点集合不同（来源级过滤生效）: same=[]

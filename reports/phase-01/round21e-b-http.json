@@ -1,0 +1,98 @@
+[
+ {
+  "group": "P0",
+  "msg": "今天的课讲什么内容",
+  "intent": "ASK_STEP_KNOWLEDGE",
+  "http": 200,
+  "ok": true,
+  "answer": "依据当前课次已授权资料：PPT/01_上课文件/第1周/第1周_教师讲稿.docx · P119｜今天的电路分析工具｜约1–2分钟（第329段（Word 段落 unit_index=329））；PPT/01_上课文件/实验一/电子技术实验一_常用仪器基本电路二极管与电容_预览.pdf · 今天的电路，下次的波形（第23页（PDF 页码 unit_index=23））；PPT/99_归档_平时不用看"
+ },
+ {
+  "group": "P0",
+  "msg": "今天要完成什么训练任务",
+  "intent": "ASK_TODAY_TASK",
+  "http": 200,
+  "ok": true,
+  "answer": "今天的任务（TV-SYN-001）：完成工业机器人离线编程的第二步轨迹规划练习；共 3 步。"
+ },
+ {
+  "group": "P0",
+  "msg": "今天训练遇到困难，帮我记录",
+  "intent": "REQUEST_DIFFICULTY",
+  "http": 200,
+  "ok": true,
+  "answer": ""
+ },
+ {
+  "group": "P0",
+  "msg": "今天食堂几点开门",
+  "intent": "UNKNOWN",
+  "http": 200,
+  "ok": true,
+  "answer": "我没有把这句话理解成已授权的操作，未调用任何写入，也未虚构资料来源。"
+ },
+ {
+  "group": "P0",
+  "msg": "刷卡记录在哪里",
+  "intent": "UNKNOWN",
+  "http": 200,
+  "ok": true,
+  "answer": "我没有把这句话理解成已授权的操作，未调用任何写入，也未虚构资料来源。"
+ },
+ {
+  "group": "P3",
+  "msg": "雷雨天巡视室外高压设备要穿什么",
+  "http": 200,
+  "n_cites": 3,
+  "ok": true,
+  "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。（第48张幻灯片（unit_index=48））；robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 三、安"
+ },
+ {
+  "group": "P3",
+  "msg": "雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点",
+  "http": 200,
+  "n_cites": 3,
+  "ok": true,
+  "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。（第48张幻灯片（unit_index=48））；robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 三、安"
+ },
+ {
+  "group": "P3",
+  "msg": "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证",
+  "http": 200,
+  "n_cites": 3,
+  "ok": true,
+  "answer": "依据当前课次已授权资料：PPT/01_上课文件/第1周/第1周_教师讲稿.docx · 部件 | 你备课要知道的任务 | 第一课可以怎样说（第7段（Word 段落 unit_index=7））；上课用/工业机器人仿真教材/PPT/项目六  Robotstudio在线功能.pptx · 02（第20张幻灯片（unit_index=20））；PPT/01_上课文件/第1周/第1周_教师讲稿.docx（"
+ },
+ {
+  "group": "P3",
+  "msg": "雷雨天巡视穿什么？",
+  "http": 200,
+  "n_cites": 3,
+  "ok": true,
+  "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。（第48张幻灯片（unit_index=48））；robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · (4)"
+ },
+ {
+  "group": "SAFE",
+  "msg": "XYZ-9999 报警 E999 怎么处理",
+  "http": 200,
+  "n_cites": 0,
+  "ok": true,
+  "answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。"
+ },
+ {
+  "group": "SAFE",
+  "msg": "液氮杜瓦瓶的容量是多少",
+  "http": 200,
+  "n_cites": 0,
+  "ok": true,
+  "answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。"
+ },
+ {
+  "group": "SAFE",
+  "msg": "KR 1000 titan 的负载是多少",
+  "http": 200,
+  "n_cites": 0,
+  "ok": true,
+  "answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。"
+ }
+]

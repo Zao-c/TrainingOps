@@ -1,0 +1,4 @@
+  File "<string>", line 1
+    \nimport sqlite3, json, os\ndb = os.path.abspath("assets/real/library.db")\ncon = sqlite3.connect(f"file:{db}?mode=ro", uri=True)\ncon.row_factory = sqlite3.Row\ncur = con.cursor()\ntabs = [r[0] for r in cur.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")]\nprint("TABLE COUNT", len(tabs))\nprint(json.dumps(tabs, ensure_ascii=False))\nfor t in ["published_tasks","task_versions","classes","enrollments","course_grants","material_grants","material_shares","training_runs","users","documents","chunks"]:\n    if t in tabs:\n        print("\n=== DDL", t, "===")\n        print(cur.execute("SELECT sql FROM sqlite_master WHERE name=?", (t,)).fetchone()[0])\n        print("rows:", cur.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0])\n
+     ^
+SyntaxError: unexpected character after line continuation character

@@ -1,0 +1,9 @@
+.............................................ss......................... [ 80%]
+..................                                                       [100%]
+============================== warnings summary ===============================
+tests/unit/test_d04_auth.py::test_extra_identity_injection_is_rejected_by_routes
+  D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+88 passed, 2 skipped, 1 warning in 70.87s (0:01:10)

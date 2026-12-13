@@ -1,0 +1,23 @@
+<ASSET_BASE>\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+{"step": "HEALTH", "rag_source": "library", "rag_query_mode": "baseline"}
+{"step": "CHECK", "name": "默认真实库 rag_source=library", "ok": true, "detail": ""}
+{"step": "CHECK", "name": "默认检索模式仍是 baseline（不擅自升级）", "ok": true, "detail": "baseline"}
+{"step": "TASK_BOOK", "status": 500, "intent": null, "retrieval_status": null, "n_citations": 0, "n_subs": 0, "answer_head": ""}
+{"step": "CHECK", "name": "任务书示例返回 200", "ok": false, "detail": "500"}
+{"step": "CHECK", "name": "任务书示例被识别为知识意图", "ok": false, "detail": "None"}
+{"step": "MIXED", "query": "整流滤波稳压电路的作用是什么？反重力推进器的功率是多少？", "n_citations": 0, "n_subs": 0, "retrieval_status": null, "answered": false}
+{"step": "MIXED", "query": "工件坐标系如何标定？报警码 7A3F 对应的伺服驱动器故障怎么复位？", "n_citations": 0, "n_subs": 0, "retrieval_status": null, "answered": false}
+{"step": "MIXED", "query": "急停按钮的作用是什么？液氮杜瓦瓶的真空度低于多少要返厂检漏？", "n_citations": 0, "n_subs": 0, "retrieval_status": null, "answered": false}
+{"step": "CHECK", "name": "混合型问句不得因部分子问题无证据而整句拒绝（0/3）", "ok": false, "detail": "{'ok': 0, 'total': 3}"}
+{"step": "SINGLE", "hit": 0, "total": 3}
+{"step": "CHECK", "name": "单问题问答零回归（全部 HIT）", "ok": false, "detail": "{'hit': 0, 'total': 3}"}
+{"step": "CHECK", "name": "引用逐条可回查原始资料", "ok": false, "detail": "无引用"}
+{"step": "WRITE", "query": "第二步还不会，帮我记录", "intent": "REQUEST_DIFFICULTY", "has_proposal": true, "n_citations": 0}
+{"step": "CHECK", "name": "写意图「第二步还不会，帮我记录」仍归 REQUEST_DIFFICULTY（不被拆分）", "ok": true, "detail": "REQUEST_DIFFICULTY"}
+{"step": "WRITE", "query": "设备异响要上报异常", "intent": "REQUEST_DIFFICULTY", "has_proposal": true, "n_citations": 0}
+{"step": "CHECK", "name": "写意图「设备异响要上报异常」仍归 REQUEST_DIFFICULTY（不被拆分）", "ok": true, "detail": "REQUEST_DIFFICULTY"}
+{"step": "CROSS", "note": "二班无引用，跳过（不伪造通过）"}
+{"step": "CHECK", "name": "二班引用不得在一班 scope 下全部 RESOLVED", "ok": true, "detail": "no citations"}
+{"SUMMARY": {"checks": 10, "passed": 5, "failed": 5, "failed_names": ["任务书示例返回 200", "任务书示例被识别为知识意图", "混合型问句不得因部分子问题无证据而整句拒绝（0/3）", "单问题问答零回归（全部 HIT）", "引用逐条可回查原始资料"]}}
+{"step": "OUT", "path": "<ASSET_BASE>/training-ai-platform-v2/reports/phase-01/test-evidence/accept-round20-1794318084183.json"}

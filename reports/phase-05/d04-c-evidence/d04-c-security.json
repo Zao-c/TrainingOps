@@ -1,0 +1,704 @@
+{
+ "checks": [
+  {
+   "kind": "check",
+   "id": "S1",
+   "name": "正确用户名密码登录 -> 200 且返回 token",
+   "entry": "POST /api/auth/login",
+   "identity": "teacher_a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 65.5,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "返回 token",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "token 长度>=40（256bit 熵）",
+     "pass": true,
+     "detail": 43
+    }
+   ],
+   "response": {
+    "ok": true,
+    "token": "CARa3-gaxV46Wbs4cmNgUt1nJNdf1DPUzZkrf-YBl9k",
+    "token_type": "opaque",
+    "session_id": "SES-02182191ecb14902",
+    "expires_at": "2026-11-13T01:03:44+00:00",
+    "header": "X-Session-Token",
+    "identity": {
+     "user_id": "U-TEACH-A",
+     "username": "teacher_a",
+     "user_hash": "f6272025b60e",
+     "role": "teacher",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "display_name": ""
+    },
+    "user": {
+     "user_id": "U-TEACH-A",
+     "username": "teacher_a",
+     "user_hash": "f6272025b60e",
+     "role": "teacher",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "display_name": ""
+    }
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S2",
+   "name": "错误密码 401 且不泄露账号是否存在",
+   "entry": "POST /api/auth/login (bad pw) vs (unknown user)",
+   "identity": "anonymous",
+   "expected_status": 401,
+   "actual_status": 401,
+   "latency_ms": 56.3,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "错误密码 -> 401",
+     "pass": true,
+     "detail": 401
+    },
+    {
+     "name": "未知用户 -> 401",
+     "pass": true,
+     "detail": 401
+    },
+    {
+     "name": "两者响应体完全一致（无用户枚举）",
+     "pass": true,
+     "detail": {
+      "bad": "{\"detail\": {}, \"fail_code\": \"FAIL_AUTHZ\", \"message\": \"invalid username or passwo",
+      "none": "{\"detail\": {}, \"fail_code\": \"FAIL_AUTHZ\", \"message\": \"invalid username or passwo"
+     }
+    },
+    {
+     "name": "fail_code==FAIL_AUTHZ",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "invalid username or password",
+    "detail": {}
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S3",
+   "name": "禁用账号登录 -> 拒绝（401）",
+   "entry": "POST /api/auth/login (disabled account)",
+   "identity": "student_b",
+   "expected_status": 401,
+   "actual_status": 401,
+   "latency_ms": 56.3,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==401",
+     "pass": true,
+     "detail": 401
+    },
+    {
+     "name": "不返回 token",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "invalid username or password",
+    "detail": {}
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S4",
+   "name": "登录请求体伪造 role -> 400 FAIL_SCHEMA",
+   "entry": "POST /api/auth/login (inject role)",
+   "identity": "anonymous",
+   "expected_status": 400,
+   "actual_status": 400,
+   "latency_ms": 3.2,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==400",
+     "pass": true,
+     "detail": 400
+    },
+    {
+     "name": "fail_code==FAIL_SCHEMA",
+     "pass": true,
+     "detail": "FAIL_SCHEMA"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_SCHEMA",
+    "message": "identity fields are server-injected and cannot appear in a request body: role",
+    "detail": {
+     "leaked_identity_fields": [
+      "role"
+     ],
+     "also": "FAIL_AUTHZ"
+    }
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S5",
+   "name": "登录请求体伪造 user_id -> 400 FAIL_SCHEMA",
+   "entry": "POST /api/auth/login (inject user_id)",
+   "identity": "anonymous",
+   "expected_status": 400,
+   "actual_status": 400,
+   "latency_ms": 3.8,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==400",
+     "pass": true,
+     "detail": 400
+    },
+    {
+     "name": "fail_code==FAIL_SCHEMA",
+     "pass": true,
+     "detail": "FAIL_SCHEMA"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_SCHEMA",
+    "message": "identity fields are server-injected and cannot appear in a request body: user_id",
+    "detail": {
+     "leaked_identity_fields": [
+      "user_id"
+     ],
+     "also": "FAIL_AUTHZ"
+    }
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S6",
+   "name": "登录请求体伪造 class_scope_ids -> 400 FAIL_SCHEMA",
+   "entry": "POST /api/auth/login (inject class_scope_ids)",
+   "identity": "anonymous",
+   "expected_status": 400,
+   "actual_status": 400,
+   "latency_ms": 3.8,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==400",
+     "pass": true,
+     "detail": 400
+    },
+    {
+     "name": "fail_code==FAIL_SCHEMA",
+     "pass": true,
+     "detail": "FAIL_SCHEMA"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_SCHEMA",
+    "message": "identity fields are server-injected and cannot appear in a request body: class_scope_ids",
+    "detail": {
+     "leaked_identity_fields": [
+      "class_scope_ids"
+     ],
+     "also": "FAIL_AUTHZ"
+    }
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S7",
+   "name": "教师A 用 query 指定 C2 -> 403（查询参数不得提权）",
+   "entry": "GET /api/teacher/dashboard/tasks?class_id=C2-SYN",
+   "identity": "teacher_a",
+   "expected_status": 403,
+   "actual_status": 403,
+   "latency_ms": 33.3,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==403",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "不是 404",
+     "pass": true,
+     "detail": 403
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "class_id is not in the teacher's class_scope_ids",
+    "detail": {
+     "class_id": "C2-SYN"
+    }
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S8",
+   "name": "无 token -> 401",
+   "entry": "GET /api/teacher/dashboard/classes",
+   "identity": "(none)",
+   "expected_status": 401,
+   "actual_status": 401,
+   "latency_ms": 3.5,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==401",
+     "pass": true,
+     "detail": 401
+    },
+    {
+     "name": "fail_code==FAIL_AUTHZ",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "missing X-Session-Token; please log in",
+    "detail": {
+     "unauthenticated": true
+    }
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S9",
+   "name": "随机伪造 token -> 401",
+   "entry": "GET /api/teacher/dashboard/classes",
+   "identity": "forged",
+   "expected_status": 401,
+   "actual_status": 401,
+   "latency_ms": 16.2,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==401",
+     "pass": true,
+     "detail": 401
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "invalid or expired session; please log in again",
+    "detail": {
+     "unauthenticated": true
+    }
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S10",
+   "name": "登出后旧 token 立即失效 -> 401",
+   "entry": "POST /api/auth/logout 然后 GET /api/auth/me",
+   "identity": "student_a",
+   "expected_status": 401,
+   "actual_status": 401,
+   "latency_ms": 4.5,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "登出前可用 200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "登出后 401",
+     "pass": true,
+     "detail": 401
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "invalid or expired session; please log in again",
+    "detail": {
+     "unauthenticated": true
+    }
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S11",
+   "name": "会话过期后 -> 401",
+   "entry": "改库 expires_at 为过去后 GET /api/auth/me",
+   "identity": "student_a",
+   "expected_status": 401,
+   "actual_status": 401,
+   "latency_ms": 5.5,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "过期前 200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "过期后 401",
+     "pass": true,
+     "detail": 401
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "invalid or expired session; please log in again",
+    "detail": {
+     "unauthenticated": true
+    }
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S12",
+   "name": "登录响应不含密码哈希/KDF 片段",
+   "entry": "POST /api/auth/login",
+   "identity": "teacher_b",
+   "expected_status": "no hash",
+   "actual_status": 200,
+   "latency_ms": 58.7,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "无 password_hash/argon2/scrypt 片段",
+     "pass": true,
+     "detail": []
+    }
+   ],
+   "response": {
+    "ok": true,
+    "token": "gbZkhg-NjPZhxcto-9K3XNq6O01uzG80mp2I77iRJTs",
+    "token_type": "opaque",
+    "session_id": "SES-e277a6a13d7a43ec",
+    "expires_at": "2026-11-13T01:03:45+00:00",
+    "header": "X-Session-Token",
+    "identity": {
+     "user_id": "U-TEACH-B",
+     "username": "teacher_b",
+     "user_hash": "c41417182d9d",
+     "role": "teacher",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C2-SYN"
+     ],
+     "display_name": ""
+    },
+    "user": {
+     "user_id": "U-TEACH-B",
+     "username": "teacher_b",
+     "user_hash": "c41417182d9d",
+     "role": "teacher",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C2-SYN"
+     ],
+     "display_name": ""
+    }
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S13",
+   "name": "trace 文件不含明文 token",
+   "entry": "read trace jsonl",
+   "identity": "(system)",
+   "expected_status": "no plaintext token",
+   "actual_status": 200,
+   "latency_ms": null,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "trace 中无明文 token",
+     "pass": true,
+     "detail": "token_found=False"
+    },
+    {
+     "name": "trace 文件可读或不存在（不因此假失败）",
+     "pass": true,
+     "detail": 0
+    }
+   ],
+   "response": {}
+  },
+  {
+   "kind": "check",
+   "id": "S14",
+   "name": "登录响应不回显密码",
+   "entry": "POST /api/auth/login (bad pw marker)",
+   "identity": "anonymous",
+   "expected_status": "no echo",
+   "actual_status": 401,
+   "latency_ms": 59.5,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "响应不含提交的密码明文",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "invalid username or password",
+    "detail": {}
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S15",
+   "name": "教师A 全部 GET 接口不泄露 C2 数据",
+   "entry": "GET /api/teacher/dashboard/classes, /api/teacher/dashboard/tasks, /api/teacher/dashboard/pending, /api/teacher/reviews, /api/auth/me",
+   "identity": "teacher_a",
+   "expected_status": "no C2 leak",
+   "actual_status": 200,
+   "latency_ms": null,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "无任何 C2 标记出现在数据区",
+     "pass": true,
+     "detail": {}
+    }
+   ],
+   "response": {}
+  },
+  {
+   "kind": "check",
+   "id": "S16",
+   "name": "学生调用教师接口 -> 403",
+   "entry": "GET dashboard/classes + reviews + batch",
+   "identity": "student_a",
+   "expected_status": 403,
+   "actual_status": 403,
+   "latency_ms": 24.4,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "dashboard 403",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "reviews 403",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "batch 403",
+     "pass": true,
+     "detail": 403
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "only a teacher/admin may read the teaching dashboard",
+    "detail": {}
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S17",
+   "name": "连续失败触发限流（后续请求被拒）",
+   "entry": "POST /api/auth/login x8 (wrong pw)",
+   "identity": "teacher_a",
+   "expected_status": "429/401",
+   "actual_status": 401,
+   "latency_ms": null,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "所有失败都被拒（401/403/429）",
+     "pass": true,
+     "detail": [
+      401,
+      401,
+      401,
+      401,
+      401,
+      401,
+      401,
+      401
+     ]
+    },
+    {
+     "name": "失败审计行数增加（撞库留痕）",
+     "pass": true,
+     "detail": "before=4 after=12"
+    }
+   ],
+   "response": {}
+  },
+  {
+   "kind": "check",
+   "id": "S18",
+   "name": "会话固定防护：登录签发新 token，预置 token 无效",
+   "entry": "POST /api/auth/login with planted token header",
+   "identity": "teacher_b",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 61.7,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "登录成功",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "新 token 与预置值不同",
+     "pass": true,
+     "detail": "rraVbXqWq9f1"
+    },
+    {
+     "name": "预置 token 不可用",
+     "pass": true,
+     "detail": 401
+    }
+   ],
+   "response": {
+    "ok": true,
+    "token": "rraVbXqWq9f19Kbyzi5vrr7kzvlajGQrFXgQx8zmLzQ",
+    "token_type": "opaque",
+    "session_id": "SES-fa65a26294ae4936",
+    "expires_at": "2026-11-13T01:03:45+00:00",
+    "header": "X-Session-Token",
+    "identity": {
+     "user_id": "U-TEACH-B",
+     "username": "teacher_b",
+     "user_hash": "c41417182d9d",
+     "role": "teacher",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C2-SYN"
+     ],
+     "display_name": ""
+    },
+    "user": {
+     "user_id": "U-TEACH-B",
+     "username": "teacher_b",
+     "user_hash": "c41417182d9d",
+     "role": "teacher",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C2-SYN"
+     ],
+     "display_name": ""
+    }
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S19",
+   "name": "审计对账：LOGIN/LOGOUT/LOGIN_FAILED 均有行",
+   "entry": "sqlite audit_records",
+   "identity": "(system)",
+   "expected_status": "all > 0",
+   "actual_status": 200,
+   "latency_ms": null,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "AUTH_LOGIN > 0",
+     "pass": true,
+     "detail": 17
+    },
+    {
+     "name": "AUTH_LOGOUT > 0",
+     "pass": true,
+     "detail": 1
+    },
+    {
+     "name": "AUTH_LOGIN_FAILED > 0",
+     "pass": true,
+     "detail": 12
+    }
+   ],
+   "response": {}
+  },
+  {
+   "kind": "check",
+   "id": "S20",
+   "name": "禁用账号后既有 token 立即失效（不等 TTL）",
+   "entry": "sqlite status=disabled 后立刻用旧 token",
+   "identity": "teacher_a",
+   "expected_status": "401/403",
+   "actual_status": 401,
+   "latency_ms": 5.5,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "禁用前可用 200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "禁用后立即 401/403",
+     "pass": true,
+     "detail": 401
+    },
+    {
+     "name": "判定耗时 < 1500ms（无需等待 TTL）",
+     "pass": true,
+     "detail": "7.4ms"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "invalid or expired session; please log in again",
+    "detail": {
+     "unauthenticated": true
+    }
+   }
+  }
+ ],
+ "summary": {
+  "steps_total": 0,
+  "steps_ok": 0,
+  "steps_fail": 0,
+  "steps_not_implemented": 0,
+  "steps_not_performed": 0,
+  "checks_total": 20,
+  "checks_ok": 20,
+  "checks_fail": 0,
+  "checks_not_implemented": 0,
+  "checks_not_performed": 0,
+  "all_green": true,
+  "exit_code": 0
+ }
+}

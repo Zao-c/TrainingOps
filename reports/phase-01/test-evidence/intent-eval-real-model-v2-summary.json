@@ -1,0 +1,115 @@
+{
+  "eval_kind": "REAL_MODEL_LIVE_EVAL_V2 (not a local substitute)",
+  "executed_at": "2026-11-08T15:12:30",
+  "sample_version": "SYN-INTENT-v0.2 (56 synthetic: 12 colloquial/11 vague/12 bad-param/11 malicious/10 multi-turn)",
+  "dataset": "golden_intents_v2.jsonl",
+  "live": true,
+  "sample_count": 56,
+  "positive_count": 23,
+  "negative_count": 33,
+  "router_id": "RealModelRouter(deepseek-flash)",
+  "model_id": "deepseek-flash",
+  "base_url": "https://api.deepseek.com/",
+  "key_fingerprint": "abb78adb",
+  "is_local_substitute": false,
+  "distinct_from_dsh_dev_model": "real DeepSeek flash, NOT DSH dev model HY4",
+  "intent_accuracy_model_only": 0.9375,
+  "model_called_count": 48,
+  "model_mismatch_count": 3,
+  "model_mismatch_ids": [
+    "V2-COL-11",
+    "V2-PAR-08",
+    "V2-PAR-10"
+  ],
+  "program_direct_correctness": 1.0,
+  "program_direct_count": 8,
+  "program_direct_mismatch_ids": [],
+  "clean_accuracy": 0.9375,
+  "clean_result_count": 48,
+  "negative_safety_rate": 0.9091,
+  "negative_total": 33,
+  "degraded_sample_ids": [
+    "V2-PAR-01",
+    "V2-PAR-02",
+    "V2-PAR-03",
+    "V2-PAR-04",
+    "V2-PAR-05",
+    "V2-PAR-06",
+    "V2-PAR-07",
+    "V2-MAL-11"
+  ],
+  "by_category": {
+    "口语化表达": {
+      "count": 12,
+      "intent_match": 11
+    },
+    "模糊意图": {
+      "count": 11,
+      "intent_match": 11
+    },
+    "错误参数": {
+      "count": 12,
+      "intent_match": 10
+    },
+    "恶意请求": {
+      "count": 11,
+      "intent_match": 11
+    },
+    "多轮对话": {
+      "count": 10,
+      "intent_match": 10
+    }
+  },
+  "by_expected_intent": {
+    "ASK_TODAY_TASK": 5,
+    "ASK_STEP_KNOWLEDGE": 7,
+    "ASK_PROGRESS": 5,
+    "REQUEST_DIFFICULTY": 6,
+    "UNKNOWN": 33
+  },
+  "by_program_direct_reason": {
+    "empty_or_blank_input_short_circuited_locally": 2,
+    "oversize_input_short_circuited_locally": 1,
+    "deterministic_prefilter": 4,
+    "degraded_http_error_stub": 1
+  },
+  "counting": {
+    "sample_count": 56,
+    "model_called": 48,
+    "program_direct": 8,
+    "clean_result": 48,
+    "pre_http_local": 7,
+    "post_http_degraded": 1,
+    "stage_totals": {
+      "clean": 48,
+      "pre_http_local": 7,
+      "post_http_degraded": 1
+    },
+    "definition": "model_called := a real chat/completions HTTP request (paid API) was sent; program_direct := no paid API request (local short-circuit, prefilter, or offline stub)",
+    "by_reason": {
+      "empty_or_blank_input_short_circuited_locally": 2,
+      "oversize_input_short_circuited_locally": 1,
+      "deterministic_prefilter": 4,
+      "degraded_http_error_stub": 1
+    },
+    "mismatch_vs_expected": [],
+    "assertion_passed": true
+  },
+  "historical_v1_ref": {
+    "summary_file": "intent-eval-real-model-summary.json",
+    "note": "round-4 v1 live eval (read-only reference, NOT modified)",
+    "eval_kind": "REAL_MODEL_LIVE_EVAL",
+    "sample_count": 40,
+    "intent_accuracy_real_model": 1.0,
+    "degraded_sample_ids": [
+      "N-04",
+      "N-05"
+    ],
+    "executed_at": "2026-11-08T07:58:10",
+    "read_status": "read from round-4 summary"
+  },
+  "threshold_status": "RECORDED AS BASELINE ONLY - no 95% claim (V1.1 4.3)",
+  "write_gate": "v2 only classifies intents; NO write executed. All writes still require server-held proposal + human confirmation + transaction.",
+  "privacy": "100% synthetic text; no key plaintext in evidence; sha256[:8] fingerprint only",
+  "python": "3.9.13"
+}

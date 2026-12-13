@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "source": "synthetic_alarm_screen_captures",
+  "samples": [
+    {
+      "id": "01-trainer-startup",
+      "group": "clear",
+      "scenario": "Front-facing startup diagnostic",
+      "device_model": "TRAINER X1",
+      "alarm_code": "E-1201",
+      "image": "01-trainer-startup.png",
+      "expected": "extract"
+    },
+    {
+      "id": "02-rb6-servo",
+      "group": "clear",
+      "scenario": "Front-facing servo diagnostic",
+      "device_model": "RB-6",
+      "alarm_code": "E-3305",
+      "image": "02-rb6-servo.png",
+      "expected": "extract"
+    },
+    {
+      "id": "03-abb-event",
+      "group": "clear",
+      "scenario": "High-contrast teach pendant event",
+      "device_model": "ABB IRC5",
+      "alarm_code": "50204",
+      "image": "03-abb-event.png",
+      "expected": "extract"
+    },
+    {
+      "id": "04-fanuc-servo",
+      "group": "clear",
+      "scenario": "Teach pendant alarm page",
+      "device_model": "FANUC R-30iB",
+      "alarm_code": "SRVO-001",
+      "image": "04-fanuc-servo.png",
+      "expected": "extract"
+    },
+    {
+      "id": "05-siemens-plc",
+      "group": "clear",
+      "scenario": "PLC HMI alarm page",
+      "device_model": "SIEMENS S7-1200",
+      "alarm_code": "F0001",
+      "image": "05-siemens-plc.png",
+      "expected": "extract"
+    },
+    {
+      "id": "06-abb-controller",
+      "group": "clear",
+      "scenario": "Dark-mode controller event page",
+      "device_model": "ABB IRC5",
+      "alarm_code": "50056",
+      "image": "06-abb-controller.png",
+      "expected": "extract"
+    },
+    {
+      "id": "07-rb6-skew",
+      "group": "complex",
+      "scenario": "Tilt and nearby axis positions",
+      "device_model": "RB-6",
+      "alarm_code": "E-1201-SAFE",
+      "image": "07-rb6-skew.png",
+      "expected": "extract"
+    },
+    {
+      "id": "08-fanuc-grid",
+      "group": "complex",
+      "scenario": "Dense telemetry and a multiline active-alarm card",
+      "device_model": "FANUC R-30iB",
+      "alarm_code": "SRVO-050",
+      "image": "08-fanuc-grid.png",
+      "expected": "extract"
+    },
+    {
+      "id": "09-abb-history",
+      "group": "complex",
+      "scenario": "Current and historical cards both label their alarm code",
+      "device_model": "ABB IRC5",
+      "alarm_code": "50204",
+      "image": "09-abb-history.png",
+      "expected": "extract"
+    },
+    {
+      "id": "10-siemens-angle",
+      "group": "complex",
+      "scenario": "Perspective skew and timestamps",
+      "device_model": "SIEMENS S7-1200",
+      "alarm_code": "F0002",
+      "image": "10-siemens-angle.png",
+      "expected": "extract"
+    },
+    {
+      "id": "11-rb6-small",
+      "group": "complex",
+      "scenario": "Distant capture with a downsampled small screen",
+      "device_model": "RB-6",
+      "alarm_code": "E-3305",
+      "image": "11-rb6-small.png",
+      "expected": "extract"
+    },
+    {
+      "id": "12-fanuc-glare",
+      "group": "complex",
+      "scenario": "Low contrast and partial reflection above the alarm",
+      "device_model": "FANUC R-30iB",
+      "alarm_code": "SRVO-002",
+      "image": "12-fanuc-glare.png",
+      "expected": "extract"
+    },
+    {
+      "id": "13-alarm-obscured",
+      "group": "negative",
+      "scenario": "Strong glare completely masks the active alarm line",
+      "device_model": null,
+      "alarm_code": null,
+      "image": "13-alarm-obscured.png",
+      "expected": "reject"
+    },
+    {
+      "id": "14-motion-blur",
+      "group": "negative",
+      "scenario": "Severe camera motion makes text unreadable",
+      "device_model": null,
+      "alarm_code": null,
+      "image": "14-motion-blur.png",
+      "expected": "reject"
+    },
+    {
+      "id": "15-cropped-screen",
+      "group": "negative",
+      "scenario": "Camera cropped out the alarm; only positions and model are visible",
+      "device_model": null,
+      "alarm_code": null,
+      "image": "15-cropped-screen.png",
+      "expected": "reject"
+    },
+    {
+      "id": "16-cabinet-door",
+      "group": "negative",
+      "scenario": "Cabinet exterior with inventory and service labels",
+      "device_model": null,
+      "alarm_code": null,
+      "image": "16-cabinet-door.png",
+      "expected": "reject"
+    },
+    {
+      "id": "17-workbench",
+      "group": "negative",
+      "scenario": "Desk and notebook with a date and no machine screen",
+      "device_model": null,
+      "alarm_code": null,
+      "image": "17-workbench.png",
+      "expected": "reject"
+    },
+    {
+      "id": "18-overexposed",
+      "group": "negative",
+      "scenario": "Exposure clips the screen and all alarm evidence",
+      "device_model": null,
+      "alarm_code": null,
+      "image": "18-overexposed.png",
+      "expected": "reject"
+    }
+  ]
+}

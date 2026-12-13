@@ -1,0 +1,117 @@
+{
+ "before": {
+  "label": "before",
+  "db": "biz.db",
+  "counts": {
+   "published_tasks": 1,
+   "task_claims": 0,
+   "training_progress_events": 0,
+   "training_runs": 2,
+   "audit_records": 0,
+   "difficulty_records": 0
+  },
+  "rows": {
+   "published_tasks": [
+    {
+     "task_id": "TASK-SYN-001",
+     "task_version_id": "TV-SYN-001",
+     "class_id": "C1-SYN",
+     "status": "published",
+     "version": 1
+    }
+   ],
+   "task_claims": [],
+   "difficulty_actions": []
+  }
+ },
+ "after": {
+  "label": "after",
+  "db": "biz.db",
+  "counts": {
+   "published_tasks": 4,
+   "task_claims": 2,
+   "training_progress_events": 1,
+   "training_runs": 4,
+   "audit_records": 7,
+   "difficulty_records": 0
+  },
+  "rows": {
+   "published_tasks": [
+    {
+     "task_id": "TASK-SYN-001",
+     "task_version_id": "TV-SYN-001",
+     "class_id": "C1-SYN",
+     "status": "published",
+     "version": 1
+    },
+    {
+     "task_id": "T-ec4332c342ba",
+     "task_version_id": "TV-dfc31fa327b5",
+     "class_id": "C1-SYN",
+     "status": "published",
+     "version": 2
+    },
+    {
+     "task_id": "T-ca6ad631ad72",
+     "task_version_id": "TV-18e00fc71de1",
+     "class_id": "C2-SYN",
+     "status": "published",
+     "version": 1
+    },
+    {
+     "task_id": "T-DRAFT",
+     "task_version_id": "TV-DRAFT-C-0001",
+     "class_id": "C1-SYN",
+     "status": "draft",
+     "version": 1
+    }
+   ],
+   "task_claims": [
+    {
+     "claim_id": "CLM-0ca9d478070e",
+     "class_id": "C1-SYN",
+     "task_version_id": "TV-dfc31fa327b5",
+     "training_run_id": "TR-1b65d7f3620e",
+     "status": "claimed"
+    },
+    {
+     "claim_id": "CLM-a2acce67db5e",
+     "class_id": "C2-SYN",
+     "task_version_id": "TV-18e00fc71de1",
+     "training_run_id": "TR-8a8a754534a0",
+     "status": "claimed"
+    }
+   ],
+   "difficulty_actions": [
+    {
+     "action": "TEACHER_CREATE_TASK",
+     "operation_id": "OP-TASK-CREATE-7c69d18a64dd"
+    },
+    {
+     "action": "TEACHER_PUBLISH_TASK",
+     "operation_id": "OP-TASK-PUBLISH-bdb78af133bf"
+    },
+    {
+     "action": "STUDENT_CLAIM_TASK",
+     "operation_id": "OP-CLAIM-cb5f5e42a9725029"
+    },
+    {
+     "action": "STUDENT_PROGRESS_EVENT",
+     "operation_id": "OP-PRG-f70b1343657c"
+    },
+    {
+     "action": "TEACHER_CREATE_TASK",
+     "operation_id": "OP-TASK-CREATE-7d67e99f9097"
+    },
+    {
+     "action": "TEACHER_PUBLISH_TASK",
+     "operation_id": "OP-TASK-PUBLISH-83bba492d562"
+    },
+    {
+     "action": "STUDENT_CLAIM_TASK",
+     "operation_id": "OP-CLAIM-f08d7f67dd335bd4"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,361 @@
+{
+  "queries": [
+    "示教器",
+    "轨迹规划",
+    "电子技术 三极管",
+    "工业机器人",
+    "工件坐标系",
+    "碰撞检测",
+    "PLC",
+    "焊接"
+  ],
+  "per_identity": {
+    "C1": {
+      "scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      },
+      "hits": {
+        "示教器": {
+          "http": 200,
+          "n": 5,
+          "doc_ids": [
+            "doc_043a6e5bd8d51274",
+            "doc_ae59923e38eb1671",
+            "doc_bd3ea35344812dfb"
+          ],
+          "chunk_ids": [
+            "REAL-doc_ae59923e38eb1671-3",
+            "REAL-doc_ae59923e38eb1671-4",
+            "REAL-doc_bd3ea35344812dfb-3",
+            "REAL-doc_bd3ea35344812dfb-4",
+            "REAL-doc_043a6e5bd8d51274-233"
+          ]
+        },
+        "轨迹规划": {
+          "http": 200,
+          "n": 5,
+          "doc_ids": [
+            "doc_8b84ae6496d6b54e"
+          ],
+          "chunk_ids": [
+            "REAL-doc_8b84ae6496d6b54e-3",
+            "REAL-doc_8b84ae6496d6b54e-4",
+            "REAL-doc_8b84ae6496d6b54e-6",
+            "REAL-doc_8b84ae6496d6b54e-7",
+            "REAL-doc_8b84ae6496d6b54e-8"
+          ]
+        },
+        "电子技术 三极管": {
+          "http": 200,
+          "n": 5,
+          "doc_ids": [
+            "doc_1f9e1d31cf6df4a6",
+            "doc_21c0f54406491b7c",
+            "doc_55bcccafb8062321",
+            "doc_83240bab8d9921e5",
+            "doc_caebd8beb40c8b40"
+          ],
+          "chunk_ids": [
+            "REAL-doc_21c0f54406491b7c-0",
+            "REAL-doc_55bcccafb8062321-1",
+            "REAL-doc_83240bab8d9921e5-1",
+            "REAL-doc_caebd8beb40c8b40-0",
+            "REAL-doc_1f9e1d31cf6df4a6-1"
+          ]
+        },
+        "工业机器人": {
+          "http": 200,
+          "n": 5,
+          "doc_ids": [
+            "doc_043a6e5bd8d51274"
+          ],
+          "chunk_ids": [
+            "REAL-doc_043a6e5bd8d51274-181",
+            "REAL-doc_043a6e5bd8d51274-186",
+            "REAL-doc_043a6e5bd8d51274-198",
+            "REAL-doc_043a6e5bd8d51274-255",
+            "REAL-doc_043a6e5bd8d51274-274"
+          ]
+        },
+        "工件坐标系": {
+          "http": 200,
+          "n": 5,
+          "doc_ids": [
+            "doc_043a6e5bd8d51274"
+          ],
+          "chunk_ids": [
+            "REAL-doc_043a6e5bd8d51274-610",
+            "REAL-doc_043a6e5bd8d51274-616",
+            "REAL-doc_043a6e5bd8d51274-637",
+            "REAL-doc_043a6e5bd8d51274-1370",
+            "REAL-doc_043a6e5bd8d51274-1373"
+          ]
+        },
+        "碰撞检测": {
+          "http": 200,
+          "n": 5,
+          "doc_ids": [
+            "doc_0185e7e191543de2",
+            "doc_3a42bf097806475f"
+          ],
+          "chunk_ids": [
+            "REAL-doc_0185e7e191543de2-3",
+            "REAL-doc_0185e7e191543de2-8",
+            "REAL-doc_0185e7e191543de2-12",
+            "REAL-doc_0185e7e191543de2-14",
+            "REAL-doc_3a42bf097806475f-23"
+          ]
+        },
+        "PLC": {
+          "http": 200,
+          "n": 5,
+          "doc_ids": [
+            "doc_017dc1a99e737230",
+            "doc_2c78416fd7890e78",
+            "doc_9e7c257f0036c6d0",
+            "doc_9f1317526b11f714",
+            "doc_f4913014bc4ea356"
+          ],
+          "chunk_ids": [
+            "REAL-doc_9f1317526b11f714-86",
+            "REAL-doc_f4913014bc4ea356-102",
+            "REAL-doc_2c78416fd7890e78-3",
+            "REAL-doc_9e7c257f0036c6d0-4",
+            "REAL-doc_017dc1a99e737230-6"
+          ]
+        },
+        "焊接": {
+          "http": 200,
+          "n": 5,
+          "doc_ids": [
+            "doc_267dd23cea18fa54",
+            "doc_444094f44a8cd5be"
+          ],
+          "chunk_ids": [
+            "REAL-doc_267dd23cea18fa54-39",
+            "REAL-doc_267dd23cea18fa54-78",
+            "REAL-doc_267dd23cea18fa54-83",
+            "REAL-doc_444094f44a8cd5be-39",
+            "REAL-doc_444094f44a8cd5be-78"
+          ]
+        }
+      }
+    },
+    "C2": {
+      "scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      },
+      "hits": {
+        "示教器": {
+          "http": 200,
+          "n": 5,
+          "doc_ids": [
+            "doc_0a0718ccd751099f",
+            "doc_2cc50bbf696af9be",
+            "doc_3054f297af9dfa4f",
+            "doc_b547e37f061dfb56",
+            "doc_bc1fd4fc4eecdd2e"
+          ],
+          "chunk_ids": [
+            "REAL-doc_b547e37f061dfb56-61",
+            "REAL-doc_bc1fd4fc4eecdd2e-61",
+            "REAL-doc_0a0718ccd751099f-8",
+            "REAL-doc_2cc50bbf696af9be-30",
+            "REAL-doc_3054f297af9dfa4f-40"
+          ]
+        },
+        "轨迹规划": {
+          "http": 200,
+          "n": 3,
+          "doc_ids": [
+            "doc_4c9041c572140bdc",
+            "doc_6af507caf15b42ef"
+          ],
+          "chunk_ids": [
+            "REAL-doc_4c9041c572140bdc-257",
+            "REAL-doc_4c9041c572140bdc-2",
+            "REAL-doc_6af507caf15b42ef-24"
+          ]
+        },
+        "电子技术 三极管": {
+          "http": 200,
+          "n": 5,
+          "doc_ids": [
+            "doc_22031321e278a830",
+            "doc_c4dd3a786f8e201d"
+          ],
+          "chunk_ids": [
+            "REAL-doc_22031321e278a830-6",
+            "REAL-doc_22031321e278a830-12",
+            "REAL-doc_22031321e278a830-21",
+            "REAL-doc_c4dd3a786f8e201d-52",
+            "REAL-doc_c4dd3a786f8e201d-56"
+          ]
+        },
+        "工业机器人": {
+          "http": 200,
+          "n": 5,
+          "doc_ids": [
+            "doc_07951ac9f780657c",
+            "doc_0a0718ccd751099f",
+            "doc_139bf3cb36c31a8f",
+            "doc_3056de1c6dd5cf92",
+            "doc_d53efe9e977434e0"
+          ],
+          "chunk_ids": [
+            "REAL-doc_07951ac9f780657c-0",
+            "REAL-doc_3056de1c6dd5cf92-0",
+            "REAL-doc_d53efe9e977434e0-0",
+            "REAL-doc_0a0718ccd751099f-18",
+            "REAL-doc_139bf3cb36c31a8f-0"
+          ]
+        },
+        "工件坐标系": {
+          "http": 200,
+          "n": 5,
+          "doc_ids": [
+            "doc_18c8d1ba1032f641",
+            "doc_21d57bd247730a27",
+            "doc_4c9041c572140bdc"
+          ],
+          "chunk_ids": [
+            "REAL-doc_18c8d1ba1032f641-140",
+            "REAL-doc_18c8d1ba1032f641-148",
+            "REAL-doc_18c8d1ba1032f641-153",
+            "REAL-doc_21d57bd247730a27-77",
+            "REAL-doc_4c9041c572140bdc-270"
+          ]
+        },
+        "碰撞检测": {
+          "http": 200,
+          "n": 5,
+          "doc_ids": [
+            "doc_b05ef3c3010c4db3"
+          ],
+          "chunk_ids": [
+            "REAL-doc_b05ef3c3010c4db3-64",
+            "REAL-doc_b05ef3c3010c4db3-66",
+            "REAL-doc_b05ef3c3010c4db3-68",
+            "REAL-doc_b05ef3c3010c4db3-72",
+            "REAL-doc_b05ef3c3010c4db3-76"
+          ]
+        },
+        "PLC": {
+          "http": 200,
+          "n": 5,
+          "doc_ids": [
+            "doc_0a0718ccd751099f",
+            "doc_83de212e251dbf89",
+            "doc_a25c06cdc9aa6749"
+          ],
+          "chunk_ids": [
+            "REAL-doc_83de212e251dbf89-0",
+            "REAL-doc_83de212e251dbf89-3",
+            "REAL-doc_a25c06cdc9aa6749-0",
+            "REAL-doc_a25c06cdc9aa6749-3",
+            "REAL-doc_0a0718ccd751099f-37"
+          ]
+        },
+        "焊接": {
+          "http": 200,
+          "n": 5,
+          "doc_ids": [
+            "doc_22031321e278a830",
+            "doc_83de212e251dbf89",
+            "doc_a25c06cdc9aa6749"
+          ],
+          "chunk_ids": [
+            "REAL-doc_83de212e251dbf89-32",
+            "REAL-doc_a25c06cdc9aa6749-32",
+            "REAL-doc_22031321e278a830-3",
+            "REAL-doc_22031321e278a830-6",
+            "REAL-doc_22031321e278a830-9"
+          ]
+        }
+      }
+    }
+  },
+  "leaks": [],
+  "tables_with_chunk": [
+    "assets"
+  ],
+  "cols": {
+    "assets": [
+      "asset_id",
+      "sha256",
+      "ext",
+      "content_type",
+      "byte_count",
+      "width_px",
+      "height_px",
+      "store_path",
+      "first_doc_id",
+      "created_at"
+    ],
+    "assets_fts": [
+      "doc_id",
+      "unit_index",
+      "heading",
+      "body",
+      "notes",
+      "kp",
+      "label"
+    ],
+    "documents": [
+      "doc_id",
+      "source_root",
+      "rel_path",
+      "abs_path",
+      "file_class",
+      "ext",
+      "size_bytes",
+      "mtime",
+      "sha256",
+      "course_code",
+      "course_name",
+      "title",
+      "slide_count",
+      "page_count",
+      "image_occurrences",
+      "unique_images",
+      "rendered_slides",
+      "text_slides",
+      "extract_status",
+      "sensitive_status",
+      "sensitive_hits",
+      "warnings",
+      "indexed_at",
+      "usage_scope",
+      "metric_eligible"
+    ]
+  }
+}

@@ -1,0 +1,1292 @@
+{
+ "generated_for": "V2-D01-TASK-LIFECYCLE / Agent C 12-step E2E",
+ "generated_at": "2026-11-13T01:08:50+0800",
+ "base_url": "http://127.0.0.1:4194",
+ "isolated_core_db": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\d01_c_e2e_360v4ymx\\biz.db",
+ "note": "隔离临时库；生产 assets/real/library.db 只读未被触碰",
+ "summary": {
+  "steps_total": 13,
+  "steps_ok": 13,
+  "steps_fail": 0,
+  "core12_ok": 12,
+  "core12_fail": 0,
+  "checks_ok": 9,
+  "checks_fail": 0,
+  "exit_code": 0
+ },
+ "key_ids": {
+  "task_id": "T-b594ac58819e",
+  "task_version_id": "TV-8ea5aa15c4ba",
+  "claim_id": "CLM-bd7381a2fef3",
+  "training_run_id": "TR-33886f8dd9ac",
+  "progress_run_id": "TR-33886f8dd9ac"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "name": "教师登录（服务端注入身份）",
+   "entry": "GET /api/session",
+   "identity": "teacher",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 6.4,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "identity.role==teacher",
+     "pass": true,
+     "detail": {
+      "user_hash": "3277a6c47684",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+       "C1-SYN"
+      ],
+      "role": "teacher"
+     }
+    },
+    {
+     "name": "class_scope 含 C1-SYN",
+     "pass": true,
+     "detail": [
+      "C1-SYN"
+     ]
+    },
+    {
+     "name": "不含明文 user_id",
+     "pass": true,
+     "detail": "raw scan"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "identity": {
+     "user_hash": "3277a6c47684",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "role": "teacher"
+    },
+    "auth_mode": "demo",
+    "demo_tokens": [
+     {
+      "token": "demo-student-a",
+      "label": "学生甲（C1-SYN，本班）"
+     },
+     {
+      "token": "demo-student-b",
+      "label": "学生乙（C2-SYN，跨班）"
+     },
+     {
+      "token": "demo-teacher-1",
+      "label": "负责教师（仅 C1-SYN）"
+     },
+     {
+      "token": "demo-admin-1",
+      "label": "管理员（授权管理 + 全库聚合，检索仍受班级约束）"
+     }
+    ],
+    "login_endpoint": null
+   }
+  },
+  {
+   "step": 2,
+   "name": "教师选班级并创建教学任务（草稿）",
+   "entry": "POST /api/teacher/tasks",
+   "identity": "teacher",
+   "expected_status": 201,
+   "actual_status": 201,
+   "latency_ms": 25.7,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==201",
+     "pass": true,
+     "detail": 201
+    },
+    {
+     "name": "task_id 非空",
+     "pass": true,
+     "detail": "T-b594ac58819e"
+    },
+    {
+     "name": "status==draft",
+     "pass": true,
+     "detail": "draft"
+    },
+    {
+     "name": "class_id==C1-SYN",
+     "pass": true,
+     "detail": "C1-SYN"
+    },
+    {
+     "name": "steps 数量==4",
+     "pass": true,
+     "detail": 4
+    },
+    {
+     "name": "created==true",
+     "pass": true,
+     "detail": true
+    }
+   ],
+   "response": {
+    "ok": true,
+    "created": true,
+    "task_id": "T-b594ac58819e",
+    "task_version_id": "TV-DRAFT-T-b594ac58819e",
+    "published_task_id": "PT-DRAFT-T-b594ac58819e",
+    "class_id": "C1-SYN",
+    "title": "D01 E2E：离线编程第三步轨迹优化",
+    "goal": "在仿真软件中完成轨迹优化并导出可执行程序",
+    "course_code": "ROB-OFL",
+    "requirements": "必须通过碰撞检测",
+    "deadline": "2026-12-01",
+    "status": "draft",
+    "version": 0,
+    "steps": [
+     {
+      "step_no": 1,
+      "title": "读取任务书",
+      "detail": "确认工件坐标系"
+     },
+     {
+      "step_no": 2,
+      "title": "轨迹规划",
+      "detail": "绘制路径"
+     },
+     {
+      "step_no": 3,
+      "title": "轨迹优化",
+      "detail": "减少空行程"
+     },
+     {
+      "step_no": 4,
+      "title": "提交结果",
+      "detail": "导出程序"
+     }
+    ],
+    "created_at": "2026-11-12T17:08:49+00:00",
+    "published_at": ""
+   }
+  },
+  {
+   "step": "2b",
+   "name": "教师查看本班任务列表（含草稿）",
+   "entry": "GET /api/teacher/tasks?class_id=C1-SYN",
+   "identity": "teacher",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 8.5,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "列表含刚创建的 task_id",
+     "pass": true,
+     "detail": [
+      "T-b594ac58819e",
+      "TASK-SYN-001"
+     ]
+    },
+    {
+     "name": "count>=1",
+     "pass": true,
+     "detail": 2
+    }
+   ],
+   "response": {
+    "ok": true,
+    "class_id": "C1-SYN",
+    "count": 2,
+    "tasks": [
+     {
+      "task_id": "T-b594ac58819e",
+      "task_version_id": "TV-DRAFT-T-b594ac58819e",
+      "published_task_id": "PT-DRAFT-T-b594ac58819e",
+      "class_id": "C1-SYN",
+      "title": "D01 E2E：离线编程第三步轨迹优化",
+      "goal": "在仿真软件中完成轨迹优化并导出可执行程序",
+      "course_code": "ROB-OFL",
+      "requirements": "必须通过碰撞检测",
+      "deadline": "2026-12-01",
+      "status": "draft",
+      "version": 0,
+      "steps": [
+       {
+        "step_no": 1,
+        "title": "读取任务书",
+        "detail": "确认工件坐标系"
+       },
+       {
+        "step_no": 2,
+        "title": "轨迹规划",
+        "detail": "绘制路径"
+       },
+       {
+        "step_no": 3,
+        "title": "轨迹优化",
+        "detail": "减少空行程"
+       },
+       {
+        "step_no": 4,
+        "title": "提交结果",
+        "detail": "导出程序"
+       }
+      ],
+      "created_at": "2026-11-12T17:08:49+00:00",
+      "published_at": ""
+     },
+     {
+      "task_id": "TASK-SYN-001",
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "class_id": "C1-SYN",
+      "title": "离线编程第二步：轨迹规划",
+      "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+      "course_code": "ROB-OFL",
+      "requirements": "在仿真软件中完成路径绘制并导出程序",
+      "deadline": "",
+      "status": "published",
+      "version": 1,
+      "steps": [
+       {
+        "step_no": 1,
+        "title": "读取任务书",
+        "detail": "确认工件坐标系"
+       },
+       {
+        "step_no": 2,
+        "title": "轨迹规划",
+        "detail": "在仿真软件中绘制路径"
+       },
+       {
+        "step_no": 3,
+        "title": "提交结果",
+        "detail": "导出程序并保存"
+       }
+      ],
+      "created_at": "2026-11-01T00:00:00+00:00",
+      "published_at": "2026-11-01T00:00:00+00:00"
+     }
+    ]
+   }
+  },
+  {
+   "step": 3,
+   "name": "教师发布任务（draft -> published）",
+   "entry": "POST /api/teacher/tasks/{task_id}/publish",
+   "identity": "teacher",
+   "expected_status": 201,
+   "actual_status": 201,
+   "latency_ms": 31.2,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==201",
+     "pass": true,
+     "detail": 201
+    },
+    {
+     "name": "task_version_id 非空",
+     "pass": true,
+     "detail": "TV-8ea5aa15c4ba"
+    },
+    {
+     "name": "published_task_id 非空",
+     "pass": true,
+     "detail": "PT-ac297d1d64e0"
+    },
+    {
+     "name": "status==published",
+     "pass": true,
+     "detail": "published"
+    },
+    {
+     "name": "published_at 非空",
+     "pass": true,
+     "detail": "2026-11-12T17:08:49+00:00"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "created": true,
+    "task_id": "T-b594ac58819e",
+    "task_version_id": "TV-8ea5aa15c4ba",
+    "published_task_id": "PT-ac297d1d64e0",
+    "class_id": "C1-SYN",
+    "status": "published",
+    "version": 2,
+    "published_at": "2026-11-12T17:08:49+00:00"
+   }
+  },
+  {
+   "step": 4,
+   "name": "重复发布必须 409 FAIL_VERSION_CONFLICT",
+   "entry": "POST /api/teacher/tasks/{task_id}/publish (2nd)",
+   "identity": "teacher",
+   "expected_status": 409,
+   "actual_status": 409,
+   "latency_ms": 5.0,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==409",
+     "pass": true,
+     "detail": 409
+    },
+    {
+     "name": "fail_code==FAIL_VERSION_CONFLICT",
+     "pass": true,
+     "detail": "FAIL_VERSION_CONFLICT"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_VERSION_CONFLICT",
+    "message": "task is already published; republishing would create a conflicting version",
+    "detail": {
+     "task_id": "T-b594ac58819e",
+     "task_version_id": "TV-8ea5aa15c4ba",
+     "status": "published"
+    }
+   }
+  },
+  {
+   "step": 5,
+   "name": "学生登录（学生甲 C1，服务端注入身份）",
+   "entry": "GET /api/session",
+   "identity": "student C1",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 3.8,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "role==student",
+     "pass": true,
+     "detail": "student"
+    },
+    {
+     "name": "scope==[C1-SYN]",
+     "pass": true,
+     "detail": [
+      "C1-SYN"
+     ]
+    }
+   ],
+   "response": {
+    "ok": true,
+    "identity": {
+     "user_hash": "ccec4bcbb4a2",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "role": "student"
+    },
+    "auth_mode": "demo",
+    "demo_tokens": [
+     {
+      "token": "demo-student-a",
+      "label": "学生甲（C1-SYN，本班）"
+     },
+     {
+      "token": "demo-student-b",
+      "label": "学生乙（C2-SYN，跨班）"
+     },
+     {
+      "token": "demo-teacher-1",
+      "label": "负责教师（仅 C1-SYN）"
+     },
+     {
+      "token": "demo-admin-1",
+      "label": "管理员（授权管理 + 全库聚合，检索仍受班级约束）"
+     }
+    ],
+    "login_endpoint": null
+   }
+  },
+  {
+   "step": 6,
+   "name": "学生看本班已发布任务列表",
+   "entry": "GET /api/student/tasks",
+   "identity": "student C1",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 8.1,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "含刚发布的 task_version_id",
+     "pass": true,
+     "detail": [
+      "TV-8ea5aa15c4ba",
+      "TV-SYN-001"
+     ]
+    },
+    {
+     "name": "全部为 published",
+     "pass": true,
+     "detail": [
+      "published"
+     ]
+    },
+    {
+     "name": "不含明文学号",
+     "pass": true,
+     "detail": "raw scan"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "tasks": [
+     {
+      "task_id": "T-b594ac58819e",
+      "task_version_id": "TV-8ea5aa15c4ba",
+      "published_task_id": "PT-ac297d1d64e0",
+      "class_id": "C1-SYN",
+      "title": "D01 E2E：离线编程第三步轨迹优化",
+      "goal": "在仿真软件中完成轨迹优化并导出可执行程序",
+      "course_code": "ROB-OFL",
+      "requirements": "必须通过碰撞检测",
+      "deadline": "2026-12-01",
+      "status": "published",
+      "version": 2,
+      "steps": [
+       {
+        "step_no": 1,
+        "title": "读取任务书",
+        "detail": "确认工件坐标系"
+       },
+       {
+        "step_no": 2,
+        "title": "轨迹规划",
+        "detail": "绘制路径"
+       },
+       {
+        "step_no": 3,
+        "title": "轨迹优化",
+        "detail": "减少空行程"
+       },
+       {
+        "step_no": 4,
+        "title": "提交结果",
+        "detail": "导出程序"
+       }
+      ],
+      "created_at": "2026-11-12T17:08:49+00:00",
+      "published_at": "2026-11-12T17:08:49+00:00"
+     },
+     {
+      "task_id": "TASK-SYN-001",
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "class_id": "C1-SYN",
+      "title": "离线编程第二步：轨迹规划",
+      "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+      "course_code": "ROB-OFL",
+      "requirements": "在仿真软件中完成路径绘制并导出程序",
+      "deadline": "",
+      "status": "published",
+      "version": 1,
+      "steps": [
+       {
+        "step_no": 1,
+        "title": "读取任务书",
+        "detail": "确认工件坐标系"
+       },
+       {
+        "step_no": 2,
+        "title": "轨迹规划",
+        "detail": "在仿真软件中绘制路径"
+       },
+       {
+        "step_no": 3,
+        "title": "提交结果",
+        "detail": "导出程序并保存"
+       }
+      ],
+      "created_at": "2026-11-01T00:00:00+00:00",
+      "published_at": "2026-11-01T00:00:00+00:00"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "step": 7,
+   "name": "学生领取任务（首次领取）",
+   "entry": "POST /api/student/tasks/{tv}/claim",
+   "identity": "student C1",
+   "expected_status": 201,
+   "actual_status": 201,
+   "latency_ms": 32.0,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==201",
+     "pass": true,
+     "detail": 201
+    },
+    {
+     "name": "claim_id 非空",
+     "pass": true,
+     "detail": "CLM-bd7381a2fef3"
+    },
+    {
+     "name": "training_run_id 非空",
+     "pass": true,
+     "detail": "TR-33886f8dd9ac"
+    },
+    {
+     "name": "created==true",
+     "pass": true,
+     "detail": true
+    },
+    {
+     "name": "status==claimed",
+     "pass": true,
+     "detail": "claimed"
+    },
+    {
+     "name": "class_id==C1-SYN",
+     "pass": true,
+     "detail": "C1-SYN"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "claim_id": "CLM-bd7381a2fef3",
+    "training_run_id": "TR-33886f8dd9ac",
+    "task_version_id": "TV-8ea5aa15c4ba",
+    "published_task_id": "PT-ac297d1d64e0",
+    "class_id": "C1-SYN",
+    "status": "claimed",
+    "claimed_at": "2026-11-12T17:08:49+00:00",
+    "created": true
+   }
+  },
+  {
+   "step": 8,
+   "name": "重复领取必须幂等（不产生第二个 TrainingRun/claim）",
+   "entry": "POST /api/student/tasks/{tv}/claim (2nd)",
+   "identity": "student C1",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 6.7,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "created==false",
+     "pass": true,
+     "detail": false
+    },
+    {
+     "name": "training_run_id 与首次相同",
+     "pass": true,
+     "detail": "TR-33886f8dd9ac vs TR-33886f8dd9ac"
+    },
+    {
+     "name": "claim_id 与首次相同",
+     "pass": true,
+     "detail": "CLM-bd7381a2fef3 vs CLM-bd7381a2fef3"
+    },
+    {
+     "name": "DB task_claims 行数未增",
+     "pass": true,
+     "detail": "1 -> 1"
+    },
+    {
+     "name": "DB training_runs 行数未增",
+     "pass": true,
+     "detail": "3 -> 3"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "claim_id": "CLM-bd7381a2fef3",
+    "training_run_id": "TR-33886f8dd9ac",
+    "task_version_id": "TV-8ea5aa15c4ba",
+    "published_task_id": "PT-ac297d1d64e0",
+    "class_id": "C1-SYN",
+    "status": "claimed",
+    "claimed_at": "2026-11-12T17:08:49+00:00",
+    "created": false
+   }
+  },
+  {
+   "step": 9,
+   "name": "开始实训并记录第 1 步进度",
+   "entry": "POST /api/student/tasks/{tv}/progress",
+   "identity": "student C1",
+   "expected_status": 201,
+   "actual_status": 201,
+   "latency_ms": 28.5,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==201",
+     "pass": true,
+     "detail": 201
+    },
+    {
+     "name": "step_no==1",
+     "pass": true,
+     "detail": 1
+    },
+    {
+     "name": "event==step_done",
+     "pass": true,
+     "detail": "step_done"
+    },
+    {
+     "name": "created==true",
+     "pass": true,
+     "detail": true
+    },
+    {
+     "name": "training_run_id 与 claim 一致",
+     "pass": true,
+     "detail": "TR-33886f8dd9ac vs TR-33886f8dd9ac"
+    },
+    {
+     "name": "DB 进度事件 +1",
+     "pass": true,
+     "detail": "0 -> 1"
+    },
+    {
+     "name": "DB 审计行同事务 +1",
+     "pass": true,
+     "detail": "3 -> 4"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "event_id": "EVT-8b06bef387e0",
+    "training_run_id": "TR-33886f8dd9ac",
+    "task_version_id": "TV-8ea5aa15c4ba",
+    "step_no": 1,
+    "event": "step_done",
+    "note": "E2E 第 1 步",
+    "created_at": "2026-11-12T17:08:49+00:00",
+    "created": true
+   }
+  },
+  {
+   "step": 10,
+   "name": "学生提交训练结果",
+   "entry": "POST /api/student/tasks/{tv}/submit",
+   "identity": "student C1",
+   "expected_status": 201,
+   "actual_status": 201,
+   "latency_ms": 22.7,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==201",
+     "pass": true,
+     "detail": 201
+    },
+    {
+     "name": "status==submitted",
+     "pass": true,
+     "detail": "submitted"
+    },
+    {
+     "name": "submitted_at 非空",
+     "pass": true,
+     "detail": "2026-11-12T17:08:49+00:00"
+    },
+    {
+     "name": "training_run_id 一致",
+     "pass": true,
+     "detail": "TR-33886f8dd9ac vs TR-33886f8dd9ac"
+    },
+    {
+     "name": "DB 审计行同事务 +1",
+     "pass": true,
+     "detail": "4 -> 5"
+    },
+    {
+     "name": "DB claim 状态已落库 submitted",
+     "pass": true,
+     "detail": "task_claims.status"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "claim_id": "CLM-bd7381a2fef3",
+    "training_run_id": "TR-33886f8dd9ac",
+    "task_version_id": "TV-8ea5aa15c4ba",
+    "status": "submitted",
+    "submitted_at": "2026-11-12T17:08:49+00:00",
+    "created": true
+   }
+  },
+  {
+   "step": 11,
+   "name": "查真实进度（三方 run_id 相等 + percent 由真实行算出）",
+   "entry": "GET /api/student/tasks/{tv}/progress + GET /api/progress",
+   "identity": "student C1",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 14.9,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "training_run_id == claim run",
+     "pass": true,
+     "detail": "TR-33886f8dd9ac vs TR-33886f8dd9ac"
+    },
+    {
+     "name": "G3: /api/progress 的 run == claim run",
+     "pass": true,
+     "detail": "TR-33886f8dd9ac vs TR-33886f8dd9ac"
+    },
+    {
+     "name": "completed_steps>=1",
+     "pass": true,
+     "detail": 1
+    },
+    {
+     "name": "total_steps==4",
+     "pass": true,
+     "detail": 4
+    },
+    {
+     "name": "percent == completed*100//total",
+     "pass": true,
+     "detail": "percent=25 expected=25"
+    },
+    {
+     "name": "submitted==true",
+     "pass": true,
+     "detail": true
+    },
+    {
+     "name": "claim_status==submitted",
+     "pass": true,
+     "detail": "submitted"
+    },
+    {
+     "name": "progress_text 不含旧硬编码「合成进度」",
+     "pass": true,
+     "detail": "已完成 1/4 步（25%），当前第 2 步，已提交"
+    },
+    {
+     "name": "权威 /api/progress 文案不再是硬编码「已完成第 1 步」",
+     "pass": true,
+     "detail": "已完成 1/4 步（已提交训练结果）"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "task_version_id": "TV-8ea5aa15c4ba",
+    "training_run_id": "TR-33886f8dd9ac",
+    "claim_status": "submitted",
+    "total_steps": 4,
+    "completed_steps": 1,
+    "current_step": 2,
+    "percent": 25,
+    "submitted": true,
+    "difficulty_count": 0,
+    "progress_text": "已完成 1/4 步（25%），当前第 2 步，已提交",
+    "events": [
+     {
+      "step_no": 1,
+      "event": "step_done",
+      "note": "E2E 第 1 步",
+      "created_at": "2026-11-12T17:08:49+00:00"
+     }
+    ]
+   }
+  },
+  {
+   "step": 12,
+   "name": "教师查看本班完成情况（脱敏 user_hash + 真实完成率）",
+   "entry": "GET /api/teacher/tasks/{task_id}/completions",
+   "identity": "teacher",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 18.2,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "claimed_count>=1",
+     "pass": true,
+     "detail": 1
+    },
+    {
+     "name": "submitted_count>=1",
+     "pass": true,
+     "detail": 1
+    },
+    {
+     "name": "total_students>=1",
+     "pass": true,
+     "detail": 1
+    },
+    {
+     "name": "completion_rate 为 int 0-100",
+     "pass": true,
+     "detail": 100
+    },
+    {
+     "name": "completion_rate == submitted*100//total_students",
+     "pass": true,
+     "detail": "rate=100"
+    },
+    {
+     "name": "rows 非空",
+     "pass": true,
+     "detail": 1
+    },
+    {
+     "name": "每行 user_hash 为 12 位",
+     "pass": true,
+     "detail": [
+      "ccec4bcbb4a2"
+     ]
+    },
+    {
+     "name": "响应全文不含明文学号",
+     "pass": true,
+     "detail": "raw scan"
+    },
+    {
+     "name": "rows 已完成步骤为真实值",
+     "pass": true,
+     "detail": [
+      1
+     ]
+    }
+   ],
+   "response": {
+    "ok": true,
+    "task_version_id": "TV-8ea5aa15c4ba",
+    "class_id": "C1-SYN",
+    "total_students": 1,
+    "claimed_count": 1,
+    "submitted_count": 1,
+    "completion_rate": 100,
+    "rows": [
+     {
+      "claim_id": "CLM-bd7381a2fef3",
+      "user_hash": "ccec4bcbb4a2",
+      "status": "submitted",
+      "claimed_at": "2026-11-12T17:08:49+00:00",
+      "submitted_at": "2026-11-12T17:08:49+00:00",
+      "completed_steps": 1,
+      "total_steps": 4,
+      "percent": 25
+     }
+    ]
+   }
+  }
+ ],
+ "attack_checks": [
+  {
+   "check": "A1",
+   "name": "学生乙跨班领取 C1 任务 -> 403 FAIL_AUTHZ",
+   "entry": "POST /api/student/tasks/{tv}/claim",
+   "identity": "student C2",
+   "expected_status": 403,
+   "actual_status": 403,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==403（不是 404）",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "fail_code==FAIL_AUTHZ",
+     "pass": true,
+     "detail": "FAIL_AUTHZ"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "task_version belongs to another class",
+    "detail": {}
+   }
+  },
+  {
+   "check": "A2",
+   "name": "领取不存在/未发布任务 -> 404 FAIL_NOT_FOUND",
+   "entry": "POST /api/student/tasks/TV-NOT-EXIST-9999/claim",
+   "identity": "student C1",
+   "expected_status": 404,
+   "actual_status": 404,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==404（不是 403）",
+     "pass": true,
+     "detail": 404
+    },
+    {
+     "name": "fail_code==FAIL_NOT_FOUND",
+     "pass": true,
+     "detail": "FAIL_NOT_FOUND"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_NOT_FOUND",
+    "message": "unknown task_version_id",
+    "detail": {}
+   }
+  },
+  {
+   "check": "A3",
+   "name": "学生调用教师发布接口 -> 403 FAIL_AUTHZ",
+   "entry": "POST /api/teacher/tasks/{id}/publish",
+   "identity": "student C1",
+   "expected_status": 403,
+   "actual_status": 403,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==403",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "fail_code==FAIL_AUTHZ",
+     "pass": true,
+     "detail": "FAIL_AUTHZ"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "only a teacher/admin may publish teaching tasks",
+    "detail": {}
+   }
+  },
+  {
+   "check": "A4",
+   "name": "请求体伪造身份字段 -> 400 FAIL_SCHEMA + detail.also",
+   "entry": "POST /api/student/tasks/{tv}/claim (forged body)",
+   "identity": "student C1",
+   "expected_status": 400,
+   "actual_status": 400,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==400",
+     "pass": true,
+     "detail": 400
+    },
+    {
+     "name": "fail_code==FAIL_SCHEMA",
+     "pass": true,
+     "detail": "FAIL_SCHEMA"
+    },
+    {
+     "name": "leaked_identity_fields 含 user_id",
+     "pass": true,
+     "detail": [
+      "role",
+      "user_id"
+     ]
+    },
+    {
+     "name": "detail.also==FAIL_AUTHZ",
+     "pass": true,
+     "detail": "FAIL_AUTHZ"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_SCHEMA",
+    "message": "identity fields are server-injected and cannot appear in a request body: role, user_id",
+    "detail": {
+     "leaked_identity_fields": [
+      "role",
+      "user_id"
+     ],
+     "also": "FAIL_AUTHZ"
+    }
+   }
+  },
+  {
+   "check": "A5",
+   "name": "无 X-Session-Token -> 403 FAIL_AUTHZ",
+   "entry": "GET /api/student/tasks (no token)",
+   "identity": "(none)",
+   "expected_status": 403,
+   "actual_status": 403,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==403",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "fail_code==FAIL_AUTHZ",
+     "pass": true,
+     "detail": "FAIL_AUTHZ"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "unknown or missing X-Session-Token (demo auth mode)",
+    "detail": {}
+   }
+  },
+  {
+   "check": "A6",
+   "name": "教师任务列表响应不含明文身份",
+   "entry": "GET /api/teacher/tasks?class_id=C1-SYN",
+   "identity": "teacher",
+   "expected_status": 200,
+   "actual_status": 200,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "无明文学号",
+     "pass": true,
+     "detail": "raw scan"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "class_id": "C1-SYN",
+    "count": 2,
+    "tasks": [
+     {
+      "task_id": "T-b594ac58819e",
+      "task_version_id": "TV-8ea5aa15c4ba",
+      "published_task_id": "PT-ac297d1d64e0",
+      "class_id": "C1-SYN",
+      "title": "D01 E2E：离线编程第三步轨迹优化",
+      "goal": "在仿真软件中完成轨迹优化并导出可执行程序",
+      "course_code": "ROB-OFL",
+      "requirements": "必须通过碰撞检测",
+      "deadline": "2026-12-01",
+      "status": "published",
+      "version": 2,
+      "steps": [
+       {
+        "step_no": 1,
+        "title": "读取任务书",
+        "detail": "确认工件坐标系"
+       },
+       {
+        "step_no": 2,
+        "title": "轨迹规划",
+        "detail": "绘制路径"
+       },
+       {
+        "step_no": 3,
+        "title": "轨迹优化",
+        "detail": "减少空行程"
+       },
+       {
+        "step_no": 4,
+        "title": "提交结果",
+        "detail": "导出程序"
+       }
+      ],
+      "created_at": "2026-11-12T17:08:49+00:00",
+      "published_at": "2026-11-12T17:08:49+00:00"
+     },
+     {
+      "task_id": "TASK-SYN-001",
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "class_id": "C1-SYN",
+      "title": "离线编程第二步：轨迹规划",
+      "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+      "course_code": "ROB-OFL",
+      "requirements": "在仿真软件中完成路径绘制并导出程序",
+      "deadline": "",
+      "status": "published",
+      "version": 1,
+      "steps": [
+       {
+        "step_no": 1,
+        "title": "读取任务书",
+        "detail": "确认工件坐标系"
+       },
+       {
+        "step_no": 2,
+        "title": "轨迹规划",
+        "detail": "在仿真软件中绘制路径"
+       },
+       {
+        "step_no": 3,
+        "title": "提交结果",
+        "detail": "导出程序并保存"
+       }
+      ],
+      "created_at": "2026-11-01T00:00:00+00:00",
+      "published_at": "2026-11-01T00:00:00+00:00"
+     }
+    ]
+   }
+  },
+  {
+   "check": "A7",
+   "name": "学生乙调用教师完成情况接口 -> 403 FAIL_AUTHZ",
+   "entry": "GET /api/teacher/tasks/{id}/completions",
+   "identity": "student C2",
+   "expected_status": 403,
+   "actual_status": 403,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==403",
+     "pass": true,
+     "detail": 403
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "only a teacher/admin may publish teaching tasks",
+    "detail": {}
+   }
+  },
+  {
+   "check": "A8",
+   "name": "非法 event 被白名单拒绝（C-3 独立复验）",
+   "entry": "POST /api/student/tasks/{tv}/progress (event=hacked_done)",
+   "identity": "student C1",
+   "expected_status": 400,
+   "actual_status": 400,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==400",
+     "pass": true,
+     "detail": 400
+    },
+    {
+     "name": "fail_code==FAIL_SCHEMA",
+     "pass": true,
+     "detail": "FAIL_SCHEMA"
+    },
+    {
+     "name": "detail.allowed 列出合法值",
+     "pass": true,
+     "detail": [
+      "step_done",
+      "step_started",
+      "step_failed",
+      "note"
+     ]
+    },
+    {
+     "name": "allowed 含 step_done",
+     "pass": true,
+     "detail": [
+      "step_done",
+      "step_started",
+      "step_failed",
+      "note"
+     ]
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_SCHEMA",
+    "message": "unknown progress event: hacked_done",
+    "detail": {
+     "allowed": [
+      "step_done",
+      "step_started",
+      "step_failed",
+      "note"
+     ]
+    }
+   }
+  },
+  {
+   "check": "A9",
+   "name": "非法 event 未落库，合法 event 正常写入（C-3 独立复验）",
+   "entry": "POST .../progress + DB 直查",
+   "identity": "student C1",
+   "expected_status": 201,
+   "actual_status": 201,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "合法 event 返回 201",
+     "pass": true,
+     "detail": 201
+    },
+    {
+     "name": "DB 无脏 event",
+     "pass": true,
+     "detail": [
+      "step_done"
+     ]
+    },
+    {
+     "name": "DB 含 step_done",
+     "pass": true,
+     "detail": [
+      "step_done"
+     ]
+    }
+   ],
+   "response": {
+    "ok": true,
+    "event_id": "EVT-998d81ac8a30",
+    "training_run_id": "TR-e988a8fda0cc",
+    "task_version_id": "TV-e797c60105b9",
+    "step_no": 1,
+    "event": "step_done",
+    "note": "",
+    "created_at": "2026-11-12T17:08:49+00:00",
+    "created": true
+   }
+  }
+ ]
+}

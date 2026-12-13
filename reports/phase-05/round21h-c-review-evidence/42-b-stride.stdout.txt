@@ -1,0 +1,20 @@
+  ...10/12
+
+=== 身份分布（每个子问题按自身 identity 选身份）===
+  C1-SYN     9 子问题
+  C2-SYN     3 子问题
+=== 五级分布（全部 12）===
+  L0_CITATION_ONLY         12
+  L1_PARTIAL               0
+  L2_GROUNDED_CORRECT      0
+  L3_GAP_ABSTAIN           0
+  L4_UNSUPPORTED_CERTAIN   0
+  ERROR                    0
+=== 有答案 8 ===
+  L0_CITATION_ONLY         8
+grounded_answer_rate = 0/8 = 0.0
+gt_support_rate      = 0/8 = 0.0
+=== 分班 ===
+  C1-SYN   scope=['C1-SYN'] tv=TV-SYN-001 pt=PT-SYN-001 grounded=0.0 support=0.0 errors=0
+  C2-SYN   scope=['C2-SYN'] tv=TV-SYN-OTHER-CLASS pt=PT-SYN-OTHER grounded=0.0 support=0.0 errors=0
+saved: <ASSET_BASE>\training-ai-platform-v2\reports\phase-05\round21h-b-answers-c-smoke.json

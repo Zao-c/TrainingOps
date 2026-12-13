@@ -1,0 +1,165 @@
+# ============================================================
+# V2 工作区 .gitignore（Phase 00）
+# 规则顺序：末尾「显式保留」段落覆盖上面的排除规则。
+# ============================================================
+
+# --- Python 缓存与虚拟环境 ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# --- IDE 与 OS 临时文件 ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+
+# --- 密钥 / 环境变量 / 凭据 ---
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+*credential*
+
+# --- 本地数据库与运行日志 ---
+*.db
+*.sqlite*
+*.log
+logs/
+log/
+
+# --- 资产原始文件、副本与生成物 ---
+assets/source/
+assets/generated/
+assets/templates/**/*.docx
+assets/templates/**/*.pptx
+assets/templates/**/*.pdf
+assets/templates/**/*.png
+assets/templates/**/*.jpg
+
+# --- 常见文档 / 图片 / 压缩包 / 媒体二进制格式 ---
+*.pdf
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.xls
+*.xlsx
+*.odt
+*.odp
+*.ods
+*.rtf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tif
+*.tiff
+*.webp
+*.mp3
+*.mp4
+*.wav
+*.mov
+*.avi
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.bz2
+*.xz
+
+# --- 含个人信息或尚未确认授权的资料（路径为约定占位，范围待人工确认） ---
+/private/
+/unconfirmed-rights/
+**/*personal-info*
+
+# ============================================================
+# 显式保留：可版本管理的文本 / 元数据 / 骨架（放在末尾以覆盖上面规则）
+# ============================================================
+!assets/metadata/
+!assets/metadata/**/*.csv
+!assets/metadata/**/*.md
+!assets/metadata/LICENSE-NOTES.md
+!docs/
+!docs/**/*.md
+!project-log/
+!project-log/**/*.md
+!project-log/**/*.log
+!learning/
+!learning/**/*.md
+!skills/
+!skills/**/*.md
+!src/
+!tests/
+!evaluations/
+!evaluations/**/*.md
+!README.md
+!.gitignore
+
+# --- V2-D05 收口（Lead）：部署/CI 交付物与原始测试证据的精确规则 ---
+# .env.example 是 100% 合成占位模板，必须提交；真实 .env / 凭据仍被上面规则排除。
+!.env.example
+# reports/d05/ 下的原始测试日志/JSON 是本轮验收证据，必须提交。
+!reports/
+!reports/d05/
+!reports/d05/**
+# V2-CORE-BUSINESS-REBASE: 原始测试证据（日志/JSON/JSONL/MD）必须提交。
+!reports/core_business/
+!reports/core_business/**
+# 但物理备份二进制（合成 pg_dump 产物）不入库：只保留命令与日志。
+reports/d05/*.dump
+# V2-CORE-BUSINESS-RELEASE-02: var/ 是本机临时工作目录（PostgreSQL 数据目录、
+# 探针脚本、pytest junit XML、迁移中间库）。它属于"能在本机重跑出来"的东西，
+# 不是交付物；若不排除，git add -A 会把 5,000+ 个 pgdata 文件误提交进仓库。
+/var/
+# 部署/CI 脚本与测试按目录规则已可提交；显式声明避免歧义。
+!scripts/d05_*.py
+!tests/unit/test_d05_*.py
+!tests/integration/test_d05_*.py
+!src/api/http_session.py
+!src/auth/throttle.py
+!Dockerfile
+!docker-compose.yml
+!.dockerignore
+!.github/
+!.github/workflows/
+!.github/workflows/ci.yml
+
+# --- 真实资产库的本地生成物（库/对象/导出/基准），只提交授权登记快照 ---
+assets/real/library.db
+assets/real/library.db-*
+assets/real/objects/
+assets/real/exports/
+assets/real/_bench/
+# 转换副本 PDF 由 *.pdf 规则排除，但 manifest.json（来源溯源）要提交
+!assets/real/converted/manifest.json
+!assets/real/authorization.json
+!assets/real/README.md
+
+# 数据库备份快照（159MB，不入库）
+assets/real/*.bak-*
+assets/real/library.db.bak*
+
+# Student web build outputs
+/web/node_modules/
+/web/dist/
+/web/test-results/
+/web/playwright-report/
+!/web/src/assets/robotics-lab.webp
+
+# GitHub publish safety guards (local pip/pytest/redteam scratch dirs)
+/pip-*/
+/pytest-of-*/
+/.tmp/
+/.tmp_*
+/.pytest_tmp*/
+/r21d-sec*/

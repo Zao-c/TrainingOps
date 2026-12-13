@@ -1,0 +1,9 @@
+authz demo seed skipped: reason=demo_seed_skipped_production_backend backend=postgresql hint=set V2_AUTHZ_SEED=1 for a demo dataset; unpopulated grants fail closed (zero hits), never open
+STEP P0_original_login                            OK | account logged in + one failed audit before dump
+STEP P1_pg_dump_custom_format                     OK | rc=0 bytes=54003 err=
+STEP P2_disaster_drop_recreate                    OK | database dropped and recreated empty
+STEP P3_pg_restore_data_only                      OK | rc=0 err=
+STEP P4_session_valid_after_physical_restore      OK | pre-dump token validates after pg_restore
+STEP P5_rows_preserved                            OK | users=1 sessions=1 attempts=2 audits=2
+SUMMARY {"total": 6, "passed": 6, "failed": 0, "scope": "physical pg_dump -Fc / pg_restore --data-only on real PG 16.2", "ts": "2026-11-12T18:47:16.158921+00:00"}
+EXIT=0

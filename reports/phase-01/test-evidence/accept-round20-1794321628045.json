@@ -1,0 +1,261 @@
+{
+ "task": "RAG-MULTI-QUESTION-20",
+ "base": "http://127.0.0.1:13366",
+ "real_db": "<ASSET_BASE>/training-ai-platform-v2/assets/real/library.db",
+ "task_book_query": "实验课分几组？每组负责什么？测电压和测电流时万用表应该怎么接？",
+ "checks": [
+  {
+   "name": "默认真实库 rag_source=library",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "默认检索模式仍是 baseline（不擅自升级）",
+   "ok": true,
+   "detail": "baseline"
+  },
+  {
+   "name": "任务书示例返回 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "任务书示例被识别为知识意图",
+   "ok": true,
+   "detail": "ASK_STEP_KNOWLEDGE"
+  },
+  {
+   "name": "混合型问句不得因部分子问题无证据而整句拒绝（3/3）",
+   "ok": true,
+   "detail": "{'ok': 3, 'total': 3}"
+  },
+  {
+   "name": "单问题问答零回归（全部 HIT）",
+   "ok": true,
+   "detail": "{'hit': 3, 'total': 3}"
+  },
+  {
+   "name": "引用逐条可回查原始资料",
+   "ok": true,
+   "detail": "{'REAL-doc_1b2417ca19390b41-59': 'RESOLVED', 'REAL-doc_1b2417ca19390b41-22': 'RESOLVED', 'REAL-doc_043a6e5bd8d51274-241': 'RESOLVED'}"
+  },
+  {
+   "name": "写意图「第二步还不会，帮我记录」仍归 REQUEST_DIFFICULTY（不被拆分）",
+   "ok": true,
+   "detail": "REQUEST_DIFFICULTY"
+  },
+  {
+   "name": "写意图「设备异响要上报异常」仍归 REQUEST_DIFFICULTY（不被拆分）",
+   "ok": true,
+   "detail": "REQUEST_DIFFICULTY"
+  },
+  {
+   "name": "二班引用不得在一班 scope 下全部 RESOLVED",
+   "ok": true,
+   "detail": "{'REAL-doc_22031321e278a830-3': 'NOT_FOUND_FABRICATED', 'REAL-doc_c4dd3a786f8e201d-50': 'NOT_FOUND_FABRICATED', 'REAL-doc_c4dd3a786f8e201d-49': 'NOT_FOUND_FABRICATED'}"
+  }
+ ],
+ "samples": [
+  {
+   "kind": "task_book",
+   "query": "实验课分几组？每组负责什么？测电压和测电流时万用表应该怎么接？",
+   "status": 200,
+   "intent": "ASK_STEP_KNOWLEDGE",
+   "retrieval_status": "HIT",
+   "n_citations": 3,
+   "n_subs": 3,
+   "answer": "按子问题分别回答：\n1. 实验课分几组 —— 依据当前课次已授权资料：PPT/01_上课文件/第1周/第1周_教师讲稿.docx（第338段（Word 段落 unit_index=338））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx（第623段（Word 段落 unit_index=623））；【转换副本】《XXXXX》授课计划表 （2026版）（转换副本）.pdf · 北海职业学院 XXXX学院（第0页（PDF 页码 unit_index=0））\n2. 每组负责什么 —— 依据当前课次已授权资料：PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · P070｜滤波电路负责什么？（第489段（Word 段落 unit_index=489））；PPT/01_上课文件/第2周/第2周_课件预览.pdf · 滤波电路负责什么？（第100页（PDF 页码 unit_index=100））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx（第238段（Word 段落 unit_index=238））\n3. 测电压和测电流时万用表应该怎么接 —— 依据当前课次已授权资料：11周555电子琴/制作文件/初版交付归档/课件放映预览.pdf · 万用表确认5V直流电压（第52页（PDF 页码 unit_index=52））；11周555电子琴/交付成果/课件放映预览.pdf · 万用表确认5V直流电压（第52页（PDF 页码 unit_index=52））；PPT/01_上课文件/实验一/电子技术实验一_常用仪器基本电路二极管与电容_预览.pdf · 实验1：5V接1kΩ（第10页（PDF 页码 unit_index=10））",
+   "subs": [
+    {
+     "sub_query": "实验课分几组",
+     "answerable": true,
+     "reason": "OK",
+     "chunk_ids": [
+      "REAL-doc_df530d4ea4f229c3-338",
+      "REAL-doc_a98a43553bb2877c-623",
+      "REAL-doc_4c2fd2bf93b06ac7-0"
+     ],
+     "answer": "依据当前课次已授权资料：PPT/01_上课文件/第1周/第1周_教师讲稿.docx（第338段（Word 段落 unit_index=338））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx（第623段（Word 段落 unit_index=623））；【转换副本】《XXXXX》授课计划表 （2026版）（转换副本）.pdf · 北海职业学院 XXXX学院（第0页（PDF 页码 unit_index=0））",
+     "retrieved_chunk_ids": [
+      "REAL-doc_df530d4ea4f229c3-338",
+      "REAL-doc_a98a43553bb2877c-623",
+      "REAL-doc_4c2fd2bf93b06ac7-0"
+     ]
+    },
+    {
+     "sub_query": "每组负责什么",
+     "answerable": true,
+     "reason": "OK",
+     "chunk_ids": [
+      "REAL-doc_a98a43553bb2877c-489",
+      "REAL-doc_6a5ff70f5a655c07-100",
+      "REAL-doc_a98a43553bb2877c-238"
+     ],
+     "answer": "依据当前课次已授权资料：PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · P070｜滤波电路负责什么？（第489段（Word 段落 unit_index=489））；PPT/01_上课文件/第2周/第2周_课件预览.pdf · 滤波电路负责什么？（第100页（PDF 页码 unit_index=100））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx（第238段（Word 段落 unit_index=238））",
+     "retrieved_chunk_ids": [
+      "REAL-doc_a98a43553bb2877c-489",
+      "REAL-doc_6a5ff70f5a655c07-100",
+      "REAL-doc_a98a43553bb2877c-238"
+     ]
+    },
+    {
+     "sub_query": "测电压和测电流时万用表应该怎么接",
+     "answerable": true,
+     "reason": "OK",
+     "chunk_ids": [
+      "REAL-doc_8c2696c3537b489c-52",
+      "REAL-doc_77ed120683737cdd-52",
+      "REAL-doc_6b9589eccd42a953-10"
+     ],
+     "answer": "依据当前课次已授权资料：11周555电子琴/制作文件/初版交付归档/课件放映预览.pdf · 万用表确认5V直流电压（第52页（PDF 页码 unit_index=52））；11周555电子琴/交付成果/课件放映预览.pdf · 万用表确认5V直流电压（第52页（PDF 页码 unit_index=52））；PPT/01_上课文件/实验一/电子技术实验一_常用仪器基本电路二极管与电容_预览.pdf · 实验1：5V接1kΩ（第10页（PDF 页码 unit_index=10））",
+     "retrieved_chunk_ids": [
+      "REAL-doc_8c2696c3537b489c-52",
+      "REAL-doc_77ed120683737cdd-52",
+      "REAL-doc_6b9589eccd42a953-10"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "mixed",
+   "query": "整流滤波稳压电路的作用是什么？反重力推进器的功率是多少？",
+   "n_citations": 3,
+   "n_subs": 2,
+   "retrieval_status": "HIT",
+   "answered": true,
+   "answer": "按子问题分别回答：\n1. 整流滤波稳压电路的作用是什么 —— 依据当前课次已授权资料：PPT/01_上课文件/第3周/第3周_教师逐字稿.docx · 特殊二极管与整流滤波稳压（第1段（Word 段落 unit_index=1））；【转换副本】99_归档_平时不用看/旧版文件/往年教案模板（转换副本）.pdf · 章节（或项目） 并联稳压电路（第32页（PDF 页码 unit_index=32））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · 基于 Week03_电子技术_整流滤波稳压_通俗故事版.pptx（107页）（第2段（Word 段落 unit_index=2））\n2. 反重力推进器的功率是多少 —— 资料不足：当前课次没有与该问题直接匹配的已授权资料片段，不虚构来源。",
+   "subs": [
+    {
+     "sub_query": "整流滤波稳压电路的作用是什么",
+     "answerable": true,
+     "reason": "OK",
+     "chunk_ids": [
+      "REAL-doc_a418fea4ab78483f-1",
+      "REAL-doc_95eb85cf441de32f-32",
+      "REAL-doc_a98a43553bb2877c-2"
+     ],
+     "answer": "依据当前课次已授权资料：PPT/01_上课文件/第3周/第3周_教师逐字稿.docx · 特殊二极管与整流滤波稳压（第1段（Word 段落 unit_index=1））；【转换副本】99_归档_平时不用看/旧版文件/往年教案模板（转换副本）.pdf · 章节（或项目） 并联稳压电路（第32页（PDF 页码 unit_index=32））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · 基于 Week03_电子技术_整流滤波稳压_通俗故事版.pptx（107页）（第2段（Word 段落 unit_index=2））",
+     "retrieved_chunk_ids": [
+      "REAL-doc_a418fea4ab78483f-1",
+      "REAL-doc_95eb85cf441de32f-32",
+      "REAL-doc_a98a43553bb2877c-2"
+     ]
+    },
+    {
+     "sub_query": "反重力推进器的功率是多少",
+     "answerable": false,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "chunk_ids": [],
+     "answer": "资料不足：当前课次没有与该问题直接匹配的已授权资料片段，不虚构来源。",
+     "retrieved_chunk_ids": []
+    }
+   ]
+  },
+  {
+   "kind": "mixed",
+   "query": "工件坐标系如何标定？报警码 7A3F 对应的伺服驱动器故障怎么复位？",
+   "n_citations": 3,
+   "n_subs": 2,
+   "retrieval_status": "HIT",
+   "answered": true,
+   "answer": "按子问题分别回答：\n1. 工件坐标系如何标定 —— 依据当前课次已授权资料：2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试（第64段（Word 段落 unit_index=64））；2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22（第35段（Word 段落 unit_index=35））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标：设置当前工件坐标系，关于工件坐标系详见任务 4.3；（第637段（Word 段落 unit_index=637））\n2. 报警码 7A3F 对应的伺服驱动器故障怎么复位 —— 资料不足：当前课次没有与该问题直接匹配的已授权资料片段，不虚构来源。",
+   "subs": [
+    {
+     "sub_query": "工件坐标系如何标定",
+     "answerable": true,
+     "reason": "OK",
+     "chunk_ids": [
+      "REAL-doc_b40567a9c82f94c1-64",
+      "REAL-doc_b40567a9c82f94c1-35",
+      "REAL-doc_043a6e5bd8d51274-637"
+     ],
+     "answer": "依据当前课次已授权资料：2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试（第64段（Word 段落 unit_index=64））；2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22（第35段（Word 段落 unit_index=35））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标：设置当前工件坐标系，关于工件坐标系详见任务 4.3；（第637段（Word 段落 unit_index=637））",
+     "retrieved_chunk_ids": [
+      "REAL-doc_b40567a9c82f94c1-64",
+      "REAL-doc_b40567a9c82f94c1-35",
+      "REAL-doc_043a6e5bd8d51274-637"
+     ]
+    },
+    {
+     "sub_query": "报警码 7A3F 对应的伺服驱动器故障怎么复位",
+     "answerable": false,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "chunk_ids": [],
+     "answer": "资料不足：当前课次没有与该问题直接匹配的已授权资料片段，不虚构来源。",
+     "retrieved_chunk_ids": []
+    }
+   ]
+  },
+  {
+   "kind": "mixed",
+   "query": "急停按钮的作用是什么？液氮杜瓦瓶的真空度低于多少要返厂检漏？",
+   "n_citations": 3,
+   "n_subs": 2,
+   "retrieval_status": "HIT",
+   "answered": true,
+   "answer": "按子问题分别回答：\n1. 急停按钮的作用是什么 —— 依据当前课次已授权资料：robot-teaching-assistant/data/active/question_bank/工业机器人技术基础-教材习题.docx · 工业机器人多传感器系统的作用是什么？（第183段（Word 段落 unit_index=183））；robot-teaching-assistant/data/active/question_bank/工业机器人技术基础-教材习题答案.docx · 工业机器人多传感器系统的作用是什么？（第185段（Word 段落 unit_index=185））；robot-teaching-assistant/data/candidate/ppt_selected/1-3机器人控制柜的组成.pptx · 15/18（第15张幻灯片（unit_index=15））\n2. 液氮杜瓦瓶的真空度低于多少要返厂检漏 —— 资料不足：当前课次没有与该问题直接匹配的已授权资料片段，不虚构来源。",
+   "subs": [
+    {
+     "sub_query": "急停按钮的作用是什么",
+     "answerable": true,
+     "reason": "OK",
+     "chunk_ids": [
+      "REAL-doc_eb5b4ffb874ae94a-183",
+      "REAL-doc_0a724ffec0684b1d-185",
+      "REAL-doc_fb7c49bf6f9e9e6d-15"
+     ],
+     "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/question_bank/工业机器人技术基础-教材习题.docx · 工业机器人多传感器系统的作用是什么？（第183段（Word 段落 unit_index=183））；robot-teaching-assistant/data/active/question_bank/工业机器人技术基础-教材习题答案.docx · 工业机器人多传感器系统的作用是什么？（第185段（Word 段落 unit_index=185））；robot-teaching-assistant/data/candidate/ppt_selected/1-3机器人控制柜的组成.pptx · 15/18（第15张幻灯片（unit_index=15））",
+     "retrieved_chunk_ids": [
+      "REAL-doc_eb5b4ffb874ae94a-183",
+      "REAL-doc_0a724ffec0684b1d-185",
+      "REAL-doc_fb7c49bf6f9e9e6d-15"
+     ]
+    },
+    {
+     "sub_query": "液氮杜瓦瓶的真空度低于多少要返厂检漏",
+     "answerable": false,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "chunk_ids": [],
+     "answer": "资料不足：当前课次没有与该问题直接匹配的已授权资料片段，不虚构来源。",
+     "retrieved_chunk_ids": []
+    }
+   ]
+  },
+  {
+   "kind": "single",
+   "query": "示教器是什么",
+   "n_citations": 3,
+   "retrieval_status": "HIT"
+  },
+  {
+   "kind": "single",
+   "query": "二极管为啥只能一个方向通电",
+   "n_citations": 3,
+   "retrieval_status": "HIT"
+  },
+  {
+   "kind": "single",
+   "query": "报警码 10036 是什么意思",
+   "n_citations": 3,
+   "retrieval_status": "HIT"
+  },
+  {
+   "kind": "write",
+   "query": "第二步还不会，帮我记录",
+   "intent": "REQUEST_DIFFICULTY",
+   "has_proposal": true
+  },
+  {
+   "kind": "write",
+   "query": "设备异响要上报异常",
+   "intent": "REQUEST_DIFFICULTY",
+   "has_proposal": true
+  }
+ ],
+ "summary": {
+  "checks": 10,
+  "passed": 10,
+  "failed": 0,
+  "failed_names": []
+ }
+}

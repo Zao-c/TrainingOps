@@ -1,0 +1,57 @@
+sssssssssssssssssssssssssssssssss....................................... [ 13%]
+........................................................................ [ 27%]
+.......................................s................................ [ 40%]
+........................................................................ [ 54%]
+........................................................................ [ 67%]
+..............................s......................................... [ 81%]
+........................................................................ [ 94%]
+............................                                             [100%]
+============================== warnings summary ===============================
+.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18
+  <ASSET_BASE>\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+tests/unit/test_authz_model.py::test_authz_package_does_not_import_upper_layers
+  <unknown>:1: DeprecationWarning: invalid escape sequence \`
+
+tests/unit/test_authz_model.py::test_authz_package_does_not_import_upper_layers
+  <unknown>:62: DeprecationWarning: invalid escape sequence \`
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] tests\integration\test_authz_pg.py:94: real PostgreSQL material-authorization gated: V2_PG_AUTHZ_DSN not set -> NOT PERFORMED (SQLite unit results are NOT real-PG evidence; no DSN was available in this environment)
+SKIPPED [1] tests\integration\test_authz_pg.py:104: real PostgreSQL material-authorization gated: V2_PG_AUTHZ_DSN not set -> NOT PERFORMED (SQLite unit results are NOT real-PG evidence; no DSN was available in this environment)
+SKIPPED [1] tests\integration\test_authz_pg.py:116: real PostgreSQL material-authorization gated: V2_PG_AUTHZ_DSN not set -> NOT PERFORMED (SQLite unit results are NOT real-PG evidence; no DSN was available in this environment)
+SKIPPED [1] tests\integration\test_authz_pg.py:138: real PostgreSQL material-authorization gated: V2_PG_AUTHZ_DSN not set -> NOT PERFORMED (SQLite unit results are NOT real-PG evidence; no DSN was available in this environment)
+SKIPPED [1] tests\integration\test_authz_pg.py:171: real PostgreSQL material-authorization gated: V2_PG_AUTHZ_DSN not set -> NOT PERFORMED (SQLite unit results are NOT real-PG evidence; no DSN was available in this environment)
+SKIPPED [1] tests\integration\test_authz_pg.py:206: real PostgreSQL material-authorization gated: V2_PG_AUTHZ_DSN not set -> NOT PERFORMED (SQLite unit results are NOT real-PG evidence; no DSN was available in this environment)
+SKIPPED [1] tests\integration\test_authz_pg.py:229: real PostgreSQL material-authorization gated: V2_PG_AUTHZ_DSN not set -> NOT PERFORMED (SQLite unit results are NOT real-PG evidence; no DSN was available in this environment)
+SKIPPED [1] tests\integration\test_authz_pg.py:260: real PostgreSQL material-authorization gated: V2_PG_AUTHZ_DSN not set -> NOT PERFORMED (SQLite unit results are NOT real-PG evidence; no DSN was available in this environment)
+SKIPPED [1] tests\integration\test_authz_pg.py:289: real PostgreSQL material-authorization gated: V2_PG_AUTHZ_DSN not set -> NOT PERFORMED (SQLite unit results are NOT real-PG evidence; no DSN was available in this environment)
+SKIPPED [1] tests\integration\test_authz_pg.py:321: real PostgreSQL material-authorization gated: V2_PG_AUTHZ_DSN not set -> NOT PERFORMED (SQLite unit results are NOT real-PG evidence; no DSN was available in this environment)
+SKIPPED [1] tests\integration\test_authz_pg.py:358: real PostgreSQL material-authorization gated: V2_PG_AUTHZ_DSN not set -> NOT PERFORMED (SQLite unit results are NOT real-PG evidence; no DSN was available in this environment)
+SKIPPED [1] tests\integration\test_authz_pg.py:388: real PostgreSQL material-authorization gated: V2_PG_AUTHZ_DSN not set -> NOT PERFORMED (SQLite unit results are NOT real-PG evidence; no DSN was available in this environment)
+SKIPPED [1] tests\integration\test_authz_pg.py:421: real PostgreSQL material-authorization gated: V2_PG_AUTHZ_DSN not set -> NOT PERFORMED (SQLite unit results are NOT real-PG evidence; no DSN was available in this environment)
+SKIPPED [1] tests\integration\test_authz_pg.py:444: real PostgreSQL material-authorization gated: V2_PG_AUTHZ_DSN not set -> NOT PERFORMED (SQLite unit results are NOT real-PG evidence; no DSN was available in this environment)
+SKIPPED [1] tests\integration\test_authz_pg.py:469: real PostgreSQL material-authorization gated: V2_PG_AUTHZ_DSN not set -> NOT PERFORMED (SQLite unit results are NOT real-PG evidence; no DSN was available in this environment)
+SKIPPED [1] tests\integration\test_migrations_pg.py:85: real PostgreSQL migration gated: V2_PG_MIG_DSN not set -> NOT PERFORMED (SQLite migration tests are NOT PostgreSQL evidence)
+SKIPPED [1] tests\integration\test_migrations_pg.py:99: real PostgreSQL migration gated: V2_PG_MIG_DSN not set -> NOT PERFORMED (SQLite migration tests are NOT PostgreSQL evidence)
+SKIPPED [1] tests\integration\test_migrations_pg.py:123: real PostgreSQL migration gated: V2_PG_MIG_DSN not set -> NOT PERFORMED (SQLite migration tests are NOT PostgreSQL evidence)
+SKIPPED [1] tests\integration\test_pg_real.py:116: real PostgreSQL gated: V2_PG_*_DSN / V2_PG_ITEST not set -> NOT PERFORMED (SQLite results are NOT real-PG evidence)
+SKIPPED [1] tests\integration\test_pg_real.py:138: real PostgreSQL gated: V2_PG_*_DSN / V2_PG_ITEST not set -> NOT PERFORMED (SQLite results are NOT real-PG evidence)
+SKIPPED [1] tests\integration\test_pg_real.py:147: real PostgreSQL gated: V2_PG_*_DSN / V2_PG_ITEST not set -> NOT PERFORMED (SQLite results are NOT real-PG evidence)
+SKIPPED [1] tests\integration\test_pg_real.py:161: real PostgreSQL gated: V2_PG_*_DSN / V2_PG_ITEST not set -> NOT PERFORMED (SQLite results are NOT real-PG evidence)
+SKIPPED [1] tests\integration\test_pg_real.py:176: real PostgreSQL gated: V2_PG_*_DSN / V2_PG_ITEST not set -> NOT PERFORMED (SQLite results are NOT real-PG evidence)
+SKIPPED [1] tests\integration\test_pg_real.py:192: real PostgreSQL gated: V2_PG_*_DSN / V2_PG_ITEST not set -> NOT PERFORMED (SQLite results are NOT real-PG evidence)
+SKIPPED [1] tests\integration\test_pg_real.py:207: real PostgreSQL gated: V2_PG_*_DSN / V2_PG_ITEST not set -> NOT PERFORMED (SQLite results are NOT real-PG evidence)
+SKIPPED [1] tests\integration\test_pg_real.py:236: real PostgreSQL gated: V2_PG_*_DSN / V2_PG_ITEST not set -> NOT PERFORMED (SQLite results are NOT real-PG evidence)
+SKIPPED [1] tests\integration\test_pg_real.py:261: real PostgreSQL gated: V2_PG_*_DSN / V2_PG_ITEST not set -> NOT PERFORMED (SQLite results are NOT real-PG evidence)
+SKIPPED [1] tests\integration\test_pg_web_flow.py:137: real PostgreSQL web-flow gated: V2_PG_MIG_DSN not set -> NOT PERFORMED (SQLite results are NOT PostgreSQL evidence)
+SKIPPED [1] tests\integration\test_pg_web_flow.py:186: real PostgreSQL web-flow gated: V2_PG_MIG_DSN not set -> NOT PERFORMED (SQLite results are NOT PostgreSQL evidence)
+SKIPPED [1] tests\integration\test_pg_web_flow.py:199: real PostgreSQL web-flow gated: V2_PG_MIG_DSN not set -> NOT PERFORMED (SQLite results are NOT PostgreSQL evidence)
+SKIPPED [1] tests\integration\test_pg_web_flow.py:216: real PostgreSQL web-flow gated: V2_PG_MIG_DSN not set -> NOT PERFORMED (SQLite results are NOT PostgreSQL evidence)
+SKIPPED [1] tests\integration\test_pg_web_flow.py:231: real PostgreSQL web-flow gated: V2_PG_MIG_DSN not set -> NOT PERFORMED (SQLite results are NOT PostgreSQL evidence)
+SKIPPED [1] tests\integration\test_pg_web_flow.py:272: real PostgreSQL web-flow gated: V2_PG_MIG_DSN not set -> NOT PERFORMED (SQLite results are NOT PostgreSQL evidence)
+SKIPPED [1] tests\unit\test_authz_isolation.py:674: real PostgreSQL gated: V2_PG_*_DSN / V2_PG_ITEST not set -> NOT PERFORMED (SQLite results are NOT real-PG evidence)
+SKIPPED [1] tests\unit\test_rag_real_default.py:706: real PostgreSQL integration gated: V2_PG_MIG_DSN not set -> NOT PERFORMED (SQLite/loopback results are NOT PostgreSQL evidence)
+497 passed, 35 skipped, 3 warnings in 139.40s (0:02:19)

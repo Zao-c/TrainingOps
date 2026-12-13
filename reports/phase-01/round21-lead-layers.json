@@ -1,0 +1,95 @@
+{
+ "n_subs": 104,
+ "n_answerable": 69,
+ "n_noanswer": 35,
+ "answerable": {
+  "hit": 41,
+  "hit_rate": 0.5942,
+  "answered_but_wrong_evidence": 25,
+  "answered_wrong_same_doc": 5,
+  "answered_wrong_other_doc": 20,
+  "rejected": 3,
+  "rejected_rate": 0.0435
+ },
+ "noanswer": {
+  "misanswered": 22,
+  "misanswer_rate": 0.6286,
+  "correctly_refused": 13
+ },
+ "layers": {
+  "L1_问题理解（拆分段数不符）": {
+   "count": 0,
+   "denominator": 48,
+   "note": "48 样本中拆分段数与标注不一致的条数",
+   "rate": 0.0
+  },
+  "L2_知识检索（有答案但GT未召回或被截断）": {
+   "count": 28,
+   "denominator": 69,
+   "detail": {
+    "GT同文档不同unit": 5,
+    "GT完全不同文档": 20,
+    "完全无引用(含被拒)": 3
+   },
+   "rate": 0.4058
+  },
+  "L3_证据判断（无答案却放行）": {
+   "count": 22,
+   "denominator": 35,
+   "rate": 0.6286
+  },
+  "L4_答案生成（有引用但内容不支撑）": {
+   "count": 20,
+   "denominator": 69,
+   "note": "与 L2 重叠：引用存在但指向错误文档，答案必然不支撑",
+   "rate": 0.2899
+  },
+  "L5_引用核验": {
+   "count": 0,
+   "denominator": 69,
+   "note": "本轮 104 子问题引用全部可回查（Round 20 已验证），无伪造引用",
+   "rate": 0.0
+  }
+ },
+ "detail": {
+  "rejected_samples": [
+   {
+    "id": "R20-D-003",
+    "sub": "S2",
+    "q": "雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？"
+   },
+   {
+    "id": "R20-D-023",
+    "sub": "S2",
+    "q": "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？"
+   },
+   {
+    "id": "R20-D-028",
+    "sub": "S1",
+    "q": "雷雨天巡视室外高压设备要穿什么？"
+   }
+  ],
+  "same_doc_samples": [
+   {
+    "id": "R20-D-002",
+    "sub": "S1"
+   },
+   {
+    "id": "R20-D-008",
+    "sub": "S1"
+   },
+   {
+    "id": "R20-D-013",
+    "sub": "S1"
+   },
+   {
+    "id": "R20-D-027",
+    "sub": "S3"
+   },
+   {
+    "id": "R20-D-029",
+    "sub": "S1"
+   }
+  ]
+ }
+}

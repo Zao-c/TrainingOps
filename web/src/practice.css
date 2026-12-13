@@ -1,0 +1,43 @@
+.practice-list { display: grid; gap: 12px; margin: 17px 0; }
+.practice-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 18px; overflow-wrap: anywhere; }
+.practice-row h2, .practice-row h3 { margin-bottom: 5px; font-size: 16px; }
+.practice-row .practice-actions { justify-content: flex-end; }
+.practice-panel { display: grid; gap: 14px; padding: 20px; }
+.practice-panel > .ant-btn { justify-self: start; }
+.practice-step { border-top: 1px solid var(--line); padding: 12px 0; }
+.practice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.practice-step .practice-actions { margin-top: 8px; }
+.practice-step .ant-input { flex: 1; min-width: 160px; }
+.practice-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.practice-panel label { display: grid; gap: 7px; }
+.practice-form select { min-width: 0; width: 100%; border: 1px solid var(--line); background: white;
+  color: inherit; padding: 7px 8px; border-radius: 8px; }
+.preview-text { white-space: pre-wrap; }
+@media (max-width: 750px) { .practice-form { grid-template-columns: 1fr; }
+  .practice-row { flex-wrap: wrap; align-items: start; } }
+
+.practice-row[data-priority="pending"] { border-inline-start: 4px solid var(--amber); }
+.practice-row[data-priority="conflict"] { border-inline-start: 4px solid var(--conflict-ink); }
+.report-row { align-items: flex-start; }
+.report-row .assistant-context { margin-top: 12px; background: var(--paper); padding: 11px 13px; border-radius: 8px; font-size: 13px; }
+.report-row .practice-actions { flex: 0 0 auto; }
+.incident-kpis {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; overflow: hidden;
+}
+.incident-kpis > div { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 11px 15px; }
+.incident-kpis > div + div { border-inline-start: 1px solid var(--line); }
+.incident-kpis dt { font-size: 13px; color: var(--muted); }
+.incident-kpis dd { margin: 0; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.incident-kpis [data-tone="pending"] { background: var(--amber-wash); }
+.incident-kpis [data-tone="pending"] :is(dt, dd) { color: var(--amber-ink); }
+.incident-kpis [data-tone="closed"] dd { color: var(--primary); }
+.incident-list { gap: 8px; margin: 0; }
+.incident-list h2 { font-size: 16px; }
+.incident-list .practice-row { padding-block: 11px; }
+.incident-empty { color: var(--muted); font-size: 13px; padding: 7px 0; }
+@media (max-width: 600px) {
+  .incident-kpis > div { flex-direction: column; align-items: flex-start; padding: 8px 7px; }
+  .incident-kpis dt { font-size: 11px; }
+}
+.booking-conflict-notice.ant-alert { background: var(--conflict-wash); border-color: #eac2b5; }
+@media (max-width: 1040px) { .report-row .practice-actions { flex: auto; justify-content: flex-start; } }

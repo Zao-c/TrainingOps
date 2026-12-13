@@ -1,0 +1,139 @@
+{
+  "V1": {
+    "source": "round21h-b-answers-v1.json",
+    "per_identity": {
+      "C1-SYN": {
+        "subs": 84,
+        "citations": 222
+      },
+      "C2-SYN": {
+        "subs": 20,
+        "citations": 45
+      }
+    },
+    "leaks": [],
+    "n_leaks": 0
+  },
+  "V2": [
+    {
+      "scenario": "no_c2",
+      "c2_version": null,
+      "C1_default(None)": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-001"
+      },
+      "C2_default(None)": {
+        "status": "DENIED",
+        "fail_code": "FAIL_AUTHZ",
+        "message": "task class not in class_scope_ids"
+      },
+      "C2_by_published_task_id": {
+        "status": "DENIED",
+        "fail_code": "FAIL_NOT_FOUND",
+        "message": "no published task for this published_task_id"
+      }
+    },
+    {
+      "scenario": "c2_v0",
+      "c2_version": 0,
+      "C1_default(None)": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-001"
+      },
+      "C2_default(None)": {
+        "status": "DENIED",
+        "fail_code": "FAIL_AUTHZ",
+        "message": "task class not in class_scope_ids"
+      },
+      "C2_by_published_task_id": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-OTHER-CLASS"
+      }
+    },
+    {
+      "scenario": "c2_v1",
+      "c2_version": 1,
+      "C1_default(None)": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-001"
+      },
+      "C2_default(None)": {
+        "status": "DENIED",
+        "fail_code": "FAIL_AUTHZ",
+        "message": "task class not in class_scope_ids"
+      },
+      "C2_by_published_task_id": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-OTHER-CLASS"
+      }
+    },
+    {
+      "scenario": "c2_v2",
+      "c2_version": 2,
+      "C1_default(None)": {
+        "status": "DENIED",
+        "fail_code": "FAIL_AUTHZ",
+        "message": "task class not in class_scope_ids"
+      },
+      "C2_default(None)": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-OTHER-CLASS"
+      },
+      "C2_by_published_task_id": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-OTHER-CLASS"
+      }
+    }
+  ],
+  "V3": {
+    "C2_reads_own_by_pt": {
+      "status": "OK",
+      "task_version_id": "TV-SYN-OTHER-CLASS"
+    },
+    "C1_reads_C2_by_pt": {
+      "status": "DENIED",
+      "fail_code": "FAIL_AUTHZ",
+      "message": "task class not in class_scope_ids"
+    },
+    "C2_reads_C1_by_pt": {
+      "status": "DENIED",
+      "fail_code": "FAIL_AUTHZ",
+      "message": "task class not in class_scope_ids"
+    },
+    "unknown_pt": {
+      "status": "DENIED",
+      "fail_code": "FAIL_NOT_FOUND",
+      "message": "no published task for this published_task_id"
+    }
+  },
+  "V4": [
+    {
+      "who": "C1",
+      "published_task_id": "PT-SYN-001",
+      "current": "OK",
+      "after_class_filter": "OK",
+      "semantics_preserved": true
+    },
+    {
+      "who": "C1->C2",
+      "published_task_id": "PT-SYN-OTHER",
+      "current": "FAIL_AUTHZ",
+      "after_class_filter": "FAIL_NOT_FOUND",
+      "semantics_preserved": false
+    },
+    {
+      "who": "C2",
+      "published_task_id": "PT-SYN-OTHER",
+      "current": "OK",
+      "after_class_filter": "OK",
+      "semantics_preserved": true
+    },
+    {
+      "who": "C2->C1",
+      "published_task_id": "PT-SYN-001",
+      "current": "FAIL_AUTHZ",
+      "after_class_filter": "FAIL_NOT_FOUND",
+      "semantics_preserved": false
+    }
+  ]
+}

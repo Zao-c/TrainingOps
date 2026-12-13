@@ -1,0 +1,7 @@
+{
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "scope": "physical pg_dump -Fc / pg_restore --data-only on real PG 16.2",
+  "ts": "2026-11-12T18:47:16.158921+00:00"
+}

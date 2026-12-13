@@ -1,0 +1,1 @@
+D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\pgserver\pginstall\bin

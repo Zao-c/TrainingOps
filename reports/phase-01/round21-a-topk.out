@@ -1,0 +1,18 @@
+有答案子问题: 69
+
+top_k    GT命中       Recall      
+----------------------------------
+3        37         53.62%      
+5        41         59.42%      
+10       55         79.71%      
+20       60         86.96%      
+
+============================================================
+E03b 拒答误杀案例：top_k=10 下是否仍被误杀
+============================================================
+  k=3  n=0  abstain=True  NOVEL_TERM_NOT_IN_CORPUS   | 雷雨天巡视室外高压设备要穿什么？
+  k=10 n=0  abstain=True  NOVEL_TERM_NOT_IN_CORPUS   | 雷雨天巡视室外高压设备要穿什么？
+  k=3  n=0  abstain=True  NOVEL_TERM_NOT_IN_CORPUS   | 雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？
+  k=10 n=0  abstain=True  NOVEL_TERM_NOT_IN_CORPUS   | 雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？
+  k=3  n=0  abstain=True  NOVEL_TERM_NOT_IN_CORPUS   | 开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？
+  k=10 n=0  abstain=True  NOVEL_TERM_NOT_IN_CORPUS   | 开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？

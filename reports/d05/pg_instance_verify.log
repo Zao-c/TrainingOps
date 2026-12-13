@@ -1,0 +1,13 @@
+{
+  "pgdata": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\d05_pg_isolated\\pgdata",
+  "host": "127.0.0.1",
+  "port": 8887,
+  "pid": 49832,
+  "status": "ready",
+  "dsn_redacted": "postgresql://postgres:***@127.0.0.1:8887/postgres",
+  "maintenance_db": "postgres",
+  "note": "trust auth; synthetic password is cosmetic. State file is outside repo."
+}
+server_version=PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit
+databases=["postgres"]
+EXIT_CODE=0

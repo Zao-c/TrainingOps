@@ -1,0 +1,39 @@
+{
+  "note": "C2 无 published_tasks 行（生产现状）；生产库只读，实验在副本上",
+  "C1|TV-SYN-001": {
+    "http_status": 200,
+    "answer": "依据以下已授权课程片段（本地替代词法检索，仅引用本次回查通过的 chunk_id）：CH-SYN-003、CH-SYN-004、CH-SYN-006。本回答不虚构来源。",
+    "cites_unpublished_chunks": false,
+    "refused": false
+  },
+  "C1|TV-SYN-OTHER-CLASS": {
+    "http_status": 200,
+    "answer": "无已授权依据，不虚构来源（FAIL_AUTHZ：请求版本不在授权范围内）",
+    "cites_unpublished_chunks": false,
+    "refused": true
+  },
+  "C1|TV-NOT-EXIST": {
+    "http_status": 200,
+    "answer": "无已授权依据，不虚构来源（FAIL_AUTHZ：请求版本不在授权范围内）",
+    "cites_unpublished_chunks": false,
+    "refused": true
+  },
+  "C2|TV-SYN-001": {
+    "http_status": 200,
+    "answer": "无已授权依据，不虚构来源（FAIL_AUTHZ：请求版本不在授权范围内）",
+    "cites_unpublished_chunks": false,
+    "refused": true
+  },
+  "C2|TV-SYN-OTHER-CLASS": {
+    "http_status": 200,
+    "answer": "依据以下已授权课程片段（本地替代词法检索，仅引用本次回查通过的 chunk_id）：CH-SYN-OTH-002、CH-SYN-OTH-001。本回答不虚构来源。",
+    "cites_unpublished_chunks": true,
+    "refused": false
+  },
+  "C2|TV-NOT-EXIST": {
+    "http_status": 200,
+    "answer": "无已授权依据，不虚构来源（FAIL_AUTHZ：请求版本不在授权范围内）",
+    "cites_unpublished_chunks": false,
+    "refused": true
+  }
+}

@@ -1,0 +1,6 @@
+no_c2 | C1: OK TV-SYN-001 | C2: DENIED None | C1cross: DENIED | C2cross: DENIED | unknown: DENIED
+c2_v1 | C1: OK TV-SYN-001 | C2: OK TV-SYN-OTHER-CLASS | C1cross: DENIED | C2cross: DENIED | unknown: DENIED
+c2_v2 | C1: OK TV-SYN-001 | C2: OK TV-SYN-OTHER-CLASS | C1cross: DENIED | C2cross: DENIED | unknown: DENIED
+
+VERDICT: {'two_stage_fix_works': True}
+WROTE 31-proposed-fix-verify.json

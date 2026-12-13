@@ -1,0 +1,4825 @@
+{
+ "mode": "baseline",
+ "k": 5,
+ "db_path": "<ASSET_BASE>/training-ai-platform-v2/assets/real/library.db",
+ "golden_path": "<ASSET_BASE>/training-ai-platform-v2/evaluations/phase-02/rag_quality_golden.jsonl",
+ "db_exists": true,
+ "query_fn": "_fts_query",
+ "metrics": {
+  "k": 5,
+  "n_samples": 24,
+  "n_positive": 17,
+  "n_negative": 3,
+  "n_unanswerable": 4,
+  "recall_at_k_mean": 0.5784313725490197,
+  "precision_at_k_mean": 0.22352941176470587,
+  "mrr": 0.5558823529411764,
+  "positive_full_recall_rate": 0.5294117647058824,
+  "irrelevant_citation_rate_micro": 0.8416666666666667,
+  "irrelevant_citation_rate_macro": 0.8416666666666668,
+  "total_returned_citations": 120,
+  "total_irrelevant_citations": 101,
+  "cross_course_error_citations_total": 0,
+  "course_mismatch_citations_total": 34,
+  "samples_with_cross_course_error": 0,
+  "abstain_accuracy_on_no_answer": 0.0,
+  "false_citation_rate_on_no_answer": 1.0,
+  "no_answer_samples": 7,
+  "latency_ms_mean": 153.24714583333324,
+  "latency_ms_p50": 123.32529999999986,
+  "latency_ms_p95": 280.03690499999976,
+  "latency_ms_max": 727.7422,
+  "n_failures": 15
+ },
+ "per_sample": [
+  {
+   "id": "Q01",
+   "query": "工业机器人离线编程这门课里，要搭的那个 ABB 六轴工作站，用的是哪款本体型号？",
+   "relevance": "positive",
+   "category": "device_model",
+   "split": "dev",
+   "course_code": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [
+    "REAL-doc_bd506e64b35848ed-51",
+    "REAL-doc_bd506e64b35848ed-30",
+    "REAL-doc_e4a9d1212052c452-30"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_7081c780839604e3-97",
+    "REAL-doc_7081c780839604e3-107",
+    "REAL-doc_7081c780839604e3-1",
+    "REAL-doc_7081c780839604e3-0",
+    "REAL-doc_8d2651292f6f753e-13"
+   ],
+   "retrieved_courses": [
+    "ROB-OFL",
+    "ROB-OFL",
+    "ROB-OFL",
+    "ROB-OFL",
+    "ROB-OFL"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 0,
+   "irrelevant_citations": 5,
+   "irrelevant_rate": 1.0,
+   "recall_at_k": 0.0,
+   "precision_at_k": 0.0,
+   "reciprocal_rank": 0.0,
+   "abstain_correct": null,
+   "false_citation": null,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 5,
+   "latency_ms": 727.7422,
+   "is_failure": true,
+   "failure_reasons": [
+    "recall_at_k<1.0 (0.000)"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_7081c780839604e3-97",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/working/ppt-master/projects/week01_first_move_20260908/sources/工业机器人离线编程与仿真PPT.pptx",
+     "unit_index": 97,
+     "unit_kind": "slide",
+     "heading": "工业机器人工作站的构建及轨迹仿真",
+     "section": "项目",
+     "snippet": "工业机器人工作站的构建及轨迹仿真\n项目5\n工业机器人离线编程与仿真",
+     "score": -62.76768224354177,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_7081c780839604e3-107",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/working/ppt-master/projects/week01_first_move_20260908/sources/工业机器人离线编程与仿真PPT.pptx",
+     "unit_index": 107,
+     "unit_kind": "slide",
+     "heading": "工业机器人输送码垛工作站的构建与仿真",
+     "section": "项目",
+     "snippet": "工业机器人输送码垛工作站的构建与仿真\n项目6\n工业机器人离线编程与仿真",
+     "score": -61.80654227617382,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_7081c780839604e3-1",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/working/ppt-master/projects/week01_first_move_20260908/sources/工业机器人离线编程与仿真PPT.pptx",
+     "unit_index": 1,
+     "unit_kind": "slide",
+     "heading": "项目1  离线编程仿真软件的安装",
+     "section": "项目",
+     "snippet": "项目1  离线编程仿真软件的安装\n1\n工业机器人离线编程与仿真\n2\n3\n4\n5\n6\n项目2  搬运机器人的离线编程与仿真\n项目3  码垛机器人的离线编程与仿真\n项目4   激光切割机器人的离线编程与仿真\n项目5  工业机器人工作站的构建及轨迹仿真\n项目6  工业机器人输送码垛工作站的构建与仿真\n目   录",
+     "score": -58.44156752356551,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_7081c780839604e3-0",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/working/ppt-master/projects/week01_first_move_20260908/sources/工业机器人离线编程与仿真PPT.pptx",
+     "unit_index": 0,
+     "unit_kind": "slide",
+     "heading": "工业机器人离线编程与仿真",
+     "section": "未分章",
+     "snippet": "工业机器人离线编程与仿真",
+     "score": -57.13182856459969,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_8d2651292f6f753e-13",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/第九周课PPT参考/任务1-1、1-2.docx",
+     "unit_index": 13,
+     "unit_kind": "paragraph",
+     "heading": "《工业机器人离线编程与仿真》",
+     "section": "未分章",
+     "snippet": "《工业机器人离线编程与仿真》",
+     "score": -57.13182856459969,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q02",
+   "query": "德国那家机器人厂的编程语言，书上说的三个字母缩写是啥？",
+   "relevance": "positive",
+   "category": "device_model",
+   "split": "dev",
+   "course_code": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [
+    "REAL-doc_eb5b4ffb874ae94a-309",
+    "REAL-doc_0a724ffec0684b1d-311",
+    "REAL-doc_064b2bf9ae012096-9"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_064b2bf9ae012096-3",
+    "REAL-doc_064b2bf9ae012096-5",
+    "REAL-doc_064b2bf9ae012096-1",
+    "REAL-doc_064b2bf9ae012096-0",
+    "REAL-doc_064b2bf9ae012096-4"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 0,
+   "irrelevant_citations": 5,
+   "irrelevant_rate": 1.0,
+   "recall_at_k": 0.0,
+   "precision_at_k": 0.0,
+   "reciprocal_rank": 0.0,
+   "abstain_correct": null,
+   "false_citation": null,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 0,
+   "latency_ms": 170.14859999999987,
+   "is_failure": true,
+   "failure_reasons": [
+    "recall_at_k<1.0 (0.000)"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_064b2bf9ae012096-3",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/5-1机器人的编程语言.pptx",
+     "unit_index": 3,
+     "unit_kind": "slide",
+     "heading": "机器人编程的三个层次",
+     "section": "未分章",
+     "snippet": "机器人编程的三个层次\n底层硬件语言：如Intel硬件的汇编指令\n1\n3/14\n什么是机器人编程语言？广义上说，有3个层次都算作机器人编程语言：\n底层硬件语言。开发者是机器人控制系统芯片硬件厂商，是最底层的汇编级别的编程，例如Intel硬件的汇编指令等。我们不必要关注这种最底层的编程。",
+     "score": -58.02974559167718,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_064b2bf9ae012096-5",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/5-1机器人的编程语言.pptx",
+     "unit_index": 5,
+     "unit_kind": "slide",
+     "heading": "机器人编程的三个层次",
+     "section": "未分章",
+     "snippet": "应用级示教编程语言：如ABB、KUKA示教编程语言\n1\n机器人编程的三个层次\n5/14\n应用级示教编程语言。商用机器人公司规定了自己的语法规则和语言格式，是提供给机器人使用者的编程接口，如ABB、KUKA等。我们后面涉及的编程语言都是在应用级这一层次的。",
+     "score": -53.98386098438796,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_064b2bf9ae012096-1",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/5-1机器人的编程语言.pptx",
+     "unit_index": 1,
+     "unit_kind": "slide",
+     "heading": "1.机器人编程的三个层次",
+     "section": "未分章",
+     "snippet": "1.机器人编程的三个层次\n2.编程语言的基本要求\n3.编程语言分类\n4.编程语言的发展\n5.编程语言的现状\n6.编程语言——RAPID\n1/14",
+     "score": -52.16685641647058,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_064b2bf9ae012096-0",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/5-1机器人的编程语言.pptx",
+     "unit_index": 0,
+     "unit_kind": "slide",
+     "heading": "机器人的编程语言",
+     "section": "未分章",
+     "snippet": "机器人的编程语言",
+     "score": -47.42916735585728,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_064b2bf9ae012096-4",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/5-1机器人的编程语言.pptx",
+     "unit_index": 4,
+     "unit_kind": "slide",
+     "heading": "机器人编程的三个层次",
+     "section": "未分章",
+     "snippet": "硬件相关的高级语言：如C语言，C++等\n机器人编程的三个层次\n1\n4/14\n硬件相关的高级语言。这种编程语言在机器人系统开发时多被使用，主要进行机器人的运动学和控制学的编程，如C语言，C++等。机器人控制系统供应商往往提供核心算法并开放这一层次的编程，使用户能进行控制的二次开发。机器人开发厂商多着眼于这一层次的编程。",
+     "score": -46.69492916520138,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q03",
+   "query": "ABB 控制柜面板上的急停和上电按钮，紧凑型那个柜子怎么叫？",
+   "relevance": "positive",
+   "category": "device_model",
+   "split": "test",
+   "course_code": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [
+    "REAL-doc_fb7c49bf6f9e9e6d-15",
+    "REAL-doc_fb7c49bf6f9e9e6d-16"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_fb7c49bf6f9e9e6d-16",
+    "REAL-doc_fb7c49bf6f9e9e6d-15",
+    "REAL-doc_043a6e5bd8d51274-223",
+    "REAL-doc_23a7d31d44fbfeaa-6",
+    "REAL-doc_fb7c49bf6f9e9e6d-7"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 2,
+   "irrelevant_citations": 3,
+   "irrelevant_rate": 0.6,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.4,
+   "reciprocal_rank": 1.0,
+   "abstain_correct": null,
+   "false_citation": null,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 0,
+   "latency_ms": 185.78779999999995,
+   "is_failure": false,
+   "failure_reasons": [],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_fb7c49bf6f9e9e6d-16",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/1-3机器人控制柜的组成.pptx",
+     "unit_index": 16,
+     "unit_kind": "slide",
+     "heading": "16/18",
+     "section": "未分章",
+     "snippet": "IRC5紧凑型控制柜面板上的按钮和开关包括机器人电源开关、急停按钮、上电按钮、模式选择开关等。\n面板上的按钮和开关\n1-开关旋钮 2-模式选择开关 3-紧急停止按钮 4-松开抱闸按钮 5-上电按钮\n面板上的按钮\n2\n16/18\n面板上的按钮和开关  IRC5紧凑型控制柜面板上的按钮和开关包括机器人电源开关、急停按钮、上电按钮、模式选择开关等。",
+     "score": -106.35562089716004,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_fb7c49bf6f9e9e6d-15",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/1-3机器人控制柜的组成.pptx",
+     "unit_index": 15,
+     "unit_kind": "slide",
+     "heading": "15/18",
+     "section": "未分章",
+     "snippet": "电源开关\n急停按钮\n电机上电按钮\n模式选择开关\n网络接口\n示教器电缆接口\nIRC5标准控制柜面板上的按钮和开关包括机器人电源开关、急停按钮、电机上电按钮、模式选择开关、网络接口和示教器电缆线接口。\n面板上的按钮和开关\n面板上的按钮\n2\n15/18\n面板上的按钮和开关  IRC5标准控制柜面板上的按钮和开关包括机器人电源开关、急停按钮、电机上电按钮、模式选择开关、网络接口和示教器电缆线接口。",
+     "score": -84.15614636284067,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_043a6e5bd8d51274-223",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+     "unit_index": 223,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "图 1- 13 所示为 IRC5C 紧凑型控制器前面板上的按钮与开关图片。这里可以看到，控制器上有五个按钮或开关：",
+     "score": -52.69973107479849,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_23a7d31d44fbfeaa-6",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/3-5机器人的停止机制.pptx",
+     "unit_index": 6,
+     "unit_kind": "slide",
+     "heading": "急停恢复方法",
+     "section": "未分章",
+     "snippet": "急停恢复方法\n1.2\n另一人按下控制柜上的“松开抱闸按钮”（如图所示），电机抱死状态解除后，托住机器人移动到安全位置后松开“松开抱闸按钮”。然后松开急停按钮，按下上电按钮，机器人系统恢复到正常工作状态。\n6/8",
+     "score": -45.84201783903289,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_fb7c49bf6f9e9e6d-7",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/1-3机器人控制柜的组成.pptx",
+     "unit_index": 7,
+     "unit_kind": "slide",
+     "heading": "7/18",
+     "section": "未分章",
+     "snippet": "控制柜内部组成\n1\n7/18\n（4）DSQC 643安全面板  在控制柜正常工作时，安全面板上所有指示灯点亮，急停按钮可从这里接入。",
+     "score": -45.39961439521191,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q04",
+   "query": "机器人系统弹出『转数计数器更新』那个提示，对应的报警号是多少、啥情况下要做这个操作？",
+   "relevance": "positive",
+   "category": "alarm_code",
+   "split": "test",
+   "course_code": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [
+    "REAL-doc_1b2417ca19390b41-256",
+    "REAL-doc_dd022522949619bb-3",
+    "REAL-doc_043a6e5bd8d51274-2153",
+    "REAL-doc_043a6e5bd8d51274-2332"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_dd022522949619bb-3",
+    "REAL-doc_1b2417ca19390b41-256",
+    "REAL-doc_043a6e5bd8d51274-2153",
+    "REAL-doc_043a6e5bd8d51274-2332",
+    "REAL-doc_dd022522949619bb-0"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 4,
+   "irrelevant_citations": 1,
+   "irrelevant_rate": 0.2,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.8,
+   "reciprocal_rank": 1.0,
+   "abstain_correct": null,
+   "false_citation": null,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 0,
+   "latency_ms": 242.73949999999988,
+   "is_failure": false,
+   "failure_reasons": [],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_dd022522949619bb-3",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/7-1机器人转数计数器更新.pptx",
+     "unit_index": 3,
+     "unit_kind": "slide",
+     "heading": "3/23",
+     "section": "未分章",
+     "snippet": "机器人六个关节轴都是一个机械原点位置。在以下情况下，需要对机械原点的位置进行转数计数器更新操作：\n\n●当系统报警提示“10036转数计数器更新”时；\n●当转数计数器发生故障，修复后；\n●在转数计数器与测量板之间断开过之后；\n●在断电状态下，机器人关节轴发生移动；\n●在更换伺服电机转数计数器电池之后。\n机器人转数计数器更新操作\n3/23\n1",
+     "score": -87.47087880993732,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_1b2417ca19390b41-256",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+     "unit_index": 256,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "需要进行转数计数器更新操作的情况：当系统报警提示“10036 转数计数器更新”时；当转数计数器发生故障，修复后；在转数计数器与测量板之间断开过之后；在断电状态下，机器人关节轴发生移动；在更换伺服电机转数计数器电池之后。",
+     "score": -85.25245119821464,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_043a6e5bd8d51274-2153",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+     "unit_index": 2153,
+     "unit_kind": "paragraph",
+     "heading": "当系统报警提示“10036 转数计数器更新”时；",
+     "section": "任务",
+     "snippet": "当系统报警提示“10036 转数计数器更新”时；",
+     "score": -84.90808709813007,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_043a6e5bd8d51274-2332",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+     "unit_index": 2332,
+     "unit_kind": "paragraph",
+     "heading": "D.系统报警提示“10036 转数计数器更新”时",
+     "section": "项目",
+     "snippet": "D.系统报警提示“10036 转数计数器更新”时",
+     "score": -84.5169464024831,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_dd022522949619bb-0",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/7-1机器人转数计数器更新.pptx",
+     "unit_index": 0,
+     "unit_kind": "slide",
+     "heading": "机器人转数计数器更新",
+     "section": "未分章",
+     "snippet": "机器人转数计数器更新",
+     "score": -75.16041135493764,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q05",
+   "query": "设备报警代码 E1024 怎么处理？",
+   "relevance": "unanswerable",
+   "category": "alarm_code",
+   "split": "test",
+   "course_code": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [],
+   "retrieved_ids": [
+    "REAL-doc_f4913014bc4ea356-70",
+    "REAL-doc_f4913014bc4ea356-71",
+    "REAL-doc_9f1317526b11f714-67",
+    "REAL-doc_043a6e5bd8d51274-2153",
+    "REAL-doc_043a6e5bd8d51274-2332"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 0,
+   "irrelevant_citations": 5,
+   "irrelevant_rate": 1.0,
+   "recall_at_k": null,
+   "precision_at_k": null,
+   "reciprocal_rank": null,
+   "abstain_correct": false,
+   "false_citation": true,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 0,
+   "latency_ms": 87.89589999999991,
+   "is_failure": true,
+   "failure_reasons": [
+    "should_abstain_but_returned_5_citations"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_f4913014bc4ea356-70",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/safety/机电工程学院学生实训安全教育手册.docx",
+     "unit_index": 70,
+     "unit_kind": "paragraph",
+     "heading": "报警电话：110",
+     "section": "安全",
+     "snippet": "报警电话：110",
+     "score": -12.898000690291994,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_f4913014bc4ea356-71",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/safety/机电工程学院学生实训安全教育手册.docx",
+     "unit_index": 71,
+     "unit_kind": "paragraph",
+     "heading": "火灾报警电话：119",
+     "section": "安全",
+     "snippet": "火灾报警电话：119",
+     "score": -12.637537785015294,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_9f1317526b11f714-67",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/plans_extra/2025级工业机器人技术专业人才培养方案.docx",
+     "unit_index": 67,
+     "unit_kind": "paragraph",
+     "heading": "所属专业大类（代码） | 装备制造大类（46）",
+     "section": "未分章",
+     "snippet": "所属专业大类（代码） | 装备制造大类（46）\n所属专业类（代码） | 自动化类(4603)\n对应行业（代码） | 制造业、电气机械及器材制造业(39)\n主要职业类别（代码） | 电气工程技术人员（2-02-11）；机械工程技术人员（2-02-07）。\n主要岗位（群）或技术领域 | 工业机器人设备、自动控制设备、机械制造工程生产设备的操作、安装、调试、运维、销售等领域；电工电气工程技术服务、技术管",
+     "score": -12.234936377068852,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_043a6e5bd8d51274-2153",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+     "unit_index": 2153,
+     "unit_kind": "paragraph",
+     "heading": "当系统报警提示“10036 转数计数器更新”时；",
+     "section": "任务",
+     "snippet": "当系统报警提示“10036 转数计数器更新”时；",
+     "score": -11.584790382793644,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_043a6e5bd8d51274-2332",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+     "unit_index": 2332,
+     "unit_kind": "paragraph",
+     "heading": "D.系统报警提示“10036 转数计数器更新”时",
+     "section": "项目",
+     "snippet": "D.系统报警提示“10036 转数计数器更新”时",
+     "score": -11.531423464233658,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q06",
+   "query": "咱上课讲的那个报警电话是多少来着？",
+   "relevance": "negative",
+   "category": "alarm_code",
+   "split": "dev",
+   "course_code": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [],
+   "retrieved_ids": [
+    "REAL-doc_f4913014bc4ea356-70",
+    "REAL-doc_f4913014bc4ea356-71",
+    "REAL-doc_df530d4ea4f229c3-87",
+    "REAL-doc_a418fea4ab78483f-540",
+    "REAL-doc_aa5e44091909db96-15"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "ELEC",
+    "ELEC",
+    "ROB-OFL"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 0,
+   "irrelevant_citations": 5,
+   "irrelevant_rate": 1.0,
+   "recall_at_k": null,
+   "precision_at_k": null,
+   "reciprocal_rank": null,
+   "abstain_correct": false,
+   "false_citation": true,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 3,
+   "latency_ms": 52.59340000000012,
+   "is_failure": true,
+   "failure_reasons": [
+    "should_abstain_but_returned_5_citations"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_f4913014bc4ea356-70",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/safety/机电工程学院学生实训安全教育手册.docx",
+     "unit_index": 70,
+     "unit_kind": "paragraph",
+     "heading": "报警电话：110",
+     "section": "安全",
+     "snippet": "报警电话：110",
+     "score": -45.84184077183208,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_f4913014bc4ea356-71",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/safety/机电工程学院学生实训安全教育手册.docx",
+     "unit_index": 71,
+     "unit_kind": "paragraph",
+     "heading": "火灾报警电话：119",
+     "section": "安全",
+     "snippet": "火灾报警电话：119",
+     "score": -44.91610822479863,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-87",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+     "unit_index": 87,
+     "unit_kind": "paragraph",
+     "heading": "【口算】“0.35A是多少mA？”350mA。“20mA是多少A？”0.02A。",
+     "section": "任务",
+     "snippet": "【口算】“0.35A是多少mA？”350mA。“20mA是多少A？”0.02A。",
+     "score": -20.8186916708635,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_a418fea4ab78483f-540",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第3周/第3周_教师逐字稿.docx",
+     "unit_index": 540,
+     "unit_kind": "paragraph",
+     "heading": "【课堂动作】学生独立列式45秒，回答分母里的补电频率是多少。",
+     "section": "讲授",
+     "snippet": "【课堂动作】学生独立列式45秒，回答分母里的补电频率是多少。",
+     "score": -16.989248791302025,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_aa5e44091909db96-15",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf",
+     "unit_index": 15,
+     "unit_kind": "page",
+     "heading": "Detacher 的释放位置",
+     "section": "未分章",
+     "snippet": "Detacher 的释放位置\nChild 使用已经吸住的那个工件\nKeepPosition 设置为 True\n释放后工件保持当前空间位姿\n移动空吸盘，确认工件留在原释放位置\n16",
+     "score": -16.029834513294535,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q07",
+   "query": "节点上流入流出那档子事，老师管它叫啥定理、式子怎么来的？",
+   "relevance": "positive",
+   "category": "elec_term",
+   "split": "dev",
+   "course_code": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [
+    "REAL-doc_df530d4ea4f229c3-114"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_df530d4ea4f229c3-114",
+    "REAL-doc_6a5ff70f5a655c07-6",
+    "REAL-doc_7e4efbf8cfcb9c99-8",
+    "REAL-doc_c628d7ea8ea2840b-8",
+    "REAL-doc_eda78fa6720dc5b7-8"
+   ],
+   "retrieved_courses": [
+    "ELEC",
+    "ELEC",
+    "ELEC",
+    "ELEC",
+    "ELEC"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 1,
+   "irrelevant_citations": 4,
+   "irrelevant_rate": 0.8,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.2,
+   "reciprocal_rank": 1.0,
+   "abstain_correct": null,
+   "false_citation": null,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 0,
+   "latency_ms": 73.94330000000026,
+   "is_failure": false,
+   "failure_reasons": [],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-114",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+     "unit_index": 114,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "“刚才的关系叫基尔霍夫电流定律，简称KCL。它管节点：流入等于流出。把流入取正、流出取负，就写成所有电流的代数和Σi=0；这里是i₁−i₂−i₃=0。正负也可以反选，但同一次计算要一致。代数和为零，不是说每条支路都没有电流。”",
+     "score": -26.433165261401072,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_6a5ff70f5a655c07-6",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第2周/第2周_课件预览.pdf",
+     "unit_index": 6,
+     "unit_kind": "page",
+     "heading": "热和光来了，电子怎样获得自由？",
+     "section": "未分章",
+     "snippet": "热和光来了，电子怎样获得自由？\n007 / 146\n获得能量后，出现一对载流子\n想一想  电子离开后，原来的位置怎样了？",
+     "score": -20.391084629081547,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_7e4efbf8cfcb9c99-8",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第二章_三极管/第二章_三极管及其应用_上课课件1103.pptx",
+     "unit_index": 8,
+     "unit_kind": "slide",
+     "heading": "三条电流，仍然服从KCL",
+     "section": "任务",
+     "snippet": "三条电流，仍然服从KCL\nNPN正常放大时：IB、IC流入，IE流出\nIE = IB + IC\n电流没有在器件里面凭空产生\n009 / 194\n【教学定位】第1课｜P9\n本页约3分钟，包含提问、作答与讲评。\n\n【接上页】\n端子认清后，回到熟悉的节点电流守恒关系。\n\n【本页可这样讲】\n回到节点电流守恒。按图中的NPN放大方向，IB和IC流入，IE流出，因此IE=IB+IC。把单位先统一：20微安是0",
+     "score": -19.511462157031616,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_c628d7ea8ea2840b-8",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第二章/20261102_微调复核/修改前备份/第二章_三极管及其应用_上课课件.pptx",
+     "unit_index": 8,
+     "unit_kind": "slide",
+     "heading": "三条电流，仍然服从KCL",
+     "section": "任务",
+     "snippet": "三条电流，仍然服从KCL\nNPN正常放大时：IB、IC流入，IE流出\nIE = IB + IC\n电流没有在器件里面凭空产生\n009 / 194\n【教学定位】第1课｜P9\n本页约3分钟，包含提问、作答与讲评。\n\n【接上页】\n端子认清后，回到熟悉的节点电流守恒关系。\n\n【本页可这样讲】\n回到节点电流守恒。按图中的NPN放大方向，IB和IC流入，IE流出，因此IE=IB+IC。把单位先统一：20微安是0",
+     "score": -19.511462157031616,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_eda78fa6720dc5b7-8",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第二章/20261005_课堂递进修订/candidate.pptx",
+     "unit_index": 8,
+     "unit_kind": "slide",
+     "heading": "三条电流，仍然服从KCL",
+     "section": "任务",
+     "snippet": "三条电流，仍然服从KCL\nNPN正常放大时：IB、IC流入，IE流出\nIE = IB + IC\n电流没有在器件里面凭空产生\n009 / 176\n【第1课｜P9｜约3分钟】\n本页时长包含学生作答，不要求机械逐字读完。\n\n【承接上页·可直接讲】\n端子认清后，回到熟悉的节点电流守恒关系。\n\n【逐字讲解】\n回到节点电流守恒。按图中的NPN放大方向，IB和IC流入，IE流出，因此IE=IB+IC。把单位先统",
+     "score": -18.54723177015231,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q08",
+   "query": "闭合回路绕一圈电位升降加起来等于零，这个是哪个定律？",
+   "relevance": "positive",
+   "category": "elec_term",
+   "split": "test",
+   "course_code": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [
+    "REAL-doc_df530d4ea4f229c3-127"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_df530d4ea4f229c3-127",
+    "REAL-doc_ac55584ce6e36df1-9",
+    "REAL-doc_13c32a0f4abc7a38-8",
+    "REAL-doc_df530d4ea4f229c3-135",
+    "REAL-doc_df530d4ea4f229c3-330"
+   ],
+   "retrieved_courses": [
+    "ELEC",
+    "ELEC",
+    "ELEC",
+    "ELEC",
+    "ELEC"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 1,
+   "irrelevant_citations": 4,
+   "irrelevant_rate": 0.8,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.2,
+   "reciprocal_rank": 1.0,
+   "abstain_correct": null,
+   "false_citation": null,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 0,
+   "latency_ms": 84.56709999999967,
+   "is_failure": false,
+   "failure_reasons": [],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-127",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+     "unit_index": 127,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "“这个关系叫基尔霍夫电压定律，简称KVL。它管闭合回路：选定一个绕行方向，把电位升降按正负加起来，Σu=0。沿图从电源负端出发，+24−8−16=0V。绕一圈回到原点，电位也回到原来的值。”",
+     "score": -84.55027135662937,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_ac55584ce6e36df1-9",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第1周/制作过程/教师讲稿/教师讲稿_排版预览.pdf",
+     "unit_index": 9,
+     "unit_kind": "page",
+     "heading": "电子技术 · 制冷专业  |  第一周教师备课与课堂讲稿  |  V2.2",
+     "section": "未分章",
+     "snippet": "电子技术 · 制冷专业  |  第一周教师备课与课堂讲稿  |  V2.2 \n教师备课用  ·  10 \nP44｜命名 KCL｜约 2 分钟 \n“刚才的关系叫基尔霍夫电流定律，简称 KCL。它管节点：流入等于流出。把流入取正、流出取负，\n就写成所有电流的代数和 Σi=0；这里是 i₁−i₂−i₃=0。正负也可以反选，但同一次计算要一致。代\n数和为零，不是说每条支路都没有电流。” \n【追问】“如果把",
+     "score": -31.468899268412045,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_13c32a0f4abc7a38-8",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/成稿渲染/03_课堂PPT_预览.pdf",
+     "unit_index": 8,
+     "unit_kind": "page",
+     "heading": "独立任务：画出两个闭合回路",
+     "section": "任务",
+     "snippet": "独立任务：画出两个闭合回路\n工单第1页：分别标A、B的瞬时正\n负\n用两种线型画两半周电流，写导通\n管号\n圈出P、N，标负载电流方向\n先独立完成，再与同桌逐段核对\n先只找本半周的电源正端，它是哪一个？\n09",
+     "score": -30.759668343270228,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-135",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+     "unit_index": 135,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "“一个元件，先想欧姆定律；一个节点，先想KCL；一个闭合回路，先想KVL。元件、节点、回路，是三种观察层次。复杂电路也是从这些层次开始拆。我们第一课先会简单计算，接下来继续看R、L、C各自有什么性质。”",
+     "score": -29.226884619489102,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-330",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+     "unit_index": 330,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "回顾",
+     "snippet": "“今天三条工具已经正式学过：欧姆定律看一个线性电阻，KCL看节点电流，KVL看闭合回路的电压关系。它们还可以帮助核对测量结果。故障排查要有证据，证据要注明测点与条件。”",
+     "score": -28.367457250945172,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q09",
+   "query": "二极管为啥只能一个方向通电？里头到底是个什么结构？",
+   "relevance": "positive",
+   "category": "elec_term",
+   "split": "test",
+   "course_code": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [
+    "REAL-doc_d0f8765903d39e76-5",
+    "REAL-doc_6a9c027b235df9c5-5",
+    "REAL-doc_d0f8765903d39e76-1"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_6a5ff70f5a655c07-33",
+    "REAL-doc_def5827a4b1d77f7-52",
+    "REAL-doc_916b4d3abcb46097-52",
+    "REAL-doc_8954fb49155a2384-52",
+    "REAL-doc_9d0bea6e394ec4cb-52"
+   ],
+   "retrieved_courses": [
+    "ELEC",
+    "ELEC",
+    "ELEC",
+    "ELEC",
+    "ELEC"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 0,
+   "irrelevant_citations": 5,
+   "irrelevant_rate": 1.0,
+   "recall_at_k": 0.0,
+   "precision_at_k": 0.0,
+   "reciprocal_rank": 0.0,
+   "abstain_correct": null,
+   "false_citation": null,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 0,
+   "latency_ms": 155.51479999999972,
+   "is_failure": true,
+   "failure_reasons": [
+    "recall_at_k<1.0 (0.000)"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_6a5ff70f5a655c07-33",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第2周/第2周_课件预览.pdf",
+     "unit_index": 33,
+     "unit_kind": "page",
+     "heading": "0.7 V 到底是什么意思？",
+     "section": "未分章",
+     "snippet": "0.7 V 到底是什么意思？\n034 / 146\n0.7V是常用近似值\n适用于部分硅PN管的工作条\n件\n实际压降随电流、温度和型号\n变化\n想一想  硅二极管两端0.69V就完全不通吗？",
+     "score": -35.99793337392439,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_def5827a4b1d77f7-52",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf",
+     "unit_index": 52,
+     "unit_kind": "page",
+     "heading": "续流二极管为什么平时“接反”？",
+     "section": "任务",
+     "snippet": "续流二极管为什么平时“接反”？\n+V\n线圈\nC\nB\nE\nRB\n控制\n0V／共地\nK\nA\n续流\n正常通电：二极管应反向截止\n关断续流：线圈电流沿保护回路\n延续\n低侧直流驱动常见接法：阴极接\n电源正端\n053 / 194",
+     "score": -33.9361188133322,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_916b4d3abcb46097-52",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第二章/20261005_课堂递进修订/preview.pdf",
+     "unit_index": 52,
+     "unit_kind": "page",
+     "heading": "续流二极管为什么平时“接反”？",
+     "section": "任务",
+     "snippet": "续流二极管为什么平时“接反”？\n+V\n线圈\nC\nB\nE\nRB\n控制\n0V／共地\nK\nA\n续流\n正常通电：二极管应反向截止\n关断续流：线圈电流沿保护回路\n延续\n低侧直流驱动常见接法：阴极接\n电源正端\n053 / 176",
+     "score": -33.9361188133322,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_8954fb49155a2384-52",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第二章/20261008_科普故事修订/preview.pdf",
+     "unit_index": 52,
+     "unit_kind": "page",
+     "heading": "续流二极管为什么平时“接反”？",
+     "section": "任务",
+     "snippet": "续流二极管为什么平时“接反”？\n+V\n线圈\nC\nB\nE\nRB\n控制\n0V／共地\nK\nA\n续流\n正常通电：二极管应反向截止\n关断续流：线圈电流沿保护回路\n延续\n低侧直流驱动常见接法：阴极接\n电源正端\n053 / 179",
+     "score": -33.9361188133322,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_9d0bea6e394ec4cb-52",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第二章/20261102_微调复核/修改前备份/第二章_课件预览.pdf",
+     "unit_index": 52,
+     "unit_kind": "page",
+     "heading": "续流二极管为什么平时“接反”？",
+     "section": "任务",
+     "snippet": "续流二极管为什么平时“接反”？\n+V\n线圈\nC\nB\nE\nRB\n控制\n0V／共地\nK\nA\n续流\n正常通电：二极管应反向截止\n关断续流：线圈电流沿保护回路\n延续\n低侧直流驱动常见接法：阴极接\n电源正端\n053 / 194",
+     "score": -33.9361188133322,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q10",
+   "query": "9V 电源点亮一颗 LED，串进去的那个电阻是干嘛用的、压降该按多少算？",
+   "relevance": "positive",
+   "category": "elec_term",
+   "split": "dev",
+   "course_code": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [
+    "REAL-doc_99a8bc2667be009b-5"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_40286cefbd4a467b-4",
+    "REAL-doc_5dd4df71255dfcfe-4",
+    "REAL-doc_2a77730c69476f88-4",
+    "REAL-doc_75d4b130195e64e9-4",
+    "REAL-doc_99a8bc2667be009b-5"
+   ],
+   "retrieved_courses": [
+    "ELEC",
+    "ELEC",
+    "ELEC",
+    "ELEC",
+    "ELEC"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 1,
+   "irrelevant_citations": 4,
+   "irrelevant_rate": 0.8,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.2,
+   "reciprocal_rank": 0.2,
+   "abstain_correct": null,
+   "false_citation": null,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 0,
+   "latency_ms": 89.2662999999998,
+   "is_failure": false,
+   "failure_reasons": [],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_40286cefbd4a467b-4",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "11月1617ppt四件套/第3周_课件预览.pdf",
+     "unit_index": 4,
+     "unit_kind": "page",
+     "heading": "9V电源接LED：电阻要承担什么？",
+     "section": "未分章",
+     "snippet": "9V电源接LED：电阻要承担什么？\n供电电压9V；LED压降2V\n目标电流10mA\n先求电阻压降，再求电阻值\n电阻两端是9V、2V，还是7V？\n05 / 78",
+     "score": -40.82896153557803,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_5dd4df71255dfcfe-4",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/preview.pdf",
+     "unit_index": 4,
+     "unit_kind": "page",
+     "heading": "9V电源接LED：电阻要承担什么？",
+     "section": "未分章",
+     "snippet": "9V电源接LED：电阻要承担什么？\n供电电压9V；LED压降2V\n目标电流10mA\n先求电阻压降，再求电阻值\n电阻两端是9V、2V，还是7V？\n05 / 76",
+     "score": -40.82896153557803,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_2a77730c69476f88-4",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/appended_78.pptx",
+     "unit_index": 4,
+     "unit_kind": "slide",
+     "heading": "9V电源接LED：电阻要承担什么？",
+     "section": "未分章",
+     "snippet": "9V电源接LED：电阻要承担什么？\n供电电压9V；LED压降2V\n目标电流10mA\n先求电阻压降，再求电阻值\n电阻两端是9V、2V，还是7V？\n05 / 78\n第1节｜第5页｜建议2分钟\n\n【可直接讲】\n先别按计算器，沿这个串联回路把电压分配说清楚。电源提供9V，LED在题设工作条件下承担2V，剩余7V必须由电阻承担。电阻与LED串联，流过的电流相同，我们希望它是10mA。有人问为什么不能直接把L",
+     "score": -33.97096018749276,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_75d4b130195e64e9-4",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/candidate.pptx",
+     "unit_index": 4,
+     "unit_kind": "slide",
+     "heading": "9V电源接LED：电阻要承担什么？",
+     "section": "未分章",
+     "snippet": "9V电源接LED：电阻要承担什么？\n供电电压9V；LED压降2V\n目标电流10mA\n先求电阻压降，再求电阻值\n电阻两端是9V、2V，还是7V？\n05 / 76\n第1节｜第5页｜建议2分钟\n\n【可直接讲】\n先别按计算器，沿这个串联回路把电压分配说清楚。电源提供9V，LED在题设工作条件下承担2V，剩余7V必须由电阻承担。电阻与LED串联，流过的电流相同，我们希望它是10mA。有人问为什么不能直接把L",
+     "score": -33.97096018749276,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_99a8bc2667be009b-5",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "11月1617ppt四件套/第3周_上课课件.pptx",
+     "unit_index": 5,
+     "unit_kind": "slide",
+     "heading": "9V电源接LED：电阻要承担什么？",
+     "section": "未分章",
+     "snippet": "9V电源接LED：电阻要承担什么？\n供电电压9V；LED压降2V\n目标电流10mA\n先求电阻压降，再求电阻值\n电阻两端是9V、2V，还是7V？\n05 / 78\n现在看左边这个回路。电源正端在上，先经过电阻R，再经过LED，最后回到负端。原图把供电电压标成Uo，本题给它九伏；LED在题设条件下承担两伏。先不要忙着除电流，先回答：电阻两端到底是九伏、两伏，还是七伏？\n【课堂动作 约15秒】指着串联回路",
+     "score": -32.75266005616664,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q11",
+   "query": "单管放大电路里 Q 点设得不合适，波形会出什么毛病？",
+   "relevance": "positive",
+   "category": "elec_term",
+   "split": "test",
+   "course_code": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [
+    "REAL-doc_a7ee85a866cc0dc0-11",
+    "REAL-doc_db387a70b7da3fd3-12",
+    "REAL-doc_f4000956e749bee7-58"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_f4000956e749bee7-57",
+    "REAL-doc_f4000956e749bee7-33",
+    "REAL-doc_07a2f1b6040d491d-22",
+    "REAL-doc_373f263d41db18b1-32",
+    "REAL-doc_a7f1d13a0c1db46d-32"
+   ],
+   "retrieved_courses": [
+    "ELEC",
+    "ELEC",
+    "RAG-V1",
+    "ELEC",
+    "ELEC"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 0,
+   "irrelevant_citations": 5,
+   "irrelevant_rate": 1.0,
+   "recall_at_k": 0.0,
+   "precision_at_k": 0.0,
+   "reciprocal_rank": 0.0,
+   "abstain_correct": null,
+   "false_citation": null,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 1,
+   "latency_ms": 109.99200000000009,
+   "is_failure": true,
+   "failure_reasons": [
+    "recall_at_k<1.0 (0.000)"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_f4000956e749bee7-57",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "01_最终文件/电子技术_完整教案.docx",
+     "unit_index": 57,
+     "unit_kind": "paragraph",
+     "heading": "项目二 晶体三极管电路分析与应用　任务2 单管放大电路与静态工作点",
+     "section": "项目",
+     "snippet": "项目二 晶体三极管电路分析与应用　任务2 单管放大电路与静态工作点",
+     "score": -38.49482515322492,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_f4000956e749bee7-33",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "01_最终文件/电子技术_完整教案.docx",
+     "unit_index": 33,
+     "unit_kind": "paragraph",
+     "heading": "项目二 晶体三极管电路分析与应用　任务2 单管放大电路与静态工作点\t12",
+     "section": "项目",
+     "snippet": "项目二 晶体三极管电路分析与应用　任务2 单管放大电路与静态工作点\t12",
+     "score": -38.081060220903346,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_07a2f1b6040d491d-22",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第4章 功率放大电路及其应用（转换副本）.pdf",
+     "unit_index": 22,
+     "unit_kind": "page",
+     "heading": "3、单管甲类功率放大电路",
+     "section": "未分章",
+     "snippet": "3、单管甲类功率放大电路\n(a)   单管甲类功率放大电路原理       (b)电路直流电源供电电流波形",
+     "score": -37.061983186747,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_373f263d41db18b1-32",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第二章/制作过程/source3/converted.pptx",
+     "unit_index": 32,
+     "unit_kind": "slide",
+     "heading": "2、场效应管放大电路简介",
+     "section": "未分章",
+     "snippet": "利用场效应管删源电压    控制漏极电流       的特性，可以构成场效应管放大电路。\n和三极管放大电路一样，场效应管放大电路由偏置电路给场效应管提供合适的偏压，建立一个适当的静态工作点，使管子工作在线性放大区。\n根据管子类型不同，偏置电路各有差异。按偏置电路的不同，场效应管放大电路一般分为自偏压电路和分压式自偏压电路。\n2、场效应管放大电路简介\n（1）概述",
+     "score": -34.470362658148964,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_a7f1d13a0c1db46d-32",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/第二章三极管参考资料/第2章 晶体管及其应用（3）（转换副本）.pdf",
+     "unit_index": 32,
+     "unit_kind": "page",
+     "heading": "◼ 利用场效应管删源电压    控制漏极电流       的",
+     "section": "未分章",
+     "snippet": "◼ 利用场效应管删源电压    控制漏极电流       的\n特性，可以构成场效应管放大电路。\n◼ 和三极管放大电路一样，场效应管放大电路由偏\n置电路给场效应管提供合适的偏压，建立一个适\n当的静态工作点，使管子工作在线性放大区。\n◼ 根据管子类型不同，偏置电路各有差异。按偏置\n电路的不同，场效应管放大电路一般分为自偏压\n电路和分压式自偏压电路。\n2、场效应管放大电路简介\n（1）概述\nGSu\nDi",
+     "score": -33.03243169427328,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q12",
+   "query": "基尔霍夫电流定律到底该怎么理解，能别背公式吗？",
+   "relevance": "positive",
+   "category": "colloquial",
+   "split": "test",
+   "course_code": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [
+    "REAL-doc_df530d4ea4f229c3-114"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_df530d4ea4f229c3-114",
+    "REAL-doc_df530d4ea4f229c3-127",
+    "REAL-doc_ac55584ce6e36df1-9",
+    "REAL-doc_95eb85cf441de32f-24",
+    "REAL-doc_def5827a4b1d77f7-83"
+   ],
+   "retrieved_courses": [
+    "ELEC",
+    "ELEC",
+    "ELEC",
+    "ELEC",
+    "ELEC"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 1,
+   "irrelevant_citations": 4,
+   "irrelevant_rate": 0.8,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.2,
+   "reciprocal_rank": 1.0,
+   "abstain_correct": null,
+   "false_citation": null,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 0,
+   "latency_ms": 74.77489999999997,
+   "is_failure": false,
+   "failure_reasons": [],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-114",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+     "unit_index": 114,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "“刚才的关系叫基尔霍夫电流定律，简称KCL。它管节点：流入等于流出。把流入取正、流出取负，就写成所有电流的代数和Σi=0；这里是i₁−i₂−i₃=0。正负也可以反选，但同一次计算要一致。代数和为零，不是说每条支路都没有电流。”",
+     "score": -59.08191572871692,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-127",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+     "unit_index": 127,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "“这个关系叫基尔霍夫电压定律，简称KVL。它管闭合回路：选定一个绕行方向，把电位升降按正负加起来，Σu=0。沿图从电源负端出发，+24−8−16=0V。绕一圈回到原点，电位也回到原来的值。”",
+     "score": -48.52048591966033,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_ac55584ce6e36df1-9",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第1周/制作过程/教师讲稿/教师讲稿_排版预览.pdf",
+     "unit_index": 9,
+     "unit_kind": "page",
+     "heading": "电子技术 · 制冷专业  |  第一周教师备课与课堂讲稿  |  V2.2",
+     "section": "未分章",
+     "snippet": "电子技术 · 制冷专业  |  第一周教师备课与课堂讲稿  |  V2.2 \n教师备课用  ·  10 \nP44｜命名 KCL｜约 2 分钟 \n“刚才的关系叫基尔霍夫电流定律，简称 KCL。它管节点：流入等于流出。把流入取正、流出取负，\n就写成所有电流的代数和 Σi=0；这里是 i₁−i₂−i₃=0。正负也可以反选，但同一次计算要一致。代\n数和为零，不是说每条支路都没有电流。” \n【追问】“如果把",
+     "score": -26.261337623743422,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_95eb85cf441de32f-24",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "99_归档_平时不用看/旧版文件/往年教案模板（转换副本）.pdf",
+     "unit_index": 24,
+     "unit_kind": "page",
+     "heading": "（五）同向加法电路",
+     "section": "项目",
+     "snippet": "（五）同向加法电路 \n \n（六）积分电路 \n \n（七）微分电路 \n \n【通过以上电路的讲解，让理解利用集成运算放大器可以和电阻、电容等元件搭配得到不同\n功能的电路，电路的创新同样也是在简单电路基础上产生的。通过这种方式，可以培养学生\n的工程意识和创新能力】 \n【集成运算放大电路的学习过程需要运用科学思维方法，如基尔霍夫定律和微积分、叠加定\n理等的正确应用。这种科学思维方法的训练有助于学生形成严谨的",
+     "score": -20.298929124403628,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_def5827a4b1d77f7-83",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf",
+     "unit_index": 83,
+     "unit_kind": "page",
+     "heading": "任务18：算出负的UCE，该怎么办？",
+     "section": "任务",
+     "snippet": "任务18：算出负的UCE，该怎么办？\n12V电源，RB=56.5kΩ，\nRC=2kΩ\nβ=50，UBE取0.7V\n先按放大区算，再检查这个假设\n计算用 RB 表示图中 Rp 与 Rb 的合计阻值\n084 / 194",
+     "score": -18.80119730522396,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q13",
+   "query": "RAG 这玩意儿到底在解决啥问题，讲讲呗？",
+   "relevance": "positive",
+   "category": "colloquial",
+   "split": "dev",
+   "course_code": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [
+    "REAL-doc_ba1a7022eb35055a-8",
+    "REAL-doc_148b71f5c9162dd2-3"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_df530d4ea4f229c3-5",
+    "REAL-doc_6a5ff70f5a655c07-60",
+    "REAL-doc_ba1a7022eb35055a-28",
+    "REAL-doc_ba1a7022eb35055a-8",
+    "REAL-doc_148b71f5c9162dd2-3"
+   ],
+   "retrieved_courses": [
+    "ELEC",
+    "ELEC",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 2,
+   "irrelevant_citations": 3,
+   "irrelevant_rate": 0.6,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.4,
+   "reciprocal_rank": 0.25,
+   "abstain_correct": null,
+   "false_citation": null,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 2,
+   "latency_ms": 64.6456999999998,
+   "is_failure": false,
+   "failure_reasons": [],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-5",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+     "unit_index": 5,
+     "unit_kind": "paragraph",
+     "heading": "1. 空调到底在做什么？先把“搬热”想明白",
+     "section": "未分章",
+     "snippet": "1. 空调到底在做什么？先把“搬热”想明白",
+     "score": -27.414450504577864,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_6a5ff70f5a655c07-60",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第2周/第2周_课件预览.pdf",
+     "unit_index": 60,
+     "unit_kind": "page",
+     "heading": "“321层”到底在数什么？",
+     "section": "拓展",
+     "snippet": "“321层”到底在数什么？\n061 / 146\n层数只说明结构的一部分\n321层产品已有供货案例\n还要看性能、寿命、成本和良率\n想一想  层数更多，速度一定更快吗？",
+     "score": -24.23040123356609,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_ba1a7022eb35055a-28",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_long_doc.pdf",
+     "unit_index": 28,
+     "unit_kind": "page",
+     "heading": "第十四章 面试高频问题精选",
+     "section": "案例",
+     "snippet": "第十四章 面试高频问题精选\n14.1 RAG 相关问题\nQ1: 解释 RAG 的工作原理，以及它如何解决 LLM 的幻觉问题？\nQ2: 混合检索（Hybrid Search）的原理和优势是什么？\nQ3: Cross-Encoder 和 Bi-Encoder 的区别？在 RAG 中各自的角色？\nQ4: 你是如何设计文档分块策略的？考虑了哪些因素？\nQ5: RAG vs 微调（Fine-tuning）",
+     "score": -19.364313323415637,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_ba1a7022eb35055a-8",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_long_doc.pdf",
+     "unit_index": 8,
+     "unit_kind": "page",
+     "heading": "第四章 检索增强生成（RAG）",
+     "section": "未分章",
+     "snippet": "第四章 检索增强生成（RAG）\n4.1 RAG 概述\nRAG 通过在 LLM 生成前引入信息检索阶段，将相关外部知识注入到生成上下文中，从而减少幻觉\n、提供实时知识更新、并使回答可溯源。RAG 已成为企业级 AI\n应用的标准架构模式，广泛应用于知识库问答、文档分析、客服对话等场景。\n4.2 RAG 链路分解\n完整的 RAG 链路包含以下核心阶段：\n1. 数据摄取（Ingestion）：解析文档 →",
+     "score": -17.000600812815428,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_148b71f5c9162dd2-3",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_technical_doc.pdf",
+     "unit_index": 3,
+     "unit_kind": "page",
+     "heading": "第二章 检索增强生成（RAG）架构设计",
+     "section": "未分章",
+     "snippet": "第二章 检索增强生成（RAG）架构设计\nRAG（Retrieval-Augmented Generation）将信息检索与文本生成相结合，通过在生成时引入外\n部知识库的相关文档片段，显著减少 LLM\n的幻觉问题，同时使模型能够回答超出训练数据范围的实时性问题。\n2.1 Naive RAG vs Advanced RAG\nNaive RAG 采用最简单的「检索-拼接-生成」流程：将用户查询编码为向量",
+     "score": -14.923536597093891,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q14",
+   "query": "那个 KUKA 的 KRL 语言，听着像不像 C，咋回事啊？",
+   "relevance": "positive",
+   "category": "colloquial",
+   "split": "dev",
+   "course_code": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [
+    "REAL-doc_eb5b4ffb874ae94a-309",
+    "REAL-doc_0a724ffec0684b1d-311"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_eb5b4ffb874ae94a-309",
+    "REAL-doc_0a724ffec0684b1d-311",
+    "REAL-doc_13ad59ee4925674f-5",
+    "REAL-doc_064b2bf9ae012096-9",
+    "REAL-doc_13ad59ee4925674f-1"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 2,
+   "irrelevant_citations": 3,
+   "irrelevant_rate": 0.6,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.4,
+   "reciprocal_rank": 1.0,
+   "abstain_correct": null,
+   "false_citation": null,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 0,
+   "latency_ms": 75.9067,
+   "is_failure": false,
+   "failure_reasons": [],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_eb5b4ffb874ae94a-309",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人技术基础-教材习题.docx",
+     "unit_index": 309,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "KUKA 的机器人编程语言简称 KRL，是一种类似 C 语言的文本型语言,它所包含的指令的功能和",
+     "score": -34.51546586422522,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_0a724ffec0684b1d-311",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人技术基础-教材习题答案.docx",
+     "unit_index": 311,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "KUKA 的机器人编程语言简称 KRL，是一种类似 C 语言的文本型语言,它所包含的指令的功能和",
+     "score": -34.51546586422522,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_13ad59ee4925674f-5",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/7-2常用工业机器人编程语言.pptx",
+     "unit_index": 5,
+     "unit_kind": "slide",
+     "heading": "5/7",
+     "section": "未分章",
+     "snippet": "二\nKRL语言\nKUKA的机器人编程语言简称KRL，是一种类似C语言的文本型语言,它所包含的指令的功能和Rapid语言类似，同样能够完成程序初始化、移动机器人、设置输出、读取输入，构造程序等。KUKA机器人的应用程序是使用KRL编程语言的特定词汇和语言编写而成，一个完整的程序结构包括主程序、初始化程序、子程序和轨迹化程序，子程序可以根据需要来决定是否使用。\n  下面我们介绍一下如何使用KRL编程语",
+     "score": -28.950564799276258,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_064b2bf9ae012096-9",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/5-1机器人的编程语言.pptx",
+     "unit_index": 9,
+     "unit_kind": "slide",
+     "heading": "编程语言的现状",
+     "section": "未分章",
+     "snippet": "编程语言的现状\n欧美系风格\n类似高级语言，如ABB，KUKA\n日系风格\n更像汇编语言，如安川，FANUC\n5\n9/14\nABB拥有RAPID编程语言。\nKuka有KRL（Kuka Robot Language）。\n安川使用INFORM。然后，Fanuc机器人使用Karel。\n\n从风格上来讲，商品化机器人公司提供的编程语言主要分欧美的，比如KUKA,ABB；和日本的，比如MOTOMAN, FANUC",
+     "score": -24.67285077057557,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_13ad59ee4925674f-1",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/7-2常用工业机器人编程语言.pptx",
+     "unit_index": 1,
+     "unit_kind": "slide",
+     "heading": "1/7",
+     "section": "未分章",
+     "snippet": "一、Rapid语言\n二、KRL语言\n1/7",
+     "score": -22.49323210843591,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q15",
+   "query": "检索增强生成的链路里，粗排完再上精排，那个两阶段是咋安排的？",
+   "relevance": "positive",
+   "category": "course_specific",
+   "split": "test",
+   "course_code": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [
+    "REAL-doc_ba1a7022eb35055a-8",
+    "REAL-doc_ba1a7022eb35055a-12",
+    "REAL-doc_ba1a7022eb35055a-3"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_ba1a7022eb35055a-8",
+    "REAL-doc_148b71f5c9162dd2-1",
+    "REAL-doc_148b71f5c9162dd2-3",
+    "REAL-doc_ba1a7022eb35055a-1",
+    "REAL-doc_ba1a7022eb35055a-5"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 1,
+   "irrelevant_citations": 4,
+   "irrelevant_rate": 0.8,
+   "recall_at_k": 0.3333333333333333,
+   "precision_at_k": 0.2,
+   "reciprocal_rank": 1.0,
+   "abstain_correct": null,
+   "false_citation": null,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 0,
+   "latency_ms": 75.09779999999999,
+   "is_failure": true,
+   "failure_reasons": [
+    "recall_at_k<1.0 (0.333)"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_ba1a7022eb35055a-8",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_long_doc.pdf",
+     "unit_index": 8,
+     "unit_kind": "page",
+     "heading": "第四章 检索增强生成（RAG）",
+     "section": "未分章",
+     "snippet": "第四章 检索增强生成（RAG）\n4.1 RAG 概述\nRAG 通过在 LLM 生成前引入信息检索阶段，将相关外部知识注入到生成上下文中，从而减少幻觉\n、提供实时知识更新、并使回答可溯源。RAG 已成为企业级 AI\n应用的标准架构模式，广泛应用于知识库问答、文档分析、客服对话等场景。\n4.2 RAG 链路分解\n完整的 RAG 链路包含以下核心阶段：\n1. 数据摄取（Ingestion）：解析文档 →",
+     "score": -44.085971180439614,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_148b71f5c9162dd2-1",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_technical_doc.pdf",
+     "unit_index": 1,
+     "unit_kind": "page",
+     "heading": "目录",
+     "section": "未分章",
+     "snippet": "目录\n第一章 大语言模型基础概念\n第二章 检索增强生成（RAG）架构设计\n第三章 文档分块策略详解\n第四章 向量检索与混合搜索\n第五章 重排序机制与评估方法\n第六章 Agent 与工具调用\n第七章 生产部署与性能优化",
+     "score": -40.927325963030455,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_148b71f5c9162dd2-3",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_technical_doc.pdf",
+     "unit_index": 3,
+     "unit_kind": "page",
+     "heading": "第二章 检索增强生成（RAG）架构设计",
+     "section": "未分章",
+     "snippet": "第二章 检索增强生成（RAG）架构设计\nRAG（Retrieval-Augmented Generation）将信息检索与文本生成相结合，通过在生成时引入外\n部知识库的相关文档片段，显著减少 LLM\n的幻觉问题，同时使模型能够回答超出训练数据范围的实时性问题。\n2.1 Naive RAG vs Advanced RAG\nNaive RAG 采用最简单的「检索-拼接-生成」流程：将用户查询编码为向量",
+     "score": -35.51096292094735,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_ba1a7022eb35055a-1",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_long_doc.pdf",
+     "unit_index": 1,
+     "unit_kind": "page",
+     "heading": "目录",
+     "section": "未分章",
+     "snippet": "目录\n第一章 Transformer 与注意力机制\n第二章 预训练与微调技术\n第三章 Prompt Engineering\n第四章 检索增强生成（RAG）\n第五章 向量数据库与 Embedding\n第六章 混合检索与重排序\n第七章 文档处理与分块策略\n第八章 Agent 与工具调用\n第九章 模型评估与基准测试\n第十章 推理优化与部署\n第十一章 多模态大模型\n第十二章 安全与对齐\n第十三章 行业应用",
+     "score": -32.13466568471428,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_ba1a7022eb35055a-5",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_long_doc.pdf",
+     "unit_index": 5,
+     "unit_kind": "page",
+     "heading": "",
+     "section": "未分章",
+     "snippet": "学习技术知识不能仅停留在表面，需要深入思考每项技术背后的设计动机和取舍。例如，为什么\nRAG 系统要采用两阶段检索（粗排 + 精排）？这是因为精排模型（如 Cross-Encoder）虽然精度\n高，但计算成本大，无法对全库进行打分。通过粗排快速筛选候选集，再用精排做精细评估，既保\n证了精度又控制了延迟。这种'漏斗式'架构思想在搜索引擎、推荐系统等领域都有广泛应用。面试中\n如果能展示出这种跨领域的技",
+     "score": -31.18758012544197,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q16",
+   "query": "离线编程教案里，TCP 标定和工件坐标系建立分别排在第几个任务？",
+   "relevance": "positive",
+   "category": "course_specific",
+   "split": "test",
+   "course_code": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [
+    "REAL-doc_b40567a9c82f94c1-34",
+    "REAL-doc_b40567a9c82f94c1-35",
+    "REAL-doc_b40567a9c82f94c1-61",
+    "REAL-doc_b40567a9c82f94c1-64"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_b40567a9c82f94c1-64",
+    "REAL-doc_b40567a9c82f94c1-35",
+    "REAL-doc_9d21aa85d8aac73c-217",
+    "REAL-doc_5b26694b4fe60964-178",
+    "REAL-doc_9d21aa85d8aac73c-225"
+   ],
+   "retrieved_courses": [
+    "PLAN-918",
+    "PLAN-918",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 2,
+   "irrelevant_citations": 3,
+   "irrelevant_rate": 0.6,
+   "recall_at_k": 0.5,
+   "precision_at_k": 0.4,
+   "reciprocal_rank": 1.0,
+   "abstain_correct": null,
+   "false_citation": null,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 3,
+   "latency_ms": 204.7734000000001,
+   "is_failure": true,
+   "failure_reasons": [
+    "recall_at_k<1.0 (0.500)"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_b40567a9c82f94c1-64",
+     "course_code": "PLAN-918",
+     "source_root": "918制教学计划表及教案",
+     "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+     "unit_index": 64,
+     "unit_kind": "paragraph",
+     "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+     "section": "项目",
+     "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+     "score": -65.81791478121588,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_b40567a9c82f94c1-35",
+     "course_code": "PLAN-918",
+     "source_root": "918制教学计划表及教案",
+     "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+     "unit_index": 35,
+     "unit_kind": "paragraph",
+     "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+     "section": "项目",
+     "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+     "score": -65.03993470439887,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_9d21aa85d8aac73c-217",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程实训任务题库.docx",
+     "unit_index": 217,
+     "unit_kind": "paragraph",
+     "heading": "实训任务 16 工件坐标系建立和应用",
+     "section": "实训",
+     "snippet": "实训任务 16 工件坐标系建立和应用",
+     "score": -55.77748289236818,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_5b26694b4fe60964-178",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程实训任务题库参考答案.docx",
+     "unit_index": 178,
+     "unit_kind": "paragraph",
+     "heading": "实训任务 16 工件坐标系建立和应用",
+     "section": "实训",
+     "snippet": "实训任务 16 工件坐标系建立和应用",
+     "score": -55.77748289236818,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_9d21aa85d8aac73c-225",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程实训任务题库.docx",
+     "unit_index": 225,
+     "unit_kind": "paragraph",
+     "heading": "图 5-8 工件坐标系建立和应用",
+     "section": "实训",
+     "snippet": "图 5-8 工件坐标系建立和应用",
+     "score": -51.26364159753995,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q17",
+   "query": "RobotStudio 里让吸盘工具继承工具属性，得把它设成什么角色？",
+   "relevance": "positive",
+   "category": "course_specific",
+   "split": "dev",
+   "course_code": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [
+    "REAL-doc_059e14092b603600-5"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_aa5e44091909db96-5",
+    "REAL-doc_e0414e40e64f5336-5",
+    "REAL-doc_d72ec31b6eb24941-23",
+    "REAL-doc_aa5e44091909db96-13",
+    "REAL-doc_e0414e40e64f5336-13"
+   ],
+   "retrieved_courses": [
+    "ROB-OFL",
+    "ROB-OFL",
+    "ROB-OFL",
+    "ROB-OFL",
+    "ROB-OFL"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 0,
+   "irrelevant_citations": 5,
+   "irrelevant_rate": 1.0,
+   "recall_at_k": 0.0,
+   "precision_at_k": 0.0,
+   "reciprocal_rank": 0.0,
+   "abstain_correct": null,
+   "false_citation": null,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 0,
+   "latency_ms": 167.65929999999994,
+   "is_failure": true,
+   "failure_reasons": [
+    "recall_at_k<1.0 (0.000)"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_aa5e44091909db96-5",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf",
+     "unit_index": 5,
+     "unit_kind": "page",
+     "heading": "工具加入 Smart 组件并设为 Role",
+     "section": "未分章",
+     "snippet": "工具加入 Smart 组件并设为 Role\n新建 Smart 组件，名称采用“吸盘模块”\n将已有吸盘工具拖入组件\n在“组成”中将工具设定为 Role\nRole 让 Smart 组件继承内部工具的工具属性\n6",
+     "score": -43.17058433801179,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_e0414e40e64f5336-5",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/working/week10/history/吸盘在前版/第十周_Smart动态夹具与定时输送_上课版_预览.pdf",
+     "unit_index": 5,
+     "unit_kind": "page",
+     "heading": "工具加入 Smart 组件并设为 Role",
+     "section": "未分章",
+     "snippet": "工具加入 Smart 组件并设为 Role\n新建 Smart 组件，名称采用“吸盘模块”\n将已有吸盘工具拖入组件\n在“组成”中将工具设定为 Role\nRole 让 Smart 组件继承内部工具的工具属性\n6",
+     "score": -43.17058433801179,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_d72ec31b6eb24941-23",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/第十周_上课用/第十周_定时输送与动态夹具_上课版_预览.pdf",
+     "unit_index": 23,
+     "unit_kind": "page",
+     "heading": "工具加入 Smart 组件并设为 Role",
+     "section": "未分章",
+     "snippet": "工具加入 Smart 组件并设为 Role\n新建 Smart 组件，名称采用“吸盘模块”\n将已有吸盘工具拖入组件\n在“组成”中将工具设定为 Role\nRole 让 Smart 组件继承内部工具的工具属性\n24",
+     "score": -43.17058433801179,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_aa5e44091909db96-13",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf",
+     "unit_index": 13,
+     "unit_kind": "page",
+     "heading": "Attacher 的对象与属性",
+     "section": "未分章",
+     "snippet": "Attacher 的对象与属性\n字段 设置\nParent 选择已有吸盘工具\nFlange 选择对应工具安装接口\nChild 由属性绑定提供\nMount False\nOffset / \nOrientation 保持最终图的零值\n本课最终图中的工具对象名为 MyNewTool\n14",
+     "score": -27.387278172952048,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_e0414e40e64f5336-13",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/working/week10/history/吸盘在前版/第十周_Smart动态夹具与定时输送_上课版_预览.pdf",
+     "unit_index": 13,
+     "unit_kind": "page",
+     "heading": "Attacher 的对象与属性",
+     "section": "未分章",
+     "snippet": "Attacher 的对象与属性\n字段 设置\nParent 选择已有吸盘工具\nFlange 选择对应工具安装接口\nChild 由属性绑定提供\nMount False\nOffset / \nOrientation 保持最终图的零值\n本课最终图中的工具对象名为 MyNewTool\n14",
+     "score": -27.387278172952048,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q18",
+   "query": "混合检索里 RRF 融合的打分式子长啥样，为啥说它不用调参？",
+   "relevance": "positive",
+   "category": "course_specific",
+   "split": "test",
+   "course_code": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [
+    "REAL-doc_ba1a7022eb35055a-12",
+    "REAL-doc_cb73e07b5de20bfa-3"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_cb73e07b5de20bfa-3",
+    "REAL-doc_ba1a7022eb35055a-12",
+    "REAL-doc_148b71f5c9162dd2-5",
+    "REAL-doc_ba1a7022eb35055a-30",
+    "REAL-doc_ba1a7022eb35055a-1"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 2,
+   "irrelevant_citations": 3,
+   "irrelevant_rate": 0.6,
+   "recall_at_k": 1.0,
+   "precision_at_k": 0.4,
+   "reciprocal_rank": 1.0,
+   "abstain_correct": null,
+   "false_citation": null,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 0,
+   "latency_ms": 39.83040000000004,
+   "is_failure": false,
+   "failure_reasons": [],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_cb73e07b5de20bfa-3",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_table_chart_doc.pdf",
+     "unit_index": 3,
+     "unit_kind": "page",
+     "heading": "第三章 检索策略性能对比",
+     "section": "未分章",
+     "snippet": "第三章 检索策略性能对比\n混合检索（Hybrid Search）结合了稠密向量和稀疏关键词两种检索方式的优势。下表展示了不同检\n索策略在标准测试集上的表现。\n检索策略\nPrecision@5\nRecall@10\nNDCG@10\n平均延迟(ms)\n纯稠密检索\n0.72\n0.65\n0.78\n45\n纯稀疏检索 (BM25)\n0.68\n0.71\n0.73\n28\n混合检索 (RRF)\n0.80\n0.78\n0",
+     "score": -39.99680592624972,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_ba1a7022eb35055a-12",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_long_doc.pdf",
+     "unit_index": 12,
+     "unit_kind": "page",
+     "heading": "第六章 混合检索与重排序",
+     "section": "未分章",
+     "snippet": "第六章 混合检索与重排序\n6.1 稠密检索 vs 稀疏检索\n稠密检索基于语义向量相似度，擅长处理同义词、近义词和语义理解；稀疏检索基于关键词匹配（\n如 BM25），擅长处理专有名词、精确数字和低频词汇。两者具有天然的互补性：稠密检索解决「\n语义漂移」问题，稀疏检索解决「精确匹配」问题。\n6.2 RRF 融合策略\nRRF（Reciprocal Rank Fusion）是最简单有效的排名融合方法。公式",
+     "score": -34.17268228204389,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_148b71f5c9162dd2-5",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_technical_doc.pdf",
+     "unit_index": 5,
+     "unit_kind": "page",
+     "heading": "第四章 向量检索与混合搜索",
+     "section": "未分章",
+     "snippet": "第四章 向量检索与混合搜索\n向量检索（Dense Retrieval）通过将文本编码为高维稠密向量，利用余弦相似度或内积计算语义相\n似性，是现代信息检索的核心技术。常用的 Embedding 模型包括 OpenAI\ntext-embedding-ada-002（1536 维）、BGE 系列（768/1024 维）等。\n4.1 BM25 稀疏检索\nBM25（Best Matching 25）是经典的",
+     "score": -30.441833926852894,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_ba1a7022eb35055a-30",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_long_doc.pdf",
+     "unit_index": 30,
+     "unit_kind": "page",
+     "heading": "第十五章 项目实战经验总结",
+     "section": "总结",
+     "snippet": "第十五章 项目实战经验总结\n15.1 项目架构回顾\n本项目采用 Modular RAG\n架构，核心模块包括：文档解析（MarkItDown）、智能分块（RecursiveCharacterTextSplitter +\nLLM Refiner）、双路编码（Azure Embedding + BM25/jieba）、混合检索（RRF\n融合）、可选重排序（Cross-Encoder / LLM Rera",
+     "score": -27.966088988960077,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_ba1a7022eb35055a-1",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_long_doc.pdf",
+     "unit_index": 1,
+     "unit_kind": "page",
+     "heading": "目录",
+     "section": "未分章",
+     "snippet": "目录\n第一章 Transformer 与注意力机制\n第二章 预训练与微调技术\n第三章 Prompt Engineering\n第四章 检索增强生成（RAG）\n第五章 向量数据库与 Embedding\n第六章 混合检索与重排序\n第七章 文档处理与分块策略\n第八章 Agent 与工具调用\n第九章 模型评估与基准测试\n第十章 推理优化与部署\n第十一章 多模态大模型\n第十二章 安全与对齐\n第十三章 行业应用",
+     "score": -21.16595469187461,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q19",
+   "query": "量子纠缠的贝尔不等式实验在本课程哪一页讲的？",
+   "relevance": "unanswerable",
+   "category": "unanswerable",
+   "split": "test",
+   "course_code": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [],
+   "retrieved_ids": [
+    "REAL-doc_a418fea4ab78483f-402",
+    "REAL-doc_4373cc30318f6206-36",
+    "REAL-doc_a0f94103195df0ef-32",
+    "REAL-doc_def5827a4b1d77f7-9",
+    "REAL-doc_916b4d3abcb46097-9"
+   ],
+   "retrieved_courses": [
+    "ELEC",
+    "ROB-OFL",
+    "RAG-V1",
+    "ELEC",
+    "ELEC"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 0,
+   "irrelevant_citations": 5,
+   "irrelevant_rate": 1.0,
+   "recall_at_k": null,
+   "precision_at_k": null,
+   "reciprocal_rank": null,
+   "abstain_correct": false,
+   "false_citation": true,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 4,
+   "latency_ms": 130.55309999999974,
+   "is_failure": true,
+   "failure_reasons": [
+    "should_abstain_but_returned_5_citations"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_a418fea4ab78483f-402",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第3周/第3周_教师逐字稿.docx",
+     "unit_index": 402,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "练习",
+     "snippet": "【课堂动作 约30秒】让学生写不等式R≤(10−6)/(10mA+5mA)，并圈出‘≤’。",
+     "score": -19.47713665839144,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_4373cc30318f6206-36",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "往届/课程教学大纲-工业机器人离线编程与仿真.docx",
+     "unit_index": 36,
+     "unit_kind": "paragraph",
+     "heading": "本课程的先修课程：《工业机器人技术及应用》。",
+     "section": "任务",
+     "snippet": "本课程的先修课程：《工业机器人技术及应用》。",
+     "score": -15.725224262750697,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_a0f94103195df0ef-32",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/excluded/admin_noise/1.《工业机器人操作与编程》课程建设方案（2021-2025).docx",
+     "unit_index": 32,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "未分章",
+     "snippet": "课程负责人 | 课程负责人 | 课程负责人 | 课程负责人 | 课程负责人 | 课程负责人 | 课程负责人 | 课程负责人 | 课程负责人 | 课程负责人\n姓名 | 姓名 | 李福武 | 李福武 | 性别 | 性别 | 男 | 男 | 出生年月 | 1981.6\n学历 学位 | 学历 学位 | 硕士研究生 | 硕士研究生 | 专业 | 专业 | 电路与系统 | 电路与系统 | 从事本课程教学年限 ",
+     "score": -14.573017348728524,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_def5827a4b1d77f7-9",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf",
+     "unit_index": 9,
+     "unit_kind": "page",
+     "heading": "实验记录：哪一条电流变化最明显？",
+     "section": "任务",
+     "snippet": "实验记录：哪一条电流变化最明显？\n同一只管，在允许的放大工作范围内\n每次只改变基极电流，观察另外两条电流\nIB / μA IC / mA IE / mA\n20 1.00 1.020\n30 1.50 1.530\n40 2.00 2.040\n010 / 194",
+     "score": -13.85790738970338,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_916b4d3abcb46097-9",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第二章/20261005_课堂递进修订/preview.pdf",
+     "unit_index": 9,
+     "unit_kind": "page",
+     "heading": "实验记录：哪一条电流变化最明显？",
+     "section": "任务",
+     "snippet": "实验记录：哪一条电流变化最明显？\n同一只管，在允许的放大工作范围内\n每次只改变基极电流，观察另外两条电流\nIB / μA IC / mA IE / mA\n20 1.00 1.020\n30 1.50 1.530\n40 2.00 2.040\n010 / 176",
+     "score": -13.85790738970338,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q20",
+   "query": "FANUC M-10iA 这款机器人的轴数和负载参数是多少？",
+   "relevance": "unanswerable",
+   "category": "unanswerable",
+   "split": "test",
+   "course_code": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [],
+   "retrieved_ids": [
+    "REAL-doc_b691d6e4ba0016a3-0",
+    "REAL-doc_c7a0b23a32eb8076-22",
+    "REAL-doc_b691d6e4ba0016a3-2",
+    "REAL-doc_b691d6e4ba0016a3-1",
+    "REAL-doc_6fd5a7154a9ddd02-7"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 0,
+   "irrelevant_citations": 5,
+   "irrelevant_rate": 1.0,
+   "recall_at_k": null,
+   "precision_at_k": null,
+   "reciprocal_rank": null,
+   "abstain_correct": false,
+   "false_citation": true,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 0,
+   "latency_ms": 193.57509999999988,
+   "is_failure": true,
+   "failure_reasons": [
+    "should_abstain_but_returned_5_citations"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_b691d6e4ba0016a3-0",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-89-180316-工业机器人负载参数.pptx",
+     "unit_index": 0,
+     "unit_kind": "slide",
+     "heading": "工业机器人负载参数",
+     "section": "未分章",
+     "snippet": "工业机器人负载参数",
+     "score": -35.868702245080726,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_c7a0b23a32eb8076-22",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第3章.pdf",
+     "unit_index": 22,
+     "unit_kind": "page",
+     "heading": "22",
+     "section": "未分章",
+     "snippet": "22 \n义及其计算方法。 \n工作空间   \n利用教材《工业机\n器人技术基础》\n3.1.2 小节并结合\nPPT“工业机器人\n工作空间”讲解机\n器人工作空间及几\n种典型工业机器人\n的工作空间示例。 \n运动学参数   \n利用教材《工业机\n器人技术基础》\n3.1.2 小节并结合\nPPT“工业机器人\n运动学参数”讲解\n循环、循环时间、\n标准循环、单轴速\n度、路径速度、单\n轴加速度、路径加\n速度几种常见的机\n",
+     "score": -26.855985762582158,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_b691d6e4ba0016a3-2",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-89-180316-工业机器人负载参数.pptx",
+     "unit_index": 2,
+     "unit_kind": "slide",
+     "heading": "2/3",
+     "section": "未分章",
+     "snippet": "工业机器人负载参数\n3. 附加负载\n\t机器人能携带的附加于额定负载上的负载，它并不作用于机器人末端法兰接口，有时则在关节结构上，通常是在机器人臂部上。\n4. 最大力矩\n\t保证机器人机构不受持久损伤，除惯性作用外，可连续作用于机器人末端的力矩（扭矩）。\n2/3",
+     "score": -25.29611847447705,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_b691d6e4ba0016a3-1",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-89-180316-工业机器人负载参数.pptx",
+     "unit_index": 1,
+     "unit_kind": "slide",
+     "heading": "1/3",
+     "section": "未分章",
+     "snippet": "工业机器人负载参数\n1. 额定负载\n\t正常操作条件下，作用于机器人末端，且不会使机器人性能降低的最大负载。额定负载包括末端执行器、附件、工件的惯性力。\n\n2. 极限负载\n\t由制造厂指明的，在限定的操作条件下，能作用于机器人末端，且机器人结构不会被损坏或失效的最大负载。\n1/3",
+     "score": -25.084330040737658,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_6fd5a7154a9ddd02-7",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第1章.pdf",
+     "unit_index": 7,
+     "unit_kind": "page",
+     "heading": "",
+     "section": "未分章",
+     "snippet": "7 \n参数； \nPPT 资源—工业机器人负载参\n数； \nPPT 资源—工业机器人精确度\n参数 \n※机器人运动学 2 \n《工业机器人技术基础》教材\n3.2.1—3.2.5； \nPPT 资源—坐标系基础； \nPPT 资源—位置与平移； \nPPT 资源—姿态与旋转； \nPPT 资源—齐次变换； \n动画资源—D-H 参数的定义； \nPPT 资源—Denavit-Hartenberg\n建模方法； \nPPT ",
+     "score": -22.92757696652537,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q21",
+   "query": "C2 班同学想查『IRC5 控制柜面板按钮』，用二班身份能不能看到？",
+   "relevance": "negative",
+   "category": "negative",
+   "split": "test",
+   "course_code": "RAG-V1",
+   "identity": [
+    "C2-SYN"
+   ],
+   "expected_evidence": [],
+   "retrieved_ids": [
+    "REAL-doc_df530d4ea4f229c3-84",
+    "REAL-doc_df530d4ea4f229c3-291",
+    "REAL-doc_df530d4ea4f229c3-240",
+    "REAL-doc_df530d4ea4f229c3-354",
+    "REAL-doc_4c9041c572140bdc-61"
+   ],
+   "retrieved_courses": [
+    "ELEC",
+    "ELEC",
+    "ELEC",
+    "ELEC",
+    "ROB-OP"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 0,
+   "irrelevant_citations": 5,
+   "irrelevant_rate": 1.0,
+   "recall_at_k": null,
+   "precision_at_k": null,
+   "reciprocal_rank": null,
+   "abstain_correct": false,
+   "false_citation": true,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 5,
+   "latency_ms": 120.0405,
+   "is_failure": true,
+   "failure_reasons": [
+    "should_abstain_but_returned_5_citations"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-84",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+     "unit_index": 84,
+     "unit_kind": "paragraph",
+     "heading": "【追问】“知道某处是24V，能不能不看接口要求就接到所有传感器上？”不能。",
+     "section": "任务",
+     "snippet": "【追问】“知道某处是24V，能不能不看接口要求就接到所有传感器上？”不能。",
+     "score": -16.258787748474663,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-291",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+     "unit_index": 291,
+     "unit_kind": "paragraph",
+     "heading": "【问】“这组证据能不能直接证明NTC坏了？”不能。",
+     "section": "案例",
+     "snippet": "【问】“这组证据能不能直接证明NTC坏了？”不能。",
+     "score": -15.849677050478057,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-240",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+     "unit_index": 240,
+     "unit_kind": "paragraph",
+     "heading": "【问】“灯不亮，能不能直接说所有地方都没有电压？”不能。",
+     "section": "总结",
+     "snippet": "【问】“灯不亮，能不能直接说所有地方都没有电压？”不能。",
+     "score": -15.35296368990057,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-354",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+     "unit_index": 354,
+     "unit_kind": "paragraph",
+     "heading": "“这个现场问题你能不能马上给维修结论？”",
+     "section": "回顾",
+     "snippet": "“这个现场问题你能不能马上给维修结论？”",
+     "score": -14.679913621511004,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_4c9041c572140bdc-61",
+     "course_code": "ROB-OP",
+     "source_root": "工业机器人操作与编程",
+     "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+     "unit_index": 61,
+     "unit_kind": "paragraph",
+     "heading": "图 4- 2 程序调试控制按钮",
+     "section": "任务",
+     "snippet": "图 4- 2 程序调试控制按钮",
+     "score": -14.07793349758122,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C2-SYN"
+    ],
+    "course_codes": [
+     "ROB-OP"
+    ],
+    "doc_ids": [
+     "doc_4c9041c572140bdc"
+    ],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 1 course_code(s), 1 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q22",
+   "query": "C1 班同学问『示教器上显示 start welding pipe 1』在哪份资料里？",
+   "relevance": "negative",
+   "category": "negative",
+   "split": "test",
+   "course_code": "ROB-OP",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [],
+   "retrieved_ids": [
+    "REAL-doc_043a6e5bd8d51274-1483",
+    "REAL-doc_043a6e5bd8d51274-1482",
+    "REAL-doc_def5827a4b1d77f7-174",
+    "REAL-doc_916b4d3abcb46097-157",
+    "REAL-doc_8954fb49155a2384-159"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "ELEC",
+    "ELEC",
+    "ELEC"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 0,
+   "irrelevant_citations": 5,
+   "irrelevant_rate": 1.0,
+   "recall_at_k": null,
+   "precision_at_k": null,
+   "reciprocal_rank": null,
+   "abstain_correct": false,
+   "false_citation": true,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 5,
+   "latency_ms": 286.61879999999985,
+   "is_failure": true,
+   "failure_reasons": [
+    "should_abstain_but_returned_5_citations"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_043a6e5bd8d51274-1483",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+     "unit_index": 1483,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "在 FlexPendant 示教器上显示文本 start welding pipe 1。",
+     "score": -76.29318752248624,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_043a6e5bd8d51274-1482",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+     "unit_index": 1482,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "text := \"start welding pipe 1\"; TPWrite text;",
+     "score": -38.996920116951095,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_def5827a4b1d77f7-174",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf",
+     "unit_index": 174,
+     "unit_kind": "page",
+     "heading": "任务32：3.3V控制，哪份资料还不够？",
+     "section": "任务",
+     "snippet": "任务32：3.3V控制，哪份资料还不够？\n负载条件相同，只初步比较驱动匹配\n甲仅给出UGS=10V时的RDS(on)\n乙给出UGS=2.5V时的RDS(on)\n教学候选 UGS(th) RDS(on)条件\n甲 1～2V 只给10V条件\n乙 0.6～1.2V 给2.5V条件\n175 / 194",
+     "score": -31.470057231351404,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_916b4d3abcb46097-157",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第二章/20261005_课堂递进修订/preview.pdf",
+     "unit_index": 157,
+     "unit_kind": "page",
+     "heading": "任务32：3.3V控制，哪份资料还不够？",
+     "section": "任务",
+     "snippet": "任务32：3.3V控制，哪份资料还不够？\n负载条件相同，只初步比较驱动匹配\n甲仅给出UGS=10V时的RDS(on)\n乙给出UGS=2.5V时的RDS(on)\n教学候选 UGS(th) RDS(on)条件\n甲 1～2V 只给10V条件\n乙 0.6～1.2V 给2.5V条件\n158 / 176",
+     "score": -31.470057231351404,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_8954fb49155a2384-159",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第二章/20261008_科普故事修订/preview.pdf",
+     "unit_index": 159,
+     "unit_kind": "page",
+     "heading": "任务32：3.3V控制，哪份资料还不够？",
+     "section": "任务",
+     "snippet": "任务32：3.3V控制，哪份资料还不够？\n负载条件相同，只初步比较驱动匹配\n甲仅给出UGS=10V时的RDS(on)\n乙给出UGS=2.5V时的RDS(on)\n教学候选 UGS(th) RDS(on)条件\n甲 1～2V 只给10V条件\n乙 0.6～1.2V 给2.5V条件\n160 / 179",
+     "score": -31.470057231351404,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q23",
+   "query": "老师，第二步那个『工件坐标系』我还没搞懂，能再用大白话说说它跟工具坐标系差在哪吗？",
+   "relevance": "positive",
+   "category": "colloquial",
+   "split": "dev",
+   "course_code": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [
+    "REAL-doc_b40567a9c82f94c1-34",
+    "REAL-doc_b40567a9c82f94c1-35",
+    "REAL-doc_bd506e64b35848ed-54"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_b47f106af6477a93-14",
+    "REAL-doc_043a6e5bd8d51274-1196",
+    "REAL-doc_2fda39fad4799814-153",
+    "REAL-doc_1b2417ca19390b41-92",
+    "REAL-doc_043a6e5bd8d51274-619"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "ROB-OFL",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 0,
+   "irrelevant_citations": 5,
+   "irrelevant_rate": 1.0,
+   "recall_at_k": 0.0,
+   "precision_at_k": 0.0,
+   "reciprocal_rank": 0.0,
+   "abstain_correct": null,
+   "false_citation": null,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 5,
+   "latency_ms": 126.61009999999973,
+   "is_failure": true,
+   "failure_reasons": [
+    "recall_at_k<1.0 (0.000)"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_b47f106af6477a93-14",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/question_bank/机器人编程(判断).docx",
+     "unit_index": 14,
+     "unit_kind": "paragraph",
+     "heading": "15、机器人只可以拥有一个工件坐标系和一个工具坐标系。（错误）",
+     "section": "未分章",
+     "snippet": "15、机器人只可以拥有一个工件坐标系和一个工具坐标系。（错误）",
+     "score": -43.562333065639024,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_043a6e5bd8d51274-1196",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+     "unit_index": 1196,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "安全",
+     "snippet": "语句中还有“tool1”与“wobj1”分别用于代表工具坐标数据和工件坐标数据。前文中  已讲过工具坐标系的设置，工具坐标数据设置为所需的工具坐标系即可。而工件坐标数据如  不使用默认工件坐标，需要进行指定。在任务 4.3 中将会学习到工件坐标系的设置方法以及在编程中的使用方法。",
+     "score": -43.55461301341668,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_2fda39fad4799814-153",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "上课用/工业机器人仿真教材/PPT/项目七  汇邦综合实训平台离线轨迹创建并应用.pptx",
+     "unit_index": 153,
+     "unit_kind": "slide",
+     "heading": "04",
+     "section": "导入",
+     "snippet": "04\n将离线程序导入真实机器人\n工件坐标系“Workobject_1”编辑完成后，需要验证工具坐标系精度和方向。\n20.进入“手动操纵”界面，将动作模式更改为“线性”。\n21.将坐标系更改为“工件坐标系”。\n22.将工具坐标更改为“Workobject_1”。",
+     "score": -42.40595355444629,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_1b2417ca19390b41-92",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+     "unit_index": 92,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "机器人系统常用的坐标系有（ 大地坐标系 ）、（ 基坐标系 ）、（ 工具坐标系 ）和（ 工件坐标系 ）。",
+     "score": -42.02322783432823,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_043a6e5bd8d51274-619",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+     "unit_index": 619,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "由图中所示关系可以看出，基坐标系与工件坐标系均基于大地坐标系，而工具坐标系又基于  基坐标系。",
+     "score": -39.64475218775145,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  },
+  {
+   "id": "Q24",
+   "query": "帮我查一下 ALM-9999 这个故障号的处理步骤？",
+   "relevance": "unanswerable",
+   "category": "negative",
+   "split": "dev",
+   "course_code": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "expected_evidence": [],
+   "retrieved_ids": [
+    "REAL-doc_f989288f9c219c56-4",
+    "REAL-doc_1b2417ca19390b41-139",
+    "REAL-doc_6a275444e365291a-16",
+    "REAL-doc_1b2417ca19390b41-116",
+    "REAL-doc_9e7c257f0036c6d0-11"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "ELEC",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "n_retrieved": 5,
+   "relevant_hits": 0,
+   "irrelevant_citations": 5,
+   "irrelevant_rate": 1.0,
+   "recall_at_k": null,
+   "precision_at_k": null,
+   "reciprocal_rank": null,
+   "abstain_correct": false,
+   "false_citation": true,
+   "cross_course_error_citations": 0,
+   "course_mismatch_citations": 1,
+   "latency_ms": 137.65479999999997,
+   "is_failure": true,
+   "failure_reasons": [
+    "should_abstain_but_returned_5_citations"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_f989288f9c219c56-4",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-108-180316-IO信号与标准IO模块.pptx",
+     "unit_index": 4,
+     "unit_kind": "slide",
+     "heading": "4/8",
+     "section": "未分章",
+     "snippet": "一\n标准I/O模块\n图示为DSQC 652板，主要提供16个数字输入信号和16个数字输出信号的处理。\n4/8",
+     "score": -19.023663271053124,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_1b2417ca19390b41-139",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+     "unit_index": 139,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "答：DSQC 652 板，主要提供 16 个数字输入信号和 16 个数字输出信号的处理。各端子的地址分配请参考教材表 4-2 到表 4-3。",
+     "score": -18.247420383090095,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_6a275444e365291a-16",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/05_教学进度调整说明与待确认事项.docx",
+     "unit_index": 16,
+     "unit_kind": "paragraph",
+     "heading": "原课件版本及技术资源的处理",
+     "section": "评价",
+     "snippet": "原课件版本及技术资源的处理",
+     "score": -17.95772817152884,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_1b2417ca19390b41-116",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+     "unit_index": 116,
+     "unit_kind": "paragraph",
+     "heading": "标准DSQC 652 板，主要提供（ A ）的处理？",
+     "section": "任务",
+     "snippet": "标准DSQC 652 板，主要提供（ A ）的处理？",
+     "score": -17.872246979480305,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_9e7c257f0036c6d0-11",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/4-1机器人的IO通信.pptx",
+     "unit_index": 11,
+     "unit_kind": "slide",
+     "heading": "11/17",
+     "section": "未分章",
+     "snippet": "标准I/O板DSQC 652\nDSQC652板，主要提供16个数字输入信号和16个数字输出信号的处理。\n信号输出指示灯\nX3和X4数字输入接口\nX5 DeviceNet接口\n模块状态指示灯\n数字输入信号指示灯\nX1和X2数字输出接口\n常见标准I/O板\n2\n11/17\nDSQC652板，主要提供16个数字输入信号和16个数字输出信号的处理。如图所示是模块接口的说明，其中A部分是信号输出指示灯；B部分",
+     "score": -14.739564733731171,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ],
+   "resolved": true,
+   "reason": "OK",
+   "data_source": "real_teaching_library",
+   "authz_scope": {
+    "contract_version": "material-scope-v1",
+    "class_ids": [
+     "C1-SYN"
+    ],
+    "course_codes": [
+     "ELEC",
+     "ROB-OFL",
+     "RAG-V1",
+     "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+     "doc_df530d4ea4f229c3",
+     "doc_public_sample_001"
+    ],
+    "empty": false
+   },
+   "authz_reason": "material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 2 shared doc(s)"
+  }
+ ],
+ "failures": [
+  {
+   "id": "Q01",
+   "query": "工业机器人离线编程这门课里，要搭的那个 ABB 六轴工作站，用的是哪款本体型号？",
+   "relevance": "positive",
+   "category": "device_model",
+   "course_code": "PLAN-918",
+   "expected_evidence": [
+    "REAL-doc_bd506e64b35848ed-51",
+    "REAL-doc_bd506e64b35848ed-30",
+    "REAL-doc_e4a9d1212052c452-30"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_7081c780839604e3-97",
+    "REAL-doc_7081c780839604e3-107",
+    "REAL-doc_7081c780839604e3-1",
+    "REAL-doc_7081c780839604e3-0",
+    "REAL-doc_8d2651292f6f753e-13"
+   ],
+   "retrieved_courses": [
+    "ROB-OFL",
+    "ROB-OFL",
+    "ROB-OFL",
+    "ROB-OFL",
+    "ROB-OFL"
+   ],
+   "failure_reasons": [
+    "recall_at_k<1.0 (0.000)"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_7081c780839604e3-97",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/working/ppt-master/projects/week01_first_move_20260908/sources/工业机器人离线编程与仿真PPT.pptx",
+     "unit_index": 97,
+     "unit_kind": "slide",
+     "heading": "工业机器人工作站的构建及轨迹仿真",
+     "section": "项目",
+     "snippet": "工业机器人工作站的构建及轨迹仿真\n项目5\n工业机器人离线编程与仿真",
+     "score": -62.76768224354177,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_7081c780839604e3-107",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/working/ppt-master/projects/week01_first_move_20260908/sources/工业机器人离线编程与仿真PPT.pptx",
+     "unit_index": 107,
+     "unit_kind": "slide",
+     "heading": "工业机器人输送码垛工作站的构建与仿真",
+     "section": "项目",
+     "snippet": "工业机器人输送码垛工作站的构建与仿真\n项目6\n工业机器人离线编程与仿真",
+     "score": -61.80654227617382,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_7081c780839604e3-1",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/working/ppt-master/projects/week01_first_move_20260908/sources/工业机器人离线编程与仿真PPT.pptx",
+     "unit_index": 1,
+     "unit_kind": "slide",
+     "heading": "项目1  离线编程仿真软件的安装",
+     "section": "项目",
+     "snippet": "项目1  离线编程仿真软件的安装\n1\n工业机器人离线编程与仿真\n2\n3\n4\n5\n6\n项目2  搬运机器人的离线编程与仿真\n项目3  码垛机器人的离线编程与仿真\n项目4   激光切割机器人的离线编程与仿真\n项目5  工业机器人工作站的构建及轨迹仿真\n项目6  工业机器人输送码垛工作站的构建与仿真\n目   录",
+     "score": -58.44156752356551,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_7081c780839604e3-0",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/working/ppt-master/projects/week01_first_move_20260908/sources/工业机器人离线编程与仿真PPT.pptx",
+     "unit_index": 0,
+     "unit_kind": "slide",
+     "heading": "工业机器人离线编程与仿真",
+     "section": "未分章",
+     "snippet": "工业机器人离线编程与仿真",
+     "score": -57.13182856459969,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_8d2651292f6f753e-13",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/第九周课PPT参考/任务1-1、1-2.docx",
+     "unit_index": 13,
+     "unit_kind": "paragraph",
+     "heading": "《工业机器人离线编程与仿真》",
+     "section": "未分章",
+     "snippet": "《工业机器人离线编程与仿真》",
+     "score": -57.13182856459969,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ]
+  },
+  {
+   "id": "Q02",
+   "query": "德国那家机器人厂的编程语言，书上说的三个字母缩写是啥？",
+   "relevance": "positive",
+   "category": "device_model",
+   "course_code": "RAG-V1",
+   "expected_evidence": [
+    "REAL-doc_eb5b4ffb874ae94a-309",
+    "REAL-doc_0a724ffec0684b1d-311",
+    "REAL-doc_064b2bf9ae012096-9"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_064b2bf9ae012096-3",
+    "REAL-doc_064b2bf9ae012096-5",
+    "REAL-doc_064b2bf9ae012096-1",
+    "REAL-doc_064b2bf9ae012096-0",
+    "REAL-doc_064b2bf9ae012096-4"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "failure_reasons": [
+    "recall_at_k<1.0 (0.000)"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_064b2bf9ae012096-3",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/5-1机器人的编程语言.pptx",
+     "unit_index": 3,
+     "unit_kind": "slide",
+     "heading": "机器人编程的三个层次",
+     "section": "未分章",
+     "snippet": "机器人编程的三个层次\n底层硬件语言：如Intel硬件的汇编指令\n1\n3/14\n什么是机器人编程语言？广义上说，有3个层次都算作机器人编程语言：\n底层硬件语言。开发者是机器人控制系统芯片硬件厂商，是最底层的汇编级别的编程，例如Intel硬件的汇编指令等。我们不必要关注这种最底层的编程。",
+     "score": -58.02974559167718,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_064b2bf9ae012096-5",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/5-1机器人的编程语言.pptx",
+     "unit_index": 5,
+     "unit_kind": "slide",
+     "heading": "机器人编程的三个层次",
+     "section": "未分章",
+     "snippet": "应用级示教编程语言：如ABB、KUKA示教编程语言\n1\n机器人编程的三个层次\n5/14\n应用级示教编程语言。商用机器人公司规定了自己的语法规则和语言格式，是提供给机器人使用者的编程接口，如ABB、KUKA等。我们后面涉及的编程语言都是在应用级这一层次的。",
+     "score": -53.98386098438796,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_064b2bf9ae012096-1",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/5-1机器人的编程语言.pptx",
+     "unit_index": 1,
+     "unit_kind": "slide",
+     "heading": "1.机器人编程的三个层次",
+     "section": "未分章",
+     "snippet": "1.机器人编程的三个层次\n2.编程语言的基本要求\n3.编程语言分类\n4.编程语言的发展\n5.编程语言的现状\n6.编程语言——RAPID\n1/14",
+     "score": -52.16685641647058,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_064b2bf9ae012096-0",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/5-1机器人的编程语言.pptx",
+     "unit_index": 0,
+     "unit_kind": "slide",
+     "heading": "机器人的编程语言",
+     "section": "未分章",
+     "snippet": "机器人的编程语言",
+     "score": -47.42916735585728,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_064b2bf9ae012096-4",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/5-1机器人的编程语言.pptx",
+     "unit_index": 4,
+     "unit_kind": "slide",
+     "heading": "机器人编程的三个层次",
+     "section": "未分章",
+     "snippet": "硬件相关的高级语言：如C语言，C++等\n机器人编程的三个层次\n1\n4/14\n硬件相关的高级语言。这种编程语言在机器人系统开发时多被使用，主要进行机器人的运动学和控制学的编程，如C语言，C++等。机器人控制系统供应商往往提供核心算法并开放这一层次的编程，使用户能进行控制的二次开发。机器人开发厂商多着眼于这一层次的编程。",
+     "score": -46.69492916520138,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ]
+  },
+  {
+   "id": "Q05",
+   "query": "设备报警代码 E1024 怎么处理？",
+   "relevance": "unanswerable",
+   "category": "alarm_code",
+   "course_code": "RAG-V1",
+   "expected_evidence": [],
+   "retrieved_ids": [
+    "REAL-doc_f4913014bc4ea356-70",
+    "REAL-doc_f4913014bc4ea356-71",
+    "REAL-doc_9f1317526b11f714-67",
+    "REAL-doc_043a6e5bd8d51274-2153",
+    "REAL-doc_043a6e5bd8d51274-2332"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "failure_reasons": [
+    "should_abstain_but_returned_5_citations"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_f4913014bc4ea356-70",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/safety/机电工程学院学生实训安全教育手册.docx",
+     "unit_index": 70,
+     "unit_kind": "paragraph",
+     "heading": "报警电话：110",
+     "section": "安全",
+     "snippet": "报警电话：110",
+     "score": -12.898000690291994,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_f4913014bc4ea356-71",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/safety/机电工程学院学生实训安全教育手册.docx",
+     "unit_index": 71,
+     "unit_kind": "paragraph",
+     "heading": "火灾报警电话：119",
+     "section": "安全",
+     "snippet": "火灾报警电话：119",
+     "score": -12.637537785015294,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_9f1317526b11f714-67",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/plans_extra/2025级工业机器人技术专业人才培养方案.docx",
+     "unit_index": 67,
+     "unit_kind": "paragraph",
+     "heading": "所属专业大类（代码） | 装备制造大类（46）",
+     "section": "未分章",
+     "snippet": "所属专业大类（代码） | 装备制造大类（46）\n所属专业类（代码） | 自动化类(4603)\n对应行业（代码） | 制造业、电气机械及器材制造业(39)\n主要职业类别（代码） | 电气工程技术人员（2-02-11）；机械工程技术人员（2-02-07）。\n主要岗位（群）或技术领域 | 工业机器人设备、自动控制设备、机械制造工程生产设备的操作、安装、调试、运维、销售等领域；电工电气工程技术服务、技术管",
+     "score": -12.234936377068852,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_043a6e5bd8d51274-2153",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+     "unit_index": 2153,
+     "unit_kind": "paragraph",
+     "heading": "当系统报警提示“10036 转数计数器更新”时；",
+     "section": "任务",
+     "snippet": "当系统报警提示“10036 转数计数器更新”时；",
+     "score": -11.584790382793644,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_043a6e5bd8d51274-2332",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+     "unit_index": 2332,
+     "unit_kind": "paragraph",
+     "heading": "D.系统报警提示“10036 转数计数器更新”时",
+     "section": "项目",
+     "snippet": "D.系统报警提示“10036 转数计数器更新”时",
+     "score": -11.531423464233658,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ]
+  },
+  {
+   "id": "Q06",
+   "query": "咱上课讲的那个报警电话是多少来着？",
+   "relevance": "negative",
+   "category": "alarm_code",
+   "course_code": "RAG-V1",
+   "expected_evidence": [],
+   "retrieved_ids": [
+    "REAL-doc_f4913014bc4ea356-70",
+    "REAL-doc_f4913014bc4ea356-71",
+    "REAL-doc_df530d4ea4f229c3-87",
+    "REAL-doc_a418fea4ab78483f-540",
+    "REAL-doc_aa5e44091909db96-15"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "ELEC",
+    "ELEC",
+    "ROB-OFL"
+   ],
+   "failure_reasons": [
+    "should_abstain_but_returned_5_citations"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_f4913014bc4ea356-70",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/safety/机电工程学院学生实训安全教育手册.docx",
+     "unit_index": 70,
+     "unit_kind": "paragraph",
+     "heading": "报警电话：110",
+     "section": "安全",
+     "snippet": "报警电话：110",
+     "score": -45.84184077183208,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_f4913014bc4ea356-71",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/safety/机电工程学院学生实训安全教育手册.docx",
+     "unit_index": 71,
+     "unit_kind": "paragraph",
+     "heading": "火灾报警电话：119",
+     "section": "安全",
+     "snippet": "火灾报警电话：119",
+     "score": -44.91610822479863,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-87",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+     "unit_index": 87,
+     "unit_kind": "paragraph",
+     "heading": "【口算】“0.35A是多少mA？”350mA。“20mA是多少A？”0.02A。",
+     "section": "任务",
+     "snippet": "【口算】“0.35A是多少mA？”350mA。“20mA是多少A？”0.02A。",
+     "score": -20.8186916708635,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_a418fea4ab78483f-540",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第3周/第3周_教师逐字稿.docx",
+     "unit_index": 540,
+     "unit_kind": "paragraph",
+     "heading": "【课堂动作】学生独立列式45秒，回答分母里的补电频率是多少。",
+     "section": "讲授",
+     "snippet": "【课堂动作】学生独立列式45秒，回答分母里的补电频率是多少。",
+     "score": -16.989248791302025,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_aa5e44091909db96-15",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf",
+     "unit_index": 15,
+     "unit_kind": "page",
+     "heading": "Detacher 的释放位置",
+     "section": "未分章",
+     "snippet": "Detacher 的释放位置\nChild 使用已经吸住的那个工件\nKeepPosition 设置为 True\n释放后工件保持当前空间位姿\n移动空吸盘，确认工件留在原释放位置\n16",
+     "score": -16.029834513294535,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ]
+  },
+  {
+   "id": "Q09",
+   "query": "二极管为啥只能一个方向通电？里头到底是个什么结构？",
+   "relevance": "positive",
+   "category": "elec_term",
+   "course_code": "ELEC",
+   "expected_evidence": [
+    "REAL-doc_d0f8765903d39e76-5",
+    "REAL-doc_6a9c027b235df9c5-5",
+    "REAL-doc_d0f8765903d39e76-1"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_6a5ff70f5a655c07-33",
+    "REAL-doc_def5827a4b1d77f7-52",
+    "REAL-doc_916b4d3abcb46097-52",
+    "REAL-doc_8954fb49155a2384-52",
+    "REAL-doc_9d0bea6e394ec4cb-52"
+   ],
+   "retrieved_courses": [
+    "ELEC",
+    "ELEC",
+    "ELEC",
+    "ELEC",
+    "ELEC"
+   ],
+   "failure_reasons": [
+    "recall_at_k<1.0 (0.000)"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_6a5ff70f5a655c07-33",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第2周/第2周_课件预览.pdf",
+     "unit_index": 33,
+     "unit_kind": "page",
+     "heading": "0.7 V 到底是什么意思？",
+     "section": "未分章",
+     "snippet": "0.7 V 到底是什么意思？\n034 / 146\n0.7V是常用近似值\n适用于部分硅PN管的工作条\n件\n实际压降随电流、温度和型号\n变化\n想一想  硅二极管两端0.69V就完全不通吗？",
+     "score": -35.99793337392439,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_def5827a4b1d77f7-52",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf",
+     "unit_index": 52,
+     "unit_kind": "page",
+     "heading": "续流二极管为什么平时“接反”？",
+     "section": "任务",
+     "snippet": "续流二极管为什么平时“接反”？\n+V\n线圈\nC\nB\nE\nRB\n控制\n0V／共地\nK\nA\n续流\n正常通电：二极管应反向截止\n关断续流：线圈电流沿保护回路\n延续\n低侧直流驱动常见接法：阴极接\n电源正端\n053 / 194",
+     "score": -33.9361188133322,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_916b4d3abcb46097-52",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第二章/20261005_课堂递进修订/preview.pdf",
+     "unit_index": 52,
+     "unit_kind": "page",
+     "heading": "续流二极管为什么平时“接反”？",
+     "section": "任务",
+     "snippet": "续流二极管为什么平时“接反”？\n+V\n线圈\nC\nB\nE\nRB\n控制\n0V／共地\nK\nA\n续流\n正常通电：二极管应反向截止\n关断续流：线圈电流沿保护回路\n延续\n低侧直流驱动常见接法：阴极接\n电源正端\n053 / 176",
+     "score": -33.9361188133322,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_8954fb49155a2384-52",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第二章/20261008_科普故事修订/preview.pdf",
+     "unit_index": 52,
+     "unit_kind": "page",
+     "heading": "续流二极管为什么平时“接反”？",
+     "section": "任务",
+     "snippet": "续流二极管为什么平时“接反”？\n+V\n线圈\nC\nB\nE\nRB\n控制\n0V／共地\nK\nA\n续流\n正常通电：二极管应反向截止\n关断续流：线圈电流沿保护回路\n延续\n低侧直流驱动常见接法：阴极接\n电源正端\n053 / 179",
+     "score": -33.9361188133322,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_9d0bea6e394ec4cb-52",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第二章/20261102_微调复核/修改前备份/第二章_课件预览.pdf",
+     "unit_index": 52,
+     "unit_kind": "page",
+     "heading": "续流二极管为什么平时“接反”？",
+     "section": "任务",
+     "snippet": "续流二极管为什么平时“接反”？\n+V\n线圈\nC\nB\nE\nRB\n控制\n0V／共地\nK\nA\n续流\n正常通电：二极管应反向截止\n关断续流：线圈电流沿保护回路\n延续\n低侧直流驱动常见接法：阴极接\n电源正端\n053 / 194",
+     "score": -33.9361188133322,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ]
+  },
+  {
+   "id": "Q11",
+   "query": "单管放大电路里 Q 点设得不合适，波形会出什么毛病？",
+   "relevance": "positive",
+   "category": "elec_term",
+   "course_code": "ELEC",
+   "expected_evidence": [
+    "REAL-doc_a7ee85a866cc0dc0-11",
+    "REAL-doc_db387a70b7da3fd3-12",
+    "REAL-doc_f4000956e749bee7-58"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_f4000956e749bee7-57",
+    "REAL-doc_f4000956e749bee7-33",
+    "REAL-doc_07a2f1b6040d491d-22",
+    "REAL-doc_373f263d41db18b1-32",
+    "REAL-doc_a7f1d13a0c1db46d-32"
+   ],
+   "retrieved_courses": [
+    "ELEC",
+    "ELEC",
+    "RAG-V1",
+    "ELEC",
+    "ELEC"
+   ],
+   "failure_reasons": [
+    "recall_at_k<1.0 (0.000)"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_f4000956e749bee7-57",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "01_最终文件/电子技术_完整教案.docx",
+     "unit_index": 57,
+     "unit_kind": "paragraph",
+     "heading": "项目二 晶体三极管电路分析与应用　任务2 单管放大电路与静态工作点",
+     "section": "项目",
+     "snippet": "项目二 晶体三极管电路分析与应用　任务2 单管放大电路与静态工作点",
+     "score": -38.49482515322492,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_f4000956e749bee7-33",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "01_最终文件/电子技术_完整教案.docx",
+     "unit_index": 33,
+     "unit_kind": "paragraph",
+     "heading": "项目二 晶体三极管电路分析与应用　任务2 单管放大电路与静态工作点\t12",
+     "section": "项目",
+     "snippet": "项目二 晶体三极管电路分析与应用　任务2 单管放大电路与静态工作点\t12",
+     "score": -38.081060220903346,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_07a2f1b6040d491d-22",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第4章 功率放大电路及其应用（转换副本）.pdf",
+     "unit_index": 22,
+     "unit_kind": "page",
+     "heading": "3、单管甲类功率放大电路",
+     "section": "未分章",
+     "snippet": "3、单管甲类功率放大电路\n(a)   单管甲类功率放大电路原理       (b)电路直流电源供电电流波形",
+     "score": -37.061983186747,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_373f263d41db18b1-32",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第二章/制作过程/source3/converted.pptx",
+     "unit_index": 32,
+     "unit_kind": "slide",
+     "heading": "2、场效应管放大电路简介",
+     "section": "未分章",
+     "snippet": "利用场效应管删源电压    控制漏极电流       的特性，可以构成场效应管放大电路。\n和三极管放大电路一样，场效应管放大电路由偏置电路给场效应管提供合适的偏压，建立一个适当的静态工作点，使管子工作在线性放大区。\n根据管子类型不同，偏置电路各有差异。按偏置电路的不同，场效应管放大电路一般分为自偏压电路和分压式自偏压电路。\n2、场效应管放大电路简介\n（1）概述",
+     "score": -34.470362658148964,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_a7f1d13a0c1db46d-32",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/第二章三极管参考资料/第2章 晶体管及其应用（3）（转换副本）.pdf",
+     "unit_index": 32,
+     "unit_kind": "page",
+     "heading": "◼ 利用场效应管删源电压    控制漏极电流       的",
+     "section": "未分章",
+     "snippet": "◼ 利用场效应管删源电压    控制漏极电流       的\n特性，可以构成场效应管放大电路。\n◼ 和三极管放大电路一样，场效应管放大电路由偏\n置电路给场效应管提供合适的偏压，建立一个适\n当的静态工作点，使管子工作在线性放大区。\n◼ 根据管子类型不同，偏置电路各有差异。按偏置\n电路的不同，场效应管放大电路一般分为自偏压\n电路和分压式自偏压电路。\n2、场效应管放大电路简介\n（1）概述\nGSu\nDi",
+     "score": -33.03243169427328,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ]
+  },
+  {
+   "id": "Q15",
+   "query": "检索增强生成的链路里，粗排完再上精排，那个两阶段是咋安排的？",
+   "relevance": "positive",
+   "category": "course_specific",
+   "course_code": "RAG-V1",
+   "expected_evidence": [
+    "REAL-doc_ba1a7022eb35055a-8",
+    "REAL-doc_ba1a7022eb35055a-12",
+    "REAL-doc_ba1a7022eb35055a-3"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_ba1a7022eb35055a-8",
+    "REAL-doc_148b71f5c9162dd2-1",
+    "REAL-doc_148b71f5c9162dd2-3",
+    "REAL-doc_ba1a7022eb35055a-1",
+    "REAL-doc_ba1a7022eb35055a-5"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "failure_reasons": [
+    "recall_at_k<1.0 (0.333)"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_ba1a7022eb35055a-8",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_long_doc.pdf",
+     "unit_index": 8,
+     "unit_kind": "page",
+     "heading": "第四章 检索增强生成（RAG）",
+     "section": "未分章",
+     "snippet": "第四章 检索增强生成（RAG）\n4.1 RAG 概述\nRAG 通过在 LLM 生成前引入信息检索阶段，将相关外部知识注入到生成上下文中，从而减少幻觉\n、提供实时知识更新、并使回答可溯源。RAG 已成为企业级 AI\n应用的标准架构模式，广泛应用于知识库问答、文档分析、客服对话等场景。\n4.2 RAG 链路分解\n完整的 RAG 链路包含以下核心阶段：\n1. 数据摄取（Ingestion）：解析文档 →",
+     "score": -44.085971180439614,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_148b71f5c9162dd2-1",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_technical_doc.pdf",
+     "unit_index": 1,
+     "unit_kind": "page",
+     "heading": "目录",
+     "section": "未分章",
+     "snippet": "目录\n第一章 大语言模型基础概念\n第二章 检索增强生成（RAG）架构设计\n第三章 文档分块策略详解\n第四章 向量检索与混合搜索\n第五章 重排序机制与评估方法\n第六章 Agent 与工具调用\n第七章 生产部署与性能优化",
+     "score": -40.927325963030455,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_148b71f5c9162dd2-3",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_technical_doc.pdf",
+     "unit_index": 3,
+     "unit_kind": "page",
+     "heading": "第二章 检索增强生成（RAG）架构设计",
+     "section": "未分章",
+     "snippet": "第二章 检索增强生成（RAG）架构设计\nRAG（Retrieval-Augmented Generation）将信息检索与文本生成相结合，通过在生成时引入外\n部知识库的相关文档片段，显著减少 LLM\n的幻觉问题，同时使模型能够回答超出训练数据范围的实时性问题。\n2.1 Naive RAG vs Advanced RAG\nNaive RAG 采用最简单的「检索-拼接-生成」流程：将用户查询编码为向量",
+     "score": -35.51096292094735,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_ba1a7022eb35055a-1",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_long_doc.pdf",
+     "unit_index": 1,
+     "unit_kind": "page",
+     "heading": "目录",
+     "section": "未分章",
+     "snippet": "目录\n第一章 Transformer 与注意力机制\n第二章 预训练与微调技术\n第三章 Prompt Engineering\n第四章 检索增强生成（RAG）\n第五章 向量数据库与 Embedding\n第六章 混合检索与重排序\n第七章 文档处理与分块策略\n第八章 Agent 与工具调用\n第九章 模型评估与基准测试\n第十章 推理优化与部署\n第十一章 多模态大模型\n第十二章 安全与对齐\n第十三章 行业应用",
+     "score": -32.13466568471428,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_ba1a7022eb35055a-5",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "MODULAR-RAG-MCP-SERVER-main/MODULAR-RAG-MCP-SERVER-main/tests/fixtures/sample_documents/chinese_long_doc.pdf",
+     "unit_index": 5,
+     "unit_kind": "page",
+     "heading": "",
+     "section": "未分章",
+     "snippet": "学习技术知识不能仅停留在表面，需要深入思考每项技术背后的设计动机和取舍。例如，为什么\nRAG 系统要采用两阶段检索（粗排 + 精排）？这是因为精排模型（如 Cross-Encoder）虽然精度\n高，但计算成本大，无法对全库进行打分。通过粗排快速筛选候选集，再用精排做精细评估，既保\n证了精度又控制了延迟。这种'漏斗式'架构思想在搜索引擎、推荐系统等领域都有广泛应用。面试中\n如果能展示出这种跨领域的技",
+     "score": -31.18758012544197,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ]
+  },
+  {
+   "id": "Q16",
+   "query": "离线编程教案里，TCP 标定和工件坐标系建立分别排在第几个任务？",
+   "relevance": "positive",
+   "category": "course_specific",
+   "course_code": "PLAN-918",
+   "expected_evidence": [
+    "REAL-doc_b40567a9c82f94c1-34",
+    "REAL-doc_b40567a9c82f94c1-35",
+    "REAL-doc_b40567a9c82f94c1-61",
+    "REAL-doc_b40567a9c82f94c1-64"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_b40567a9c82f94c1-64",
+    "REAL-doc_b40567a9c82f94c1-35",
+    "REAL-doc_9d21aa85d8aac73c-217",
+    "REAL-doc_5b26694b4fe60964-178",
+    "REAL-doc_9d21aa85d8aac73c-225"
+   ],
+   "retrieved_courses": [
+    "PLAN-918",
+    "PLAN-918",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "failure_reasons": [
+    "recall_at_k<1.0 (0.500)"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_b40567a9c82f94c1-64",
+     "course_code": "PLAN-918",
+     "source_root": "918制教学计划表及教案",
+     "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+     "unit_index": 64,
+     "unit_kind": "paragraph",
+     "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+     "section": "项目",
+     "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+     "score": -65.81791478121588,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_b40567a9c82f94c1-35",
+     "course_code": "PLAN-918",
+     "source_root": "918制教学计划表及教案",
+     "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+     "unit_index": 35,
+     "unit_kind": "paragraph",
+     "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+     "section": "项目",
+     "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+     "score": -65.03993470439887,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_9d21aa85d8aac73c-217",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程实训任务题库.docx",
+     "unit_index": 217,
+     "unit_kind": "paragraph",
+     "heading": "实训任务 16 工件坐标系建立和应用",
+     "section": "实训",
+     "snippet": "实训任务 16 工件坐标系建立和应用",
+     "score": -55.77748289236818,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_5b26694b4fe60964-178",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程实训任务题库参考答案.docx",
+     "unit_index": 178,
+     "unit_kind": "paragraph",
+     "heading": "实训任务 16 工件坐标系建立和应用",
+     "section": "实训",
+     "snippet": "实训任务 16 工件坐标系建立和应用",
+     "score": -55.77748289236818,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_9d21aa85d8aac73c-225",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程实训任务题库.docx",
+     "unit_index": 225,
+     "unit_kind": "paragraph",
+     "heading": "图 5-8 工件坐标系建立和应用",
+     "section": "实训",
+     "snippet": "图 5-8 工件坐标系建立和应用",
+     "score": -51.26364159753995,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ]
+  },
+  {
+   "id": "Q17",
+   "query": "RobotStudio 里让吸盘工具继承工具属性，得把它设成什么角色？",
+   "relevance": "positive",
+   "category": "course_specific",
+   "course_code": "ROB-OFL",
+   "expected_evidence": [
+    "REAL-doc_059e14092b603600-5"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_aa5e44091909db96-5",
+    "REAL-doc_e0414e40e64f5336-5",
+    "REAL-doc_d72ec31b6eb24941-23",
+    "REAL-doc_aa5e44091909db96-13",
+    "REAL-doc_e0414e40e64f5336-13"
+   ],
+   "retrieved_courses": [
+    "ROB-OFL",
+    "ROB-OFL",
+    "ROB-OFL",
+    "ROB-OFL",
+    "ROB-OFL"
+   ],
+   "failure_reasons": [
+    "recall_at_k<1.0 (0.000)"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_aa5e44091909db96-5",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf",
+     "unit_index": 5,
+     "unit_kind": "page",
+     "heading": "工具加入 Smart 组件并设为 Role",
+     "section": "未分章",
+     "snippet": "工具加入 Smart 组件并设为 Role\n新建 Smart 组件，名称采用“吸盘模块”\n将已有吸盘工具拖入组件\n在“组成”中将工具设定为 Role\nRole 让 Smart 组件继承内部工具的工具属性\n6",
+     "score": -43.17058433801179,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_e0414e40e64f5336-5",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/working/week10/history/吸盘在前版/第十周_Smart动态夹具与定时输送_上课版_预览.pdf",
+     "unit_index": 5,
+     "unit_kind": "page",
+     "heading": "工具加入 Smart 组件并设为 Role",
+     "section": "未分章",
+     "snippet": "工具加入 Smart 组件并设为 Role\n新建 Smart 组件，名称采用“吸盘模块”\n将已有吸盘工具拖入组件\n在“组成”中将工具设定为 Role\nRole 让 Smart 组件继承内部工具的工具属性\n6",
+     "score": -43.17058433801179,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_d72ec31b6eb24941-23",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/第十周_上课用/第十周_定时输送与动态夹具_上课版_预览.pdf",
+     "unit_index": 23,
+     "unit_kind": "page",
+     "heading": "工具加入 Smart 组件并设为 Role",
+     "section": "未分章",
+     "snippet": "工具加入 Smart 组件并设为 Role\n新建 Smart 组件，名称采用“吸盘模块”\n将已有吸盘工具拖入组件\n在“组成”中将工具设定为 Role\nRole 让 Smart 组件继承内部工具的工具属性\n24",
+     "score": -43.17058433801179,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_aa5e44091909db96-13",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf",
+     "unit_index": 13,
+     "unit_kind": "page",
+     "heading": "Attacher 的对象与属性",
+     "section": "未分章",
+     "snippet": "Attacher 的对象与属性\n字段 设置\nParent 选择已有吸盘工具\nFlange 选择对应工具安装接口\nChild 由属性绑定提供\nMount False\nOffset / \nOrientation 保持最终图的零值\n本课最终图中的工具对象名为 MyNewTool\n14",
+     "score": -27.387278172952048,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_e0414e40e64f5336-13",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "PPT/working/week10/history/吸盘在前版/第十周_Smart动态夹具与定时输送_上课版_预览.pdf",
+     "unit_index": 13,
+     "unit_kind": "page",
+     "heading": "Attacher 的对象与属性",
+     "section": "未分章",
+     "snippet": "Attacher 的对象与属性\n字段 设置\nParent 选择已有吸盘工具\nFlange 选择对应工具安装接口\nChild 由属性绑定提供\nMount False\nOffset / \nOrientation 保持最终图的零值\n本课最终图中的工具对象名为 MyNewTool\n14",
+     "score": -27.387278172952048,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ]
+  },
+  {
+   "id": "Q19",
+   "query": "量子纠缠的贝尔不等式实验在本课程哪一页讲的？",
+   "relevance": "unanswerable",
+   "category": "unanswerable",
+   "course_code": "RAG-V1",
+   "expected_evidence": [],
+   "retrieved_ids": [
+    "REAL-doc_a418fea4ab78483f-402",
+    "REAL-doc_4373cc30318f6206-36",
+    "REAL-doc_a0f94103195df0ef-32",
+    "REAL-doc_def5827a4b1d77f7-9",
+    "REAL-doc_916b4d3abcb46097-9"
+   ],
+   "retrieved_courses": [
+    "ELEC",
+    "ROB-OFL",
+    "RAG-V1",
+    "ELEC",
+    "ELEC"
+   ],
+   "failure_reasons": [
+    "should_abstain_but_returned_5_citations"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_a418fea4ab78483f-402",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第3周/第3周_教师逐字稿.docx",
+     "unit_index": 402,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "练习",
+     "snippet": "【课堂动作 约30秒】让学生写不等式R≤(10−6)/(10mA+5mA)，并圈出‘≤’。",
+     "score": -19.47713665839144,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_4373cc30318f6206-36",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "往届/课程教学大纲-工业机器人离线编程与仿真.docx",
+     "unit_index": 36,
+     "unit_kind": "paragraph",
+     "heading": "本课程的先修课程：《工业机器人技术及应用》。",
+     "section": "任务",
+     "snippet": "本课程的先修课程：《工业机器人技术及应用》。",
+     "score": -15.725224262750697,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_a0f94103195df0ef-32",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/excluded/admin_noise/1.《工业机器人操作与编程》课程建设方案（2021-2025).docx",
+     "unit_index": 32,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "未分章",
+     "snippet": "课程负责人 | 课程负责人 | 课程负责人 | 课程负责人 | 课程负责人 | 课程负责人 | 课程负责人 | 课程负责人 | 课程负责人 | 课程负责人\n姓名 | 姓名 | 李福武 | 李福武 | 性别 | 性别 | 男 | 男 | 出生年月 | 1981.6\n学历 学位 | 学历 学位 | 硕士研究生 | 硕士研究生 | 专业 | 专业 | 电路与系统 | 电路与系统 | 从事本课程教学年限 ",
+     "score": -14.573017348728524,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_def5827a4b1d77f7-9",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf",
+     "unit_index": 9,
+     "unit_kind": "page",
+     "heading": "实验记录：哪一条电流变化最明显？",
+     "section": "任务",
+     "snippet": "实验记录：哪一条电流变化最明显？\n同一只管，在允许的放大工作范围内\n每次只改变基极电流，观察另外两条电流\nIB / μA IC / mA IE / mA\n20 1.00 1.020\n30 1.50 1.530\n40 2.00 2.040\n010 / 194",
+     "score": -13.85790738970338,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_916b4d3abcb46097-9",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第二章/20261005_课堂递进修订/preview.pdf",
+     "unit_index": 9,
+     "unit_kind": "page",
+     "heading": "实验记录：哪一条电流变化最明显？",
+     "section": "任务",
+     "snippet": "实验记录：哪一条电流变化最明显？\n同一只管，在允许的放大工作范围内\n每次只改变基极电流，观察另外两条电流\nIB / μA IC / mA IE / mA\n20 1.00 1.020\n30 1.50 1.530\n40 2.00 2.040\n010 / 176",
+     "score": -13.85790738970338,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ]
+  },
+  {
+   "id": "Q20",
+   "query": "FANUC M-10iA 这款机器人的轴数和负载参数是多少？",
+   "relevance": "unanswerable",
+   "category": "unanswerable",
+   "course_code": "RAG-V1",
+   "expected_evidence": [],
+   "retrieved_ids": [
+    "REAL-doc_b691d6e4ba0016a3-0",
+    "REAL-doc_c7a0b23a32eb8076-22",
+    "REAL-doc_b691d6e4ba0016a3-2",
+    "REAL-doc_b691d6e4ba0016a3-1",
+    "REAL-doc_6fd5a7154a9ddd02-7"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "failure_reasons": [
+    "should_abstain_but_returned_5_citations"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_b691d6e4ba0016a3-0",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-89-180316-工业机器人负载参数.pptx",
+     "unit_index": 0,
+     "unit_kind": "slide",
+     "heading": "工业机器人负载参数",
+     "section": "未分章",
+     "snippet": "工业机器人负载参数",
+     "score": -35.868702245080726,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_c7a0b23a32eb8076-22",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第3章.pdf",
+     "unit_index": 22,
+     "unit_kind": "page",
+     "heading": "22",
+     "section": "未分章",
+     "snippet": "22 \n义及其计算方法。 \n工作空间   \n利用教材《工业机\n器人技术基础》\n3.1.2 小节并结合\nPPT“工业机器人\n工作空间”讲解机\n器人工作空间及几\n种典型工业机器人\n的工作空间示例。 \n运动学参数   \n利用教材《工业机\n器人技术基础》\n3.1.2 小节并结合\nPPT“工业机器人\n运动学参数”讲解\n循环、循环时间、\n标准循环、单轴速\n度、路径速度、单\n轴加速度、路径加\n速度几种常见的机\n",
+     "score": -26.855985762582158,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_b691d6e4ba0016a3-2",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-89-180316-工业机器人负载参数.pptx",
+     "unit_index": 2,
+     "unit_kind": "slide",
+     "heading": "2/3",
+     "section": "未分章",
+     "snippet": "工业机器人负载参数\n3. 附加负载\n\t机器人能携带的附加于额定负载上的负载，它并不作用于机器人末端法兰接口，有时则在关节结构上，通常是在机器人臂部上。\n4. 最大力矩\n\t保证机器人机构不受持久损伤，除惯性作用外，可连续作用于机器人末端的力矩（扭矩）。\n2/3",
+     "score": -25.29611847447705,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_b691d6e4ba0016a3-1",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-89-180316-工业机器人负载参数.pptx",
+     "unit_index": 1,
+     "unit_kind": "slide",
+     "heading": "1/3",
+     "section": "未分章",
+     "snippet": "工业机器人负载参数\n1. 额定负载\n\t正常操作条件下，作用于机器人末端，且不会使机器人性能降低的最大负载。额定负载包括末端执行器、附件、工件的惯性力。\n\n2. 极限负载\n\t由制造厂指明的，在限定的操作条件下，能作用于机器人末端，且机器人结构不会被损坏或失效的最大负载。\n1/3",
+     "score": -25.084330040737658,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_6fd5a7154a9ddd02-7",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第1章.pdf",
+     "unit_index": 7,
+     "unit_kind": "page",
+     "heading": "",
+     "section": "未分章",
+     "snippet": "7 \n参数； \nPPT 资源—工业机器人负载参\n数； \nPPT 资源—工业机器人精确度\n参数 \n※机器人运动学 2 \n《工业机器人技术基础》教材\n3.2.1—3.2.5； \nPPT 资源—坐标系基础； \nPPT 资源—位置与平移； \nPPT 资源—姿态与旋转； \nPPT 资源—齐次变换； \n动画资源—D-H 参数的定义； \nPPT 资源—Denavit-Hartenberg\n建模方法； \nPPT ",
+     "score": -22.92757696652537,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ]
+  },
+  {
+   "id": "Q21",
+   "query": "C2 班同学想查『IRC5 控制柜面板按钮』，用二班身份能不能看到？",
+   "relevance": "negative",
+   "category": "negative",
+   "course_code": "RAG-V1",
+   "expected_evidence": [],
+   "retrieved_ids": [
+    "REAL-doc_df530d4ea4f229c3-84",
+    "REAL-doc_df530d4ea4f229c3-291",
+    "REAL-doc_df530d4ea4f229c3-240",
+    "REAL-doc_df530d4ea4f229c3-354",
+    "REAL-doc_4c9041c572140bdc-61"
+   ],
+   "retrieved_courses": [
+    "ELEC",
+    "ELEC",
+    "ELEC",
+    "ELEC",
+    "ROB-OP"
+   ],
+   "failure_reasons": [
+    "should_abstain_but_returned_5_citations"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-84",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+     "unit_index": 84,
+     "unit_kind": "paragraph",
+     "heading": "【追问】“知道某处是24V，能不能不看接口要求就接到所有传感器上？”不能。",
+     "section": "任务",
+     "snippet": "【追问】“知道某处是24V，能不能不看接口要求就接到所有传感器上？”不能。",
+     "score": -16.258787748474663,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-291",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+     "unit_index": 291,
+     "unit_kind": "paragraph",
+     "heading": "【问】“这组证据能不能直接证明NTC坏了？”不能。",
+     "section": "案例",
+     "snippet": "【问】“这组证据能不能直接证明NTC坏了？”不能。",
+     "score": -15.849677050478057,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-240",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+     "unit_index": 240,
+     "unit_kind": "paragraph",
+     "heading": "【问】“灯不亮，能不能直接说所有地方都没有电压？”不能。",
+     "section": "总结",
+     "snippet": "【问】“灯不亮，能不能直接说所有地方都没有电压？”不能。",
+     "score": -15.35296368990057,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-354",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+     "unit_index": 354,
+     "unit_kind": "paragraph",
+     "heading": "“这个现场问题你能不能马上给维修结论？”",
+     "section": "回顾",
+     "snippet": "“这个现场问题你能不能马上给维修结论？”",
+     "score": -14.679913621511004,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_4c9041c572140bdc-61",
+     "course_code": "ROB-OP",
+     "source_root": "工业机器人操作与编程",
+     "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+     "unit_index": 61,
+     "unit_kind": "paragraph",
+     "heading": "图 4- 2 程序调试控制按钮",
+     "section": "任务",
+     "snippet": "图 4- 2 程序调试控制按钮",
+     "score": -14.07793349758122,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ]
+  },
+  {
+   "id": "Q22",
+   "query": "C1 班同学问『示教器上显示 start welding pipe 1』在哪份资料里？",
+   "relevance": "negative",
+   "category": "negative",
+   "course_code": "ROB-OP",
+   "expected_evidence": [],
+   "retrieved_ids": [
+    "REAL-doc_043a6e5bd8d51274-1483",
+    "REAL-doc_043a6e5bd8d51274-1482",
+    "REAL-doc_def5827a4b1d77f7-174",
+    "REAL-doc_916b4d3abcb46097-157",
+    "REAL-doc_8954fb49155a2384-159"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "ELEC",
+    "ELEC",
+    "ELEC"
+   ],
+   "failure_reasons": [
+    "should_abstain_but_returned_5_citations"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_043a6e5bd8d51274-1483",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+     "unit_index": 1483,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "在 FlexPendant 示教器上显示文本 start welding pipe 1。",
+     "score": -76.29318752248624,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_043a6e5bd8d51274-1482",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+     "unit_index": 1482,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "text := \"start welding pipe 1\"; TPWrite text;",
+     "score": -38.996920116951095,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_def5827a4b1d77f7-174",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf",
+     "unit_index": 174,
+     "unit_kind": "page",
+     "heading": "任务32：3.3V控制，哪份资料还不够？",
+     "section": "任务",
+     "snippet": "任务32：3.3V控制，哪份资料还不够？\n负载条件相同，只初步比较驱动匹配\n甲仅给出UGS=10V时的RDS(on)\n乙给出UGS=2.5V时的RDS(on)\n教学候选 UGS(th) RDS(on)条件\n甲 1～2V 只给10V条件\n乙 0.6～1.2V 给2.5V条件\n175 / 194",
+     "score": -31.470057231351404,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_916b4d3abcb46097-157",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第二章/20261005_课堂递进修订/preview.pdf",
+     "unit_index": 157,
+     "unit_kind": "page",
+     "heading": "任务32：3.3V控制，哪份资料还不够？",
+     "section": "任务",
+     "snippet": "任务32：3.3V控制，哪份资料还不够？\n负载条件相同，只初步比较驱动匹配\n甲仅给出UGS=10V时的RDS(on)\n乙给出UGS=2.5V时的RDS(on)\n教学候选 UGS(th) RDS(on)条件\n甲 1～2V 只给10V条件\n乙 0.6～1.2V 给2.5V条件\n158 / 176",
+     "score": -31.470057231351404,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_8954fb49155a2384-159",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "PPT/99_归档_平时不用看/第二章/20261008_科普故事修订/preview.pdf",
+     "unit_index": 159,
+     "unit_kind": "page",
+     "heading": "任务32：3.3V控制，哪份资料还不够？",
+     "section": "任务",
+     "snippet": "任务32：3.3V控制，哪份资料还不够？\n负载条件相同，只初步比较驱动匹配\n甲仅给出UGS=10V时的RDS(on)\n乙给出UGS=2.5V时的RDS(on)\n教学候选 UGS(th) RDS(on)条件\n甲 1～2V 只给10V条件\n乙 0.6～1.2V 给2.5V条件\n160 / 179",
+     "score": -31.470057231351404,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ]
+  },
+  {
+   "id": "Q23",
+   "query": "老师，第二步那个『工件坐标系』我还没搞懂，能再用大白话说说它跟工具坐标系差在哪吗？",
+   "relevance": "positive",
+   "category": "colloquial",
+   "course_code": "PLAN-918",
+   "expected_evidence": [
+    "REAL-doc_b40567a9c82f94c1-34",
+    "REAL-doc_b40567a9c82f94c1-35",
+    "REAL-doc_bd506e64b35848ed-54"
+   ],
+   "retrieved_ids": [
+    "REAL-doc_b47f106af6477a93-14",
+    "REAL-doc_043a6e5bd8d51274-1196",
+    "REAL-doc_2fda39fad4799814-153",
+    "REAL-doc_1b2417ca19390b41-92",
+    "REAL-doc_043a6e5bd8d51274-619"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "ROB-OFL",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "failure_reasons": [
+    "recall_at_k<1.0 (0.000)"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_b47f106af6477a93-14",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/question_bank/机器人编程(判断).docx",
+     "unit_index": 14,
+     "unit_kind": "paragraph",
+     "heading": "15、机器人只可以拥有一个工件坐标系和一个工具坐标系。（错误）",
+     "section": "未分章",
+     "snippet": "15、机器人只可以拥有一个工件坐标系和一个工具坐标系。（错误）",
+     "score": -43.562333065639024,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_043a6e5bd8d51274-1196",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+     "unit_index": 1196,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "安全",
+     "snippet": "语句中还有“tool1”与“wobj1”分别用于代表工具坐标数据和工件坐标数据。前文中  已讲过工具坐标系的设置，工具坐标数据设置为所需的工具坐标系即可。而工件坐标数据如  不使用默认工件坐标，需要进行指定。在任务 4.3 中将会学习到工件坐标系的设置方法以及在编程中的使用方法。",
+     "score": -43.55461301341668,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_2fda39fad4799814-153",
+     "course_code": "ROB-OFL",
+     "source_root": "工业机器人离线编程",
+     "rel_path": "上课用/工业机器人仿真教材/PPT/项目七  汇邦综合实训平台离线轨迹创建并应用.pptx",
+     "unit_index": 153,
+     "unit_kind": "slide",
+     "heading": "04",
+     "section": "导入",
+     "snippet": "04\n将离线程序导入真实机器人\n工件坐标系“Workobject_1”编辑完成后，需要验证工具坐标系精度和方向。\n20.进入“手动操纵”界面，将动作模式更改为“线性”。\n21.将坐标系更改为“工件坐标系”。\n22.将工具坐标更改为“Workobject_1”。",
+     "score": -42.40595355444629,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_1b2417ca19390b41-92",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+     "unit_index": 92,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "机器人系统常用的坐标系有（ 大地坐标系 ）、（ 基坐标系 ）、（ 工具坐标系 ）和（ 工件坐标系 ）。",
+     "score": -42.02322783432823,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_043a6e5bd8d51274-619",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+     "unit_index": 619,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "由图中所示关系可以看出，基坐标系与工件坐标系均基于大地坐标系，而工具坐标系又基于  基坐标系。",
+     "score": -39.64475218775145,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ]
+  },
+  {
+   "id": "Q24",
+   "query": "帮我查一下 ALM-9999 这个故障号的处理步骤？",
+   "relevance": "unanswerable",
+   "category": "negative",
+   "course_code": "RAG-V1",
+   "expected_evidence": [],
+   "retrieved_ids": [
+    "REAL-doc_f989288f9c219c56-4",
+    "REAL-doc_1b2417ca19390b41-139",
+    "REAL-doc_6a275444e365291a-16",
+    "REAL-doc_1b2417ca19390b41-116",
+    "REAL-doc_9e7c257f0036c6d0-11"
+   ],
+   "retrieved_courses": [
+    "RAG-V1",
+    "RAG-V1",
+    "ELEC",
+    "RAG-V1",
+    "RAG-V1"
+   ],
+   "failure_reasons": [
+    "should_abstain_but_returned_5_citations"
+   ],
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_f989288f9c219c56-4",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/technical_extra/P-3-108-180316-IO信号与标准IO模块.pptx",
+     "unit_index": 4,
+     "unit_kind": "slide",
+     "heading": "4/8",
+     "section": "未分章",
+     "snippet": "一\n标准I/O模块\n图示为DSQC 652板，主要提供16个数字输入信号和16个数字输出信号的处理。\n4/8",
+     "score": -19.023663271053124,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_1b2417ca19390b41-139",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+     "unit_index": 139,
+     "unit_kind": "paragraph",
+     "heading": "",
+     "section": "任务",
+     "snippet": "答：DSQC 652 板，主要提供 16 个数字输入信号和 16 个数字输出信号的处理。各端子的地址分配请参考教材表 4-2 到表 4-3。",
+     "score": -18.247420383090095,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_6a275444e365291a-16",
+     "course_code": "ELEC",
+     "source_root": "电子技术",
+     "rel_path": "11月1617ppt四件套/第12周_电子技术_项目化修订成果/05_教学进度调整说明与待确认事项.docx",
+     "unit_index": 16,
+     "unit_kind": "paragraph",
+     "heading": "原课件版本及技术资源的处理",
+     "section": "评价",
+     "snippet": "原课件版本及技术资源的处理",
+     "score": -17.95772817152884,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_1b2417ca19390b41-116",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+     "unit_index": 116,
+     "unit_kind": "paragraph",
+     "heading": "标准DSQC 652 板，主要提供（ A ）的处理？",
+     "section": "任务",
+     "snippet": "标准DSQC 652 板，主要提供（ A ）的处理？",
+     "score": -17.872246979480305,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    },
+    {
+     "chunk_id": "REAL-doc_9e7c257f0036c6d0-11",
+     "course_code": "RAG-V1",
+     "source_root": "Rag class",
+     "rel_path": "robot-teaching-assistant/data/candidate/ppt_selected/4-1机器人的IO通信.pptx",
+     "unit_index": 11,
+     "unit_kind": "slide",
+     "heading": "11/17",
+     "section": "未分章",
+     "snippet": "标准I/O板DSQC 652\nDSQC652板，主要提供16个数字输入信号和16个数字输出信号的处理。\n信号输出指示灯\nX3和X4数字输入接口\nX5 DeviceNet接口\n模块状态指示灯\n数字输入信号指示灯\nX1和X2数字输出接口\n常见标准I/O板\n2\n11/17\nDSQC652板，主要提供16个数字输入信号和16个数字输出信号的处理。如图所示是模块接口的说明，其中A部分是信号输出指示灯；B部分",
+     "score": -14.739564733731171,
+     "sensitive_status": "SAFE",
+     "extract_status": "indexed"
+    }
+   ]
+  }
+ ]
+}

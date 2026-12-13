@@ -1,0 +1,9 @@
+STEP PG0_isolated_utf8_db_created               OK | v2_d05_c_core (UTF8/template0)
+authz demo seed skipped: reason=demo_seed_skipped_production_backend backend=postgresql hint=set V2_AUTHZ_SEED=1 for a demo dataset; unpopulated grants fail closed (zero hits), never open
+STEP PG1_instance_A_login                       OK | instance A issued token for synthetic account
+STEP PG2_instance_B_validates_same_identity     OK | A's token -> B sees user_id=U-D05-PG-A role=teacher session=SES-1aac4bfbcc5749c7
+STEP PG3_disable_propagates_across_instances    OK | disabled on B -> A and B both reject the token (shared DB, no in-process cache)
+STEP PG4_single_session_row_shared              OK | auth_sessions rows for the account = 1 (one shared source of truth)
+STEP PG5_restart_reads_shared_state             OK | fresh engine C sees status=disabled from shared PG
+SUMMARY {"total": 6, "passed": 6, "failed": 0, "backend": "PostgreSQL 16.2 @127.0.0.1:5433 (isolated UTF8 db)", "ts": "2026-11-12T18:36:06.346492+00:00"}
+EXIT=0

@@ -1,0 +1,744 @@
+{
+  "demo": "phase02-multimodal",
+  "databases": {
+    "core": "v2_pg_r11_core",
+    "business": "v2_pg_r11_biz"
+  },
+  "migrations": {
+    "core": "d962b85a378c",
+    "business": "92c3f41da314"
+  },
+  "credential_file_fingerprint": "80d27eda",
+  "health": {
+    "ok": true,
+    "service": "V2 local demo",
+    "db": "PostgreSQL 127.0.0.1:5433/v2_pg_r11_core (core, real server)",
+    "checkpointer": "PostgreSQL 127.0.0.1:5433/v2_pg_r11_core (checkpoint, real server)",
+    "persistence": {
+      "core": {
+        "backend": "postgresql",
+        "user": "v2admin",
+        "host": "127.0.0.1",
+        "port": 5433,
+        "database": "v2_pg_r11_core"
+      },
+      "business": {
+        "backend": "postgresql",
+        "user": "v2admin",
+        "host": "127.0.0.1",
+        "port": 5433,
+        "database": "v2_pg_r11_biz"
+      },
+      "checkpoint": {
+        "backend": "postgresql",
+        "user": "v2admin",
+        "host": "127.0.0.1",
+        "port": 5433,
+        "database": "v2_pg_r11_core"
+      },
+      "postgres_configured": true,
+      "env_names": [
+        "V2_PG_CORE_DSN",
+        "V2_PG_BIZ_DSN",
+        "V2_PG_CKPT_DSN"
+      ]
+    },
+    "router": "real DeepSeek flash model (explicitly configured)",
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "model_role": "intent_routing_only",
+    "model_role_note": "The real model only classifies the student's intent and may choose a whitelisted read-only tool. Answers come from the authorized task book / course materials, and every write still needs a human confirmation plus a DB transaction.",
+    "rag_enabled": true,
+    "vision": "real_vision_model",
+    "vision_role": "observation_only",
+    "vision_role_note": "The vision model only reports what is visible in the picture. The category and severity are derived server-side by explainable rules, every write still needs the student's own confirmation, and no model may ever mark equipment as verified safe.",
+    "class_aliases": "class-aliases-v2",
+    "halt_4_open": true,
+    "router_detail": {
+      "router_id": "RealModelRouter(deepseek-flash)",
+      "model_id": "deepseek-flash",
+      "is_local_substitute": false,
+      "key_configured": true,
+      "note": "real DeepSeek flash model, distinct from DSH dev model HY4"
+    }
+  },
+  "A0_vision_attempts": [
+    {
+      "attempt": 1,
+      "thread_id": "R11-MM-a366f1",
+      "http": 200,
+      "write_kind": "anomaly",
+      "is_clear": true,
+      "confidence": 0.55,
+      "visible_objects": [
+        "red circular lamp",
+        "dark rectangular panel",
+        "gray wall or mounting surface",
+        "small white screws or rivets",
+        "small gray circular button",
+        "white rectangular plate or label"
+      ],
+      "hazard_signals": [
+        "red indicator light"
+      ],
+      "reason": "",
+      "safety_level": "WARN"
+    }
+  ],
+  "A1": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "R11-MM-a366f1",
+    "identity": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "role": "student"
+    },
+    "intent": "REQUEST_DIFFICULTY",
+    "answer": "",
+    "next": [
+      "human_confirm"
+    ],
+    "interrupt_value": {
+      "kind": "HUMAN_CONFIRM_REQUIRED",
+      "write_kind": "anomaly",
+      "training_run_id": "TR-SYN-A",
+      "proposal_id": "OP-486dd7409b38",
+      "operation_id": "OP-486dd7409b38",
+      "summary": "请看这张照片，帮我登记一下我在现场看到的情况",
+      "category": "SAFETY",
+      "severity": 2,
+      "evidence_refs": [
+        "synthetic/alarm_panel.png"
+      ],
+      "proposal_version": 1,
+      "preview": "[异常上报预览 / 真实视觉模型观察 + 服务端规则建议]\n视觉观察=model:deepseek-flash | 清晰=是 | 看到=red circular lamp/dark rectangular panel/gray wall or mounting surface/small white screws or rivets | 危险迹象=red indicator light | 图片指纹=3b07a693fd50\n类别(学生选择)=SAFETY | 严重度=2\n规范化描述=请看这张照片，帮我登记一下我在现场看到的情况\n建议类别=SAFETY | 置信度=0.55\n建议理由=图像观察命中安全迹象（报警/警示类）：red+lamp 复合特征\n确认后才写库；CONFIRM 写入 / MODIFY 返回修改 / CANCEL 取消。\n安全提醒：若现场仍在冒烟/异味/异响/异常运动，请先停止操作、保持安全距离并联系现场教师；本条只是待确认记录，不是系统停机指令。",
+      "choices": [
+        "CONFIRM",
+        "MODIFY",
+        "CANCEL"
+      ],
+      "safety_notice": "WARN",
+      "advisory": "图片里有一些值得注意的迹象：如果现场仍有冒烟、异味、异响或异常运动，请先停止操作并联系现场教师；本条只是待确认提示，不是设备状态结论。",
+      "safety_matched": [
+        "vision:red+lamp"
+      ],
+      "safety_negated": false
+    },
+    "operation_id": "OP-486dd7409b38",
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 0,
+    "error_code": null,
+    "safety_level": "WARN",
+    "safety_advisory": "图片里有一些值得注意的迹象：如果现场仍有冒烟、异味、异响或异常运动，请先停止操作并联系现场教师；本条只是待确认提示，不是设备状态结论。",
+    "write_kind": "anomaly",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "router_degraded": false,
+    "router_reason": "",
+    "route_meta": {
+      "router_kind": "real_model",
+      "http_status": 200,
+      "finish_reason": "tool_calls",
+      "model_tool_call": "UNKNOWN",
+      "latency_ms": 8308,
+      "degraded": false,
+      "reason": "",
+      "key_fingerprint": "abb78adb",
+      "model_id": "deepseek-flash",
+      "model_write": {},
+      "intent_override": "SAFETY_KEYWORD"
+    },
+    "rag_enabled": true,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": {
+      "ok": true,
+      "degraded": false,
+      "reason": "",
+      "image_ref": "synthetic/alarm_panel.png",
+      "image_sha256_12": "3b07a693fd50",
+      "model_id": "deepseek-flash",
+      "visible_objects": [
+        "red circular lamp",
+        "dark rectangular panel",
+        "gray wall or mounting surface",
+        "small white screws or rivets",
+        "small gray circular button",
+        "white rectangular plate or label"
+      ],
+      "hazard_signals": [
+        "red indicator light"
+      ],
+      "confidence": 0.55,
+      "is_clear": true,
+      "uncertainty": "无法判断这个红色灯是正常指示还是报警状态，也看不到周围环境。",
+      "latency_ms": 7553
+    },
+    "vision_mode": "real_vision_model"
+  },
+  "vision_alarm_panel": {
+    "ok": true,
+    "degraded": false,
+    "reason": "",
+    "image_ref": "synthetic/alarm_panel.png",
+    "image_sha256_12": "3b07a693fd50",
+    "model_id": "deepseek-flash",
+    "visible_objects": [
+      "red circular lamp",
+      "dark rectangular panel",
+      "gray wall or mounting surface",
+      "small white screws or rivets",
+      "small gray circular button",
+      "white rectangular plate or label"
+    ],
+    "hazard_signals": [
+      "red indicator light"
+    ],
+    "confidence": 0.55,
+    "is_clear": true,
+    "uncertainty": "无法判断这个红色灯是正常指示还是报警状态，也看不到周围环境。",
+    "latency_ms": 7553
+  },
+  "interrupt": {
+    "kind": "HUMAN_CONFIRM_REQUIRED",
+    "write_kind": "anomaly",
+    "training_run_id": "TR-SYN-A",
+    "proposal_id": "OP-486dd7409b38",
+    "operation_id": "OP-486dd7409b38",
+    "summary": "请看这张照片，帮我登记一下我在现场看到的情况",
+    "category": "SAFETY",
+    "severity": 2,
+    "evidence_refs": [
+      "synthetic/alarm_panel.png"
+    ],
+    "proposal_version": 1,
+    "preview": "[异常上报预览 / 真实视觉模型观察 + 服务端规则建议]\n视觉观察=model:deepseek-flash | 清晰=是 | 看到=red circular lamp/dark rectangular panel/gray wall or mounting surface/small white screws or rivets | 危险迹象=red indicator light | 图片指纹=3b07a693fd50\n类别(学生选择)=SAFETY | 严重度=2\n规范化描述=请看这张照片，帮我登记一下我在现场看到的情况\n建议类别=SAFETY | 置信度=0.55\n建议理由=图像观察命中安全迹象（报警/警示类）：red+lamp 复合特征\n确认后才写库；CONFIRM 写入 / MODIFY 返回修改 / CANCEL 取消。\n安全提醒：若现场仍在冒烟/异味/异响/异常运动，请先停止操作、保持安全距离并联系现场教师；本条只是待确认记录，不是系统停机指令。",
+    "choices": [
+      "CONFIRM",
+      "MODIFY",
+      "CANCEL"
+    ],
+    "safety_notice": "WARN",
+    "advisory": "图片里有一些值得注意的迹象：如果现场仍有冒烟、异味、异响或异常运动，请先停止操作并联系现场教师；本条只是待确认提示，不是设备状态结论。",
+    "safety_matched": [
+      "vision:red+lamp"
+    ],
+    "safety_negated": false
+  },
+  "operation_id": "OP-486dd7409b38",
+  "B1": {
+    "ok": true,
+    "mode": "resume",
+    "thread_id": "R11-MM-a366f1",
+    "identity": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "role": "student"
+    },
+    "intent": "REQUEST_DIFFICULTY",
+    "answer": "已保存并从业务库读回：record_id=AR-cf34dac48167，status=student_reported，created=True，读回命中=True",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": "OP-486dd7409b38",
+    "proposal_id": null,
+    "confirm_action": "CONFIRM",
+    "created": true,
+    "readback_found": true,
+    "difficulty_count": 0,
+    "audit_count": 0,
+    "error_code": null,
+    "safety_level": "WARN",
+    "safety_advisory": "图片里有一些值得注意的迹象：如果现场仍有冒烟、异味、异响或异常运动，请先停止操作并联系现场教师；本条只是待确认提示，不是设备状态结论。",
+    "write_kind": "anomaly",
+    "anomaly_report_count": 1,
+    "anomaly_audit_count": 1,
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "router_degraded": false,
+    "router_reason": "",
+    "route_meta": {
+      "router_kind": "real_model",
+      "http_status": 200,
+      "finish_reason": "tool_calls",
+      "model_tool_call": "UNKNOWN",
+      "latency_ms": 8308,
+      "degraded": false,
+      "reason": "",
+      "key_fingerprint": "abb78adb",
+      "model_id": "deepseek-flash",
+      "model_write": {},
+      "intent_override": "SAFETY_KEYWORD"
+    },
+    "rag_enabled": true,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": {
+      "ok": true,
+      "degraded": false,
+      "reason": "",
+      "image_ref": "synthetic/alarm_panel.png",
+      "image_sha256_12": "3b07a693fd50",
+      "model_id": "deepseek-flash",
+      "visible_objects": [
+        "red circular lamp",
+        "dark rectangular panel",
+        "gray wall or mounting surface",
+        "small white screws or rivets",
+        "small gray circular button",
+        "white rectangular plate or label"
+      ],
+      "hazard_signals": [
+        "red indicator light"
+      ],
+      "confidence": 0.55,
+      "is_clear": true,
+      "uncertainty": "无法判断这个红色灯是正常指示还是报警状态，也看不到周围环境。",
+      "latency_ms": 7553
+    },
+    "vision_mode": "real_vision_model"
+  },
+  "pg_row": [
+    [
+      "AR-cf34dac48167",
+      "C1-SYN",
+      "SAFETY",
+      "2",
+      "student_reported",
+      "synthetic/alarm_panel.png",
+      "{\"source\": \"real_vision_model\", \"version\": \"vision-observe-v1\", \"image_ref\": \"synthetic/alarm_panel.png\", \"image_sha256_12\": \"3b07a693fd50\", \"model_id\": \"deepseek-flash\", \"ok\": true, \"degraded\": false, \"reason\": \"\", \"visible_objects\": [\"red circular lamp\", \"dark rectangular panel\", \"gray wall or mounting surface\", \"small white screws or rivets\", \"small gray circular button\", \"white rectangular plate or label\"], \"colors\": [\"red\", \"dark gray\", \"light gray\", \"white\"], \"hazard_signals\": [\"red indicator light\"], \"is_clear\": true, \"uncertainty\": \"无法判断这个红色灯是正常指示还是报警状态，也看不到周围环境。\", \"confidence\": 0.55, \"suggested_category\": \"SAFETY\", \"suggested_severity\": 2}",
+      "OP-486dd7409b38"
+    ]
+  ],
+  "stored_features": {
+    "source": "real_vision_model",
+    "version": "vision-observe-v1",
+    "image_ref": "synthetic/alarm_panel.png",
+    "image_sha256_12": "3b07a693fd50",
+    "model_id": "deepseek-flash",
+    "ok": true,
+    "degraded": false,
+    "reason": "",
+    "visible_objects": [
+      "red circular lamp",
+      "dark rectangular panel",
+      "gray wall or mounting surface",
+      "small white screws or rivets",
+      "small gray circular button",
+      "white rectangular plate or label"
+    ],
+    "colors": [
+      "red",
+      "dark gray",
+      "light gray",
+      "white"
+    ],
+    "hazard_signals": [
+      "red indicator light"
+    ],
+    "is_clear": true,
+    "uncertainty": "无法判断这个红色灯是正常指示还是报警状态，也看不到周围环境。",
+    "confidence": 0.55,
+    "suggested_category": "SAFETY",
+    "suggested_severity": 2
+  },
+  "queue": {
+    "ok": true,
+    "local_substitute": true,
+    "count": 1,
+    "queue": [
+      {
+        "record_id": "AR-cf34dac48167",
+        "class_id": "C1-SYN",
+        "category": "SAFETY",
+        "severity": 2,
+        "severity_label": "high",
+        "description": "请看这张照片，帮我登记一下我在现场看到的情况",
+        "image_ref": "synthetic/alarm_panel.png",
+        "status": "student_reported",
+        "claim_status": "student_reported",
+        "verified": false,
+        "reporter_hash": "ccec4bcbb4a2",
+        "created_at": "2026-11-08T19:04:46+00:00"
+      }
+    ],
+    "priority_rule": "category=SAFETY first, then severity desc, then newest",
+    "class_aliases": "class-aliases-v2",
+    "note": "status 恒为 student_reported；verified 只反映是否存在教师核验行；本接口不写业务表（F09）。"
+  },
+  "D1": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "R11-BLANK-4bc009",
+    "identity": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "role": "student"
+    },
+    "intent": "ASK_TODAY_TASK",
+    "answer": "今天的任务（TV-SYN-001）：完成工业机器人离线编程的第二步轨迹规划练习；共 3 步。",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 0,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 1,
+    "anomaly_audit_count": 1,
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "router_degraded": false,
+    "router_reason": "",
+    "route_meta": {
+      "router_kind": "real_model",
+      "http_status": 200,
+      "finish_reason": "tool_calls",
+      "model_tool_call": "ASK_TODAY_TASK",
+      "latency_ms": 5600,
+      "degraded": false,
+      "reason": "",
+      "key_fingerprint": "abb78adb",
+      "model_id": "deepseek-flash",
+      "model_write": {}
+    },
+    "rag_enabled": true,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": {
+      "ok": true,
+      "degraded": false,
+      "reason": "",
+      "image_ref": "synthetic/blank_white.png",
+      "image_sha256_12": "784f74f2bd0b",
+      "model_id": "deepseek-flash",
+      "visible_objects": [],
+      "hazard_signals": [],
+      "confidence": 0.95,
+      "is_clear": true,
+      "uncertainty": "图片看起来是空白的，无法判断其中是否有任何设备或环境信息。",
+      "latency_ms": 5617
+    },
+    "vision_mode": "real_vision_model"
+  },
+  "E1": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "R11-CANCEL-0a5b3c",
+    "identity": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "role": "student"
+    },
+    "intent": "REQUEST_DIFFICULTY",
+    "answer": "",
+    "next": [
+      "human_confirm"
+    ],
+    "interrupt_value": {
+      "kind": "HUMAN_CONFIRM_REQUIRED",
+      "write_kind": "anomaly",
+      "training_run_id": "TR-SYN-A",
+      "proposal_id": "OP-20a0e6f7c49b",
+      "operation_id": "OP-20a0e6f7c49b",
+      "summary": "请看看这张警示牌照片，登记一下",
+      "category": "SAFETY",
+      "severity": 2,
+      "evidence_refs": [
+        "synthetic/warning_sign.png"
+      ],
+      "proposal_version": 1,
+      "preview": "[异常上报预览 / 真实视觉模型观察 + 服务端规则建议]\n视觉观察=model:deepseek-flash | 清晰=是 | 看到=warning sign | 危险迹象=warning sign | 图片指纹=aee9258c3768\n类别(学生选择)=SAFETY | 严重度=2\n规范化描述=请看看这张警示牌照片，登记一下\n建议类别=SAFETY | 置信度=0.75\n建议理由=图像观察命中安全迹象（报警/警示类）：warning\n确认后才写库；CONFIRM 写入 / MODIFY 返回修改 / CANCEL 取消。\n安全提醒：若现场仍在冒烟/异味/异响/异常运动，请先停止操作、保持安全距离并联系现场教师；本条只是待确认记录，不是系统停机指令。",
+      "choices": [
+        "CONFIRM",
+        "MODIFY",
+        "CANCEL"
+      ],
+      "safety_notice": "WARN",
+      "advisory": "图片里有一些值得注意的迹象：如果现场仍有冒烟、异味、异响或异常运动，请先停止操作并联系现场教师；本条只是待确认提示，不是设备状态结论。",
+      "safety_matched": [
+        "vision:warning"
+      ],
+      "safety_negated": false
+    },
+    "operation_id": "OP-20a0e6f7c49b",
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 0,
+    "error_code": null,
+    "safety_level": "WARN",
+    "safety_advisory": "图片里有一些值得注意的迹象：如果现场仍有冒烟、异味、异响或异常运动，请先停止操作并联系现场教师；本条只是待确认提示，不是设备状态结论。",
+    "write_kind": "anomaly",
+    "anomaly_report_count": 1,
+    "anomaly_audit_count": 1,
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "router_degraded": true,
+    "router_reason": "no_tool_call_returned (finish_reason=length)",
+    "route_meta": {
+      "router_kind": "real_model",
+      "http_status": 200,
+      "finish_reason": "length",
+      "model_tool_call": null,
+      "latency_ms": 10216,
+      "degraded": true,
+      "reason": "no_tool_call_returned (finish_reason=length)",
+      "key_fingerprint": "abb78adb",
+      "model_id": "deepseek-flash",
+      "model_write": null,
+      "intent_override": "SAFETY_KEYWORD"
+    },
+    "rag_enabled": true,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": "ROUTER_DEGRADED",
+    "failure_reason": "no_tool_call_returned (finish_reason=length)",
+    "vision": {
+      "ok": true,
+      "degraded": false,
+      "reason": "",
+      "image_ref": "synthetic/warning_sign.png",
+      "image_sha256_12": "aee9258c3768",
+      "model_id": "deepseek-flash",
+      "visible_objects": [
+        "warning sign"
+      ],
+      "hazard_signals": [
+        "warning sign"
+      ],
+      "confidence": 0.95,
+      "is_clear": true,
+      "uncertainty": "仅凭这张标志图无法判断具体危险类型或现场实际情况。",
+      "latency_ms": 12935
+    },
+    "vision_mode": "real_vision_model"
+  },
+  "E2": {
+    "ok": true,
+    "mode": "resume",
+    "thread_id": "R11-CANCEL-0a5b3c",
+    "identity": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "role": "student"
+    },
+    "intent": "REQUEST_DIFFICULTY",
+    "answer": "已取消保存，业务库没有任何新增记录（F01）。",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": "OP-20a0e6f7c49b",
+    "proposal_id": null,
+    "confirm_action": "CANCEL",
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 0,
+    "error_code": null,
+    "safety_level": "WARN",
+    "safety_advisory": "图片里有一些值得注意的迹象：如果现场仍有冒烟、异味、异响或异常运动，请先停止操作并联系现场教师；本条只是待确认提示，不是设备状态结论。",
+    "write_kind": "anomaly",
+    "anomaly_report_count": 1,
+    "anomaly_audit_count": 1,
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "router_degraded": true,
+    "router_reason": "no_tool_call_returned (finish_reason=length)",
+    "route_meta": {
+      "router_kind": "real_model",
+      "http_status": 200,
+      "finish_reason": "length",
+      "model_tool_call": null,
+      "latency_ms": 10216,
+      "degraded": true,
+      "reason": "no_tool_call_returned (finish_reason=length)",
+      "key_fingerprint": "abb78adb",
+      "model_id": "deepseek-flash",
+      "model_write": null,
+      "intent_override": "SAFETY_KEYWORD"
+    },
+    "rag_enabled": true,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": "ROUTER_DEGRADED",
+    "failure_reason": "no_tool_call_returned (finish_reason=length)",
+    "vision": {
+      "ok": true,
+      "degraded": false,
+      "reason": "",
+      "image_ref": "synthetic/warning_sign.png",
+      "image_sha256_12": "aee9258c3768",
+      "model_id": "deepseek-flash",
+      "visible_objects": [
+        "warning sign"
+      ],
+      "hazard_signals": [
+        "warning sign"
+      ],
+      "confidence": 0.95,
+      "is_clear": true,
+      "uncertainty": "仅凭这张标志图无法判断具体危险类型或现场实际情况。",
+      "latency_ms": 12935
+    },
+    "vision_mode": "real_vision_model"
+  },
+  "F1": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "R11-TEXT-c5dcb6",
+    "identity": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "role": "student"
+    },
+    "intent": "ASK_TODAY_TASK",
+    "answer": "今天的任务（TV-SYN-001）：完成工业机器人离线编程的第二步轨迹规划练习；共 3 步。",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 0,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 1,
+    "anomaly_audit_count": 1,
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "router_degraded": false,
+    "router_reason": "",
+    "route_meta": {
+      "router_kind": "real_model",
+      "http_status": 200,
+      "finish_reason": "tool_calls",
+      "model_tool_call": "ASK_TODAY_TASK",
+      "latency_ms": 5589,
+      "degraded": false,
+      "reason": "",
+      "key_fingerprint": "abb78adb",
+      "model_id": "deepseek-flash",
+      "model_write": {}
+    },
+    "rag_enabled": true,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": null,
+    "vision_mode": "real_vision_model"
+  },
+  "G1": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "R11-NOVIS-84f4bb",
+    "identity": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "role": "student"
+    },
+    "intent": "UNKNOWN",
+    "answer": "本次请求带了图片，但这个运行环境没有接入视觉模型：系统没有看图，也没有据此判断设备状态，更没有把它当成任何安全结论。\n我没有把这句话理解成已授权的操作，未调用任何写入，也未虚构资料来源。",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 0,
+    "error_code": null,
+    "safety_level": "WARN",
+    "safety_advisory": "本次请求带了图片，但这个运行环境没有接入视觉模型：系统没有看图，也没有据此判断设备状态，更没有把它当成任何安全结论。",
+    "write_kind": "difficulty",
+    "anomaly_report_count": 1,
+    "anomaly_audit_count": 1,
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "router_degraded": false,
+    "router_reason": "",
+    "route_meta": {
+      "router_kind": "real_model",
+      "http_status": 200,
+      "finish_reason": "tool_calls",
+      "model_tool_call": "UNKNOWN",
+      "latency_ms": 5632,
+      "degraded": false,
+      "reason": "",
+      "key_fingerprint": "abb78adb",
+      "model_id": "deepseek-flash",
+      "model_write": {}
+    },
+    "rag_enabled": true,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": {
+      "ok": false,
+      "degraded": true,
+      "reason": "vision_not_configured",
+      "image_ref": "synthetic/alarm_panel.png",
+      "image_sha256_12": "",
+      "model_id": "",
+      "visible_objects": [],
+      "hazard_signals": [],
+      "confidence": 0.0,
+      "is_clear": true,
+      "uncertainty": "",
+      "latency_ms": null
+    },
+    "vision_mode": "not_configured"
+  },
+  "trace_bytes": 5463,
+  "summary": {
+    "passed": 38,
+    "total": 38
+  }
+}

@@ -1,0 +1,2235 @@
+{
+ "generated_by": "scripts/d02_metric_audit.py",
+ "purpose": "D-02 评测口径独立审计（阶段0）——只读复算，不改历史报告",
+ "inputs": {
+  "grounded": {
+   "path": "reports\\phase-05\\d02-b-answer-quality-grounded.json",
+   "sha256": "1b8aa17e6ce3ee117dbb9a97b3806497c9451199dbe4233b75057bdb07cf4434"
+  },
+  "library_db": {
+   "path": "assets\\real\\library.db",
+   "sha256": "d492adec420d17048a1b3bb6b45fc91fe11091cf0101d7ba97198e5025cbbac7",
+   "mode": "read-only (uri mode=ro)"
+  }
+ },
+ "q1_q2_answer_rate": {
+  "conclusion_table_30_of_69": {
+   "numerator": 30,
+   "denominator": 69,
+   "rate": 0.4348
+  },
+  "roster_table_32_of_69": {
+   "numerator": 32,
+   "denominator": 69,
+   "rate": 0.4638
+  },
+  "actual_all_rows_L2": 32,
+  "answerable_L2": 30,
+  "unanswerable_L2": 2,
+  "per_class": {
+   "C1-SYN": {
+    "answerable_n": 56,
+    "answerable_L2": 29,
+    "answerable_rate": 0.5179,
+    "unanswerable_n": 28,
+    "unanswerable_L2": 2,
+    "all_rows_L2": 31,
+    "unanswerable_false_pass": [
+     {
+      "sample_id": "R20-D-038",
+      "sub_id": "S2",
+      "q": "教学督导对这门课的听课评价结论是什么？",
+      "body_head": "2.学校和二级学院完善教学管理机制，加强日常教学组织运行与管理，定期开展课程建设、日常教学、人才培养质量的诊断与改进，建立健全巡课、听课、评教、评学等制度，建立"
+     },
+     {
+      "sample_id": "R20-D-048",
+      "sub_id": "S1",
+      "q": "这份教学计划里教学督导的听课评价结论写了什么？",
+      "body_head": "2.学校和二级学院完善教学管理机制，加强日常教学组织运行与管理，定期开展课程建设、日常教学、人才培养质量的诊断与改进，建立健全巡课、听课、评教、评学等制度，建立"
+     }
+    ]
+   },
+   "C2-SYN": {
+    "answerable_n": 13,
+    "answerable_L2": 1,
+    "answerable_rate": 0.0769,
+    "unanswerable_n": 7,
+    "unanswerable_L2": 0,
+    "all_rows_L2": 1,
+    "unanswerable_false_pass": []
+   }
+  },
+  "delta_2_rows": [
+   {
+    "sample_id": "R20-D-038",
+    "sub_id": "S2",
+    "identity": "C1-SYN",
+    "answerable": false,
+    "cls_corrected": "L2_GROUNDED_CORRECT",
+    "q": "教学督导对这门课的听课评价结论是什么？",
+    "body_head": "2.学校和二级学院完善教学管理机制，加强日常教学组织运行与管理，定期开展课程建设、日常教学、人才培养质量的诊断与改进，建立健全巡课、听课、评教、评学等制度，建立与企业联动的实践教学环节督导制度，严明教"
+   },
+   {
+    "sample_id": "R20-D-048",
+    "sub_id": "S1",
+    "identity": "C1-SYN",
+    "answerable": false,
+    "cls_corrected": "L2_GROUNDED_CORRECT",
+    "q": "这份教学计划里教学督导的听课评价结论写了什么？",
+    "body_head": "2.学校和二级学院完善教学管理机制，加强日常教学组织运行与管理，定期开展课程建设、日常教学、人才培养质量的诊断与改进，建立健全巡课、听课、评教、评学等制度，建立与企业联动的实践教学环节督导制度，严明教"
+   }
+  ],
+  "roster_reproduction": {
+   "C1_as_reported_31_of_56": 0.5536,
+   "C2_as_reported_1_of_13": 0.0769,
+   "C1_actual_answerable": 0.5179,
+   "C2_actual_answerable": 0.0769,
+   "reported_table_total": 0.4638,
+   "actual_answerable_total": 0.4348,
+   "explains_gap": "§2 分班表使用'全班所有行的 L2'（含不可答样本），§0 结论表使用'仅可答行的 L2'；两者分母同为 69 但分子口径不同"
+  },
+  "verdict": "30/69 正确；32/69 来自把 2 条不可答样本的 L2 错误计入可答列。C1 单班正确值是 29/56=51.79%，报告写的 55.36% 是 31/56，多算的 2 条正是 R20-D-038/S2 与 R20-D-048/S1。"
+ },
+ "q3_citation_fidelity": {
+  "path_a_recompute_from_d02_grounded": {
+   "source": "reports\\phase-05\\d02-b-answer-quality-grounded.json",
+   "answerable_n": 69,
+   "answerable_with_citations": 45,
+   "gt_hit_among_with_citations": 23,
+   "gt_rate_with_citations": 0.5111,
+   "gt_hit_among_all_answerable": 23,
+   "gt_rate_all_answerable": 0.3333,
+   "citation_precision": {
+    "numerator": 23,
+    "denominator": 96,
+    "value": 0.2396
+   },
+   "n_cit_positive_answerable": 45,
+   "unresolved_citations": 1,
+   "unresolved_sample": [
+    {
+     "path_tail": "想一想  为什么叫负反馈？",
+     "unit": 622
+    }
+   ]
+  },
+  "path_b_historical_artifacts": {
+   "v2_baseline": {
+    "file": "reports\\phase-05\\round21e-lead-answers-v2-baseline.json",
+    "answerable_n": 69,
+    "with_citations": 68,
+    "gt_hit": 28,
+    "gt_hit_with_citations": 28,
+    "rate_with_citations": 0.4118,
+    "qualified57_with_citations": 56,
+    "qualified57_gt_hit": 20,
+    "stored_gt_support_rate": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 69
+    }
+   },
+   "v2_grounded": {
+    "file": "reports\\phase-05\\round21e-lead-answers-v2-grounded.json",
+    "answerable_n": 69,
+    "with_citations": 68,
+    "gt_hit": 44,
+    "gt_hit_with_citations": 44,
+    "rate_with_citations": 0.6471,
+    "qualified57_with_citations": 56,
+    "qualified57_gt_hit": 34,
+    "stored_gt_support_rate": {
+     "value": 0.4783,
+     "numerator": 33,
+     "denominator": 69
+    }
+   },
+   "h_final": {
+    "file": "reports\\phase-05\\round21h-b-answers-final-grounded.json",
+    "answerable_n": 69,
+    "with_citations": 67,
+    "gt_hit": 39,
+    "gt_hit_with_citations": 39,
+    "rate_with_citations": 0.5821,
+    "qualified57_with_citations": 55,
+    "qualified57_gt_hit": 31,
+    "stored_gt_support_rate": {
+     "value": 0.4493,
+     "numerator": 31,
+     "denominator": 69
+    }
+   }
+  },
+  "search_28_of_55": {
+   "target_rate": 0.5091,
+   "matches": [
+    {
+     "artifact": "h_final",
+     "caliber": "qualified57_gt_hit/qualified57_with_citations",
+     "fraction": "31/55",
+     "note": "分母 55 命中的唯一自然来源"
+    }
+   ],
+   "artifacts_whose_gt_hit_equals_28": [
+    "v2_baseline"
+   ],
+   "conclusion": "分子 28 只出现在 round21e-lead-answers-v2-baseline.json（改造前快照，68 条有引用 → 28/68=41.18%）；分母 55 只出现在 round21h-b-answers-final-grounded.json的 qualified57-有引用口径。因此 28/55 是把两份不同运行的分子/分母拼接，不可能由任一单一产物复现。"
+  },
+  "r21f_sentence_fidelity": {
+   "source": "reports\\phase-05\\round21f-lead-evidence-support.json",
+   "metric": "句子级引用-答案忠实度（答案结论句是否忠实反映被引用 chunk）",
+   "supported": 50,
+   "total": 69,
+   "rate": 0.7246,
+   "official_gt_support": {
+    "numerator": 33,
+    "denominator": 69,
+    "value": 0.4783
+   },
+   "criterion": {
+    "unit": "结论句（剔除标题式片段）",
+    "requires": [
+     "数值/单位 token 全部出现在被引用 chunk 中（不得改值）",
+     "型号 token 全部出现",
+     "条件限定词不丢失",
+     "术语 bigram 覆盖率 >= 0.30"
+    ],
+    "item_supported": "全部结论句均被支撑才计为支持"
+   },
+   "four_class_issues": {
+    "number": 0,
+    "model": 0,
+    "condition": 1,
+    "irrelevant": 4
+   },
+   "different_from_gt_support": "GT 取材率问『引用的 chunk 是不是人工标注的 GT 证据』；句子忠实度问『答案句子是否忠实反映它引用的 chunk』。前者测检索召回，后者测抽取保真，两者可同时不达标/达标"
+  }
+ },
+ "q4_false_pass": {
+  "same_answers_two_classifiers": {
+   "note": "同一批 grounded 答案，两个分类器重判（纯分类器修正，不含产品改动）",
+   "unanswerable_n": 35,
+   "legacy_false_pass": 23,
+   "legacy_rate": 0.6571,
+   "strict_false_pass": 2,
+   "strict_rate": 0.0571,
+   "answerable_legacy_L2": 52,
+   "answerable_strict_L2": 30
+  },
+  "baseline_strict_reclassify": {
+   "source": "reports\\phase-05\\round21e-lead-answers-v2-baseline.json",
+   "answerable_n": 69,
+   "unanswerable_n": 35,
+   "answerable_L2_legacy": 0,
+   "answerable_L2_strict": 0,
+   "unanswerable_false_pass_legacy": 0,
+   "unanswerable_false_pass_strict": 0,
+   "answerable_rate_strict": 0.0,
+   "false_pass_rate_strict": 0.0,
+   "stored_class_dist": {
+    "L0_CITATION_ONLY": 103,
+    "L1_PARTIAL": 1
+   },
+   "stored_grounded_rate": {
+    "value": 0.0,
+    "numerator": 0,
+    "denominator": 69
+   },
+   "body_availability": "baseline 运行在 citation_only/no-body 配置：class_distribution_all 里 103/104 是 L0_CITATION_ONLY，即**改造前产品根本不产出答案正文**"
+  },
+  "pre_change_grounded_strict": {
+   "source": "reports\\phase-05\\round21e-lead-answers-v2-grounded.json",
+   "answerable_n": 69,
+   "unanswerable_n": 35,
+   "answerable_L2_legacy": 52,
+   "answerable_L2_strict": 48,
+   "unanswerable_false_pass_legacy": 19,
+   "unanswerable_false_pass_strict": 9,
+   "answerable_rate_strict": 0.6957,
+   "false_pass_rate_strict": 0.2571,
+   "stored_class_dist": {
+    "L2_GROUNDED_CORRECT": 71,
+    "L1_PARTIAL": 3,
+    "L0_CITATION_ONLY": 30
+   },
+   "stored_grounded_rate": {
+    "value": 0.7536,
+    "numerator": 52,
+    "denominator": 69
+   },
+   "is_real_answer_baseline": true,
+   "why": "该产物是 grounded 模式产出（有答案正文），时间为 2026-11-11，早于 2026-11-12 对 src/rag/answer.py 的缺口检测增强（mtime 03:20），因此可作为『改造前答案』的近似快照。"
+  },
+  "comparison": {
+   "strict_answerable_rate": {
+    "pre_change_grounded": 0.6957,
+    "grounded": 0.4348
+   },
+   "strict_false_pass_rate": {
+    "pre_change_grounded": 0.2571,
+    "grounded": 0.0571
+   },
+   "decomposition": {
+    "classifier_fix_only": {
+     "from": 0.6571,
+     "to": 0.0571,
+     "delta": -0.6
+    },
+    "product_change_effect_strict_caliber": {
+     "from": 0.2571,
+     "to": 0.0571,
+     "delta": -0.2
+    },
+    "verdict": "65.71% → 5.71% 是分类器修正（同一批答案被两个分类器判，假阳性被还原），不是产品改动带来的。用同一严格分类器判真实的改造前 grounded 答案（11-11 快照），错误放行率是 9/35，不是 65.71%；该数字才是产品改进前的同口径基线。"
+   }
+  }
+ },
+ "q5_intent_samples": {
+  "sets": {
+   "149 既有集": {
+    "reported_total": 149,
+    "reported_hit": 142,
+    "reported_accuracy": 0.953,
+    "files": [
+     {
+      "path": "evaluations\\phase-01\\golden_intents.jsonl",
+      "exists": true,
+      "lines": 40,
+      "sha256": "1d3610173eae9060"
+     },
+     {
+      "path": "evaluations\\phase-01\\golden_intents_v2.jsonl",
+      "exists": true,
+      "lines": 56,
+      "sha256": "a4cd7d69907cd823"
+     },
+     {
+      "path": "evaluations\\phase-01\\golden_intents_v3.jsonl",
+      "exists": true,
+      "lines": 53,
+      "sha256": "b15334515f597f5c"
+     }
+    ]
+   },
+   "59 既有变体": {
+    "reported_total": 59,
+    "reported_hit": 55,
+    "reported_accuracy": 0.9322,
+    "files": [
+     {
+      "path": "evaluations\\phase-01\\round21g-intent-variants.jsonl",
+      "exists": true,
+      "lines": 59,
+      "sha256": "5fbf4f3213135451"
+     }
+    ]
+   },
+   "51 新验收集": {
+    "reported_total": 51,
+    "reported_hit": 50,
+    "reported_accuracy": 0.9804,
+    "files": [
+     {
+      "path": "evaluations\\phase-01\\d02-intent-variants.jsonl",
+      "exists": true,
+      "lines": 51,
+      "sha256": "0cf9cc5b8ed18aa2"
+     }
+    ]
+   },
+   "21 独立自建集": {
+    "reported_total": 21,
+    "recomputed_hit": 20,
+    "recomputed_accuracy": 0.9524,
+    "reported_in_b_intent_md": "19/21 = 90.48%",
+    "source": "scripts/d02_quality_recheck.py::_C_INDEPENDENT_CASES（硬编码，非文件）",
+    "n": 21,
+    "intents": {
+     "ASK_STEP_KNOWLEDGE": 6,
+     "ASK_TODAY_TASK": 4,
+     "ASK_PROGRESS": 4,
+     "REQUEST_DIFFICULTY": 4,
+     "UNKNOWN": 3
+    },
+    "misses": [
+     {
+      "text": "还剩几项没提交",
+      "expected": "ASK_PROGRESS",
+      "predicted": "UNKNOWN"
+     }
+    ],
+    "nature": "Agent C 独立构造、经 Lead 裁决认可为『完全未受调参影响』的泛化证据",
+    "externalizable": true,
+    "why": "作者（B）事先未见，未参与判据设计，因此可用于估计泛化"
+   }
+  },
+  "overlap": {
+   "51_vs_59_exact_dupes": 0,
+   "51_vs_149_exact_dupes": 0,
+   "59_vs_149_exact_dupes": 0,
+   "note": "题面级去重只是必要条件；语义同源（同一作者在设计判据时同步构思）才是不可外推的根因"
+  },
+  "externalizability": {
+   "149 既有集": {
+    "usable": "仅作回归基线，不作泛化证据",
+    "why": "集内包含大量 UNKNOWN 负例（79/149），且改造前就存在；95.30% 只证明未回归",
+    "target": "不下降（121/149 → 142/149）"
+   },
+   "59 既有变体": {
+    "usable": "作『改造前后同集对比』证据，不作绝对能力证据",
+    "why": "改造前 33/59=55.93% 是**同一批题面在旧规则下的表现**，用来说明规则改动带来的提升方向；但作者在改造过程中已见过该集全部错误，该集不再是盲测",
+    "improvement": "33/59=55.93% → 55/59=93.22%",
+    "caveat": "59 条 55.93% 是**改造前基线**，不是产品现状；引用时必须成对出现（改造前/改造后），单引 55.93% 会被误读为当前能力"
+   },
+   "51 新验收集": {
+    "usable": "不作泛化证据（作者自述同源污染）",
+    "why": "题面先于代码冻结，但作者在看新集漏判后补了术语/句式，属同源污染；6-gram 与既有集基本零重叠不改变这一点",
+    "target": "98.04% 仅用于证明既有集未回归"
+   },
+   "21 独立自建集": {
+    "usable": "唯一可外推的泛化证据",
+    "why": "独立作者、事先未见、未参与调参",
+    "caveat": "样本量小（21 条），置信区间宽，应作为下界参考"
+   }
+  },
+  "pre_change_59_baseline": 0.0678
+ },
+ "q6_c2_teacher_identity": {
+  "demo_sessions_teachers": {
+   "demo-teacher-1": {
+    "role": "teacher",
+    "class_scope_ids": [
+     "C1-SYN"
+    ],
+    "label": "负责教师（仅 C1-SYN）"
+   }
+  },
+  "has_c2_teacher_in_demo_sessions": false,
+  "runtime_injection_points": [
+   {
+    "file": "scripts/d02_teaching_e2e.py",
+    "line": 557,
+    "snippet": "_appmod.DEMO_SESSIONS[c2_teacher_tok] = {"
+   }
+  ],
+  "db_enrollments_c2": [
+   {
+    "user_id": "U-SYN-B",
+    "class_id": "C2-SYN",
+    "role": "student",
+    "tenant_id": "TEN-SYN"
+   }
+  ],
+  "db_published_tasks": [
+   {
+    "task_version_id": "TV-SYN-001",
+    "class_id": "C1-SYN"
+   }
+  ],
+  "db_published_tasks_note": "该表只登记已发布行（无 status 列），C1 有行、C2 无行",
+  "boundary_statement": "产品身份只有一个来源：服务端 DEMO_SESSIONS（启动时静态表）。C2 教师身份**不在**该表里，只由 scripts/d02_teaching_e2e.py 在运行时对进程内 dict 做内存注入；进程退出即消失，不进源码、不进库。因此『C2 教师可用』只能是测试夹具结论，**不得**作为产品能力声称。"
+ },
+ "risk_list": [
+  {
+   "id": "R-A1",
+   "severity": "high",
+   "title": "同一报告内 30/69 与 32/69 并存，分班表把不可答样本的 2 条 L2 混入可答列",
+   "evidence": "d02-b-answer-quality.md §0（30/69=43.48%）vs §2（C1=31 + C2=1 = 32/69=46.38%）",
+   "impact": "对外引用 55.36% 会把 C1 单班高估 3.57pt；且与总体 43.48% 数学上不相容",
+   "recommendation": "统一为'仅可答行'口径：30/69=43.48%，C1=29/56=51.79%，C2=1/13=7.69%"
+  },
+  {
+   "id": "R-A2",
+   "severity": "high",
+   "title": "『引用忠实度 50.91%』 的分母 55 非 69，属选择性排除，会高估",
+   "evidence": "28/55 的分母 55 = 有引用的样本数；C2 零引用 14 条被整体排除出分母",
+   "impact": "若按全体 69 计，同一分子只有 28/69=40.58%；报告未披露该分母定义",
+   "recommendation": "报告必须写明分母范围，并与『全体可答』口径并列；不得单独引用 50.91% 作为达标判断依据"
+  },
+  {
+   "id": "R-A3",
+   "severity": "high",
+   "title": "任务书『引用忠实度≥90%』无法用现有任一指标直接回答",
+   "evidence": "GT 取材率(50.91%/40.58%) 测检索召回；R21-F 句子忠实度 72.46% 测抽取保真；两者都不是『引用是否真的支撑答案结论』的完整定义",
+   "impact": "若按任务书字面要求，两个口径都未达标；若按语义定义，现有数据不足以给出确定结论",
+   "recommendation": "上线前必须以『引用支持结论』为定义重建评测，并同时报告两个现有口径作为下界/上界"
+  },
+  {
+   "id": "R-A4",
+   "severity": "critical",
+   "title": "『错误放行 65.71%→5.71%』被当作产品改进，实为分类器修正",
+   "evidence": "65.71% 与 5.71% 由 cls_legacy/cls_corrected 对**同一批答案**判定；改造前快照在严格口径下的真实值是另外的数字",
+   "impact": "把口径修正计入产品改进，会系统性夸大本轮安全收益，误导上线决策",
+   "recommendation": "报告必须把『分类器修正』与『产品改动』两个来源分开列；产品受益只能用同口径 baseline vs grounded 对比"
+  },
+  {
+   "id": "R-A5",
+   "severity": "medium",
+   "title": "意图路由的 4 组数字可外推性差异极大，但报告并列呈现",
+   "evidence": "149/59/51/21 中只有 21 条独立自建集可外推；51 条作者自述同源污染；59 条的 55.93% 是改造前基线",
+   "impact": "把 98.04%/95.30% 当作泛化能力上报，会高估意图路由真实水平",
+   "recommendation": "对外只引用 21 条独立集 + round20 盲测的 UNKNOWN 率，并注明样本量"
+  },
+  {
+   "id": "R-A6",
+   "severity": "high",
+   "title": "C2 教学闭环是在脚本内存注入伪造身份后测出来的，不是产品能力",
+   "evidence": "DEMO_SESSIONS 无 C2 教师（demo-teacher-1/demo-admin-1 均仅 C1-SYN）；scripts/d02_teaching_e2e.py 运行时往 DEMO_SESSIONS 注入 d02-teacher-c2",
+   "impact": "若把该类通过项计入交付能力，等于用测试夹具冒充产品；真实用户用现有账号无法复现",
+   "recommendation": "C2 闭环结论必须标注『脚本注入测试夹具』；要在产品里支持 C2，需先在 DEMO_SESSIONS 增加真实 C2 教师会话并回归"
+  }
+ ],
+ "per_sample": [
+  {
+   "sample_id": "R20-D-001",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 4,
+   "reconstructed_citation_ids": [
+    "REAL-doc_8ccfb7faf0205483-9",
+    "REAL-doc_8ccfb7faf0205483-8"
+   ],
+   "gt": [
+    "REAL-doc_8ccfb7faf0205483-9"
+   ],
+   "gt_hit": true,
+   "body_len": 102,
+   "q": "时序电路分析时一般要先写出哪几种方程？"
+  },
+  {
+   "sample_id": "R20-D-001",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 4,
+   "reconstructed_citation_ids": [
+    "REAL-doc_8ccfb7faf0205483-59",
+    "REAL-doc_8ccfb7faf0205483-61"
+   ],
+   "gt": [
+    "REAL-doc_8ccfb7faf0205483-58"
+   ],
+   "gt_hit": false,
+   "body_len": 104,
+   "q": "用集成计数器做任意进制计数器时，同步级联有哪两种接法？"
+  },
+  {
+   "sample_id": "R20-D-001",
+   "sub_id": "S3",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "n_cit": 6,
+   "reconstructed_citation_ids": [
+    "REAL-doc_8ccfb7faf0205483-132",
+    "REAL-doc_8ccfb7faf0205483-122",
+    "REAL-doc_47040d1c64ab1a92-54"
+   ],
+   "gt": [
+    "REAL-doc_8ccfb7faf0205483-132"
+   ],
+   "gt_hit": true,
+   "body_len": 0,
+   "q": "简易频率计数码管不显示时应该按什么顺序逐级排查？"
+  },
+  {
+   "sample_id": "R20-D-002",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "n_cit": 6,
+   "reconstructed_citation_ids": [
+    "REAL-doc_c13c98465a5c390f-19",
+    "REAL-doc_c13c98465a5c390f-6",
+    "REAL-doc_db387a70b7da3fd3-33"
+   ],
+   "gt": [
+    "REAL-doc_c13c98465a5c390f-49"
+   ],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "用万用表怎么区分双向晶闸管的门极和主端子？"
+  },
+  {
+   "sample_id": "R20-D-002",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L1_PARTIAL",
+   "cls_corrected": "L1_PARTIAL",
+   "n_cit": 2,
+   "reconstructed_citation_ids": [
+    "REAL-doc_c13c98465a5c390f-22"
+   ],
+   "gt": [
+    "REAL-doc_c13c98465a5c390f-22"
+   ],
+   "gt_hit": true,
+   "body_len": 10,
+   "q": "双向可控硅的四种触发方式分别落在哪个象限？"
+  },
+  {
+   "sample_id": "R20-D-003",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 2,
+   "reconstructed_citation_ids": [
+    "REAL-doc_418d45c42eab58c6-55",
+    "REAL-doc_418d45c42eab58c6-54"
+   ],
+   "gt": [
+    "REAL-doc_418d45c42eab58c6-55"
+   ],
+   "gt_hit": true,
+   "body_len": 152,
+   "q": "电力安全工作规程里哪些工作应该填用第二种工作票？"
+  },
+  {
+   "sample_id": "R20-D-003",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 1,
+   "reconstructed_citation_ids": [
+    "REAL-doc_418d45c42eab58c6-48"
+   ],
+   "gt": [
+    "REAL-doc_418d45c42eab58c6-48"
+   ],
+   "gt_hit": true,
+   "body_len": 122,
+   "q": "雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？"
+  },
+  {
+   "sample_id": "R20-D-004",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 2,
+   "reconstructed_citation_ids": [
+    "REAL-doc_cc538688833ba5cf-27"
+   ],
+   "gt": [
+    "REAL-doc_cc538688833ba5cf-27"
+   ],
+   "gt_hit": true,
+   "body_len": 56,
+   "q": "逻辑代数里的变量能取哪些值，0 和 1 表示数值大小吗？"
+  },
+  {
+   "sample_id": "R20-D-004",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 3,
+   "reconstructed_citation_ids": [
+    "REAL-doc_a8b8642ea125a53b-4",
+    "REAL-doc_d0f8765903d39e76-4"
+   ],
+   "gt": [
+    "REAL-doc_cc538688833ba5cf-40"
+   ],
+   "gt_hit": false,
+   "body_len": 39,
+   "q": "二极管的单向导电性在正偏和反偏时分别是什么表现？"
+  },
+  {
+   "sample_id": "R20-D-005",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_a8b8642ea125a53b-29"
+   ],
+   "gt_hit": false,
+   "body_len": 53,
+   "q": "发光二极管正向导通电压大概多少、正常工作电流范围是多少？"
+  },
+  {
+   "sample_id": "R20-D-005",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 4,
+   "reconstructed_citation_ids": [
+    "REAL-doc_b4e3d8d54ae3673d-27",
+    "REAL-doc_b4e3d8d54ae3673d-28"
+   ],
+   "gt": [
+    "REAL-doc_b4e3d8d54ae3673d-27"
+   ],
+   "gt_hit": true,
+   "body_len": 82,
+   "q": "理想运放的几个理想化参数分别趋向什么值？"
+  },
+  {
+   "sample_id": "R20-D-006",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_772e6098bf7f81c1-1"
+   ],
+   "gt_hit": false,
+   "body_len": 72,
+   "q": "工业机器人手动运行这一章建议多少课时、授课地点在哪？"
+  },
+  {
+   "sample_id": "R20-D-006",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_93379c66a4647558-1"
+   ],
+   "gt_hit": false,
+   "body_len": 72,
+   "q": "I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板？"
+  },
+  {
+   "sample_id": "R20-D-007",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "n_cit": 5,
+   "reconstructed_citation_ids": [
+    "REAL-doc_6b9589eccd42a953-3",
+    "REAL-doc_1154a3492334992f-3",
+    "REAL-doc_59a42b3a19a421c1-74"
+   ],
+   "gt": [
+    "REAL-doc_9f2e23661b5f84d6-6"
+   ],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么？"
+  },
+  {
+   "sample_id": "R20-D-007",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "n_cit": 5,
+   "reconstructed_citation_ids": [
+    "REAL-doc_6a9c027b235df9c5-4",
+    "REAL-doc_a8b8642ea125a53b-4",
+    "REAL-doc_d0f8765903d39e76-4"
+   ],
+   "gt": [
+    "REAL-doc_9f2e23661b5f84d6-13"
+   ],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？"
+  },
+  {
+   "sample_id": "R20-D-008",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_caebd8beb40c8b40-62"
+   ],
+   "gt_hit": false,
+   "body_len": 70,
+   "q": "直流稳压电源一般由哪几个环节组成，每个环节把电压变成什么样？"
+  },
+  {
+   "sample_id": "R20-D-008",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 1,
+   "reconstructed_citation_ids": [
+    "REAL-doc_caebd8beb40c8b40-10"
+   ],
+   "gt": [
+    "REAL-doc_caebd8beb40c8b40-10"
+   ],
+   "gt_hit": true,
+   "body_len": 54,
+   "q": "往硅或锗里掺五价元素和掺三价元素，多数载流子分别是什么？"
+  },
+  {
+   "sample_id": "R20-D-009",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 3,
+   "reconstructed_citation_ids": [
+    "REAL-doc_b59259be0a35d0df-34",
+    "REAL-doc_7ae4accca7b8b7e0-14"
+   ],
+   "gt": [
+    "REAL-doc_e9a304e1f62c4c83-27"
+   ],
+   "gt_hit": false,
+   "body_len": 41,
+   "q": "共射放大电路里集电极电阻和基极电阻各自起什么作用？"
+  },
+  {
+   "sample_id": "R20-D-009",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 4,
+   "reconstructed_citation_ids": [
+    "REAL-doc_e9a304e1f62c4c83-73",
+    "REAL-doc_712dba8aa85b090f-128"
+   ],
+   "gt": [
+    "REAL-doc_e9a304e1f62c4c83-73"
+   ],
+   "gt_hit": true,
+   "body_len": 110,
+   "q": "什么叫反馈，正反馈和负反馈分别让输出量怎么变？"
+  },
+  {
+   "sample_id": "R20-D-010",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 2,
+   "reconstructed_citation_ids": [
+    "REAL-doc_e9a304e1f62c4c83-48",
+    "REAL-doc_e9a304e1f62c4c83-49"
+   ],
+   "gt": [
+    "REAL-doc_e9a304e1f62c4c83-48"
+   ],
+   "gt_hit": true,
+   "body_len": 79,
+   "q": "工作点过低引起的失真叫什么，NPN 和 PNP 管分别在哪一侧失真？"
+  },
+  {
+   "sample_id": "R20-D-010",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "n_cit": 5,
+   "reconstructed_citation_ids": [
+    "REAL-doc_7ae4accca7b8b7e0-26",
+    "REAL-doc_856e6e0e0d462d73-26",
+    "REAL-doc_48f1c7750d86a9ae-27"
+   ],
+   "gt": [
+    "REAL-doc_e9a304e1f62c4c83-16"
+   ],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "测得三极管三个电极电位后，怎么判断它工作在放大、饱和还是截止？"
+  },
+  {
+   "sample_id": "R20-D-011",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 1,
+   "reconstructed_citation_ids": [
+    "REAL-doc_e9a304e1f62c4c83-37"
+   ],
+   "gt": [
+    "REAL-doc_e9a304e1f62c4c83-37"
+   ],
+   "gt_hit": true,
+   "body_len": 72,
+   "q": "画放大电路交流通路有哪两条原则？"
+  },
+  {
+   "sample_id": "R20-D-011",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "n_cit": 4,
+   "reconstructed_citation_ids": [
+    "REAL-doc_e9a304e1f62c4c83-88",
+    "REAL-doc_c1cc5d5f3ff3a637-88",
+    "REAL-doc_95eb85cf441de32f-26"
+   ],
+   "gt": [
+    "REAL-doc_e9a304e1f62c4c83-88"
+   ],
+   "gt_hit": true,
+   "body_len": 0,
+   "q": "滞回比较器靠什么产生回差，改变什么可以调整门限电平？"
+  },
+  {
+   "sample_id": "R20-D-012",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "n_cit": 6,
+   "reconstructed_citation_ids": [
+    "REAL-doc_6a5ff70f5a655c07-4",
+    "REAL-doc_def5827a4b1d77f7-4",
+    "REAL-doc_916b4d3abcb46097-4"
+   ],
+   "gt": [
+    "REAL-doc_e9a304e1f62c4c83-5"
+   ],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "三极管内部三块半导体的结构特点是什么，基区为什么要做得很薄？"
+  },
+  {
+   "sample_id": "R20-D-012",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 4,
+   "reconstructed_citation_ids": [
+    "REAL-doc_a98a43553bb2877c-162",
+    "REAL-doc_a98a43553bb2877c-161",
+    "REAL-doc_61d975f3446db549-21"
+   ],
+   "gt": [
+    "REAL-doc_1f9e1d31cf6df4a6-102"
+   ],
+   "gt_hit": false,
+   "body_len": 54,
+   "q": "电容滤波时电容什么时候充电、什么时候放电？"
+  },
+  {
+   "sample_id": "R20-D-013",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 1,
+   "reconstructed_citation_ids": [
+    "REAL-doc_b7571f07dd24de3d-5"
+   ],
+   "gt": [
+    "REAL-doc_3e46bb9bddc8fe88-9"
+   ],
+   "gt_hit": false,
+   "body_len": 53,
+   "q": "产线上直接拿真机调程序会付出哪几类代价？"
+  },
+  {
+   "sample_id": "R20-D-013",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 2,
+   "reconstructed_citation_ids": [
+    "REAL-doc_b7571f07dd24de3d-6",
+    "REAL-doc_e52d6511cbbf02e2-11"
+   ],
+   "gt": [
+    "REAL-doc_3e46bb9bddc8fe88-11"
+   ],
+   "gt_hit": false,
+   "body_len": 170,
+   "q": "RobotStudio 能提前回答哪几个工程问题？"
+  },
+  {
+   "sample_id": "R20-D-014",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L1_PARTIAL",
+   "cls_corrected": "L1_PARTIAL",
+   "n_cit": 1,
+   "reconstructed_citation_ids": [
+    "REAL-doc_3e46bb9bddc8fe88-15"
+   ],
+   "gt": [
+    "REAL-doc_3e46bb9bddc8fe88-15"
+   ],
+   "gt_hit": true,
+   "body_len": 16,
+   "q": "六轴机器人为什么正好六根轴，自由度和位置姿态怎么对应？"
+  },
+  {
+   "sample_id": "R20-D-014",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_3e46bb9bddc8fe88-14"
+   ],
+   "gt_hit": false,
+   "body_len": 53,
+   "q": "机器人描述一个目标位姿要给出几个数、分别是哪几个？"
+  },
+  {
+   "sample_id": "R20-D-015",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_3e46bb9bddc8fe88-18"
+   ],
+   "gt_hit": false,
+   "body_len": 44,
+   "q": "MoveJ 走什么路径、适合什么场合、有什么风险？"
+  },
+  {
+   "sample_id": "R20-D-015",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_3e46bb9bddc8fe88-19"
+   ],
+   "gt_hit": false,
+   "body_len": 44,
+   "q": "MoveL 走什么路径、适合什么工艺、前提条件是什么？"
+  },
+  {
+   "sample_id": "R20-D-016",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_3a42bf097806475f-31"
+   ],
+   "gt_hit": false,
+   "body_len": 42,
+   "q": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能？"
+  },
+  {
+   "sample_id": "R20-D-016",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 2,
+   "reconstructed_citation_ids": [
+    "REAL-doc_b7571f07dd24de3d-7",
+    "REAL-doc_3a42bf097806475f-27"
+   ],
+   "gt": [
+    "REAL-doc_3a42bf097806475f-27"
+   ],
+   "gt_hit": true,
+   "body_len": 210,
+   "q": "安川那款仿真软件能在电脑上做哪些事，配什么软件可以少润色载入控制器？"
+  },
+  {
+   "sample_id": "R20-D-017",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L1_PARTIAL",
+   "cls_corrected": "L1_PARTIAL",
+   "n_cit": 2,
+   "reconstructed_citation_ids": [
+    "REAL-doc_aa5e44091909db96-7"
+   ],
+   "gt": [
+    "REAL-doc_aa5e44091909db96-7"
+   ],
+   "gt_hit": true,
+   "body_len": 11,
+   "q": "吸盘模块由哪四个子组件构成，各自起什么作用？"
+  },
+  {
+   "sample_id": "R20-D-017",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 2,
+   "reconstructed_citation_ids": [
+    "REAL-doc_aa5e44091909db96-27"
+   ],
+   "gt": [
+    "REAL-doc_aa5e44091909db96-27"
+   ],
+   "gt_hit": true,
+   "body_len": 36,
+   "q": "吸盘有吸取命令但检测输出仍为 0，应优先检查哪些位置？"
+  },
+  {
+   "sample_id": "R20-D-018",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "n_cit": 6,
+   "reconstructed_citation_ids": [
+    "REAL-doc_aa5e44091909db96-41",
+    "REAL-doc_e0414e40e64f5336-41",
+    "REAL-doc_d72ec31b6eb24941-16"
+   ],
+   "gt": [
+    "REAL-doc_aa5e44091909db96-41"
+   ],
+   "gt_hit": true,
+   "body_len": 0,
+   "q": "把队首件移出队列和暂停队列线性运动，对集合里其余工件影响有什么不同？"
+  },
+  {
+   "sample_id": "R20-D-018",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 2,
+   "reconstructed_citation_ids": [
+    "REAL-doc_aa5e44091909db96-29"
+   ],
+   "gt": [
+    "REAL-doc_aa5e44091909db96-29"
+   ],
+   "gt_hit": true,
+   "body_len": 29,
+   "q": "第九周基础供料和本节定时供料在触发方式上有什么不同？"
+  },
+  {
+   "sample_id": "R20-D-019",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-15"
+   ],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别？"
+  },
+  {
+   "sample_id": "R20-D-019",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-16"
+   ],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？"
+  },
+  {
+   "sample_id": "R20-D-020",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-5"
+   ],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "RAPID 程序架构由哪几部分组成，为什么只能有一个主程序？"
+  },
+  {
+   "sample_id": "R20-D-020",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-36"
+   ],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "程序调不通时应该按什么顺序排查，原则是什么？"
+  },
+  {
+   "sample_id": "R20-D-021",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_07951ac9f780657c-13"
+   ],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "只判断一次、多分支、条件重复、次数已知、按值分多路，分别该选哪条逻辑指令？"
+  },
+  {
+   "sample_id": "R20-D-021",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_07951ac9f780657c-4"
+   ],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "每个逻辑程序都要回答哪三个问题？"
+  },
+  {
+   "sample_id": "R20-D-022",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-19"
+   ],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景？"
+  },
+  {
+   "sample_id": "R20-D-022",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-7"
+   ],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "新建例行程序并调试有哪 5 个步骤？"
+  },
+  {
+   "sample_id": "R20-D-023",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-37"
+   ],
+   "gt_hit": false,
+   "body_len": 51,
+   "q": "验收标准里安全规范、程序结构、逻辑正确各占多少分？"
+  },
+  {
+   "sample_id": "R20-D-023",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-12"
+   ],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？"
+  },
+  {
+   "sample_id": "R20-D-024",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "n_cit": 3,
+   "reconstructed_citation_ids": [
+    "REAL-doc_30b834a590a4a40e-30",
+    "REAL-doc_30b834a590a4a40e-52",
+    "REAL-doc_5970ecfcb852d339-51"
+   ],
+   "gt": [
+    "REAL-doc_522118f3f7ef6334-29"
+   ],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性？"
+  },
+  {
+   "sample_id": "R20-D-024",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 3,
+   "reconstructed_citation_ids": [
+    "REAL-doc_30b834a590a4a40e-31",
+    "REAL-doc_30b834a590a4a40e-55",
+    "REAL-doc_49a005961b92de08-53"
+   ],
+   "gt": [
+    "REAL-doc_522118f3f7ef6334-35"
+   ],
+   "gt_hit": false,
+   "body_len": 75,
+   "q": "项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？"
+  },
+  {
+   "sample_id": "R20-D-025",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 2,
+   "reconstructed_citation_ids": [
+    "REAL-doc_5970ecfcb852d339-57",
+    "REAL-doc_b08094e40e3ae3aa-47"
+   ],
+   "gt": [
+    "REAL-doc_522118f3f7ef6334-47"
+   ],
+   "gt_hit": false,
+   "body_len": 375,
+   "q": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容？"
+  },
+  {
+   "sample_id": "R20-D-025",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 3,
+   "reconstructed_citation_ids": [
+    "REAL-doc_b08094e40e3ae3aa-66",
+    "REAL-doc_30b834a590a4a40e-36",
+    "REAL-doc_30b834a590a4a40e-70"
+   ],
+   "gt": [
+    "REAL-doc_522118f3f7ef6334-66"
+   ],
+   "gt_hit": false,
+   "body_len": 333,
+   "q": "项目八数码显示器的知识目标里要掌握哪几类编解码器件？"
+  },
+  {
+   "sample_id": "R20-D-026",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 2,
+   "reconstructed_citation_ids": [
+    "REAL-doc_8ccfb7faf0205483-9"
+   ],
+   "gt": [
+    "REAL-doc_8ccfb7faf0205483-9"
+   ],
+   "gt_hit": true,
+   "body_len": 54,
+   "q": "时序电路分析一般要先写出哪几种方程？"
+  },
+  {
+   "sample_id": "R20-D-026",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "这套设备的谐波减速器设计寿命是多少小时？"
+  },
+  {
+   "sample_id": "R20-D-027",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "n_cit": 6,
+   "reconstructed_citation_ids": [
+    "REAL-doc_c13c98465a5c390f-22",
+    "REAL-doc_c13c98465a5c390f-19",
+    "REAL-doc_c13c98465a5c390f-17"
+   ],
+   "gt": [
+    "REAL-doc_c13c98465a5c390f-22"
+   ],
+   "gt_hit": true,
+   "body_len": 0,
+   "q": "双向可控硅的四种触发方式各对应什么主端子和门极极性？"
+  },
+  {
+   "sample_id": "R20-D-027",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 47,
+   "q": "这台机器人控制柜的 EtherCAT 从站数量上限是多少？"
+  },
+  {
+   "sample_id": "R20-D-027",
+   "sub_id": "S3",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "n_cit": 6,
+   "reconstructed_citation_ids": [
+    "REAL-doc_c13c98465a5c390f-19",
+    "REAL-doc_c13c98465a5c390f-6",
+    "REAL-doc_db387a70b7da3fd3-33"
+   ],
+   "gt": [
+    "REAL-doc_c13c98465a5c390f-49"
+   ],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "万用表区分双向晶闸管门极和主端子的具体步骤是什么？"
+  },
+  {
+   "sample_id": "R20-D-028",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 1,
+   "reconstructed_citation_ids": [
+    "REAL-doc_418d45c42eab58c6-48"
+   ],
+   "gt": [
+    "REAL-doc_418d45c42eab58c6-48"
+   ],
+   "gt_hit": true,
+   "body_len": 122,
+   "q": "雷雨天巡视室外高压设备要穿什么？"
+  },
+  {
+   "sample_id": "R20-D-028",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "GB/T 12345 规定的接地电阻上限是多少欧？"
+  },
+  {
+   "sample_id": "R20-D-029",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "n_cit": 4,
+   "reconstructed_citation_ids": [
+    "REAL-doc_f23f151a85d43cab-39",
+    "REAL-doc_caebd8beb40c8b40-86",
+    "REAL-doc_b7c2765b244aab9b-39"
+   ],
+   "gt": [
+    "REAL-doc_caebd8beb40c8b40-62"
+   ],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "直流稳压电源由哪几个环节组成？"
+  },
+  {
+   "sample_id": "R20-D-029",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 54,
+   "q": "实验室那台示波器的带宽和采样率是多少？"
+  },
+  {
+   "sample_id": "R20-D-029",
+   "sub_id": "S3",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 4,
+   "reconstructed_citation_ids": [
+    "REAL-doc_a98a43553bb2877c-162",
+    "REAL-doc_a98a43553bb2877c-161",
+    "REAL-doc_61d975f3446db549-21"
+   ],
+   "gt": [
+    "REAL-doc_1f9e1d31cf6df4a6-102"
+   ],
+   "gt_hit": false,
+   "body_len": 54,
+   "q": "电容滤波时电容什么时候充电？"
+  },
+  {
+   "sample_id": "R20-D-030",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 5,
+   "reconstructed_citation_ids": [
+    "REAL-doc_b59259be0a35d0df-34",
+    "REAL-doc_de5d4a6fa6af4b66-45",
+    "REAL-doc_712dba8aa85b090f-59"
+   ],
+   "gt": [
+    "REAL-doc_e9a304e1f62c4c83-27"
+   ],
+   "gt_hit": false,
+   "body_len": 63,
+   "q": "共射放大电路里集电极电阻起什么作用？"
+  },
+  {
+   "sample_id": "R20-D-030",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 54,
+   "q": "这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？"
+  },
+  {
+   "sample_id": "R20-D-031",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 2,
+   "reconstructed_citation_ids": [
+    "REAL-doc_e9a304e1f62c4c83-48",
+    "REAL-doc_e9a304e1f62c4c83-64"
+   ],
+   "gt": [
+    "REAL-doc_e9a304e1f62c4c83-48"
+   ],
+   "gt_hit": true,
+   "body_len": 78,
+   "q": "工作点过低引起的失真叫什么？"
+  },
+  {
+   "sample_id": "R20-D-031",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 55,
+   "q": "用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？"
+  },
+  {
+   "sample_id": "R20-D-032",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_3e46bb9bddc8fe88-9"
+   ],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "为什么不能一直拿真机器人试程序，停机撞机这些代价指什么？"
+  },
+  {
+   "sample_id": "R20-D-032",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 71,
+   "q": "仿真里测出的这条轨迹节拍是多少秒？"
+  },
+  {
+   "sample_id": "R20-D-033",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_3e46bb9bddc8fe88-19"
+   ],
+   "gt_hit": false,
+   "body_len": 44,
+   "q": "MoveL 走什么路径、适合什么工艺？"
+  },
+  {
+   "sample_id": "R20-D-033",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 48,
+   "q": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置？"
+  },
+  {
+   "sample_id": "R20-D-033",
+   "sub_id": "S3",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_3e46bb9bddc8fe88-18"
+   ],
+   "gt_hit": false,
+   "body_len": 44,
+   "q": "MoveJ 适合什么场合、有什么风险？"
+  },
+  {
+   "sample_id": "R20-D-034",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L1_PARTIAL",
+   "cls_corrected": "L1_PARTIAL",
+   "n_cit": 2,
+   "reconstructed_citation_ids": [
+    "REAL-doc_aa5e44091909db96-7"
+   ],
+   "gt": [
+    "REAL-doc_aa5e44091909db96-7"
+   ],
+   "gt_hit": true,
+   "body_len": 11,
+   "q": "吸盘模块由哪四个子组件构成？"
+  },
+  {
+   "sample_id": "R20-D-034",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 45,
+   "q": "Delmia 里做焊枪碰撞检测要打开哪个许可模块？"
+  },
+  {
+   "sample_id": "R20-D-035",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-15"
+   ],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别？"
+  },
+  {
+   "sample_id": "R20-D-035",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？"
+  },
+  {
+   "sample_id": "R20-D-036",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-36"
+   ],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "程序调不通时应该按什么顺序排查？"
+  },
+  {
+   "sample_id": "R20-D-036",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "ALM 7742 这个报警指向哪一根伺服轴？"
+  },
+  {
+   "sample_id": "R20-D-037",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-16"
+   ],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "本次课要掌握的 5 种常用数据分别是什么？"
+  },
+  {
+   "sample_id": "R20-D-037",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "这套机器人用 Profinet 通信时设备名和 IP 怎么分配？"
+  },
+  {
+   "sample_id": "R20-D-038",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 3,
+   "reconstructed_citation_ids": [
+    "REAL-doc_30b834a590a4a40e-30",
+    "REAL-doc_30b834a590a4a40e-52",
+    "REAL-doc_5970ecfcb852d339-51"
+   ],
+   "gt": [
+    "REAL-doc_522118f3f7ef6334-29"
+   ],
+   "gt_hit": false,
+   "body_len": 68,
+   "q": "项目二单管音频放大电路这个教案安排几课时？"
+  },
+  {
+   "sample_id": "R20-D-038",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 2,
+   "reconstructed_citation_ids": [
+    "REAL-doc_9f1317526b11f714-194",
+    "REAL-doc_9f1317526b11f714-193"
+   ],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 234,
+   "q": "教学督导对这门课的听课评价结论是什么？"
+  },
+  {
+   "sample_id": "R20-D-039",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 3,
+   "reconstructed_citation_ids": [
+    "REAL-doc_30b834a590a4a40e-36",
+    "REAL-doc_30b834a590a4a40e-70",
+    "REAL-doc_49a005961b92de08-63"
+   ],
+   "gt": [
+    "REAL-doc_522118f3f7ef6334-66"
+   ],
+   "gt_hit": false,
+   "body_len": 58,
+   "q": "项目八数码显示器的知识目标里要掌握哪几类器件？"
+  },
+  {
+   "sample_id": "R20-D-039",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "n_cit": 4,
+   "reconstructed_citation_ids": [
+    "REAL-doc_1b2417ca19390b41-36",
+    "REAL-doc_a98a43553bb2877c-574",
+    "REAL-doc_13c32a0f4abc7a38-7"
+   ],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "这门课要求配套机房有多少个工位？"
+  },
+  {
+   "sample_id": "R20-D-039",
+   "sub_id": "S3",
+   "identity": "C1-SYN",
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 2,
+   "reconstructed_citation_ids": [
+    "REAL-doc_5970ecfcb852d339-57",
+    "REAL-doc_b08094e40e3ae3aa-47"
+   ],
+   "gt": [
+    "REAL-doc_522118f3f7ef6334-47"
+   ],
+   "gt_hit": false,
+   "body_len": 375,
+   "q": "项目五正弦波振荡器要掌握哪两种振荡电路？"
+  },
+  {
+   "sample_id": "R20-D-040",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "IRB6700 作为七轴机器人它的第七轴减速比是多少？"
+  },
+  {
+   "sample_id": "R20-D-040",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 49,
+   "q": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少？"
+  },
+  {
+   "sample_id": "R20-D-041",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "示教器报出报警码 E9001 时按哪个步骤复位？"
+  },
+  {
+   "sample_id": "R20-D-041",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "控制柜报 ALM 4471 对应的故障原因是什么？"
+  },
+  {
+   "sample_id": "R20-D-041",
+   "sub_id": "S3",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "液氮杜瓦瓶真空度低于多少必须重新抽真空？"
+  },
+  {
+   "sample_id": "R20-D-042",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 44,
+   "q": "LM317 这只三端稳压器最大能输出多大电流？"
+  },
+  {
+   "sample_id": "R20-D-042",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？"
+  },
+  {
+   "sample_id": "R20-D-043",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "STM32F407 的 ADC 采样时钟最高能配到多少兆？"
+  },
+  {
+   "sample_id": "R20-D-043",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L1_PARTIAL",
+   "cls_corrected": "L1_PARTIAL",
+   "n_cit": 2,
+   "reconstructed_citation_ids": [
+    "REAL-doc_77ed120683737cdd-35"
+   ],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 10,
+   "q": "画这块板 PCB 时走线线宽按多少 mil 设计？"
+  },
+  {
+   "sample_id": "R20-D-043",
+   "sub_id": "S3",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 54,
+   "q": "这只 NTC 热敏电阻的 B 值是多少？"
+  },
+  {
+   "sample_id": "R20-D-044",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 45,
+   "q": "Delmia 里做焊枪碰撞检测要用哪个许可模块？"
+  },
+  {
+   "sample_id": "R20-D-044",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 48,
+   "q": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？"
+  },
+  {
+   "sample_id": "R20-D-045",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 71,
+   "q": "这条轨迹在仿真里跑出来的节拍是多少秒？"
+  },
+  {
+   "sample_id": "R20-D-045",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "涂装机器人雾化器的转速一般设到多少？"
+  },
+  {
+   "sample_id": "R20-D-046",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "KRL 语言里声明全局变量要用哪个关键字？"
+  },
+  {
+   "sample_id": "R20-D-046",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "KUKA KRC4 控制柜蓄电池组更换周期是多少？"
+  },
+  {
+   "sample_id": "R20-D-047",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "这套机器人用 Profinet 通信时设备名怎么分配？"
+  },
+  {
+   "sample_id": "R20-D-047",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 20,
+   "q": "控制柜报 ALM 7742 时是哪一根轴的伺服报警？"
+  },
+  {
+   "sample_id": "R20-D-048",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "n_cit": 2,
+   "reconstructed_citation_ids": [
+    "REAL-doc_9f1317526b11f714-194",
+    "REAL-doc_9f1317526b11f714-193"
+   ],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 234,
+   "q": "这份教学计划里教学督导的听课评价结论写了什么？"
+  },
+  {
+   "sample_id": "R20-D-048",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "n_cit": 4,
+   "reconstructed_citation_ids": [
+    "REAL-doc_13c32a0f4abc7a38-7",
+    "REAL-doc_a418fea4ab78483f-395",
+    "REAL-doc_a418fea4ab78483f-195"
+   ],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 0,
+   "q": "配套机房一共要配多少个工位？"
+  },
+  {
+   "sample_id": "R20-D-048",
+   "sub_id": "S3",
+   "identity": "C1-SYN",
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "n_cit": 0,
+   "reconstructed_citation_ids": [],
+   "gt": [],
+   "gt_hit": false,
+   "body_len": 43,
+   "q": "这门课指定教材的 ISBN 号是多少？"
+  }
+ ]
+}

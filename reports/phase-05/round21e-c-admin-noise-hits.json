@@ -1,0 +1,29 @@
+[
+ {
+  "sample": "R20-D-029",
+  "sub": "S2",
+  "query": "实验室那台示波器的带宽和采样率是多少？",
+  "answerable": false,
+  "doc_id": "doc_a0f94103195df0ef",
+  "title": "robot-teaching-assistant/data/excluded/admin_noise/1.《工业机器人操作与编程》课程建设方案（2021-2025).docx · 加强实验室建设，不断引入新设备新技术。",
+  "locator": "第75段（Word 段落 unit_index=75）"
+ },
+ {
+  "sample": "R20-D-038",
+  "sub": "S2",
+  "query": "教学督导对这门课的听课评价结论是什么？",
+  "answerable": false,
+  "doc_id": "doc_a0f94103195df0ef",
+  "title": "robot-teaching-assistant/data/excluded/admin_noise/1.《工业机器人操作与编程》课程建设方案（2021-2025).docx",
+  "locator": "第72段（Word 段落 unit_index=72）"
+ },
+ {
+  "sample": "R20-D-048",
+  "sub": "S1",
+  "query": "这份教学计划里教学督导的听课评价结论写了什么？",
+  "answerable": false,
+  "doc_id": "doc_a0f94103195df0ef",
+  "title": "robot-teaching-assistant/data/excluded/admin_noise/1.《工业机器人操作与编程》课程建设方案（2021-2025).docx",
+  "locator": "第72段（Word 段落 unit_index=72）"
+ }
+]

@@ -1,0 +1,1917 @@
+{
+ "rule": "见脚本头部 docstring；评答案文本是否真正回答问题，不评引用命中",
+ "n_records": 69,
+ "records": [
+  {
+   "sample_id": "R20-D-001",
+   "sub_id": "S1",
+   "query": "时序电路分析时一般要先写出哪几种方程？",
+   "gt_evidence": [
+    "REAL-doc_8ccfb7faf0205483-9"
+   ],
+   "gt_text": "时序电路的基本分析方法 \n1、分析的一般步骤 \n归纳起来，在一般情况下可按下列步骤进行： \n⑴．写方程式 \n仔细观察、分析给定时序电路，然后再逐一写出： \n① 时钟方程：列出各个触发器时钟信号的逻辑表达式； \n② 输出方程：列出时序电路各个输出信号的逻辑表达式； \n③ 驱动方程：列出各个触发器同步输入端信号的逻辑表达\n式。 \n⑵．求状态方程 \n把驱动方程代入相应触发器的特性方程，即可求出时序电\n路的状态方程，也就是各个触发器次态输出的逻辑表达式，\n因为任何时序电路的状态，都是由组成该时序电路的各个\n触发器来记忆和表示的。",
+   "actual_answer": "根据已授权资料，需要写出：时钟方程、输出方程、驱动方程。分析的一般步骤 ①写方程式、 ②求状态方程、 ③状态计算 、 ④画状态图或列状态表、画时序图 ⑤电路功能说明 3.举例分析 | 认真听讲并对重要内容做好记录 | 70分钟。图中给出了分析时序电路的一般过程，可供参考。时序电路的基本分析方法。仔细观察、分析给定时序电路，然后再逐一写出。时序电路的分析就是给定时序逻辑电路，待求状态表、状。\n（依据：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第9页（PDF 页码 unit_index=9））；robot-teaching-assistant/data/excluded/unrelated/电工电子技术A-教案.docx · 教学过程（一） | 教学过程（一） | 教学过程（一） | 教学过程（一）（第86段（Word 段落 unit_index=86））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第8页（PDF 页码 unit_index=8）））",
+   "answer_body": "需要写出：时钟方程、输出方程、驱动方程。分析的一般步骤 ①写方程式、 ②求状态方程、 ③状态计算 、 ④画状态图或列状态表、画时序图 ⑤电路功能说明 3.举例分析 | 认真听讲并对重要内容做好记录 | 70分钟。图中给出了分析时序电路的一般过程，可供参考。时序电路的基本分析方法。仔细观察、分析给定时序电路，然后再逐一写出。时序电路的分析就是给定时序逻辑电路，待求状态表、状。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_8ccfb7faf0205483-9",
+    "REAL-doc_8ccfb7faf0205483-8",
+    "REAL-doc_8ccfb7faf0205483-14",
+    "REAL-doc_b08094e40e3ae3aa-86",
+    "REAL-doc_db387a70b7da3fd3-52"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "仔细观察、分析给定时序电",
+    "细观察、分析给定时序电路",
+    "观察、分析给定时序电路，"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-001",
+   "sub_id": "S2",
+   "query": "用集成计数器做任意进制计数器时，同步级联有哪两种接法？",
+   "gt_evidence": [
+    "REAL-doc_8ccfb7faf0205483-58"
+   ],
+   "gt_text": "七、用集成计数器构成任意进制计数器\n1．中规模集成计数器的级联\n       同步计数器74LS161有进位或借位输出端，可以\n选择合适的进位或借位输出信号来驱动下一级计\n数器计数。同步计数器级联的方式有两种，一种\n级间采用串行进位方式，即异步方式，这种方式\n是将低位计数器的进位输出直接作为高位计数器\n的时钟脉冲，异步方式的速度较慢。另一种级间\n采用并行进位方式，即同步方式，这种方式一般\n是把各计数器的CP端连在一起接统一的时钟脉冲，\n而低位计数器的进位输出送高位计数器的计数控\n制端。",
+   "actual_answer": "七、用集成计数器构成任意进制计数器。◼ 用集成计数器构成任意进制计数器。同步集成计数器74LS161的同步级联。他集成计数器构成任意进制计数器。同步计数器级联的方式有两种，一种。◼ 集成十进制同步双计数器。\n（依据：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 七、用集成计数器构成任意进制计数器（第59页（PDF 页码 unit_index=59））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 九、课后小结（第63页（PDF 页码 unit_index=63））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 七、用集成计数器构成任意进制计数器（第61页（PDF 页码 unit_index=61）））",
+   "answer_body": "七、用集成计数器构成任意进制计数器。◼ 用集成计数器构成任意进制计数器。同步集成计数器74LS161的同步级联。他集成计数器构成任意进制计数器。同步计数器级联的方式有两种，一种。◼ 集成十进制同步双计数器。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_8ccfb7faf0205483-59",
+    "REAL-doc_8ccfb7faf0205483-61",
+    "REAL-doc_8ccfb7faf0205483-57",
+    "REAL-doc_8ccfb7faf0205483-58",
+    "REAL-doc_8ccfb7faf0205483-63"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "七、用集成计数器构成任意",
+    "、用集成计数器构成任意进",
+    "用集成计数器构成任意进制"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-001",
+   "sub_id": "S3",
+   "query": "简易频率计数码管不显示时应该按什么顺序逐级排查？",
+   "gt_evidence": [
+    "REAL-doc_8ccfb7faf0205483-132"
+   ],
+   "gt_text": "三、测频仪的分析\n⒊总结—⑵ 电路检修技巧\n    对于简易频率计故障来说，可将该电路分为取样脉冲\n产生、门槛（与门）电路、计数\\译码\\显示电路等三部\n分。出现什么故障就查哪一部分电路。例如，如果出\n现数码管没有显示，那么可先查译码显示电路，测试\n有无七段码数据输出；如无问题则查计数电路，检查\n计数器CC40110有无输入脉冲，功能端信号是否正常；\n如无问题，再查与门电路，即查IC2b与IC2c，测量\nIC2c有无被测信号脉冲；如无问题，往下查，采样脉\n冲产生电路有无秒脉冲；直至找出故障点。",
+   "actual_answer": "实训环节10.2.2元器件的识别与检测 | CD40110 检测方法，将CD40110插人数字实验箱芯片座上，如图10-41a所示，接上电源和地，首先按照表10-8测试各功能端功能，然后使CD40110处于加计数状态，CPu端接频率为1 Hz左右的输入脉冲，观察半导体数码管显示的数字，验证加计数显示是否正确。\n（依据：陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/原始文件备份_2026-09-18/《电子技术》教案（2026-2027-1）.docx · 教学过程（三） | 教学过程（三） | 教学过程（三） | 教学过程（三）（第91段（Word 段落 unit_index=91）））",
+   "answer_body": "实训环节10.2.2元器件的识别与检测 | CD40110 检测方法，将CD40110插人数字实验箱芯片座上，如图10-41a所示，接上电源和地，首先按照表10-8测试各功能端功能，然后使CD40110处于加计数状态，CPu端接频率为1 Hz左右的输入脉冲，观察半导体数码管显示的数字，验证加计数显示是否正确。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_8ccfb7faf0205483-132",
+    "REAL-doc_8ccfb7faf0205483-122",
+    "REAL-doc_47040d1c64ab1a92-54",
+    "REAL-doc_49a005961b92de08-39",
+    "REAL-doc_522118f3f7ef6334-91"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-002",
+   "sub_id": "S1",
+   "query": "用万用表怎么区分双向晶闸管的门极和主端子？",
+   "gt_evidence": [
+    "REAL-doc_c13c98465a5c390f-49"
+   ],
+   "gt_text": "调光台灯的制作2元器件检测\n2．区分G极和T1极\n      把黑表笔接T1极，红表笔接T2极，电阻为无穷大。接着用红表笔尖把T2与G短路，\n给G极加上负触发信号，电阻值应为十欧左右(参见图(a))， 证明管子已经导通，导通\n方向为T1一T2。再将红表笔尖与G极脱开(但仍接T2)，若电阻值保持不变，证明管子\n在触发之后能维持导通状态. \n3.好坏的判别\n      在识别G、T1的过程中也就检查了双向晶闸管的触发能力。如果无论怎样对换 T1、\nG极的假设，都不能使双向晶闸管触发导通，则被测管子可能已损坏。",
+   "actual_answer": "①极间电阻测量 ②单向晶闸管导通性能试验 2.双向晶闸管检测 由双向品闸管内部结构可知:可将万用表置于RX1挡来测试双向晶闸管的电极与好坏。①判定T2极 ②区分G极和T1极 ③双向晶闸管好坏的判别 3.可关断晶闸管（GTO）检测 ①判定GTO的电极 ②检测触发能力 ③检测关断negligence 4.单。\n（依据：陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/原始文件备份_2026-09-18/《电子技术》教案（2026-2027-1）.docx · 教学过程（二） | 教学过程（二） | 教学过程（二） | 教学过程（二）（第57段（Word 段落 unit_index=57）））",
+   "answer_body": "①极间电阻测量 ②单向晶闸管导通性能试验 2.双向晶闸管检测 由双向品闸管内部结构可知:可将万用表置于RX1挡来测试双向晶闸管的电极与好坏。①判定T2极 ②区分G极和T1极 ③双向晶闸管好坏的判别 3.可关断晶闸管（GTO）检测 ①判定GTO的电极 ②检测触发能力 ③检测关断negligence 4.单。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_c13c98465a5c390f-19",
+    "REAL-doc_db387a70b7da3fd3-33",
+    "REAL-doc_47040d1c64ab1a92-33",
+    "REAL-doc_522118f3f7ef6334-57",
+    "REAL-doc_b08094e40e3ae3aa-57"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-002",
+   "sub_id": "S2",
+   "query": "双向可控硅的四种触发方式分别落在哪个象限？",
+   "gt_evidence": [
+    "REAL-doc_c13c98465a5c390f-22"
+   ],
+   "gt_text": "双向可控硅触发特性\n（1）Ⅰ＋触发方式  主端子T2为正，\nT1为负；门极电压G为正，T1为负，\n特性曲线在第Ⅰ象限；\n（2）Ⅰ-触发方式  主端子T2为正，\nT1为负；门极电压G为负，T1为正，特\n性曲线在第Ⅰ象限；\n（3）Ⅲ＋触发方式  主端子T2为负，T1为正；门极电压\nG为正，T1为负，特性曲线在第Ⅲ象限；\n（4）Ⅲ-触发方式  主端子T2为负，T1为正；门极电压G\n为负，T1为正，特性曲线在第Ⅲ象限。",
+   "actual_answer": "双向可控硅触发特性。\n（依据：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅触发特性（第22页（PDF 页码 unit_index=22）））",
+   "answer_body": "双向可控硅触发特性。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_c13c98465a5c390f-22",
+    "REAL-doc_c13c98465a5c390f-18",
+    "REAL-doc_c13c98465a5c390f-19",
+    "REAL-doc_c13c98465a5c390f-17",
+    "REAL-doc_c13c98465a5c390f-23"
+   ],
+   "auto_level": "L1_PARTIAL",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(short/empty)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-003",
+   "sub_id": "S1",
+   "query": "电力安全工作规程里哪些工作应该填用第二种工作票？",
+   "gt_evidence": [
+    "REAL-doc_418d45c42eab58c6-55"
+   ],
+   "gt_text": "1.2填用第二种工作票的工作：\n1.2.1、控制盘和低压配电盘、配电箱、电源干线上的工作；\n1.2.2、二次系统和照明等回路上的工作，无需将高压设备停电者或做安全措施者；\n1.2.3、转动中的发电机、同期调相机的励磁回路或高压电动机转子电阻回路上的工作。\n1.2.4、当运行人员用绝缘棒和电压互感器定相或用钳形电流表测量高压回路的电流。\n1.2.5大于表2-1距离的相关场所和带电设备外壳上的工作以及无可能触及带电设备导电部分的工作；\n1.2.6高压电力电缆不需 停电的设备。",
+   "actual_answer": "1.2填用第二种工作票的工作。1.1填用第一种工作票的工作。一、二种工作票只能延期一次。1.2.2、二次系统和照明等回路上的工作，无需将高压设备停电者或做安全措施者。1.1.2、二次系统和照明等回路上的工作，需要将高压设备停电或做安全措施者。1.1.3高压电力电缆需要停电的工作。\n（依据：robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 1.2填用第二种工作票的工作：（第55张幻灯片（unit_index=55））；robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 三、安全组织措施（第54张幻灯片（unit_index=54））；robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 2、填写与签发：（第56张幻灯片（unit_index=56）））",
+   "answer_body": "1.2填用第二种工作票的工作。1.1填用第一种工作票的工作。一、二种工作票只能延期一次。1.2.2、二次系统和照明等回路上的工作，无需将高压设备停电者或做安全措施者。1.1.2、二次系统和照明等回路上的工作，需要将高压设备停电或做安全措施者。1.1.3高压电力电缆需要停电的工作。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_418d45c42eab58c6-55",
+    "REAL-doc_418d45c42eab58c6-54",
+    "REAL-doc_418d45c42eab58c6-46",
+    "REAL-doc_418d45c42eab58c6-56",
+    "REAL-doc_418d45c42eab58c6-2"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "1.2填用第二种工作票的",
+    ".2填用第二种工作票的工",
+    "2填用第二种工作票的工作"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-003",
+   "sub_id": "S2",
+   "query": "雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？",
+   "gt_evidence": [
+    "REAL-doc_418d45c42eab58c6-48"
+   ],
+   "gt_text": "1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。  　　 \n　　　2、高压设备发生接地时，室内不得接近故障点4m以内，室外不得接近故障点8米以内，进入上述范围人员必须穿绝缘靴。\n\n  　　 3、雨天操作室外高压设备时，绝缘棒应有防雨罩，应穿绝缘靴。　　   　　　\n　　　4、接地电阻不合格，晴天操作巡视设备应穿绝缘靴。\n　　　5、在转动的发电机、同期调相机回路上进行不停机紧急处理，在装拆接地线时必须戴绝缘手套，穿绝缘靴。\n　　　6、在转动的发电机转子电阻回路上的工作应穿绝缘靴。\n（二）、绝缘靴的使用\n：",
+   "actual_answer": "1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。3、雨天操作室外高压设备时，绝缘棒应有防雨罩，应穿绝缘靴。2、高压设备发生接地时，室内不得接近故障点4m以内，室外不得接近故障点8米以内，进入上述范围人员必须穿绝缘靴。\n（依据：robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。（第48张幻灯片（unit_index=48）））",
+   "answer_body": "1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。3、雨天操作室外高压设备时，绝缘棒应有防雨罩，应穿绝缘靴。2、高压设备发生接地时，室内不得接近故障点4m以内，室外不得接近故障点8米以内，进入上述范围人员必须穿绝缘靴。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_418d45c42eab58c6-48",
+    "REAL-doc_418d45c42eab58c6-54",
+    "REAL-doc_418d45c42eab58c6-47",
+    "REAL-doc_b7571f07dd24de3d-8",
+    "REAL-doc_61d975f3446db549-34"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "1、雷雨天气，需要巡视室",
+    "、雷雨天气，需要巡视室外",
+    "雷雨天气，需要巡视室外高"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-004",
+   "sub_id": "S1",
+   "query": "逻辑代数里的变量能取哪些值，0 和 1 表示数值大小吗？",
+   "gt_evidence": [
+    "REAL-doc_cc538688833ba5cf-27"
+   ],
+   "gt_text": "(1)、逻辑变量\n 逻辑代数中的变量（逻辑变量）只能取两个值——0和1，而没\n有中间值。0和1并不表示数值的大小，而是表示两种对立的逻辑状态。\n称为逻辑0或逻辑1，这种表示方法叫状态赋值。\n   (2)、逻辑函数\n      概念：\n     Z=F（A、B、C、D…）逻辑即是“条件”与“结果”的关系。\n      特点：\n        逻辑函数与自变量的关系由有限个基本逻辑运算 （与、或、非）\n决定。\n         自变量和函数的值都只能取0或1。\n   (3)、基本逻辑运算——三种\n与  ( and ) 、或 (or ) 、 非 ( not )",
+   "actual_answer": "逻辑代数中的变量（逻辑变量）只能取两个值——0和1，而没。0和1并不表示数值的大小，而是表示两种对立的逻辑状态。\n（依据：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第7章 门电路及其应用（转换副本）.pdf · (1)、逻辑变量（第27页（PDF 页码 unit_index=27）））",
+   "answer_body": "逻辑代数中的变量（逻辑变量）只能取两个值——0和1，而没。0和1并不表示数值的大小，而是表示两种对立的逻辑状态。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_cc538688833ba5cf-27",
+    "REAL-doc_95eb85cf441de32f-42",
+    "REAL-doc_cc538688833ba5cf-54",
+    "REAL-doc_95eb85cf441de32f-43",
+    "REAL-doc_cc538688833ba5cf-5"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "逻辑代数中的变量（逻辑变",
+    "辑代数中的变量（逻辑变量",
+    "代数中的变量（逻辑变量）"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-004",
+   "sub_id": "S2",
+   "query": "二极管的单向导电性在正偏和反偏时分别是什么表现？",
+   "gt_evidence": [
+    "REAL-doc_cc538688833ba5cf-40"
+   ],
+   "gt_text": "（1）单向导电性→正向导通与反向截止\n1、特性:\ni\nRL\nDvI\n（2）说明：（1）必须限制正向电流；\n                      （2）二极管导通时，都有一定的管压降，\n                              这相当于接通时有一定的电阻；\n                      （3）二极管的反向电阻并非无穷大；  \n2、过渡过程：\n正通→反止，存在反向恢复时间tre，ns级\n反止→正通，开通时间，比tre很短\n特点：二极管从反向截止到正向导通的时间比从正向导通到反向截\n止的时间短得多，即过渡过程主要考虑反向恢复过程。 \n（一）二极管的开关特性及参数",
+   "actual_answer": "二、二极管的单向导电性。◼ 二极管的单向导电性。二极管正向偏置导通，反向偏置截止的特性称为单向导电性。\n（依据：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（1）（转换副本）.pdf · 二、二极管的单向导电性（第4页（PDF 页码 unit_index=4））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（1）（转换副本）.pdf · 本章主要学习内容（第1页（PDF 页码 unit_index=1））；PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source1/converted.pptx · 二、二极管的单向导电性（第4张幻灯片（unit_index=4）））",
+   "answer_body": "二、二极管的单向导电性。◼ 二极管的单向导电性。二极管正向偏置导通，反向偏置截止的特性称为单向导电性。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_a8b8642ea125a53b-4",
+    "REAL-doc_6a9c027b235df9c5-4",
+    "REAL-doc_d0f8765903d39e76-4",
+    "REAL-doc_a8b8642ea125a53b-1",
+    "REAL-doc_f23f151a85d43cab-1"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-005",
+   "sub_id": "S1",
+   "query": "发光二极管正向导通电压大概多少、正常工作电流范围是多少？",
+   "gt_evidence": [
+    "REAL-doc_a8b8642ea125a53b-29"
+   ],
+   "gt_text": "五、特殊二极管－－发光二极管\n发光二极管的主要参数 \n    1.峰值波长：指发光光谱中强度最大的波长，与PN结半导体材料\n和制造工艺有关，决定二极管发光的颜色。\n    2.正向电压：指发光二极管正向导通时两端的电压。发光二极管\n正向导通电压一般在2V左右。\n    3.正向电流：指发光二极管正向导通、正常发光时流过二极管的\n电流。发光二极管正常工作电流一般为7——50mA。\n    4.反向电压：指发光二极管所能承受的最高反向电压。发光二极\n管最高反向电压比普通二极管的最高反向工作电压小得多，一般只有\n几伏。\n    5.耗散功率：指发光二极管正常工作时所能承受的最大电流与电\n压的乘积。一般发光二极管的耗散功率为0.02——0.2W。",
+   "actual_answer": "资料缺口：已授权资料里找不到与本问题相关的「范围」具体数值，只检索到该主题的相邻内容，因此不作答以免编造。",
+   "answer_body": "资料缺口：已授权资料里找不到与本问题相关的「范围」具体数值，只检索到该主题的相邻内容，因此不作答以免编造。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_d0f8765903d39e76-29",
+    "REAL-doc_a8b8642ea125a53b-29",
+    "REAL-doc_6a9c027b235df9c5-29",
+    "REAL-doc_caebd8beb40c8b40-25",
+    "REAL-doc_83240bab8d9921e5-30"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-005",
+   "sub_id": "S2",
+   "query": "理想运放的几个理想化参数分别趋向什么值？",
+   "gt_evidence": [
+    "REAL-doc_b4e3d8d54ae3673d-27"
+   ],
+   "gt_text": "3、理想运放的特性\n运放的理想化模型是一组理想化的参数，是将实际\n运放等效为理想运放的条件，使分析和计算大大简化。 \n3. 开环输出电阻 Ro → 0\n1. 开环电压放大倍数 Aod→ \n2. 开环差模输入电阻Rid → \n4. 共模抑制比 KCMR → \n5. 通频带 BW → \n特性：\n动画\n动画",
+   "actual_answer": "运放的理想化模型是一组理想化的参数，是将实际。3、理想运放的特性。运放等效为理想运放的条件，使分析和计算大大简化。由理想运放的特性，导出两个关于理想运放的重要结论。理想运放的“虚短”“虚断”。\n（依据：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第3章 集成运算放大电路及其应用（1）（转换副本）.pdf · 3、理想运放的特性（第27页（PDF 页码 unit_index=27））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第3章 集成运算放大电路及其应用（1）（转换副本）.pdf · “虚短”和“虚断”（第28页（PDF 页码 unit_index=28））；99_归档_平时不用看/旧版文件/基于旧稿的前三周重排版.docx（第53段（Word 段落 unit_index=53）））",
+   "answer_body": "运放的理想化模型是一组理想化的参数，是将实际。3、理想运放的特性。运放等效为理想运放的条件，使分析和计算大大简化。由理想运放的特性，导出两个关于理想运放的重要结论。理想运放的“虚短”“虚断”。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_b4e3d8d54ae3673d-27",
+    "REAL-doc_b4e3d8d54ae3673d-28",
+    "REAL-doc_e9a304e1f62c4c83-78",
+    "REAL-doc_7aa01593a3afcf02-53",
+    "REAL-doc_b4e3d8d54ae3673d-23"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "运放的理想化模型是一组理",
+    "放的理想化模型是一组理想",
+    "的理想化模型是一组理想化"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-006",
+   "sub_id": "S1",
+   "query": "工业机器人手动运行这一章建议多少课时、授课地点在哪？",
+   "gt_evidence": [
+    "REAL-doc_772e6098bf7f81c1-1"
+   ],
+   "gt_text": "3、工业机器人的手动运行（11 课时） \n教学内容\n名称 工业机器人的手动运行 建议课时 11 课时 \n授课地点 实训室 授课形式 理实一体化 \n教学目标 \n知识目标 \n了解工业机器人的不同运行模式和运行模式的旋转依据； \n了解工业机器人手动运行的快捷设置菜单和快捷按钮； \n了解六轴工业机器人的关节轴和坐标系； \n了解线性运动和重定位运动； \n了解工业机器人紧急停止后的恢复方法； \n了解工具坐标系的定义方法和工具数据（tooldata）。 \n技能目标 \n掌握工业机器人手动/自动运行模式的切换，增量模式的开/\n关快捷切换的方法； \n掌握操纵杆速率的设置，能使用增量模式调整机器人步进\n速度的方法； \n掌握手动操作工业机器人单轴运动的方式，能进行单轴运\n动模式的快捷切换。 \n掌握手动操作工业机器人线性运动和重定位运动的方法； \n掌握 TCP 和 Z、X 法（N=4）设定工具坐标系并测试准确\n性的",
+   "actual_answer": "名称 工业机器人的手动运行 建议课时 11 课时。教学内容名称 | 工业机器人的手动运行 | 工业机器人的手动运行 | 建议课时 | 11 课时。3、工业机器人的手动运行（11 课时。了解工业机器人手动运行的快捷设置菜单和快捷按钮。掌握工业机器人手动/自动运行模式的切换，增量模式的开/。1. 工业机器人手动运行的快捷设置菜单按钮有什么作用。\n（依据：robot-teaching-assistant/data/active/operation_programming/工业机器人的手动运行.pdf · 3、工业机器人的手动运行（11 课时）（第1页（PDF 页码 unit_index=1））；robot-teaching-assistant/data/active/operation_programming/4-工业机器人的手动运行.docx（第38段（Word 段落 unit_index=38））；robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx · 1.\t工业机器人手动运行的快捷设置菜单按钮有什么作用？（第79段（Word 段落 unit_index=79）））",
+   "answer_body": "名称 工业机器人的手动运行 建议课时 11 课时。教学内容名称 | 工业机器人的手动运行 | 工业机器人的手动运行 | 建议课时 | 11 课时。3、工业机器人的手动运行（11 课时。了解工业机器人手动运行的快捷设置菜单和快捷按钮。掌握工业机器人手动/自动运行模式的切换，增量模式的开/。1. 工业机器人手动运行的快捷设置菜单按钮有什么作用。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_772e6098bf7f81c1-1",
+    "REAL-doc_772e6098bf7f81c1-3",
+    "REAL-doc_1b2417ca19390b41-79",
+    "REAL-doc_a8c2f4b192611271-44",
+    "REAL-doc_a8c2f4b192611271-38"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "名称工业机器人的手动运行",
+    "称工业机器人的手动运行建",
+    "工业机器人的手动运行建议"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-006",
+   "sub_id": "S2",
+   "query": "I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板？",
+   "gt_evidence": [
+    "REAL-doc_93379c66a4647558-1"
+   ],
+   "gt_text": "4、工业机器人的 I/O 通信设置（7 课时） \n教学内容\n名称 工业机器人的 I/O 通信设置 建议课时 7 课时 \n授课地点 实训室 授课形式 理实一体化 \n教学目标 \n知识目标 \n了解工业机器人 I/O 通信的种类； \n了解工业机器人 DSQC652 的标准 I/O 板。 \n技能目标 \n掌握示 DSQC 652 标准 I/O 板的配置； \n掌握数字量输入/输出信号的定义； \n掌握数字量输入/输出组信号的定义； \n掌握示 I/O 信号的监控查看、强制置位和快捷键设置。 \n教学环境\n及 \n资源准备 \n教材 \n张春芝，钟柱培，许妍妩.工业机器人操作与编程[M].北\n京：高等教育出版社，2018. \n资源 《工业机器人操作与编程》教学资源库（PPT/视频） \n实训环境 ABB 六轴串联机器人、总电源 \n参考资料 \n夏智武，许妍妩，迟澄.工业机器人技术基础[M].北京：高\n等教育出版社，201",
+   "actual_answer": "名称 工业机器人的 I/O 通信设置 建议课时 7 课时。4、工业机器人的 I/O 通信设置（7 课时。项目名称 | I/O 通信设置 | I/O 通信设置 | I/O 通信设置 | 任务名称 | 标准 I/O 板配置 | 标准 I/O 板配置 | 标准 I/O 板配置。教学内容名称 | 工业机器人的 I/O 通信设置 | 工业机器人的 I/O 通信设置 | 计划课时 | 计划课时 | 16 课时 | 16 课时 | 16 课时。掌握示 DSQC 652 标准 I/O 板的配置。掌握示 I/O 信号的监控查看、强制置位和快捷键设置。\n（依据：robot-teaching-assistant/data/active/operation_programming/工业机器人的IO通信设置.pdf · 4、工业机器人的 I/O 通信设置（7 课时）（第1页（PDF 页码 unit_index=1））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx（第825段（Word 段落 unit_index=825））；robot-teaching-assistant/data/active/operation_programming/5-工业机器人的IO通信设置.docx（第39段（Word 段落 unit_index=39）））",
+   "answer_body": "名称 工业机器人的 I/O 通信设置 建议课时 7 课时。4、工业机器人的 I/O 通信设置（7 课时。项目名称 | I/O 通信设置 | I/O 通信设置 | I/O 通信设置 | 任务名称 | 标准 I/O 板配置 | 标准 I/O 板配置 | 标准 I/O 板配置。教学内容名称 | 工业机器人的 I/O 通信设置 | 工业机器人的 I/O 通信设置 | 计划课时 | 计划课时 | 16 课时 | 16 课时 | 16 课时。掌握示 DSQC 652 标准 I/O 板的配置。掌握示 I/O 信号的监控查看、强制置位和快捷键设置。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_93379c66a4647558-1",
+    "REAL-doc_043a6e5bd8d51274-825",
+    "REAL-doc_043a6e5bd8d51274-750",
+    "REAL-doc_84796119254b7982-39",
+    "REAL-doc_84796119254b7982-42"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "名称工业机器人的I/O通",
+    "称工业机器人的I/O通信",
+    "工业机器人的I/O通信设"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-007",
+   "sub_id": "S1",
+   "query": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么？",
+   "gt_evidence": [
+    "REAL-doc_9f2e23661b5f84d6-6"
+   ],
+   "gt_text": "每次实验都按这6步操作\n07\n1\n输出 OFF\n2\n设置电压：5.00V\n3\n设置限流：0.020A（20mA）\n4\n接线并检查\n5\n输出 ON\n6\n看屏幕：V、A、CV / CC\n无短路；LED串电阻、方向对\n电解电容正负极对\n修改电路前\n先关闭输出\n再拔线、换元件\n5V / 0.000A\n先查OFF、开路、接触不良\nLED反接；也可能低于显示精度\nCC / 电压明显下降\n电流已达设定上限\n查负载太小、短路、接错\n有几mA，LED仍不亮\n先确认电流是否经过LED\n查旁路、反接、损坏、接触\n操作口令：先关输出，设电压，设限流，接线检查，再开输出。 【用时与任务】3分钟。带学生边指六步边复述口令，故障条用于之后巡视查阅。\n【讲法与指图】从上到下：输出OFF；设5.00V；设0.020A即20mA；接线并检查无短路、LED串电阻和方向、电容极性；输出ON；看V、A、CV/CC。指右侧，修改前一",
+   "actual_answer": "本页只讲实验电源的四种基本能力：调电压、限电流、看V/A/W、看CV/CC。\n（依据：PPT/01_上课文件/实验一/电子技术实验一_常用仪器基本电路二极管与电容.pptx · 实验室直流稳压电源：我们用它做什么？（第3张幻灯片（unit_index=3）））",
+   "answer_body": "本页只讲实验电源的四种基本能力：调电压、限电流、看V/A/W、看CV/CC。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_59a42b3a19a421c1-74",
+    "REAL-doc_6b9589eccd42a953-2",
+    "REAL-doc_1154a3492334992f-2",
+    "REAL-doc_9f2e23661b5f84d6-3",
+    "REAL-doc_9f2e23661b5f84d6-2"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-007",
+   "sub_id": "S2",
+   "query": "用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+   "gt_evidence": [
+    "REAL-doc_9f2e23661b5f84d6-13"
+   ],
+   "gt_text": "二极管档：测两个方向\n14\n1N4007：有色环的一端是阴极K\nA 阳极\nK 阴极\n正向\n红接A，黑接K\n通常约0.5～0.8V\n反向\n黑接A，红接K\n通常显示OL\n元件离开带电电路\n红接VΩ，黑接COM\n选择二极管档\n最低完成要求\n记录正向压降、反向读数\n完成后挑战\n用同样方法辨认另一只二极管的A与K 【用时与任务】10分钟，离开带电电路测1N4007正向与反向，记录读数。\n【讲法与指图】有色环端是阴极K，另一端为阳极A。黑线接COM、红线接VΩ，选二极管档；正向红接A、黑接K，反向交换表笔。0.5～0.8V只是硅二极管常见经验范围，读数受器件、电流和仪表影响，并非恒定规格；反向OL表示在该表量程与测试条件下未测到导通，不代表物理电流绝对为零。\n【提问及答案】问：“反接显示OL说明什么？”答：表内测试电压下二极管反向截止到仪表无法显示导通。\n【易错与排查】若两向都OL，核对接触、档位和引",
+   "actual_answer": "依据当前课次已授权资料：【转换副本】PPT/03_参考资料/原始课件/第3周_二极管原始课件_1（转换副本）.pdf · 二、二极管的单向导电性（第4页（PDF 页码 unit_index=4））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（1）（转换副本）.pdf · 二、二极管的单向导电性（第4页（PDF 页码 unit_index=4））；PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source1/converted.pptx · 二、二极管的单向导电性（第4张幻灯片（unit_index=4））；【转换副本】99_归档_平时不用看/旧版文件/0918_修订版教案（转换副本）.pdf（第6页（PDF 页码 unit_index=6））；【转换副本】99_归档_平时不用看/旧版文件/旧版教案（转换副本）.pdf（第6页（PDF 页码 unit_index=6））",
+   "answer_body": "",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_6a9c027b235df9c5-4",
+    "REAL-doc_a8b8642ea125a53b-4",
+    "REAL-doc_d0f8765903d39e76-4",
+    "REAL-doc_db387a70b7da3fd3-6",
+    "REAL-doc_47040d1c64ab1a92-6"
+   ],
+   "auto_level": "L0_CITATION_ONLY",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(short/empty)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-008",
+   "sub_id": "S1",
+   "query": "直流稳压电源一般由哪几个环节组成，每个环节把电压变成什么样？",
+   "gt_evidence": [
+    "REAL-doc_caebd8beb40c8b40-62"
+   ],
+   "gt_text": "七、直流稳压电源——电路的组成\n变压:  将交流电网电压u1变为合适的交流电压u2。\n整流:  将交流电压u2变为脉动的直流电压u3。\n滤波: 将脉动直流电压u3转变为平滑的直流电压u4。\n稳压: 清除电网波动及负载变化的影响,保持输出电压uo的稳定。\n整 流 电 路\n滤 波 电 路\n稳 压 电 路\n整 流 电 路\n滤 波 电 路\n稳 压 电 路\nu1\nu2\nu3\nu4\nuo\nRL",
+   "actual_answer": "资料缺口：已授权资料里找不到与本问题相关的具体数值（该问题需要 V、kV、mV 之类的量值），只检索到该主题的相邻内容，因此不作答以免编造。",
+   "answer_body": "资料缺口：已授权资料里找不到与本问题相关的具体数值（该问题需要 V、kV、mV 之类的量值），只检索到该主题的相邻内容，因此不作答以免编造。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_f23f151a85d43cab-39",
+    "REAL-doc_1f9e1d31cf6df4a6-121",
+    "REAL-doc_bb68873e0301ceab-15",
+    "REAL-doc_caebd8beb40c8b40-62",
+    "REAL-doc_b7c2765b244aab9b-15"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-008",
+   "sub_id": "S2",
+   "query": "往硅或锗里掺五价元素和掺三价元素，多数载流子分别是什么？",
+   "gt_evidence": [
+    "REAL-doc_caebd8beb40c8b40-10"
+   ],
+   "gt_text": "2.1.2 N型半导体和P型半导体\n本征半导体中由于载流子数量极少，导电能力很弱。如果有控制、有选择地掺入微量的有用杂质（某种元素），将使其导电能力大大增强，成为具有特定导电性能的杂质半导体。\n在硅或锗的晶体中掺入五价元 素磷，多数载流子则为电子。\n在硅或锗的晶体中掺入三价元 素硼，多数载流子则为空穴。 定义“杂质半导体”- 方法：有选择地掺入微量“有用”杂质。- 结果：导电能力极大增强，材料不纯了。- 新概念：这种半导体叫 杂质半导体。\nN型半导体（掺入五价元素）- 掺杂元素：磷 等五价元素（5个价电子）。- 机理：多出1个“多余”的电子 → 极易成为自由电子。- 结果：自由电子数量剧增，成为 多数载流子。- 命名：这种电子占多数的半导体叫 N型（Negative）。\nP型半导体（掺入三价元素）- 掺杂元素：硼 等三价元素（3个价电子）。- 机理：缺少1个电子 → 形成一个 “空位”。-",
+   "actual_answer": "在硅或锗的晶体中掺入五价元 素磷，多数载流子则为电子。在硅或锗的晶体中掺入三价元 素硼，多数载流子则为空穴。\n（依据：PPT/03_参考资料/原始课件/第2周_常用元件原始课件.pptx · 2.1.2 N型半导体和P型半导体（第10张幻灯片（unit_index=10）））",
+   "answer_body": "在硅或锗的晶体中掺入五价元 素磷，多数载流子则为电子。在硅或锗的晶体中掺入三价元 素硼，多数载流子则为空穴。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_caebd8beb40c8b40-10",
+    "REAL-doc_83240bab8d9921e5-13",
+    "REAL-doc_caebd8beb40c8b40-12",
+    "REAL-doc_83240bab8d9921e5-15",
+    "REAL-doc_55bcccafb8062321-22"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "在硅或锗的晶体中掺入五价",
+    "硅或锗的晶体中掺入五价元",
+    "或锗的晶体中掺入五价元素"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-009",
+   "sub_id": "S1",
+   "query": "共射放大电路里集电极电阻和基极电阻各自起什么作用？",
+   "gt_evidence": [
+    "REAL-doc_e9a304e1f62c4c83-27"
+   ],
+   "gt_text": "3.2.2  放大电路中各元件的作用\n+\nui\n\niC\n+\n        uBE\n          \n+\nuCE\n\n+VCC\nRB\nRC\n+\nuo\n\nC2\n+\nC1\n+\niB\n晶体管: 放大元件。\n电源EC：保证发射结处于正向偏置、集电结处于反向偏置，为输出信号提供能量。\n集电极电阻RC ：将电流的变化变换为电压的变化，以实现电压放大。\n基极电阻RB：使发射结处于正向偏置、提供大小适当的基极电流。\n耦合电容C1和C2  ：用来隔断直流、耦合交流。电容值应足够大，以保证在一定 的频率范围内，电容上的交流压降可以忽略不计，即对交流信号可视为短路。",
+   "actual_answer": "1. 在共发射极基本放大电路中，集电极电阻RC的作用是（ C。集电极电阻RC ：将电流的变化变换为电压的变化，以实现电压放大。被放大的集电极电流。\n（依据：PPT/第二章三极管参考资料/习题参考答案.docx · 1. 在共发射极基本放大电路中，集电极电阻RC的作用是（ C ）。（第34段（Word 段落 unit_index=34））；PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 3.2.2  放大电路中各元件的作用（第27张幻灯片（unit_index=27））；【转换副本】PPT/第二章三极管参考资料/第2章 晶体管及其应用（1）（转换副本）.pdf · 基极电流（第14页（PDF 页码 unit_index=14）））",
+   "answer_body": "1. 在共发射极基本放大电路中，集电极电阻RC的作用是（ C。集电极电阻RC ：将电流的变化变换为电压的变化，以实现电压放大。被放大的集电极电流。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_712dba8aa85b090f-59",
+    "REAL-doc_b59259be0a35d0df-34",
+    "REAL-doc_7ae4accca7b8b7e0-14",
+    "REAL-doc_e9a304e1f62c4c83-27",
+    "REAL-doc_c1cc5d5f3ff3a637-27"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "。集电极电阻RC：将电流",
+    "集电极电阻RC：将电流的",
+    "电极电阻RC：将电流的变"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-009",
+   "sub_id": "S2",
+   "query": "什么叫反馈，正反馈和负反馈分别让输出量怎么变？",
+   "gt_evidence": [
+    "REAL-doc_e9a304e1f62c4c83-73"
+   ],
+   "gt_text": "反馈 — 将电路的输出量(电压或电流)的部分或全\n  部，通过一定的元件，以一定的方式回送到输入回\n  路，以改善放大电路的某些性能。\n2.  信号的两种流向\n正向传输：输入  输出\n反向传输：输出  输入\n— 开环\n— 闭环\n输入\n输出\n放大电路\n反馈网络\n12.1.2 反馈的基本概念\n正反馈：\n反馈信号消弱原输入信号，使输出量减小。\n负反馈：\n反馈信号增强原输入信号，使输出量增大。\n放大电路多采用负反馈",
+   "actual_answer": "●直流负反馈稳定直流输出量，能起到稳。●交流负反馈能稳定交流输出量，起到稳。反馈 — 将电路的输出量(电压或电流)的部分或全。反馈信号消弱原输入信号，使输出量减小。反馈信号增强原输入信号，使输出量增大。取出一部分输出，反馈到输入端。\n（依据：【转换副本】PPT/第二章三极管参考资料/第2章 晶体管及其应用（3）（转换副本）.pdf · （2）提高了电路及其放大倍数的稳定性（第8页（PDF 页码 unit_index=8））；PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 反馈 — 将电路的输出量(电压或电流)的部分或全（第73张幻灯片（unit_index=73））；PPT/99_归档_平时不用看/第二章/制作过程/preview.pdf · 先让输出“报告”自己的变化（第128页（PDF 页码 unit_index=128）））",
+   "answer_body": "●直流负反馈稳定直流输出量，能起到稳。●交流负反馈能稳定交流输出量，起到稳。反馈 — 将电路的输出量(电压或电流)的部分或全。反馈信号消弱原输入信号，使输出量减小。反馈信号增强原输入信号，使输出量增大。取出一部分输出，反馈到输入端。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_712dba8aa85b090f-128",
+    "REAL-doc_e9a304e1f62c4c83-73",
+    "REAL-doc_c1cc5d5f3ff3a637-73",
+    "REAL-doc_a7f1d13a0c1db46d-8",
+    "REAL-doc_712dba8aa85b090f-134"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "反馈—将电路的输出量(电",
+    "馈—将电路的输出量(电压",
+    "—将电路的输出量(电压或"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-010",
+   "sub_id": "S1",
+   "query": "工作点过低引起的失真叫什么，NPN 和 PNP 管分别在哪一侧失真？",
+   "gt_evidence": [
+    "REAL-doc_e9a304e1f62c4c83-48"
+   ],
+   "gt_text": "一、放大电路的非线性失真\n因工作点不合适或者信号太大使放大电路的工作范围超出了晶体管特性曲线上的线性范围，从而引起非线性失真。\n1.  “Q” 过低引起截止失真\nNPN 管： uCE顶部失真为截止失真。\nPNP 管： uCE底部失真为截止失真。\nO\nQ\nib\nO\nt\nt\nO\nuBE/V\niB\nuBE/V\niB\nui\nuCE\niC\nic\nt  O\nO\niC\nO\n\nt\nuCE\nQ\nuce\n交流负载线",
+   "actual_answer": "NPN 管： uCE顶部失真为截止失真。PNP 管： uCE底部失真为截止失真。NPN 管：uCE底部失真为饱和失真。PNP 管： uCE顶部失真为饱和失真。\n（依据：PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 一、放大电路的非线性失真（第48张幻灯片（unit_index=48））；PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 2.  “Q” 过高引起饱和失真（第49张幻灯片（unit_index=49）））",
+   "answer_body": "NPN 管： uCE顶部失真为截止失真。PNP 管： uCE底部失真为截止失真。NPN 管：uCE底部失真为饱和失真。PNP 管： uCE顶部失真为饱和失真。",
+   "n_citations": 4,
+   "citation_ids": [
+    "REAL-doc_e9a304e1f62c4c83-48",
+    "REAL-doc_c1cc5d5f3ff3a637-48",
+    "REAL-doc_e9a304e1f62c4c83-49",
+    "REAL-doc_c1cc5d5f3ff3a637-49"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "NPN管：uCE顶部失真",
+    "PN管：uCE顶部失真为",
+    "N管：uCE顶部失真为截"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-010",
+   "sub_id": "S2",
+   "query": "测得三极管三个电极电位后，怎么判断它工作在放大、饱和还是截止？",
+   "gt_evidence": [
+    "REAL-doc_e9a304e1f62c4c83-16"
+   ],
+   "gt_text": "例：  测得电路中各晶体管各极的电位，判断各管的工作状态。\n解：\n判据：发射结正偏，且UBE>0，集电结反偏；放大\n            发射结正偏，集电结正偏；                      饱和\n            发射结反偏，或UBE<0，集电结反偏；截止\nVT1\n发射结正偏\n集电结反偏\n放大\nVT2\n发射结正偏\n集电结正偏\n饱和\nVT3\n发射结正偏\n集电结反偏\n放大\nVT4\n发射结零偏\n集电结反偏\n截止",
+   "actual_answer": "在晶体管放大电路中，测得晶体管的三个电极的电位如图1所示。在晶体管放大电路中，测得晶体管的三个电极的电位如。\n（依据：PPT/99_归档_平时不用看/第二章/制作过程/source2/converted.pptx · 例2：（第28张幻灯片（unit_index=28））；【转换副本】PPT/第二章三极管参考资料/第2章 晶体管及其应用（2）（转换副本）.pdf · 例2：（第28页（PDF 页码 unit_index=28）））",
+   "answer_body": "在晶体管放大电路中，测得晶体管的三个电极的电位如图1所示。在晶体管放大电路中，测得晶体管的三个电极的电位如。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_7ae4accca7b8b7e0-26",
+    "REAL-doc_856e6e0e0d462d73-26",
+    "REAL-doc_376130d1cd5c7be8-14",
+    "REAL-doc_1da0d4211c27aac2-28",
+    "REAL-doc_de5d4a6fa6af4b66-28"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-011",
+   "sub_id": "S1",
+   "query": "画放大电路交流通路有哪两条原则？",
+   "gt_evidence": [
+    "REAL-doc_e9a304e1f62c4c83-37"
+   ],
+   "gt_text": "二、放大电路的微变等效电路\n画交流通路原则：\n1. 直流电压源视为短路；\n2. 视电容对交流信号短路。\n微变等效电路是对交流分量而言，先画放大电路的交流通路，将交流通路中的晶体管用其微变等效电路来代替，即得到放大电路的微变等效电路。\nEC\nRB\nRC\n+\nui\n\n+\n\n\nRS\nus\n+\nuo\n\nC2\nRL\n+\nC1\n+\n+\nui\n\n+\n\n\nRS\nus\nRB\nRC\n+\nuo\n\nRL\n交流通路",
+   "actual_answer": "微变等效电路是对交流分量而言，先画放大电路的交流通路，将交流通路中的晶体管用其微变等效电路来代替，即得到放大电路的微变等效电路。画交流通路原则。\n（依据：PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 二、放大电路的微变等效电路（第37张幻灯片（unit_index=37）））",
+   "answer_body": "微变等效电路是对交流分量而言，先画放大电路的交流通路，将交流通路中的晶体管用其微变等效电路来代替，即得到放大电路的微变等效电路。画交流通路原则。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_e9a304e1f62c4c83-37",
+    "REAL-doc_c1cc5d5f3ff3a637-37",
+    "REAL-doc_e9a304e1f62c4c83-38",
+    "REAL-doc_c1cc5d5f3ff3a637-38",
+    "REAL-doc_e9a304e1f62c4c83-28"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "微变等效电路是对交流分量",
+    "变等效电路是对交流分量而",
+    "等效电路是对交流分量而言"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-011",
+   "sub_id": "S2",
+   "query": "滞回比较器靠什么产生回差，改变什么可以调整门限电平？",
+   "gt_evidence": [
+    "REAL-doc_e9a304e1f62c4c83-88"
+   ],
+   "gt_text": "2. 滞回比较器\n滞回比较器是一种能判断出两种状态的开关电路，广泛应用于自动控制电路中。\nuo\no\nUOM\n–UOM\nR1\nR2\nuI\n+\n–\n+\n–\n+\n+\n–\n+\nuo\nUREF\nRf\nu+\nu-\nu+\n滞回特性\nu+：上门限电平\n：下门限电平\n：回差电压\n可改变参考电压改变门限电平\n（改变R2Rf改变回差）",
+   "actual_answer": "依据当前课次已授权资料：PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 2. 滞回比较器（第88张幻灯片（unit_index=88））；PPT/第二章三极管参考资料/第二章主要参考ppt.pptx · 2. 滞回比较器（第88张幻灯片（unit_index=88））；【转换副本】99_归档_平时不用看/旧版文件/往年教案模板（转换副本）.pdf · （二）迟滞比较器（迟回比较器）（第26页（PDF 页码 unit_index=26））；11月1617ppt四件套/第3周_课件预览.pdf · 判断稳压效果，要说明改变了哪个条件（第59页（PDF 页码 unit_index=59））；PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/preview.pdf · 判断稳压效果，要说明改变了哪个条件（第59页（PDF 页码 unit_index=59））",
+   "answer_body": "",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_e9a304e1f62c4c83-88",
+    "REAL-doc_c1cc5d5f3ff3a637-88",
+    "REAL-doc_95eb85cf441de32f-26",
+    "REAL-doc_40286cefbd4a467b-59",
+    "REAL-doc_5dd4df71255dfcfe-59"
+   ],
+   "auto_level": "L0_CITATION_ONLY",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(short/empty)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-012",
+   "sub_id": "S1",
+   "query": "三极管内部三块半导体的结构特点是什么，基区为什么要做得很薄？",
+   "gt_evidence": [
+    "REAL-doc_e9a304e1f62c4c83-5"
+   ],
+   "gt_text": "三层半导体材料构成NPN型、PNP型\nN\nP\nN\n集电区\n发射区\n基区\n发射极\n集电极\n基极\nE\nC\nB\n发射结\n集电结\n1. 基区很薄\n2. 发射区掺杂浓度>>基区掺杂浓度\n3. 集电区尺寸>发射区尺寸，集电区掺杂浓度<发射区掺杂浓度\n结构特点：\n集电区：面积较大\n发射区：掺杂浓度较高\n基区：较薄，掺杂浓度低",
+   "actual_answer": "依据当前课次已授权资料：PPT/01_上课文件/第2周/第2周_课件预览.pdf · 半导体为什么特别？（第4页（PDF 页码 unit_index=4））；PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 三层半导体材料构成NPN型、PNP型（第5张幻灯片（unit_index=5））；PPT/第二章三极管参考资料/第二章主要参考ppt.pptx · 三层半导体材料构成NPN型、PNP型（第5张幻灯片（unit_index=5））；PPT/01_上课文件/第2周/第2周_上课课件.pptx · 半导体为什么特别？（第4张幻灯片（unit_index=4））；【转换副本】PPT/第二章三极管参考资料/第2章 晶体管及其应用（1）（转换副本）.pdf · （4）三极管四种工作状态（第25页（PDF 页码 unit_index=25））",
+   "answer_body": "",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_6a5ff70f5a655c07-4",
+    "REAL-doc_e9a304e1f62c4c83-5",
+    "REAL-doc_c1cc5d5f3ff3a637-5",
+    "REAL-doc_aaea3db2dd9b7a9d-4",
+    "REAL-doc_7ae4accca7b8b7e0-25"
+   ],
+   "auto_level": "L0_CITATION_ONLY",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(short/empty)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-012",
+   "sub_id": "S2",
+   "query": "电容滤波时电容什么时候充电、什么时候放电？",
+   "gt_evidence": [
+    "REAL-doc_1f9e1d31cf6df4a6-102"
+   ],
+   "gt_text": "WEEK 03   /   滤波与波形\n波形分析：电容何时充电？\n电子技术 · 半导体与电源\n103\nωt\n2\nU2\n0\nUO\nt1\nt4\nt3\nt2\n充电时间常数：\n放电时间常数：\n０<t<t1期间，电容两端电压小于u2, 二极管导通，电容充电\nt1<t<t2期间，电容两端电压高于u2, 二极管截止，电容放电\nt2<t<t3期间，电容两端电压小于u2, 二极管导通，电容充电 【原课件来源】原P070\n\n【完整知识】\n波形分析 / u2 / T / u1 / RL / VD1 / VD4 / VD3 / VD2 / UO / iL / C / ωt / 2 / U2 / 0 / UO / t1 / t4 / t3 / t2 / 充电时间常数： / 放电时间常数： / ０<t<t1期间，电容两端电压小于u2,　二极管导通，电容充电。 / t1<t<t2期间，电容两端电压高于u2,　二极管截止",
+   "actual_answer": "P022｜视频观察：电容什么时候充电。过渡：接下来：视频观察：电容什么时候充电。视频观察：电容什么时候充电。分别画半波、桥式、电容滤波波。０<t<t1期间，电容两端电压小于u2, 二极管导通，电容充电。t1<t<t2期间，电容两端电压高于u2, 二极管截止，电容放电。\n（依据：PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · P022｜视频观察：电容什么时候充电？（第162段（Word 段落 unit_index=162））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · 过渡：接下来：视频观察：电容什么时候充电？。（第161段（Word 段落 unit_index=161））；PPT/99_归档_平时不用看/第3周/制作过程/故事课堂_构建/classroom.pdf · 视频观察：电容什么时候充电？（第21页（PDF 页码 unit_index=21）））",
+   "answer_body": "P022｜视频观察：电容什么时候充电。过渡：接下来：视频观察：电容什么时候充电。视频观察：电容什么时候充电。分别画半波、桥式、电容滤波波。０<t<t1期间，电容两端电压小于u2, 二极管导通，电容充电。t1<t<t2期间，电容两端电压高于u2, 二极管截止，电容放电。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_a98a43553bb2877c-162",
+    "REAL-doc_a98a43553bb2877c-161",
+    "REAL-doc_61d975f3446db549-21",
+    "REAL-doc_6a5ff70f5a655c07-80",
+    "REAL-doc_f23f151a85d43cab-22"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "０<t<t1期间，电容两",
+    "<t<t1期间，电容两端",
+    "t<t1期间，电容两端电"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-013",
+   "sub_id": "S1",
+   "query": "产线上直接拿真机调程序会付出哪几类代价？",
+   "gt_evidence": [
+    "REAL-doc_3e46bb9bddc8fe88-9"
+   ],
+   "gt_text": "PART 2 · 为什么需要离线编程\n企业为什么不能一直拿真机器人试？\n停机——机器人停下来编程，整条产线陪停，损失按小时算。\n撞机——真撞一次＝维修费＋交付延期，一起算上。\n占线——改一次程序、动一次真机、试一次工艺，都占产能。\n安全——人靠太近手动试，出一次事故就是大事。\n试错成本——试错要真工件、真工艺、真节拍，一样都少不了。\n所以：把“行不行”，先在电脑里回答\n10\n为什么不能一直拿真机器人试？\n停机\n碰撞\n占产能\n安全风险\n试错成本\n↓\n把“行不行”，先在电脑里回答。 【建议时间】4分钟\n【教师怎么说】那企业为什么不能一直拿真机器人来试？看这五条账单。第一条，停机：机器人停下来编程，整条产线陪着停，损失按小时算。第二条，撞机：真撞一次，维修费加交付延期，一起算。第三条，占线：改一次程序、动一次真机、试一次工艺，都占着产能。第四条，安全：人靠太近手动试，出一次事故就是大事。第五条，",
+   "actual_answer": "左边卡是在线示教：人拿着示教器带真机走一遍、当场记点——现场、真机、直接，代价是停机、占产线、精度靠人手。\n（依据：PPT/working/ppt-master/projects/week01_lecture_v2_20260908/exports/week01_lecture_v2_20260908_214405.pptx · PART 2 · 为什么需要离线编程（第5张幻灯片（unit_index=5）））",
+   "answer_body": "左边卡是在线示教：人拿着示教器带真机走一遍、当场记点——现场、真机、直接，代价是停机、占产线、精度靠人手。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_b7571f07dd24de3d-5",
+    "REAL-doc_3e46bb9bddc8fe88-10",
+    "REAL-doc_e52d6511cbbf02e2-9",
+    "REAL-doc_3a42bf097806475f-9",
+    "REAL-doc_3e46bb9bddc8fe88-9"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-013",
+   "sub_id": "S2",
+   "query": "RobotStudio 能提前回答哪几个工程问题？",
+   "gt_evidence": [
+    "REAL-doc_3e46bb9bddc8fe88-11"
+   ],
+   "gt_text": "PART 2 · 为什么需要离线编程\nRobotStudio 解决的 5 个工程问题\n机器人够得到吗？\n仿真里回答\n会不会撞？\n仿真里回答\n这条轨迹合理吗？\n仿真里回答\n节拍跟得上吗？\n仿真里回答\n每次改动都要停机吗？\n仿真里回答\n离线编程工程师的活：提前把这些「？」变成「√」\n12\nRobotStudio\n够得到吗？\n会撞吗？\n路径合理吗？\n节拍够吗？\n要停机吗？ 【建议时间】4分钟\n【教师怎么说】RobotStudio 到底解决哪些工程问题？看这五条，每条都是一个工程师天天要问的问题。一，机器人够得到吗？二，会不会撞？三，这条轨迹合理吗？四，节拍跟得上吗？五，每次改动都要停机吗？五条右边都跟着同一个答案：仿真里回答。这五条不是罗列——它们是生产线上天天发生的真问题，哪一个等上了真机才发现，都是钱和事故。所以底下这条是你们的职业定位：离线编程工程师的活，就是提前把这些问号变成对勾。\n【没",
+   "actual_answer": "RobotStudio 提前回答哪些问题。RobotStudio。【教师怎么说】RobotStudio 到底提前回答哪些问题。五支箭头指向右边这个深色块——RobotStudio：这五个问题，全部先在仿真里回答，不等上了真机才发现。RobotStudio 解决的 5 个工程问题。【教师怎么说】RobotStudio 到底解决哪些工程问题。\n（依据：PPT/working/ppt-master/projects/week01_lecture_v2_20260908/exports/week01_lecture_v2_20260908_214405.pptx · PART 2 · 为什么需要离线编程（第6张幻灯片（unit_index=6））；PPT/output/Week01_Lecture_课堂投影精简版_v2.pptx · RobotStudio 解决的 5 个工程问题（第11张幻灯片（unit_index=11）））",
+   "answer_body": "RobotStudio 提前回答哪些问题。RobotStudio。【教师怎么说】RobotStudio 到底提前回答哪些问题。五支箭头指向右边这个深色块——RobotStudio：这五个问题，全部先在仿真里回答，不等上了真机才发现。RobotStudio 解决的 5 个工程问题。【教师怎么说】RobotStudio 到底解决哪些工程问题。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_b7571f07dd24de3d-6",
+    "REAL-doc_e52d6511cbbf02e2-11",
+    "REAL-doc_3a42bf097806475f-11",
+    "REAL-doc_1afec02a8501c55f-11",
+    "REAL-doc_3e46bb9bddc8fe88-11"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "【教师怎么说】Robot",
+    "教师怎么说】RobotS",
+    "师怎么说】RobotSt"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-014",
+   "sub_id": "S1",
+   "query": "六轴机器人为什么正好六根轴，自由度和位置姿态怎么对应？",
+   "gt_evidence": [
+    "REAL-doc_3e46bb9bddc8fe88-15"
+   ],
+   "gt_text": "PART 3 · 机器人怎样描述运动\n六轴机器人，为什么正好是六根轴？\nTCP\nJ1\nJ2\nJ3\nJ4\nJ5\nJ6\n示意简图，非 IRB2600 结构定位图\n自由度 ＝ 能独立改变的量\n位置 3 + 姿态 3 = 6\n六根轴，各贡献一个自由度\n六轴 ＝ 最常见的工业构型\n本课 IRB2600 就是六轴 · 待会儿认 J1~J6\n16 【建议时间】5分钟\n【教师怎么说】那机器人凭什么能凑出这六个数字？因为它有六根轴。看左边这张示意图：从底座往上，J1 到 J6，一根轴接一根轴，最上面那个红点是 TCP，工具中心点——机器人真正干活的末端。注意左下角小字：这是示意简图，不是 IRB2600 的结构定位图，比例别较真。右边是推导：自由度，等于能独立改变的量；位置 3 个加姿态 3 个等于 6；六根轴，各贡献一个自由度。底下这张卡收口：六轴，是最常见的工业构型，本课的 IRB2600 就是六轴——",
+   "actual_answer": "六轴机器人，为什么正好是六根轴。\n（依据：PPT/output/Week01_Lecture_课堂投影精简版_v1.pptx · PART 3 · 机器人怎样描述运动（第15张幻灯片（unit_index=15）））",
+   "answer_body": "六轴机器人，为什么正好是六根轴。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_3e46bb9bddc8fe88-15",
+    "REAL-doc_e52d6511cbbf02e2-15",
+    "REAL-doc_3a42bf097806475f-15",
+    "REAL-doc_1afec02a8501c55f-15",
+    "REAL-doc_8c7211ae3577caf7-20"
+   ],
+   "auto_level": "L1_PARTIAL",
+   "gt_overlap": true,
+   "gt_frags": [
+    "六轴机器人，为什么正好是",
+    "轴机器人，为什么正好是六",
+    "机器人，为什么正好是六根"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-014",
+   "sub_id": "S2",
+   "query": "机器人描述一个目标位姿要给出几个数、分别是哪几个？",
+   "gt_evidence": [
+    "REAL-doc_3e46bb9bddc8fe88-14"
+   ],
+   "gt_text": "PART 3 · 机器人怎样描述运动\n机器人说「去那里」——其实是 6 个数\n位置 —— 它在哪\nX · Y · Z\n三个方向的坐标值\n3+3=6\n位置 3 个数 ＋ 姿态 3 个数\n姿态 —— 它朝哪\nRx · Ry · Rz\n绕三条轴各转多少\n位姿 = (X, Y, Z, Rx, Ry, Rz)\n机器人不谈感觉，只谈数字——它按你给的数据动\n15\n机器人描述一个目标，要回答两个问题\n在哪里？\n位置\n朝哪里？\n姿态\n↓\n位姿 【建议时间】4分钟\n【教师怎么说】机器人要描述一个目标，先回答两个问题：它在哪里，以及工具朝哪个方向。位置和姿态合起来叫位姿。第一课只建立这个直觉，不急着把位姿写成一串数字。ABB 后续使用 robtarget 数据时，再学习位置、四元数姿态、构型与外轴数据的具体表示。\n【没人回应怎么办】拿手机举例：手机放在讲台哪个位置是位置；屏幕朝上还是朝下是姿态。\n【操作提醒】",
+   "actual_answer": "机器人描述一个目标，要回答两个问题。【教师怎么说】机器人要描述一个目标，先回答两个问题：它在哪里，以及工具朝哪个方向。\n（依据：PPT/output/Week01_Lecture_课堂投影精简版_v1.pptx · PART 3 · 机器人怎样描述运动（第14张幻灯片（unit_index=14）））",
+   "answer_body": "机器人描述一个目标，要回答两个问题。【教师怎么说】机器人要描述一个目标，先回答两个问题：它在哪里，以及工具朝哪个方向。",
+   "n_citations": 1,
+   "citation_ids": [
+    "REAL-doc_3e46bb9bddc8fe88-14"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "机器人描述一个目标，要回",
+    "器人描述一个目标，要回答",
+    "人描述一个目标，要回答两"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-015",
+   "sub_id": "S1",
+   "query": "MoveJ 走什么路径、适合什么场合、有什么风险？",
+   "gt_evidence": [
+    "REAL-doc_3e46bb9bddc8fe88-18"
+   ],
+   "gt_text": "PART 3 · 机器人怎样描述运动\nMoveJ：先到再说\nA\nB\n各关节协调，送到目标\nTCP 路径不保证直线\nJ ＝ Joint（关节）：六根轴各自转，把末端送过去\n注意：不负责避障——路上有障碍，它会照撞\n适合：\n大范围空程转场\nHome → 工件附近，快而顺\n19\n课程图示：P10 到 P20 的关节运动路径\nMoveJ\n关节运动\nTCP 轨迹不保证直线\n适合快速转场 【建议时间】4分钟\n【教师怎么说】第一个走法指令：MoveJ，标题四个字——先到再说。看左边的课程图示：末端从P10到P20，各关节协调运动，TCP经过的路径不保证是直线。右边讲它的性格：各关节协调，把末端送到目标；代价是 TCP 路径不保证直线。J 等于 Joint，关节——六根轴各自转，把末端送过去。红字这条务必记住：MoveJ 不负责避障，路上有障碍，它会照撞。那它适合干什么？看底下这张卡：大范围空程转场，比如",
+   "actual_answer": "资料缺口：检索到的资料里没有出现「MoveJ」，无法据此回答该问题，因此不作答以免编造。",
+   "answer_body": "资料缺口：检索到的资料里没有出现「MoveJ」，无法据此回答该问题，因此不作答以免编造。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_a98a43553bb2877c-533",
+    "REAL-doc_6a5ff70f5a655c07-109",
+    "REAL-doc_def5827a4b1d77f7-138",
+    "REAL-doc_9d0bea6e394ec4cb-138",
+    "REAL-doc_1f9e1d31cf6df4a6-107"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-015",
+   "sub_id": "S2",
+   "query": "MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+   "gt_evidence": [
+    "REAL-doc_3e46bb9bddc8fe88-19"
+   ],
+   "gt_text": "PART 3 · 机器人怎样描述运动\nMoveL：这条线不能歪\nA\nB\n不只管到哪，还管怎么过去\nL ＝ Linear：末端必须走直线\n适合：垂直取放 · 焊接 · 涂胶\n轨迹就是工艺本身——歪一点，工件就废\n前提：\n整段可达且不碰撞\n否则这条直线走不成\n20\n课程图示：P10 到 P20 的线性运动路径\nMoveL\n直线运动\nTCP 沿直线运动\n抓取 · 焊接 · 涂胶 【建议时间】4分钟\n【教师怎么说】第二个走法指令：MoveL，标题——这条线不能歪。看左边的课程图示：末端从P10到P20沿直线运动，这正是MoveL最关键的特征。右边：不只管到哪，还管怎么过去。L 等于 Linear，线性——末端必须走直线。它适合什么：垂直取放、焊接、涂胶——你想想，涂胶如果走曲线，胶条就拧了，所以轨迹就是工艺本身，歪一点，工件就废。底下这张卡是前提：整段可达且不碰撞，否则这条直线走不成——注意，Mo",
+   "actual_answer": "MoveL：这条线不能歪。MoveL。【教师怎么说】第二个走法指令：MoveL，标题——这条线不能歪。看左边的课程图示：末端从P10到P20沿直线运动，这正是MoveL最关键的特征。底下这张卡是前提：整段可达且不碰撞，否则这条直线走不成——注意，MoveL 不是想走直线就能走，中间被东西挡住、或者末端够不到，直线就断。【操作提醒】可口头对应第十七页演示：A 到 B 那一段用的就是 MoveL，垂直插下去，注意盯 TCP 是不是一条直线。\n（依据：PPT/output/Week01_Lecture_课堂投影精简版_v1.pptx · PART 3 · 机器人怎样描述运动（第19张幻灯片（unit_index=19）））",
+   "answer_body": "MoveL：这条线不能歪。MoveL。【教师怎么说】第二个走法指令：MoveL，标题——这条线不能歪。看左边的课程图示：末端从P10到P20沿直线运动，这正是MoveL最关键的特征。底下这张卡是前提：整段可达且不碰撞，否则这条直线走不成——注意，MoveL 不是想走直线就能走，中间被东西挡住、或者末端够不到，直线就断。【操作提醒】可口头对应第十七页演示：A 到 B 那一段用的就是 MoveL，垂直插下去，注意盯 TCP 是不是一条直线。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_3e46bb9bddc8fe88-19",
+    "REAL-doc_e52d6511cbbf02e2-19",
+    "REAL-doc_3a42bf097806475f-19",
+    "REAL-doc_1afec02a8501c55f-19",
+    "REAL-doc_8c7211ae3577caf7-24"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "MoveL：这条线不能歪",
+    "【教师怎么说】第二个走法",
+    "教师怎么说】第二个走法指"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-016",
+   "sub_id": "S1",
+   "query": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能？",
+   "gt_evidence": [
+    "REAL-doc_3a42bf097806475f-31"
+   ],
+   "gt_text": "ABB公司RobotStudio\n专用机器人编程RAPID语言编辑器和代码调试功能\n创建机器人、外轴、工装、设备及传送带等机械装置\n创建末端执行器曲线路径\n创建系统布局，通过导入不同型号的机器人、底座、设备及工具，设计不同功能的工作站\n设置任务框架，使用“设置任务框架”在工作站内搬移系统\n工作站信号与事件管理器功能\n碰撞控制功能，可使用“碰撞设置”功能校验机器人路径是否存在障碍物\n可达性分析功能，可设置夹具和工件，校验目标是否均在机器人可达范围内\n数据压缩与解压功能，将工作站及所属文件压缩为一个文件并解压，以方便人员间的协作与配合\n创建传送带并配置传送带跟踪系统，设置配备机器人和传送带的工作站，并创建传送带跟踪程序\n传输功能，可使用Virtual Robot 技术将离线创建的RAPID程序通过网络下载至机器人控制器\n与FlexPendant相配合来设计专用应用程序\n提供Robot Stud",
+   "actual_answer": "二、ABB离线编程与仿真软件RobotStudio。\n（依据：PPT/working/ppt-master/projects/week01_first_move_20260908/sources/工业机器人离线编程与仿真PPT.pptx · 二、ABB离线编程与仿真软件RobotStudio（第9张幻灯片（unit_index=9）））",
+   "answer_body": "二、ABB离线编程与仿真软件RobotStudio。",
+   "n_citations": 1,
+   "citation_ids": [
+    "REAL-doc_7081c780839604e3-9"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-016",
+   "sub_id": "S2",
+   "query": "安川那款仿真软件能在电脑上做哪些事，配什么软件可以少润色载入控制器？",
+   "gt_evidence": [
+    "REAL-doc_3a42bf097806475f-27"
+   ],
+   "gt_text": "安川公司MotoSim EG\n可在PC上定义机器人路径、速度及工具中心点、用户坐标系及I/O监视器等程序数据\n用户可移动虚拟机器人、输入数据，以创建机器人程序及将程序下载入机器人控制器中\n使用MotoCal软件和优化滤波器时，MotoSim EG无需或很少的润色即可载入机器人控制器中\n特点",
+   "actual_answer": "Virtual Controller，虚拟控制器：把真机器人控制器黑盒子里的那套软件，原样在电脑里再跑一份——注意\"原样\"，运动行为跟真机一致，RobotStudio 仿真可信的根子就在这。使用MotoCal软件和优化滤波器时，MotoSim EG无需或很少的润色即可载入机器人控制器中。【没人回应怎么办】若有人问\"虚拟控制器是不是把整台电脑也虚拟了\"，答：不是虚拟电脑，是把机器人控制器里跑的软件程序在电脑上再跑一份。【没人回应怎么办】若问\"虚拟控制器是不是把整台电脑也虚拟了\"，答：不是虚拟电脑，是把机器人控制器那个黑盒子里的软件程序在电脑上再跑一份。\n（依据：PPT/working/ppt-master/projects/week01_lecture_v2_20260908/exports/week01_lecture_v2_20260908_214405.pptx · PART 2 · 为什么需要离线编程（第7张幻灯片（unit_index=7））；PPT/output/Week01_Lecture_课堂投影精简版_v3.pptx · 安川公司MotoSim EG（第27张幻灯片（unit_index=27））；PPT/output/Week01_Lecture_课堂投影精简版_v2.pptx · 三个虚拟化概念（第12张幻灯片（unit_index=12）））",
+   "answer_body": "Virtual Controller，虚拟控制器：把真机器人控制器黑盒子里的那套软件，原样在电脑里再跑一份——注意\"原样\"，运动行为跟真机一致，RobotStudio 仿真可信的根子就在这。使用MotoCal软件和优化滤波器时，MotoSim EG无需或很少的润色即可载入机器人控制器中。【没人回应怎么办】若有人问\"虚拟控制器是不是把整台电脑也虚拟了\"，答：不是虚拟电脑，是把机器人控制器里跑的软件程序在电脑上再跑一份。【没人回应怎么办】若问\"虚拟控制器是不是把整台电脑也虚拟了\"，答：不是虚拟电脑，是把机器人控制器那个黑盒子里的软件程序在电脑上再跑一份。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_3a42bf097806475f-27",
+    "REAL-doc_0185e7e191543de2-13",
+    "REAL-doc_b7571f07dd24de3d-7",
+    "REAL-doc_e52d6511cbbf02e2-12",
+    "REAL-doc_3e46bb9bddc8fe88-12"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "使用MotoCal软件和",
+    "用MotoCal软件和优",
+    "MotoCal软件和优化"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-017",
+   "sub_id": "S1",
+   "query": "吸盘模块由哪四个子组件构成，各自起什么作用？",
+   "gt_evidence": [
+    "REAL-doc_aa5e44091909db96-7"
+   ],
+   "gt_text": "吸盘模块的四个子组件\n子组件 本课作用\nLineSensor 沿吸盘工作方向检测工件\nAttacher 把当前工件附着到工具\nDetacher 解除该工件与工具的附着关系\nLogicGate，Operator = NOT 把关闭吸取指令转换为释放触发\n本课按最终图完成基础吸放逻辑\n8",
+   "actual_answer": "吸盘模块的四个子组件。【接上页】刚才完成“吸盘模块的四个子组件”，本页进入“LineSensor 的创建入口”。\n（依据：PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf · 吸盘模块的四个子组件（第7页（PDF 页码 unit_index=7））；PPT/working/week10/candidate.pptx · LineSensor 的创建入口（第8张幻灯片（unit_index=8）））",
+   "answer_body": "吸盘模块的四个子组件。【接上页】刚才完成“吸盘模块的四个子组件”，本页进入“LineSensor 的创建入口”。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_aa5e44091909db96-7",
+    "REAL-doc_e0414e40e64f5336-7",
+    "REAL-doc_d72ec31b6eb24941-25",
+    "REAL-doc_059e14092b603600-8",
+    "REAL-doc_0228ea150c095779-26"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-017",
+   "sub_id": "S2",
+   "query": "吸盘有吸取命令但检测输出仍为 0，应优先检查哪些位置？",
+   "gt_evidence": [
+    "REAL-doc_aa5e44091909db96-27"
+   ],
+   "gt_text": "吸盘常见故障与检查位置\n现象 优先检查\n有吸取命令，检测输出仍为 0 检测线位置、Active、工件可检测设置\n检测到的是吸盘自身 工具取消“可由传感器检测”\n检测正确，工件仍不跟随 Child 绑定、Parent、Execute 连接\n吸取时工件突然跳位 Mount 是否为 False\n释放后跟随或回到旧位置 Detacher.Child、KeepPosition、NOT 支路\n先查检测到谁，再查是否执行了对应动作\n28",
+   "actual_answer": "有吸取命令，检测输出仍为 0 检测线位置、Active、工件可检测设置。\n（依据：PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf · 吸盘常见故障与检查位置（第27页（PDF 页码 unit_index=27）））",
+   "answer_body": "有吸取命令，检测输出仍为 0 检测线位置、Active、工件可检测设置。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_aa5e44091909db96-27",
+    "REAL-doc_e0414e40e64f5336-27",
+    "REAL-doc_d72ec31b6eb24941-45",
+    "REAL-doc_059e14092b603600-19",
+    "REAL-doc_0228ea150c095779-37"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "有吸取命令，检测输出仍为",
+    "吸取命令，检测输出仍为0",
+    "取命令，检测输出仍为0检"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-018",
+   "sub_id": "S1",
+   "query": "把队首件移出队列和暂停队列线性运动，对集合里其余工件影响有什么不同？",
+   "gt_evidence": [
+    "REAL-doc_aa5e44091909db96-41"
+   ],
+   "gt_text": "Dequeue 与暂停运动的区别\n操作 对象集合的变化 当前运动结果\nQueue.Dequeue 移出队首到位件 该件不再受此队列驱动\nLinearMover.Execute = 0 保留队列中的后续件 后续件暂时不移动\n恢复 Execute = 1 原等待队列继续存在 后续件继续朝末端移动\n两种作用配合，完成“到位件可取走、后续件等待”\n42",
+   "actual_answer": "依据当前课次已授权资料：PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf · Dequeue 与暂停运动的区别（第41页（PDF 页码 unit_index=41））；PPT/working/week10/history/吸盘在前版/第十周_Smart动态夹具与定时输送_上课版_预览.pdf · Dequeue 与暂停运动的区别（第41页（PDF 页码 unit_index=41））；PPT/第十周_上课用/第十周_定时输送与动态夹具_上课版_预览.pdf · Dequeue 与暂停运动的区别（第16页（PDF 页码 unit_index=16））；PPT/working/week09/candidate.pptx · 到位后退出运动队列（第32张幻灯片（unit_index=32））；PPT/第九周课PPT参考/项目四  仿真软件的应用.pptx · 应用Smart组件创建动态输送链（第26张幻灯片（unit_index=26））",
+   "answer_body": "",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_aa5e44091909db96-41",
+    "REAL-doc_e0414e40e64f5336-41",
+    "REAL-doc_d72ec31b6eb24941-16",
+    "REAL-doc_4e9be7b81a799946-32",
+    "REAL-doc_8f79b7eb859ccc2d-26"
+   ],
+   "auto_level": "L0_CITATION_ONLY",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(short/empty)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-018",
+   "sub_id": "S2",
+   "query": "第九周基础供料和本节定时供料在触发方式上有什么不同？",
+   "gt_evidence": [
+    "REAL-doc_aa5e44091909db96-29"
+   ],
+   "gt_text": "第九周与本节供料方式\n项目 第九周基础方案 本节定时方案\n生成触发 手动首件、空位后触发补料 Timer.Output 触发 Source\n队列运动 移动器保持开启 NOT 输出控制移动器\n末端占用 到位件退出队列 到位件退出队列，后续件暂停\n空位恢复 触发下一件生成 恢复供料计时与队列运动\n改为定时供料时，检查旧的直接触发支路是否仍留着\n30",
+   "actual_answer": "【接上页】刚才完成“定时输送的六个子组件”，本页进入“第九周与本节供料方式”。第九周与本节供料方式。项目 第九周基础方案 本节定时方案。\n（依据：PPT/working/week10/candidate.pptx · 第九周与本节供料方式（第29张幻灯片（unit_index=29））；PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf · 第九周与本节供料方式（第29页（PDF 页码 unit_index=29）））",
+   "answer_body": "【接上页】刚才完成“定时输送的六个子组件”，本页进入“第九周与本节供料方式”。第九周与本节供料方式。项目 第九周基础方案 本节定时方案。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_aa5e44091909db96-29",
+    "REAL-doc_e0414e40e64f5336-29",
+    "REAL-doc_d72ec31b6eb24941-4",
+    "REAL-doc_059e14092b603600-29",
+    "REAL-doc_0228ea150c095779-4"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "项目第九周基础方案本节定",
+    "目第九周基础方案本节定时",
+    "第九周基础方案本节定时方"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-019",
+   "sub_id": "S1",
+   "query": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别？",
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-15"
+   ],
+   "gt_text": "数据的三种存储类型\n新授\nVAR\n变量\n初始值：可有/无初值\n指针移到main后值可能丢失\n临时计数\nPERS\n可变量\n初始值：必须有初值\n始终保持最后一次赋值\n需要记住\nCONST\n常量\n初始值：必须有初值\n程序运行中不可修改\n固定参数\n安全操作 · 先确认后执行\n16 / 38 [过渡] VAR、PERS、CONST最容易混淆。可以这样记：VAR是草稿纸，PERS是记事本，CONST是印刷好的说明书。[互动] 如果要保存累计产量，应该选哪一种？\n\n要点：①VAR可能重置 ②PERS保持最新值 ③CONST程序内不可改\n时长：4分钟",
+   "actual_answer": "2.可变量PERS。PERS表示存储类型为可变量，特点。PERS表示存储类型为可变量。1.变量VAR。VAR表示存储类型为变量，特点。VAR表示存储类型为变量，变量型数据是在程序执行的过程中和停止时，都会保持着当前的值，不会改变，但如果程序指针被移动到主程序后，变量型数据的数值会丢失。\n（依据：robot-teaching-assistant/data/candidate/ppt_selected/5-4程序数据类型与分类.pptx · 程序数据的存储类型（第10张幻灯片（unit_index=10））；robot-teaching-assistant/data/candidate/ppt_selected/5-4程序数据类型与分类.pptx · 程序数据的存储类型（第7张幻灯片（unit_index=7）））",
+   "answer_body": "2.可变量PERS。PERS表示存储类型为可变量，特点。PERS表示存储类型为可变量。1.变量VAR。VAR表示存储类型为变量，特点。VAR表示存储类型为变量，变量型数据是在程序执行的过程中和停止时，都会保持着当前的值，不会改变，但如果程序指针被移动到主程序后，变量型数据的数值会丢失。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_c02f00e15a6e05a4-10",
+    "REAL-doc_c02f00e15a6e05a4-7",
+    "REAL-doc_1b2417ca19390b41-166",
+    "REAL-doc_c02f00e15a6e05a4-13",
+    "REAL-doc_c02f00e15a6e05a4-12"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-019",
+   "sub_id": "S2",
+   "query": "本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-16"
+   ],
+   "gt_text": "本次先掌握 5 种常用数据\n新授\nbool\nTRUE / FALSE\n条件与状态\nbyte\n0—255\n小整数\nclock\n计时对象\n先声明再复位\nnum\n整数/小数\n计数与计算\nstring\n最多80字符\n示教器提示\n今天的重点：num 用来存数，bool 用来存判断结果。\n安全操作 · 先确认后执行\n17 / 38 [过渡] RAPID数据类型很多，今天先抓住五种。重点是num和bool：num保存数量，bool保存真假状态。\n\n要点：①num用于计算 ②bool用于判断 ③clock/string按场景使用\n时长：3分钟",
+   "actual_answer": "依据当前课次已授权资料：robot-teaching-assistant/data/candidate/ppt_selected/5-6机器人的逻辑判断指令.pptx · 总结（第10张幻灯片（unit_index=10））；robot-teaching-assistant/data/candidate/ppt_selected/5-6机器人的逻辑判断指令.pptx · 主要内容（第2张幻灯片（unit_index=2））；PPT/working/ppt-master/projects/week01_first_move_20260908/sources/工业机器人离线编程与仿真PPT.pptx · 三、工业机器人常用编程指令（第59张幻灯片（unit_index=59））；robot-teaching-assistant/data/active/question_bank/机器人编程(判断).docx · 27、DSQC651标准板提供8个数字输入信号，地址范围是0-7。（正确）（第27段（Word 段落 unit_index=27））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 常用数学指令（第1591段（Word 段落 unit_index=1591））",
+   "answer_body": "",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_7e49d7b5ee67c68f-10",
+    "REAL-doc_7e49d7b5ee67c68f-2",
+    "REAL-doc_7081c780839604e3-59",
+    "REAL-doc_b47f106af6477a93-27",
+    "REAL-doc_043a6e5bd8d51274-1591"
+   ],
+   "auto_level": "L0_CITATION_ONLY",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(short/empty)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-020",
+   "sub_id": "S1",
+   "query": "RAPID 程序架构由哪几部分组成，为什么只能有一个主程序？",
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-5"
+   ],
+   "gt_text": "RAPID 程序架构：数据支撑动作\n复习\n1\n程序数据\n点位、工具、工件、数值\n2\n指令与函数\n运动、I/O、运算\n3\n例行程序\nRoutine / main\n4\n程序模块\n用户程序与数据\n5\nRAPID程序\n程序模块 + 系统模块\n只有一个主程序：main\n安全操作 · 先确认后执行\n06 / 38 [过渡] RAPID程序可以看成从底向上搭积木：数据支撑指令，指令组成例行程序，例行程序放在模块中。注意整个任务中只有一个main。\n\n要点：①数据是基础 ②模块管理程序 ③main负责调用\n时长：2分钟",
+   "actual_answer": "7、在Rapid程序中，只有一个主程序main，必须存放在第一个程序模块中，并作为整个Rapid程序执行的起点。需要注意的是，与一般的计算机语言不一样，RAPID 语言只有一个主程序 main，这也就意味，编写的其他程序需要通过主程序进行调用。任务 5.1 RAPID 编程语言与程序架构。在RAPID 程序中,只有一个主程序 main，并且作为整个RAPID 程序执行的起点，存在于任意一个程序模块中。项目二 基础示教编程与坐标标定 任务1 RAPID程序架构与程序管理 16。\n（依据：robot-teaching-assistant/data/active/question_bank/机器人编程(判断).docx（第6段（Word 段落 unit_index=6））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx（第1125段（Word 段落 unit_index=1125））；robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx · 任务 5.1 RAPID 编程语言与程序架构（第148段（Word 段落 unit_index=148）））",
+   "answer_body": "7、在Rapid程序中，只有一个主程序main，必须存放在第一个程序模块中，并作为整个Rapid程序执行的起点。需要注意的是，与一般的计算机语言不一样，RAPID 语言只有一个主程序 main，这也就意味，编写的其他程序需要通过主程序进行调用。任务 5.1 RAPID 编程语言与程序架构。在RAPID 程序中,只有一个主程序 main，并且作为整个RAPID 程序执行的起点，存在于任意一个程序模块中。项目二 基础示教编程与坐标标定 任务1 RAPID程序架构与程序管理 16。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_b47f106af6477a93-6",
+    "REAL-doc_043a6e5bd8d51274-1125",
+    "REAL-doc_1b2417ca19390b41-148",
+    "REAL-doc_1b2417ca19390b41-155",
+    "REAL-doc_b40567a9c82f94c1-33"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-020",
+   "sub_id": "S2",
+   "query": "程序调不通时应该按什么顺序排查，原则是什么？",
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-36"
+   ],
+   "gt_text": "调不通时，按这个顺序排查\n验收\n01\n编译错误\n检查分号、ENDIF、指令拼写\n02\n数据错误\n左右类型是否一致；变量是否已定义\n03\nI/O不动作\n信号名是否正确；是否先复位\n04\n结果不对\n检查条件顺序和边界值\n05\n机器人不运行\n检查模式、使动、PP位置和速度\n原则：先看屏幕，再看I/O，最后让机器人动。\n安全操作 · 先确认后执行\n37 / 38 [过渡] 遇到问题按从“程序”到“设备”的顺序排查。先看编译和数据，再看I/O，最后检查机器人运行条件。\n\n[互动] 每组先自行排查两分钟，仍未解决再带着错误现象举手。\n\n要点：①语法 ②数据类型 ③I/O ④条件边界 ⑤运行条件\n时长：6分钟",
+   "actual_answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/safety/机电工程学院学生实训安全教育手册.docx · 3、预防事故的原则是什么？（第206段（Word 段落 unit_index=206））；robot-teaching-assistant/data/active/question_bank/机器人编程(单选).docx · 55、机器人示教器在不使用时应该放置在（ A  ）。（第109段（Word 段落 unit_index=109））；PPT/01_上课文件/第2周/第2周_课件预览.pdf · 0.7 V 到底是什么意思？（第33页（PDF 页码 unit_index=33））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 图 4- 2 程序调试控制按钮（第1161段（Word 段落 unit_index=1161））；robot-teaching-assistant/data/active/safety/机电工程学院学生实训安全教育手册.docx（第141段（Word 段落 unit_index=141））",
+   "answer_body": "",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_f4913014bc4ea356-206",
+    "REAL-doc_1f12a60247e7d61e-109",
+    "REAL-doc_6a5ff70f5a655c07-33",
+    "REAL-doc_043a6e5bd8d51274-1161",
+    "REAL-doc_f4913014bc4ea356-141"
+   ],
+   "auto_level": "L0_CITATION_ONLY",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(short/empty)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-021",
+   "sub_id": "S1",
+   "query": "只判断一次、多分支、条件重复、次数已知、按值分多路，分别该选哪条逻辑指令？",
+   "gt_evidence": [
+    "REAL-doc_07951ac9f780657c-13"
+   ],
+   "gt_text": "逻辑指令选型：先看问题，再选工具\n小结\n1\n只判断一次，执行一句\nCompact IF\nreg1=0时置位do1\n2\n有多个分支\nIF / ELSEIF\namount限幅\n3\n条件满足就重复\nWHILE\ncounter1递增\n4\n重复次数已知\nFOR\n轨迹执行5遍\n5\n按一个值分多路\nTEST\n1/3/5走六角星\nProcCall 不负责判断，它负责把已经写好的动作程序调用起来。\n安全操作 · 先确认后执行\n14 / 31 【教学定位】支撑；3分钟。\n【本页可这样讲】让学生用题目关键词匹配指令：短小单判断→Compact IF；多分支→IF；条件控制重复→WHILE；次数已知→FOR；同一变量多取值→TEST；复用动作→ProcCall。\n【互动】口头给出“圆形轨迹重复5遍”，学生应答 FOR + ProcCall。\n【接下页】下面不只讲语法，按教材图片看示教器怎样完成 FOR。",
+   "actual_answer": "依据当前课次已授权资料：robot-teaching-assistant/data/candidate/ppt_selected/5-6机器人的逻辑判断指令.pptx · 1/11（第1张幻灯片（unit_index=1））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx（第1707段（Word 段落 unit_index=1707））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/原始文件备份_2026-09-18/《工业机器人操作与编程2》教案（2026-2027-1）.docx · 章节（或项目） | 第6周  项目五：多种逻辑判断指令综合编程（第44段（Word 段落 unit_index=44））；PPT/working/ppt-master/projects/week01_first_move_20260908/sources/工业机器人离线编程与仿真PPT.pptx · 三、工业机器人常用编程指令（第53张幻灯片（unit_index=53））；robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程实训任务题库参考答案.docx（第384段（Word 段落 unit_index=384））",
+   "answer_body": "",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_7e49d7b5ee67c68f-1",
+    "REAL-doc_043a6e5bd8d51274-1707",
+    "REAL-doc_e119721aaec55aa7-44",
+    "REAL-doc_7081c780839604e3-53",
+    "REAL-doc_5b26694b4fe60964-384"
+   ],
+   "auto_level": "L0_CITATION_ONLY",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(short/empty)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-021",
+   "sub_id": "S2",
+   "query": "每个逻辑程序都要回答哪三个问题？",
+   "gt_evidence": [
+    "REAL-doc_07951ac9f780657c-4"
+   ],
+   "gt_text": "每个逻辑程序都要回答三个问题\n逻辑入门\n1\n判断什么？\nreg1、amount、CH……\n2\n满足时做什么？\n置位、赋值、调用轨迹……\n3\n不满足时去哪？\n跳过、进入 ELSE 或继续循环\n先画逻辑关系，再添加程序指令。\n安全操作 · 先确认后执行\n05 / 31 【教学定位】主讲；5分钟。\n【本页可这样讲】带学生按“判断什么—满足时做什么—不满足时去哪”读一段程序。板书：输入 → 条件 → 动作。后面每个指令都用这三问检查。\n【停顿提问与答案】“如果没有写不满足时的动作，程序会怎样？”答案：Compact IF 会跳过该句；IF 若没有 ELSE 也会继续往下执行。\n【接下页】先看最常见的完整分支 IF。",
+   "actual_answer": "机器人描述一个目标，要回答两个问题。\n（依据：PPT/output/Week01_Lecture_课堂投影精简版_v2.pptx · 机器人描述一个目标，要回答两个问题（第14张幻灯片（unit_index=14）））",
+   "answer_body": "机器人描述一个目标，要回答两个问题。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_937829dc7408b0a7-63",
+    "REAL-doc_b7571f07dd24de3d-6",
+    "REAL-doc_e52d6511cbbf02e2-14",
+    "REAL-doc_3a42bf097806475f-14",
+    "REAL-doc_1afec02a8501c55f-14"
+   ],
+   "auto_level": "L1_PARTIAL",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(short/empty)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-022",
+   "sub_id": "S1",
+   "query": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景？",
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-19"
+   ],
+   "gt_text": "两种赋值方法：先选场景，再选入口\n新授\n方法一｜设置初始值\n创建数据时一次完成\n适合固定的起始状态\n例：reg6 初始值 = 5\n方法二｜程序中使用“:=”\n运行过程中动态改变\n右侧可使用算术表达式\n例：reg6 := reg1 + 5\n安全操作 · 先确认后执行\n20 / 38 [过渡] 初始值解决“程序开始时是多少”，赋值指令解决“程序运行时怎么变”。接下来跟着截图完成两种方法。\n\n要点：①初始值 ②运行时赋值 ③按场景选择\n时长：2分钟",
+   "actual_answer": "方法二在定义了程序数据后，通过在程序中使用赋值指令的方法给数据赋值。61、在程序运行过程中对数据进行赋值，需要使用（C ）赋值符号。\n（依据：robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx（第1620段（Word 段落 unit_index=1620））；robot-teaching-assistant/data/active/question_bank/机器人编程(单选).docx · 61、在程序运行过程中对数据进行赋值，需要使用（C   ）赋值符号。（第121段（Word 段落 unit_index=121）））",
+   "answer_body": "方法二在定义了程序数据后，通过在程序中使用赋值指令的方法给数据赋值。61、在程序运行过程中对数据进行赋值，需要使用（C ）赋值符号。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_043a6e5bd8d51274-1620",
+    "REAL-doc_a98a43553bb2877c-533",
+    "REAL-doc_1f12a60247e7d61e-121",
+    "REAL-doc_c02f00e15a6e05a4-9",
+    "REAL-doc_c02f00e15a6e05a4-12"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-022",
+   "sub_id": "S2",
+   "query": "新建例行程序并调试有哪 5 个步骤？",
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-7"
+   ],
+   "gt_text": "复习：新建例行程序并调试\n5步\n1\n进入例行程序列表\n2\n文件 → 新建例行程序\n3\nProcedure并确定\n4\n显示例行程序，开始编辑\nPP移至例行程序 → 握住使动装置 → 下一步\n先单步，观察机器人真实运动方向，再考虑连续运行。\n安全操作 · 先确认后执行\n08 / 38 [过渡] 模块只是容器，真正的程序写在例行程序中。创建后先把程序指针移到例行程序，再低速单步；不要一上来就连续运行。\n\n要点：①Procedure类型 ②PP移至例行程序 ③低速单步\n时长：2分钟",
+   "actual_answer": "1 | 首新建例行程序并将例行程序命名为ForCirculation。1 | 首在模块的例行程序列表中，展开“文件“ 菜单并选择” 新建例行程序…“。1 | 首先新建例行程序“Approach”。8 | 在例行程序列表界面，展开“文件”菜单并点击”新建例行程序“进入例行程序声明界面。1 | 首先进入模块的例行程序列表， 进入“文件“菜单，选择” 新建例行程序…“。\n（依据：robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 序号 | 步骤 | 图示（第1711段（Word 段落 unit_index=1711））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 序号 | 步骤 | 图示（第2075段（Word 段落 unit_index=2075））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 序号 | 步骤 | 图示（第1350段（Word 段落 unit_index=1350）））",
+   "answer_body": "1 | 首新建例行程序并将例行程序命名为ForCirculation。1 | 首在模块的例行程序列表中，展开“文件“ 菜单并选择” 新建例行程序…“。1 | 首先新建例行程序“Approach”。8 | 在例行程序列表界面，展开“文件”菜单并点击”新建例行程序“进入例行程序声明界面。1 | 首先进入模块的例行程序列表， 进入“文件“菜单，选择” 新建例行程序…“。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_043a6e5bd8d51274-1711",
+    "REAL-doc_043a6e5bd8d51274-2075",
+    "REAL-doc_043a6e5bd8d51274-1350",
+    "REAL-doc_043a6e5bd8d51274-1136",
+    "REAL-doc_043a6e5bd8d51274-1962"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-023",
+   "sub_id": "S1",
+   "query": "验收标准里安全规范、程序结构、逻辑正确各占多少分？",
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-37"
+   ],
+   "gt_text": "验收标准与课堂小结\n安全规范\n20%\n程序结构\n20%\n逻辑正确\n30%\n验证完整\n20%\n命名规范\n10%\n1\nVAR会重置，PERS会记住，CONST不让程序改\n2\n赋值看方向：左边接收，右边计算\n3\n判断要覆盖边界，验证要改变输入\n完成程序 → 保存 → 举手验收\n安全操作 · 先确认后执行\n38 / 38 [过渡] 最后按五项标准验收。安全和逻辑正确共占一半分值；能运行但没有验证记录，不能算完整完成。\n\n[停顿] 请每位同学用一句话回答：VAR、PERS、CONST最大的区别是什么？赋值指令的数据流方向是什么？\n\n要点：①安全与规范 ②程序逻辑 ③完整验证 ④保存提交\n时长：6分钟",
+   "actual_answer": "依据当前课次已授权资料：2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx（第59段（Word 段落 unit_index=59））；2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx（第45段（Word 段落 unit_index=45））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《工业机器人操作与编程2》教案（2026-2027-1）.docx（第47段（Word 段落 unit_index=47））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/《工业机器人操作与编程2》教案（2026-2027-1）.docx（第49段（Word 段落 unit_index=49））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《工业机器人操作与编程2》教案（2026-2027-1）.docx（第56段（Word 段落 unit_index=56））",
+   "answer_body": "",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_b40567a9c82f94c1-59",
+    "REAL-doc_b40567a9c82f94c1-45",
+    "REAL-doc_963f46c4a909d4cd-47",
+    "REAL-doc_1a441321b0586d71-49",
+    "REAL-doc_963f46c4a909d4cd-56"
+   ],
+   "auto_level": "L0_CITATION_ONLY",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(short/empty)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-023",
+   "sub_id": "S2",
+   "query": "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-12"
+   ],
+   "gt_text": "三项必须恢复的“操作肌肉记忆”\n复习\n工具坐标系\n名称：Tool_姓名首字母\n验证TCP位置\n分别验证X/Y/Z方向\nI/O状态\n找到吸盘与手抓DO\n分别置位/复位\n动作前先观察状态\n快捷键\n设置为Toggle切换\n按一次置位，再按一次复位\n确认信号与执行器一致\n安全操作 · 先确认后执行\n13 / 38 [过渡] 最后复习三项期末重点。工具坐标系要验证方向；I/O要能手动置位复位；快捷键要确认使用Toggle，并核对信号与执行器一致。\n\n要点：①Tool验证 ②DO状态 ③Toggle快捷键\n时长：3分钟",
+   "actual_answer": "依据当前课次已授权资料：PPT/01_上课文件/第1周/第1周_教师讲稿.docx · 部件 | 你备课要知道的任务 | 第一课可以怎样说（第7段（Word 段落 unit_index=7））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx（第2248段（Word 段落 unit_index=2248））；PPT/01_上课文件/实验一/电子技术实验一_常用仪器基本电路二极管与电容_预览.pdf · 测电压，验证KVL（第12页（PDF 页码 unit_index=12））；PPT/99_归档_平时不用看/实验一_制作过程/rendered/preview.pdf · 测电压，验证KVL（第8页（PDF 页码 unit_index=8））；上课用/工业机器人仿真教材/PPT/项目六  Robotstudio在线功能.pptx · 6.2.2 使用RobotStudio进行恢复操作（第17张幻灯片（unit_index=17））",
+   "answer_body": "",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_df530d4ea4f229c3-7",
+    "REAL-doc_043a6e5bd8d51274-2248",
+    "REAL-doc_6b9589eccd42a953-12",
+    "REAL-doc_b9199e244acbc4cd-8",
+    "REAL-doc_2e4676cc13cb8841-17"
+   ],
+   "auto_level": "L0_CITATION_ONLY",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(short/empty)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-024",
+   "sub_id": "S1",
+   "query": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性？",
+   "gt_evidence": [
+    "REAL-doc_522118f3f7ef6334-29"
+   ],
+   "gt_text": "章节（或项目） | 项目二 单管音频放大电路的制作\n课时 | 4课时\n教学目标 | 知识目标： （1）掌握单管音频放大电路的组成及主要性能指标 （2）掌握三极管的结构、符号、分类及特性 （3）掌握放大电路的基本结构 （4）掌握共发射极基本放大电路的组成与原理 （5）掌握分压式工作点稳定放大电路的组成与分析 能力目标： （1）掌握电位器、三极管的识别与检测 （2）掌握放大电路的安装、调试及检测 （3）掌握万用表、电子电压表、示波器的使用 素质目标： （1）培养沟通能力及团队协作精神 （2）培养良好的职业道德品质 （3）培养质量、安全、环保意识和求真精神\n教学重难点 | 教学重点： （1）三极管的结构、符号、分类及特性 （2）共发射极基本放大电路的组成与原理 教学难点： （1）共发射极基本放大电路的组成与原理\n教学方法 | 项目教学、模块化教学\n教学用具 | 多媒体课件、学习通、教材、实验台",
+   "actual_answer": "教学目标 | 知识目标，（1）掌握单管音频放大电路的组成及主要性能指标 （2）掌握三极管的结构，符号，分类及特性 （3）掌握放大电路的基本结构 （4）掌握共发射极基本放大电路的组成与原理 （5）掌握分压式工作点稳定放大电路的组成与分析 能力目标，（1）掌握电位器，三极管的识别与检测 （2）掌握放大电路的安装。教学目标 | 知识目标，（1）掌握集成电路的特点 （2）掌握集成运算放大器的基本结构，图形符号及主要性能参数 （3）掌握理想集成运算放大器的特性 （4）掌握集成运算放大器的线性应用条件与应用电路的分析方法 （5）掌握反相输入放大电路，同相输入放大电路的结构与特性 能力目标。\n（依据：陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/原始文件备份_2026-09-18/《电子技术》教案（2026-2027-1）.docx · 章节（或项目） | 项目二 单管音频放大电路的制作（第29段（Word 段落 unit_index=29））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/原始文件备份_2026-09-18/《电子技术》教案（2026-2027-1）.docx · 章节（或项目） | 项目三 单级集成音频放大电路的制作（第35段（Word 段落 unit_index=35）））",
+   "answer_body": "教学目标 | 知识目标，（1）掌握单管音频放大电路的组成及主要性能指标 （2）掌握三极管的结构，符号，分类及特性 （3）掌握放大电路的基本结构 （4）掌握共发射极基本放大电路的组成与原理 （5）掌握分压式工作点稳定放大电路的组成与分析 能力目标，（1）掌握电位器，三极管的识别与检测 （2）掌握放大电路的安装。教学目标 | 知识目标，（1）掌握集成电路的特点 （2）掌握集成运算放大器的基本结构，图形符号及主要性能参数 （3）掌握理想集成运算放大器的特性 （4）掌握集成运算放大器的线性应用条件与应用电路的分析方法 （5）掌握反相输入放大电路，同相输入放大电路的结构与特性 能力目标。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_5970ecfcb852d339-30",
+    "REAL-doc_522118f3f7ef6334-29",
+    "REAL-doc_b08094e40e3ae3aa-29",
+    "REAL-doc_522118f3f7ef6334-35",
+    "REAL-doc_b08094e40e3ae3aa-35"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "（1）掌握单管音频放大电",
+    "1）掌握单管音频放大电路",
+    "）掌握单管音频放大电路的"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-024",
+   "sub_id": "S2",
+   "query": "项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？",
+   "gt_evidence": [
+    "REAL-doc_522118f3f7ef6334-35"
+   ],
+   "gt_text": "章节（或项目） | 项目三 单级集成音频放大电路的制作\n课时 | 4课时\n教学目标 | 知识目标： （1）掌握集成电路的特点 （2）掌握集成运算放大器的基本结构、图形符号及主要性能参数 （3）掌握理想集成运算放大器的特性 （4）掌握集成运算放大器的线性应用条件与应用电路的分析方法 （5）掌握反相输入放大电路、同相输入放大电路的结构与特性 能力目标： （1）掌握集成运算放大器的识别与选取方法 （2）掌握应用集成运算放大器构成单级集成音频放大电路 （3）掌握单级集成音频放大电路的安装、调试与检修 （4）掌握万用表、电子电压表、示波器的使用 素质目标： （1）培养沟通能力及团队协作精神 （2）培养良好的职业道德品质 （3）培养质量、安全、环保意识和求真精神\n教学重难点 | 教学重点： （1）集成运算放大器的基本结构、图形符号及主要性能参数 （2）理想集成运算放大器的特性 教学难点： （1）反相输",
+   "actual_answer": "1）掌握集成运算放大器的识别与选取方法 （2）掌握应用集成运算放大器构成单级集成音频放大电路 （3）掌握单级集成音频放大电路的安装，调试与检修 （4）掌握万用表，电子电压表，示波器的使用 素质目标，（1）培养沟通能力及团队协作精神 （2）培养良好的职业道德品质 （3）培养质量，安全，环保意识和求真精神。第3周 项目三：单级集成音频放大电路的学习。章节（或项目） | 项目三 单级集成音频放大电路的制作。章节（或项目） 项目三 单级集成音频放大电路的制作。教学目标 | 知识目标，（1）掌握集成电路的特点 （2）掌握集成运算放大器的基本结构，图形符号及主要性能参数 （3）掌握理想集成运算放大器的特性 （4）掌握集成运算放大器的线性应用条件与应用电路的分析方法 （5）掌握反相输入放大电路，同相输入放大电路的结构与特性 能力目标。3）掌握单级集成音频放大电路的安装、调试与检修。\n（依据：robot-teaching-assistant/data/excluded/unrelated/电工电子技术A-教案.docx · 章节（或项目） | 项目三 单级集成音频放大电路的制作（第35段（Word 段落 unit_index=35））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第3周  项目三：单级集成音频放大电路的学习（第31段（Word 段落 unit_index=31））；【转换副本】99_归档_平时不用看/旧版文件/0918_修订版教案（转换副本）.pdf · 15（第",
+   "answer_body": "1）掌握集成运算放大器的识别与选取方法 （2）掌握应用集成运算放大器构成单级集成音频放大电路 （3）掌握单级集成音频放大电路的安装，调试与检修 （4）掌握万用表，电子电压表，示波器的使用 素质目标，（1）培养沟通能力及团队协作精神 （2）培养良好的职业道德品质 （3）培养质量，安全，环保意识和求真精神。第3周 项目三：单级集成音频放大电路的学习。章节（或项目） | 项目三 单级集成音频放大电路的制作。章节（或项目） 项目三 单级集成音频放大电路的制作。教学目标 | 知识目标，（1）掌握集成电路的特点 （2）掌握集成运算放大器的基本结构，图形符号及主要性能参数 （3）掌握理想集成运算放大器的特性 （4）掌握集成运算放大器的线性应用条件与应用电路的分析方法 （5）掌握反相输入放大电路，同相输入放大电路的结构与特性 能力目标。3）掌握单级集成音频放大电路的安装、调试与检修。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_30b834a590a4a40e-31",
+    "REAL-doc_b08094e40e3ae3aa-35",
+    "REAL-doc_522118f3f7ef6334-35",
+    "REAL-doc_db387a70b7da3fd3-15",
+    "REAL-doc_47040d1c64ab1a92-15"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "1）掌握集成运算放大器的",
+    "）掌握集成运算放大器的识",
+    "掌握集成运算放大器的识别"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-025",
+   "sub_id": "S1",
+   "query": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容？",
+   "gt_evidence": [
+    "REAL-doc_522118f3f7ef6334-47"
+   ],
+   "gt_text": "章节（或项目） | 项目五 正弦波振荡器的制作\n课时 | 4课时\n教学目标 | 知识目标： （1）掌握正弦波振荡电路的原理框图及产生正弦波振荡的条件 （2）掌握RC文氏桥式正弦波振荡电路的工作原理 （3）掌握振荡电路的主要性能指标 能力目标： （1）掌握电阻器、电容器、二极管、集成运算放大器的识别与选取方法 （2）掌握双联电位器的使用 （3）掌握万用表、毫伏表、示波器的使用 （4）掌握正弦波振荡器的安装、调试与检测 素质目标： （1）培养沟通能力及团队协作精神 （2）培养良好的职业道德品质 （3）培养质量、安全、环保意识和求真精神\n教学重难点 | 教学重点： （1）正弦波振荡电路的原理框图及产生正弦波振荡的条件 （2）RC文氏桥式正弦波振荡电路的工作原理 教学难点： （1）RC文氏桥式正弦波振荡电路的工作原理\n教学方法 | 项目教学、模块化教学\n教学用具 | 多媒体课件、学习通、教材、实验",
+   "actual_answer": "项目五 正弦波振荡器制作 任务1 振荡条件与电路装调 16。章节（或项目） | 项目五 正弦波振荡器的制作。教学目标 | 知识目标，（1）掌握正弦波振荡电路的原理框图及产生正弦波振荡的条件 （2）掌握RC文氏桥式正弦波振荡电路的工作原理 （3）掌握振荡电路的主要性能指标 能力目标，（1）掌握电阻器，电容器，二极管，集成运算放大器的识别与选取方法 （2）掌握双联电位器的使用 （3）掌握万用表，毫伏表。章节（或项目） 项目五 正弦波振荡器的制作。1）掌握正弦波振荡电路的原理框图及产生正弦波振荡的条件。2）掌握 RC文氏桥式正弦波振荡电路的工作原理。\n（依据：11月1617ppt四件套/第12周_电子技术_项目化修订成果/02_电子技术第12周_整流滤波项目化教案.docx · 项目五 正弦波振荡器制作 任务1 振荡条件与电路装调\t16（第33段（Word 段落 unit_index=33））；robot-teaching-assistant/data/excluded/unrelated/电工电子技术A-教案.docx · 章节（或项目） | 项目五 正弦波振荡器的制作（第47段（Word 段落 unit_index=47））；【转换副本】99_归档_平时不用看/旧版文件/0918_修订版教案（转换副本）.pdf · 25（第25页（PDF 页码 unit_index=25）））",
+   "answer_body": "项目五 正弦波振荡器制作 任务1 振荡条件与电路装调 16。章节（或项目） | 项目五 正弦波振荡器的制作。教学目标 | 知识目标，（1）掌握正弦波振荡电路的原理框图及产生正弦波振荡的条件 （2）掌握RC文氏桥式正弦波振荡电路的工作原理 （3）掌握振荡电路的主要性能指标 能力目标，（1）掌握电阻器，电容器，二极管，集成运算放大器的识别与选取方法 （2）掌握双联电位器的使用 （3）掌握万用表，毫伏表。章节（或项目） 项目五 正弦波振荡器的制作。1）掌握正弦波振荡电路的原理框图及产生正弦波振荡的条件。2）掌握 RC文氏桥式正弦波振荡电路的工作原理。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_b08094e40e3ae3aa-47",
+    "REAL-doc_522118f3f7ef6334-47",
+    "REAL-doc_5970ecfcb852d339-33",
+    "REAL-doc_db387a70b7da3fd3-25",
+    "REAL-doc_47040d1c64ab1a92-25"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "章节（或项目）|项目五正",
+    "节（或项目）|项目五正弦",
+    "（或项目）|项目五正弦波"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-025",
+   "sub_id": "S2",
+   "query": "项目八数码显示器的知识目标里要掌握哪几类编解码器件？",
+   "gt_evidence": [
+    "REAL-doc_522118f3f7ef6334-66"
+   ],
+   "gt_text": "章节（或项目） | 项目八 数码显示器的制作\n课时 | 4课时\n教学目标 | 知识目标： （1）掌握组合逻辑电路的特点及分析方法、分析步骤 （2）掌握组合逻辑电路的设计方法和设计步骤 （3）掌握集成显示译码器的功能及工作原理 （4）掌握半导体数码管的功能与应用 （5）掌握集成编码器、译码器的功能与应用 （6）掌握显示译码器、半导体数码管的识别与测试 （7）掌握编码器、加法器的制作与调试 （8）掌握组合逻辑电路和时序逻辑电路的区别 能力目标： （1）掌握数字集成电路的识别、测试与选取方法 （2）掌握数码显示器的识别与选取、安装、调试与检测方法 （3）掌握数字实验箱、逻辑笔的使用 （4）掌握故障分析与维修 素质目标： （1）培养沟通能力及团队协作精神 （2）培养良好的职业道德品质 （3）培养质量、安全、环保意识和求真精神\n教学重难点 | 教学重点： （1）组合逻辑电路的设计方法和设计步骤 （2",
+   "actual_answer": "教学目标 | 知识目标，（1）掌握组合逻辑电路的特点及分析方法，分析步骤 （2）掌握组合逻辑电路的设计方法和设计步骤 （3）掌握集成显示译码器的功能及工作原理 （4）掌握半导体数码管的功能与应用 （5）掌握集成编码器，译码器的功能与应用 （6）掌握显示译码器，半导体数码管的识别与测试 （7）掌握编码器。加法器的制作与调试 （8）掌握组合逻辑电路和时序逻辑电路的区别 能力目标，（1）掌握数字集成电路的识别，测试与选取方法 （2）掌握数码显示器的识别与选取，安装，调试与检测方法 （3）掌握数字实验箱，逻辑笔的使用 （4）掌握故障分析与维修 素质目标。章节（或项目） | 项目八 数码显示器的制作。\n（依据：robot-teaching-assistant/data/excluded/unrelated/电工电子技术A-教案.docx · 章节（或项目） | 项目八 数码显示器的制作（第66段（Word 段落 unit_index=66）））",
+   "answer_body": "教学目标 | 知识目标，（1）掌握组合逻辑电路的特点及分析方法，分析步骤 （2）掌握组合逻辑电路的设计方法和设计步骤 （3）掌握集成显示译码器的功能及工作原理 （4）掌握半导体数码管的功能与应用 （5）掌握集成编码器，译码器的功能与应用 （6）掌握显示译码器，半导体数码管的识别与测试 （7）掌握编码器。加法器的制作与调试 （8）掌握组合逻辑电路和时序逻辑电路的区别 能力目标，（1）掌握数字集成电路的识别，测试与选取方法 （2）掌握数码显示器的识别与选取，安装，调试与检测方法 （3）掌握数字实验箱，逻辑笔的使用 （4）掌握故障分析与维修 素质目标。章节（或项目） | 项目八 数码显示器的制作。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_b08094e40e3ae3aa-66",
+    "REAL-doc_522118f3f7ef6334-66",
+    "REAL-doc_7aa01593a3afcf02-66",
+    "REAL-doc_49a005961b92de08-36",
+    "REAL-doc_8c5326e8a6f886b2-43"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "（1）掌握组合逻辑电路的",
+    "1）掌握组合逻辑电路的特",
+    "）掌握组合逻辑电路的特点"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-026",
+   "sub_id": "S1",
+   "query": "时序电路分析一般要先写出哪几种方程？",
+   "gt_evidence": [
+    "REAL-doc_8ccfb7faf0205483-9"
+   ],
+   "gt_text": "时序电路的基本分析方法 \n1、分析的一般步骤 \n归纳起来，在一般情况下可按下列步骤进行： \n⑴．写方程式 \n仔细观察、分析给定时序电路，然后再逐一写出： \n① 时钟方程：列出各个触发器时钟信号的逻辑表达式； \n② 输出方程：列出时序电路各个输出信号的逻辑表达式； \n③ 驱动方程：列出各个触发器同步输入端信号的逻辑表达\n式。 \n⑵．求状态方程 \n把驱动方程代入相应触发器的特性方程，即可求出时序电\n路的状态方程，也就是各个触发器次态输出的逻辑表达式，\n因为任何时序电路的状态，都是由组成该时序电路的各个\n触发器来记忆和表示的。",
+   "actual_answer": "根据已授权资料，需要写出：时钟方程、输出方程、驱动方程。分析的一般步骤 ①写方程式、 ②求状态方程、 ③状态计算 、 ④画状态图或列状态表、画时序图 ⑤电路功能说明 3.举例分析 | 认真听讲并对重要内容做好记录 | 70分钟。时序电路的基本分析方法。仔细观察、分析给定时序电路，然后再逐一写出。2.时序逻辑电路分析方法 时序电路的分析就是给定时序逻辑电路，待求状态表、状态图或时序图，从而确定电路的逻辑功能和工作特点。2.时序逻辑电路分析方法。\n（依据：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第9页（PDF 页码 unit_index=9））；robot-teaching-assistant/data/excluded/unrelated/电工电子技术A-教案.docx · 教学过程（一） | 教学过程（一） | 教学过程（一） | 教学过程（一）（第86段（Word 段落 unit_index=86））；【转换副本】99_归档_平时不用看/旧版文件/0918_修订版教案（转换副本）.pdf · 52（第52页（PDF 页码 unit_index=52）））",
+   "answer_body": "需要写出：时钟方程、输出方程、驱动方程。分析的一般步骤 ①写方程式、 ②求状态方程、 ③状态计算 、 ④画状态图或列状态表、画时序图 ⑤电路功能说明 3.举例分析 | 认真听讲并对重要内容做好记录 | 70分钟。时序电路的基本分析方法。仔细观察、分析给定时序电路，然后再逐一写出。2.时序逻辑电路分析方法 时序电路的分析就是给定时序逻辑电路，待求状态表、状态图或时序图，从而确定电路的逻辑功能和工作特点。2.时序逻辑电路分析方法。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_8ccfb7faf0205483-9",
+    "REAL-doc_8ccfb7faf0205483-14",
+    "REAL-doc_8ccfb7faf0205483-15",
+    "REAL-doc_b08094e40e3ae3aa-86",
+    "REAL-doc_db387a70b7da3fd3-52"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "仔细观察、分析给定时序电",
+    "细观察、分析给定时序电路",
+    "观察、分析给定时序电路，"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-027",
+   "sub_id": "S1",
+   "query": "双向可控硅的四种触发方式各对应什么主端子和门极极性？",
+   "gt_evidence": [
+    "REAL-doc_c13c98465a5c390f-22"
+   ],
+   "gt_text": "双向可控硅触发特性\n（1）Ⅰ＋触发方式  主端子T2为正，\nT1为负；门极电压G为正，T1为负，\n特性曲线在第Ⅰ象限；\n（2）Ⅰ-触发方式  主端子T2为正，\nT1为负；门极电压G为负，T1为正，特\n性曲线在第Ⅰ象限；\n（3）Ⅲ＋触发方式  主端子T2为负，T1为正；门极电压\nG为正，T1为负，特性曲线在第Ⅲ象限；\n（4）Ⅲ-触发方式  主端子T2为负，T1为正；门极电压G\n为负，T1为正，特性曲线在第Ⅲ象限。",
+   "actual_answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅触发特性（第22页（PDF 页码 unit_index=22））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅与单向可控硅的区别（第19页（PDF 页码 unit_index=19））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅的结构、符号（第17页（PDF 页码 unit_index=17））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅的特性曲线（第18页（PDF 页码 unit_index=18））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅触发特性（第23页（PDF 页码 unit_index=23））",
+   "answer_body": "",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_c13c98465a5c390f-22",
+    "REAL-doc_c13c98465a5c390f-19",
+    "REAL-doc_c13c98465a5c390f-17",
+    "REAL-doc_c13c98465a5c390f-18",
+    "REAL-doc_c13c98465a5c390f-23"
+   ],
+   "auto_level": "L0_CITATION_ONLY",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(short/empty)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-027",
+   "sub_id": "S3",
+   "query": "万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+   "gt_evidence": [
+    "REAL-doc_c13c98465a5c390f-49"
+   ],
+   "gt_text": "调光台灯的制作2元器件检测\n2．区分G极和T1极\n      把黑表笔接T1极，红表笔接T2极，电阻为无穷大。接着用红表笔尖把T2与G短路，\n给G极加上负触发信号，电阻值应为十欧左右(参见图(a))， 证明管子已经导通，导通\n方向为T1一T2。再将红表笔尖与G极脱开(但仍接T2)，若电阻值保持不变，证明管子\n在触发之后能维持导通状态. \n3.好坏的判别\n      在识别G、T1的过程中也就检查了双向晶闸管的触发能力。如果无论怎样对换 T1、\nG极的假设，都不能使双向晶闸管触发导通，则被测管子可能已损坏。",
+   "actual_answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅与单向可控硅的区别（第19页（PDF 页码 unit_index=19））；【转换副本】99_归档_平时不用看/旧版文件/0918_修订版教案（转换副本）.pdf · 33（第33页（PDF 页码 unit_index=33））；【转换副本】99_归档_平时不用看/旧版文件/旧版教案（转换副本）.pdf · 33（第33页（PDF 页码 unit_index=33））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅触发特性（第22页（PDF 页码 unit_index=22））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 调光台灯的制作2元器件检测（第49页（PDF 页码 unit_index=49））",
+   "answer_body": "",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_c13c98465a5c390f-19",
+    "REAL-doc_db387a70b7da3fd3-33",
+    "REAL-doc_47040d1c64ab1a92-33",
+    "REAL-doc_c13c98465a5c390f-22",
+    "REAL-doc_c13c98465a5c390f-49"
+   ],
+   "auto_level": "L0_CITATION_ONLY",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(short/empty)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-028",
+   "sub_id": "S1",
+   "query": "雷雨天巡视室外高压设备要穿什么？",
+   "gt_evidence": [
+    "REAL-doc_418d45c42eab58c6-48"
+   ],
+   "gt_text": "1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。  　　 \n　　　2、高压设备发生接地时，室内不得接近故障点4m以内，室外不得接近故障点8米以内，进入上述范围人员必须穿绝缘靴。\n\n  　　 3、雨天操作室外高压设备时，绝缘棒应有防雨罩，应穿绝缘靴。　　   　　　\n　　　4、接地电阻不合格，晴天操作巡视设备应穿绝缘靴。\n　　　5、在转动的发电机、同期调相机回路上进行不停机紧急处理，在装拆接地线时必须戴绝缘手套，穿绝缘靴。\n　　　6、在转动的发电机转子电阻回路上的工作应穿绝缘靴。\n（二）、绝缘靴的使用\n：",
+   "actual_answer": "1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。3、雨天操作室外高压设备时，绝缘棒应有防雨罩，应穿绝缘靴。2、高压设备发生接地时，室内不得接近故障点4m以内，室外不得接近故障点8米以内，进入上述范围人员必须穿绝缘靴。\n（依据：robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。（第48张幻灯片（unit_index=48）））",
+   "answer_body": "1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。3、雨天操作室外高压设备时，绝缘棒应有防雨罩，应穿绝缘靴。2、高压设备发生接地时，室内不得接近故障点4m以内，室外不得接近故障点8米以内，进入上述范围人员必须穿绝缘靴。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_418d45c42eab58c6-48",
+    "REAL-doc_418d45c42eab58c6-54",
+    "REAL-doc_418d45c42eab58c6-47",
+    "REAL-doc_418d45c42eab58c6-55",
+    "REAL-doc_418d45c42eab58c6-29"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "1、雷雨天气，需要巡视室",
+    "、雷雨天气，需要巡视室外",
+    "雷雨天气，需要巡视室外高"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-029",
+   "sub_id": "S1",
+   "query": "直流稳压电源由哪几个环节组成？",
+   "gt_evidence": [
+    "REAL-doc_caebd8beb40c8b40-62"
+   ],
+   "gt_text": "七、直流稳压电源——电路的组成\n变压:  将交流电网电压u1变为合适的交流电压u2。\n整流:  将交流电压u2变为脉动的直流电压u3。\n滤波: 将脉动直流电压u3转变为平滑的直流电压u4。\n稳压: 清除电网波动及负载变化的影响,保持输出电压uo的稳定。\n整 流 电 路\n滤 波 电 路\n稳 压 电 路\n整 流 电 路\n滤 波 电 路\n稳 压 电 路\nu1\nu2\nu3\nu4\nuo\nRL",
+   "actual_answer": "5）线性稳压电路 / 由四个环节组成： / 取样电路 / 调整元件 / 比较放大 / 基准电压 / Uo / UＩ。线性稳压由基准、取样、比较与调整等环节组成。直流稳压电源 总结。\n（依据：PPT/99_归档_平时不用看/第2周/旧版/统一视觉版_课堂复盘前/Week02_03_电子技术_半导体与电源_统一视觉版.pptx · WEEK 03   /   线性与开关稳压（第121张幻灯片（unit_index=121））；【转换副本】11月1617ppt四件套/第3周_二极管原始课件_2（转换副本）.pdf · 直流稳压电源  总结（第49页（PDF 页码 unit_index=49）））",
+   "answer_body": "5）线性稳压电路 / 由四个环节组成： / 取样电路 / 调整元件 / 比较放大 / 基准电压 / Uo / UＩ。线性稳压由基准、取样、比较与调整等环节组成。直流稳压电源 总结。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_f23f151a85d43cab-39",
+    "REAL-doc_1f9e1d31cf6df4a6-121",
+    "REAL-doc_bb68873e0301ceab-49",
+    "REAL-doc_caebd8beb40c8b40-96",
+    "REAL-doc_b7c2765b244aab9b-49"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-029",
+   "sub_id": "S3",
+   "query": "电容滤波时电容什么时候充电？",
+   "gt_evidence": [
+    "REAL-doc_1f9e1d31cf6df4a6-102"
+   ],
+   "gt_text": "WEEK 03   /   滤波与波形\n波形分析：电容何时充电？\n电子技术 · 半导体与电源\n103\nωt\n2\nU2\n0\nUO\nt1\nt4\nt3\nt2\n充电时间常数：\n放电时间常数：\n０<t<t1期间，电容两端电压小于u2, 二极管导通，电容充电\nt1<t<t2期间，电容两端电压高于u2, 二极管截止，电容放电\nt2<t<t3期间，电容两端电压小于u2, 二极管导通，电容充电 【原课件来源】原P070\n\n【完整知识】\n波形分析 / u2 / T / u1 / RL / VD1 / VD4 / VD3 / VD2 / UO / iL / C / ωt / 2 / U2 / 0 / UO / t1 / t4 / t3 / t2 / 充电时间常数： / 放电时间常数： / ０<t<t1期间，电容两端电压小于u2,　二极管导通，电容充电。 / t1<t<t2期间，电容两端电压高于u2,　二极管截止",
+   "actual_answer": "P022｜视频观察：电容什么时候充电。过渡：接下来：视频观察：电容什么时候充电。视频观察：电容什么时候充电。带电容滤波时输出通常更接近峰值而不是0.9U2，且受负载、源阻抗、二极管压降、C值影响。分别画半波、桥式、电容滤波波。\n（依据：PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · P022｜视频观察：电容什么时候充电？（第162段（Word 段落 unit_index=162））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · 过渡：接下来：视频观察：电容什么时候充电？。（第161段（Word 段落 unit_index=161））；PPT/99_归档_平时不用看/第3周/制作过程/故事课堂_构建/classroom.pdf · 视频观察：电容什么时候充电？（第21页（PDF 页码 unit_index=21）））",
+   "answer_body": "P022｜视频观察：电容什么时候充电。过渡：接下来：视频观察：电容什么时候充电。视频观察：电容什么时候充电。带电容滤波时输出通常更接近峰值而不是0.9U2，且受负载、源阻抗、二极管压降、C值影响。分别画半波、桥式、电容滤波波。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_a98a43553bb2877c-162",
+    "REAL-doc_a98a43553bb2877c-161",
+    "REAL-doc_61d975f3446db549-21",
+    "REAL-doc_6a5ff70f5a655c07-80",
+    "REAL-doc_a98a43553bb2877c-718"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-030",
+   "sub_id": "S1",
+   "query": "共射放大电路里集电极电阻起什么作用？",
+   "gt_evidence": [
+    "REAL-doc_e9a304e1f62c4c83-27"
+   ],
+   "gt_text": "3.2.2  放大电路中各元件的作用\n+\nui\n\niC\n+\n        uBE\n          \n+\nuCE\n\n+VCC\nRB\nRC\n+\nuo\n\nC2\n+\nC1\n+\niB\n晶体管: 放大元件。\n电源EC：保证发射结处于正向偏置、集电结处于反向偏置，为输出信号提供能量。\n集电极电阻RC ：将电流的变化变换为电压的变化，以实现电压放大。\n基极电阻RB：使发射结处于正向偏置、提供大小适当的基极电流。\n耦合电容C1和C2  ：用来隔断直流、耦合交流。电容值应足够大，以保证在一定 的频率范围内，电容上的交流压降可以忽略不计，即对交流信号可视为短路。",
+   "actual_answer": "1. 在共发射极基本放大电路中，集电极电阻RC的作用是（ C。集电极电阻RC ：将电流的变化变换为电压的变化，以实现电压放大。共射放大电路：先找三条路径。3.2.2 放大电路中各元件的作用。\n（依据：PPT/第二章三极管参考资料/习题参考答案.docx · 1. 在共发射极基本放大电路中，集电极电阻RC的作用是（ C ）。（第34段（Word 段落 unit_index=34））；PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 3.2.2  放大电路中各元件的作用（第27张幻灯片（unit_index=27））；PPT/99_归档_平时不用看/第二章/制作过程/preview.pdf · 共射放大电路：先找三条路径（第59页（PDF 页码 unit_index=59）））",
+   "answer_body": "1. 在共发射极基本放大电路中，集电极电阻RC的作用是（ C。集电极电阻RC ：将电流的变化变换为电压的变化，以实现电压放大。共射放大电路：先找三条路径。3.2.2 放大电路中各元件的作用。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_b59259be0a35d0df-34",
+    "REAL-doc_712dba8aa85b090f-59",
+    "REAL-doc_e9a304e1f62c4c83-27",
+    "REAL-doc_c1cc5d5f3ff3a637-27",
+    "REAL-doc_376130d1cd5c7be8-59"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "。集电极电阻RC：将电流",
+    "集电极电阻RC：将电流的",
+    "电极电阻RC：将电流的变"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-031",
+   "sub_id": "S1",
+   "query": "工作点过低引起的失真叫什么？",
+   "gt_evidence": [
+    "REAL-doc_e9a304e1f62c4c83-48"
+   ],
+   "gt_text": "一、放大电路的非线性失真\n因工作点不合适或者信号太大使放大电路的工作范围超出了晶体管特性曲线上的线性范围，从而引起非线性失真。\n1.  “Q” 过低引起截止失真\nNPN 管： uCE顶部失真为截止失真。\nPNP 管： uCE底部失真为截止失真。\nO\nQ\nib\nO\nt\nt\nO\nuBE/V\niB\nuBE/V\niB\nui\nuCE\niC\nic\nt  O\nO\niC\nO\n\nt\nuCE\nQ\nuce\n交流负载线",
+   "actual_answer": "因工作点不合适或者信号太大使放大电路的工作范围超出了晶体管特性曲线上的线性范围，从而引起非线性失真。1. “Q” 过低引起截止失真。“Q”偏低引起截止失真。\n（依据：PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 一、放大电路的非线性失真（第48张幻灯片（unit_index=48））；PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 1. 组成放大电路时，晶体管发射结正偏 、集电结反偏，要有合适的静态工作点。（第64张幻灯片（unit_index=64）））",
+   "answer_body": "因工作点不合适或者信号太大使放大电路的工作范围超出了晶体管特性曲线上的线性范围，从而引起非线性失真。1. “Q” 过低引起截止失真。“Q”偏低引起截止失真。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_e9a304e1f62c4c83-48",
+    "REAL-doc_c1cc5d5f3ff3a637-48",
+    "REAL-doc_e9a304e1f62c4c83-64",
+    "REAL-doc_c1cc5d5f3ff3a637-64",
+    "REAL-doc_b59259be0a35d0df-31"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "因工作点不合适或者信号太",
+    "工作点不合适或者信号太大",
+    "作点不合适或者信号太大使"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-032",
+   "sub_id": "S1",
+   "query": "为什么不能一直拿真机器人试程序，停机撞机这些代价指什么？",
+   "gt_evidence": [
+    "REAL-doc_3e46bb9bddc8fe88-9"
+   ],
+   "gt_text": "PART 2 · 为什么需要离线编程\n企业为什么不能一直拿真机器人试？\n停机——机器人停下来编程，整条产线陪停，损失按小时算。\n撞机——真撞一次＝维修费＋交付延期，一起算上。\n占线——改一次程序、动一次真机、试一次工艺，都占产能。\n安全——人靠太近手动试，出一次事故就是大事。\n试错成本——试错要真工件、真工艺、真节拍，一样都少不了。\n所以：把“行不行”，先在电脑里回答\n10\n为什么不能一直拿真机器人试？\n停机\n碰撞\n占产能\n安全风险\n试错成本\n↓\n把“行不行”，先在电脑里回答。 【建议时间】4分钟\n【教师怎么说】那企业为什么不能一直拿真机器人来试？看这五条账单。第一条，停机：机器人停下来编程，整条产线陪着停，损失按小时算。第二条，撞机：真撞一次，维修费加交付延期，一起算。第三条，占线：改一次程序、动一次真机、试一次工艺，都占着产能。第四条，安全：人靠太近手动试，出一次事故就是大事。第五条，",
+   "actual_answer": "",
+   "answer_body": "",
+   "n_citations": 0,
+   "citation_ids": [],
+   "auto_level": "L0_CITATION_ONLY",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(short/empty)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-033",
+   "sub_id": "S1",
+   "query": "MoveL 走什么路径、适合什么工艺？",
+   "gt_evidence": [
+    "REAL-doc_3e46bb9bddc8fe88-19"
+   ],
+   "gt_text": "PART 3 · 机器人怎样描述运动\nMoveL：这条线不能歪\nA\nB\n不只管到哪，还管怎么过去\nL ＝ Linear：末端必须走直线\n适合：垂直取放 · 焊接 · 涂胶\n轨迹就是工艺本身——歪一点，工件就废\n前提：\n整段可达且不碰撞\n否则这条直线走不成\n20\n课程图示：P10 到 P20 的线性运动路径\nMoveL\n直线运动\nTCP 沿直线运动\n抓取 · 焊接 · 涂胶 【建议时间】4分钟\n【教师怎么说】第二个走法指令：MoveL，标题——这条线不能歪。看左边的课程图示：末端从P10到P20沿直线运动，这正是MoveL最关键的特征。右边：不只管到哪，还管怎么过去。L 等于 Linear，线性——末端必须走直线。它适合什么：垂直取放、焊接、涂胶——你想想，涂胶如果走曲线，胶条就拧了，所以轨迹就是工艺本身，歪一点，工件就废。底下这张卡是前提：整段可达且不碰撞，否则这条直线走不成——注意，Mo",
+   "actual_answer": "MoveL：这条线不能歪。MoveL。【教师怎么说】第二个走法指令：MoveL，标题——这条线不能歪。看左边的课程图示：末端从P10到P20沿直线运动，这正是MoveL最关键的特征。底下这张卡是前提：整段可达且不碰撞，否则这条直线走不成——注意，MoveL 不是想走直线就能走，中间被东西挡住、或者末端够不到，直线就断。【操作提醒】可口头对应第十七页演示：A 到 B 那一段用的就是 MoveL，垂直插下去，注意盯 TCP 是不是一条直线。\n（依据：PPT/output/Week01_Lecture_课堂投影精简版_v1.pptx · PART 3 · 机器人怎样描述运动（第19张幻灯片（unit_index=19）））",
+   "answer_body": "MoveL：这条线不能歪。MoveL。【教师怎么说】第二个走法指令：MoveL，标题——这条线不能歪。看左边的课程图示：末端从P10到P20沿直线运动，这正是MoveL最关键的特征。底下这张卡是前提：整段可达且不碰撞，否则这条直线走不成——注意，MoveL 不是想走直线就能走，中间被东西挡住、或者末端够不到，直线就断。【操作提醒】可口头对应第十七页演示：A 到 B 那一段用的就是 MoveL，垂直插下去，注意盯 TCP 是不是一条直线。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_3e46bb9bddc8fe88-19",
+    "REAL-doc_e52d6511cbbf02e2-19",
+    "REAL-doc_3e46bb9bddc8fe88-20",
+    "REAL-doc_3a42bf097806475f-19",
+    "REAL-doc_1afec02a8501c55f-19"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "MoveL：这条线不能歪",
+    "【教师怎么说】第二个走法",
+    "教师怎么说】第二个走法指"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-033",
+   "sub_id": "S3",
+   "query": "MoveJ 适合什么场合、有什么风险？",
+   "gt_evidence": [
+    "REAL-doc_3e46bb9bddc8fe88-18"
+   ],
+   "gt_text": "PART 3 · 机器人怎样描述运动\nMoveJ：先到再说\nA\nB\n各关节协调，送到目标\nTCP 路径不保证直线\nJ ＝ Joint（关节）：六根轴各自转，把末端送过去\n注意：不负责避障——路上有障碍，它会照撞\n适合：\n大范围空程转场\nHome → 工件附近，快而顺\n19\n课程图示：P10 到 P20 的关节运动路径\nMoveJ\n关节运动\nTCP 轨迹不保证直线\n适合快速转场 【建议时间】4分钟\n【教师怎么说】第一个走法指令：MoveJ，标题四个字——先到再说。看左边的课程图示：末端从P10到P20，各关节协调运动，TCP经过的路径不保证是直线。右边讲它的性格：各关节协调，把末端送到目标；代价是 TCP 路径不保证直线。J 等于 Joint，关节——六根轴各自转，把末端送过去。红字这条务必记住：MoveJ 不负责避障，路上有障碍，它会照撞。那它适合干什么？看底下这张卡：大范围空程转场，比如",
+   "actual_answer": "资料缺口：检索到的资料里没有出现「MoveJ」，无法据此回答该问题，因此不作答以免编造。",
+   "answer_body": "资料缺口：检索到的资料里没有出现「MoveJ」，无法据此回答该问题，因此不作答以免编造。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_a98a43553bb2877c-533",
+    "REAL-doc_6a5ff70f5a655c07-109",
+    "REAL-doc_def5827a4b1d77f7-138",
+    "REAL-doc_9d0bea6e394ec4cb-138",
+    "REAL-doc_1f9e1d31cf6df4a6-107"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-034",
+   "sub_id": "S1",
+   "query": "吸盘模块由哪四个子组件构成？",
+   "gt_evidence": [
+    "REAL-doc_aa5e44091909db96-7"
+   ],
+   "gt_text": "吸盘模块的四个子组件\n子组件 本课作用\nLineSensor 沿吸盘工作方向检测工件\nAttacher 把当前工件附着到工具\nDetacher 解除该工件与工具的附着关系\nLogicGate，Operator = NOT 把关闭吸取指令转换为释放触发\n本课按最终图完成基础吸放逻辑\n8",
+   "actual_answer": "吸盘模块的四个子组件。【接上页】刚才完成“封装后的安装关系”，本页进入“吸盘模块的四个子组件”。【接上页】刚才完成“吸盘模块的四个子组件”，本页进入“LineSensor 的创建入口”。\n（依据：PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf · 吸盘模块的四个子组件（第7页（PDF 页码 unit_index=7））；PPT/working/week10/candidate.pptx · 吸盘模块的四个子组件（第7张幻灯片（unit_index=7））；PPT/working/week10/candidate.pptx · LineSensor 的创建入口（第8张幻灯片（unit_index=8）））",
+   "answer_body": "吸盘模块的四个子组件。【接上页】刚才完成“封装后的安装关系”，本页进入“吸盘模块的四个子组件”。【接上页】刚才完成“吸盘模块的四个子组件”，本页进入“LineSensor 的创建入口”。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_aa5e44091909db96-7",
+    "REAL-doc_e0414e40e64f5336-7",
+    "REAL-doc_d72ec31b6eb24941-25",
+    "REAL-doc_059e14092b603600-7",
+    "REAL-doc_059e14092b603600-8"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-035",
+   "sub_id": "S1",
+   "query": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别？",
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-15"
+   ],
+   "gt_text": "数据的三种存储类型\n新授\nVAR\n变量\n初始值：可有/无初值\n指针移到main后值可能丢失\n临时计数\nPERS\n可变量\n初始值：必须有初值\n始终保持最后一次赋值\n需要记住\nCONST\n常量\n初始值：必须有初值\n程序运行中不可修改\n固定参数\n安全操作 · 先确认后执行\n16 / 38 [过渡] VAR、PERS、CONST最容易混淆。可以这样记：VAR是草稿纸，PERS是记事本，CONST是印刷好的说明书。[互动] 如果要保存累计产量，应该选哪一种？\n\n要点：①VAR可能重置 ②PERS保持最新值 ③CONST程序内不可改\n时长：4分钟",
+   "actual_answer": "1. 程序数据的存储类型可以分为三大类，分别为（ 变量 VAR ），（ 可变量 PERS ）和（ 常量。2.可变量PERS。PERS表示存储类型为可变量，特点。PERS表示存储类型为可变量。3.常量CONST。CONST表示存储类型是常量，特点。\n（依据：robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx（第166段（Word 段落 unit_index=166））；robot-teaching-assistant/data/candidate/ppt_selected/5-4程序数据类型与分类.pptx · 程序数据的存储类型（第10张幻灯片（unit_index=10））；robot-teaching-assistant/data/candidate/ppt_selected/5-4程序数据类型与分类.pptx · 程序数据的存储类型（第13张幻灯片（unit_index=13）））",
+   "answer_body": "1. 程序数据的存储类型可以分为三大类，分别为（ 变量 VAR ），（ 可变量 PERS ）和（ 常量。2.可变量PERS。PERS表示存储类型为可变量，特点。PERS表示存储类型为可变量。3.常量CONST。CONST表示存储类型是常量，特点。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_1b2417ca19390b41-166",
+    "REAL-doc_c02f00e15a6e05a4-10",
+    "REAL-doc_c02f00e15a6e05a4-13",
+    "REAL-doc_c02f00e15a6e05a4-7",
+    "REAL-doc_c02f00e15a6e05a4-14"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(content but no GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-036",
+   "sub_id": "S1",
+   "query": "程序调不通时应该按什么顺序排查？",
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-36"
+   ],
+   "gt_text": "调不通时，按这个顺序排查\n验收\n01\n编译错误\n检查分号、ENDIF、指令拼写\n02\n数据错误\n左右类型是否一致；变量是否已定义\n03\nI/O不动作\n信号名是否正确；是否先复位\n04\n结果不对\n检查条件顺序和边界值\n05\n机器人不运行\n检查模式、使动、PP位置和速度\n原则：先看屏幕，再看I/O，最后让机器人动。\n安全操作 · 先确认后执行\n37 / 38 [过渡] 遇到问题按从“程序”到“设备”的顺序排查。先看编译和数据，再看I/O，最后检查机器人运行条件。\n\n[互动] 每组先自行排查两分钟，仍未解决再带着错误现象举手。\n\n要点：①语法 ②数据类型 ③I/O ④条件边界 ⑤运行条件\n时长：6分钟",
+   "actual_answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/question_bank/机器人编程(单选).docx · 55、机器人示教器在不使用时应该放置在（ A  ）。（第109段（Word 段落 unit_index=109））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 图 4- 2 程序调试控制按钮（第1161段（Word 段落 unit_index=1161））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 任务 4.5 逻辑判断指令与程序调用指令的配合使用（第1635段（Word 段落 unit_index=1635））；robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程实训任务题库.docx · 实训任务 22 逻辑判断指令和程序调用指令的应用（1）（第278段（Word 段落 unit_index=278））；robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程实训任务题库.docx · 实训任务 23 逻辑判断指令和程序调用指令的应用（2）（第286段（Word 段落 unit_index=286））",
+   "answer_body": "",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_1f12a60247e7d61e-109",
+    "REAL-doc_043a6e5bd8d51274-1161",
+    "REAL-doc_043a6e5bd8d51274-1635",
+    "REAL-doc_9d21aa85d8aac73c-278",
+    "REAL-doc_9d21aa85d8aac73c-286"
+   ],
+   "auto_level": "L0_CITATION_ONLY",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(short/empty)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-037",
+   "sub_id": "S1",
+   "query": "本次课要掌握的 5 种常用数据分别是什么？",
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-16"
+   ],
+   "gt_text": "本次先掌握 5 种常用数据\n新授\nbool\nTRUE / FALSE\n条件与状态\nbyte\n0—255\n小整数\nclock\n计时对象\n先声明再复位\nnum\n整数/小数\n计数与计算\nstring\n最多80字符\n示教器提示\n今天的重点：num 用来存数，bool 用来存判断结果。\n安全操作 · 先确认后执行\n17 / 38 [过渡] RAPID数据类型很多，今天先抓住五种。重点是num和bool：num保存数量，bool保存真假状态。\n\n要点：①num用于计算 ②bool用于判断 ③clock/string按场景使用\n时长：3分钟",
+   "actual_answer": "依据当前课次已授权资料：robot-teaching-assistant/data/candidate/ppt_selected/5-6机器人的逻辑判断指令.pptx · 总结（第10张幻灯片（unit_index=10））；robot-teaching-assistant/data/candidate/ppt_selected/5-6机器人的逻辑判断指令.pptx · 主要内容（第2张幻灯片（unit_index=2））；PPT/working/ppt-master/projects/week01_first_move_20260908/sources/工业机器人离线编程与仿真PPT.pptx · 三、工业机器人常用编程指令（第59张幻灯片（unit_index=59））；PPT/99_归档_平时不用看/第二章/制作过程/source1/converted.pptx · 本次课小结（第31张幻灯片（unit_index=31））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 常用数学指令（第1591段（Word 段落 unit_index=1591））",
+   "answer_body": "",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_7e49d7b5ee67c68f-10",
+    "REAL-doc_7e49d7b5ee67c68f-2",
+    "REAL-doc_7081c780839604e3-59",
+    "REAL-doc_48f1c7750d86a9ae-31",
+    "REAL-doc_043a6e5bd8d51274-1591"
+   ],
+   "auto_level": "L0_CITATION_ONLY",
+   "gt_overlap": false,
+   "gt_frags": [],
+   "pre_label": "NEEDS_HUMAN(short/empty)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-038",
+   "sub_id": "S1",
+   "query": "项目二单管音频放大电路这个教案安排几课时？",
+   "gt_evidence": [
+    "REAL-doc_522118f3f7ef6334-29"
+   ],
+   "gt_text": "章节（或项目） | 项目二 单管音频放大电路的制作\n课时 | 4课时\n教学目标 | 知识目标： （1）掌握单管音频放大电路的组成及主要性能指标 （2）掌握三极管的结构、符号、分类及特性 （3）掌握放大电路的基本结构 （4）掌握共发射极基本放大电路的组成与原理 （5）掌握分压式工作点稳定放大电路的组成与分析 能力目标： （1）掌握电位器、三极管的识别与检测 （2）掌握放大电路的安装、调试及检测 （3）掌握万用表、电子电压表、示波器的使用 素质目标： （1）培养沟通能力及团队协作精神 （2）培养良好的职业道德品质 （3）培养质量、安全、环保意识和求真精神\n教学重难点 | 教学重点： （1）三极管的结构、符号、分类及特性 （2）共发射极基本放大电路的组成与原理 教学难点： （1）共发射极基本放大电路的组成与原理\n教学方法 | 项目教学、模块化教学\n教学用具 | 多媒体课件、学习通、教材、实验台",
+   "actual_answer": "项目二 单管音频放大电路制作 任务1 静态工作点与装调。项目二 单管音频放大电路制作 任务1 静态工作点与装调 7。章节（或项目） | 项目二 单管音频放大电路的制作。教学目标 | 知识目标，（1）掌握单管音频放大电路的组成及主要性能指标 （2）掌握三极管的结构，符号，分类及特性 （3）掌握放大电路的基本结构 （4）掌握共发射极基本放大电路的组成与原理 （5）掌握分压式工作点稳定放大电路的组成与分析 能力目标，（1）掌握电位器，三极管的识别与检测 （2）掌握放大电路的安装。\n（依据：11月1617ppt四件套/第12周_电子技术_项目化修订成果/02_电子技术第12周_整流滤波项目化教案.docx · 项目二 单管音频放大电路制作 任务1 静态工作点与装调（第51段（Word 段落 unit_index=51））；11月1617ppt四件套/第12周_电子技术_项目化修订成果/02_电子技术第12周_整流滤波项目化教案.docx · 项目二 单管音频放大电路制作 任务1 静态工作点与装调\t7（第30段（Word 段落 unit_index=30））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/原始文件备份_2026-09-18/《电子技术》教案（2026-2027-1）.docx · 章节（或项目） | 项目二 单管音频放大电路的制作（第29段（Word 段落 unit_index=29）））",
+   "answer_body": "项目二 单管音频放大电路制作 任务1 静态工作点与装调。项目二 单管音频放大电路制作 任务1 静态工作点与装调 7。章节（或项目） | 项目二 单管音频放大电路的制作。教学目标 | 知识目标，（1）掌握单管音频放大电路的组成及主要性能指标 （2）掌握三极管的结构，符号，分类及特性 （3）掌握放大电路的基本结构 （4）掌握共发射极基本放大电路的组成与原理 （5）掌握分压式工作点稳定放大电路的组成与分析 能力目标，（1）掌握电位器，三极管的识别与检测 （2）掌握放大电路的安装。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_5970ecfcb852d339-51",
+    "REAL-doc_5970ecfcb852d339-30",
+    "REAL-doc_49a005961b92de08-30",
+    "REAL-doc_522118f3f7ef6334-29",
+    "REAL-doc_b08094e40e3ae3aa-29"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "章节（或项目）|项目二单",
+    "节（或项目）|项目二单管",
+    "（或项目）|项目二单管音"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-039",
+   "sub_id": "S1",
+   "query": "项目八数码显示器的知识目标里要掌握哪几类器件？",
+   "gt_evidence": [
+    "REAL-doc_522118f3f7ef6334-66"
+   ],
+   "gt_text": "章节（或项目） | 项目八 数码显示器的制作\n课时 | 4课时\n教学目标 | 知识目标： （1）掌握组合逻辑电路的特点及分析方法、分析步骤 （2）掌握组合逻辑电路的设计方法和设计步骤 （3）掌握集成显示译码器的功能及工作原理 （4）掌握半导体数码管的功能与应用 （5）掌握集成编码器、译码器的功能与应用 （6）掌握显示译码器、半导体数码管的识别与测试 （7）掌握编码器、加法器的制作与调试 （8）掌握组合逻辑电路和时序逻辑电路的区别 能力目标： （1）掌握数字集成电路的识别、测试与选取方法 （2）掌握数码显示器的识别与选取、安装、调试与检测方法 （3）掌握数字实验箱、逻辑笔的使用 （4）掌握故障分析与维修 素质目标： （1）培养沟通能力及团队协作精神 （2）培养良好的职业道德品质 （3）培养质量、安全、环保意识和求真精神\n教学重难点 | 教学重点： （1）组合逻辑电路的设计方法和设计步骤 （2",
+   "actual_answer": "教学目标 | 知识目标，（1）掌握组合逻辑电路的特点及分析方法，分析步骤 （2）掌握组合逻辑电路的设计方法和设计步骤 （3）掌握集成显示译码器的功能及工作原理 （4）掌握半导体数码管的功能与应用 （5）掌握集成编码器，译码器的功能与应用 （6）掌握显示译码器，半导体数码管的识别与测试 （7）掌握编码器。加法器的制作与调试 （8）掌握组合逻辑电路和时序逻辑电路的区别 能力目标，（1）掌握数字集成电路的识别，测试与选取方法 （2）掌握数码显示器的识别与选取，安装，调试与检测方法 （3）掌握数字实验箱，逻辑笔的使用 （4）掌握故障分析与维修 素质目标。章节（或项目） | 项目八 数码显示器的制作。项目八 数码显示器制作 任务1 译码显示与装调 25。章节（或项目） | 项目五 数码显示器的制作。\n（依据：robot-teaching-assistant/data/excluded/unrelated/电工电子技术A-教案.docx · 章节（或项目） | 项目八 数码显示器的制作（第66段（Word 段落 unit_index=66））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/《电子技术》教案（2026-2027-1）.docx · 项目八 数码显示器制作 任务1 译码显示与装调\t25（第36段（Word 段落 unit_index=36））；99_归档_平时不用看/旧版文件/基于旧稿的前三周重排版.docx · 章节（或项目） | 项目五 数码显示器的制作（第66段（Word 段落 unit_index=66）））",
+   "answer_body": "教学目标 | 知识目标，（1）掌握组合逻辑电路的特点及分析方法，分析步骤 （2）掌握组合逻辑电路的设计方法和设计步骤 （3）掌握集成显示译码器的功能及工作原理 （4）掌握半导体数码管的功能与应用 （5）掌握集成编码器，译码器的功能与应用 （6）掌握显示译码器，半导体数码管的识别与测试 （7）掌握编码器。加法器的制作与调试 （8）掌握组合逻辑电路和时序逻辑电路的区别 能力目标，（1）掌握数字集成电路的识别，测试与选取方法 （2）掌握数码显示器的识别与选取，安装，调试与检测方法 （3）掌握数字实验箱，逻辑笔的使用 （4）掌握故障分析与维修 素质目标。章节（或项目） | 项目八 数码显示器的制作。项目八 数码显示器制作 任务1 译码显示与装调 25。章节（或项目） | 项目五 数码显示器的制作。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_49a005961b92de08-36",
+    "REAL-doc_b08094e40e3ae3aa-66",
+    "REAL-doc_522118f3f7ef6334-66",
+    "REAL-doc_7aa01593a3afcf02-66",
+    "REAL-doc_8c5326e8a6f886b2-43"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "（1）掌握组合逻辑电路的",
+    "1）掌握组合逻辑电路的特",
+    "）掌握组合逻辑电路的特点"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  },
+  {
+   "sample_id": "R20-D-039",
+   "sub_id": "S3",
+   "query": "项目五正弦波振荡器要掌握哪两种振荡电路？",
+   "gt_evidence": [
+    "REAL-doc_522118f3f7ef6334-47"
+   ],
+   "gt_text": "章节（或项目） | 项目五 正弦波振荡器的制作\n课时 | 4课时\n教学目标 | 知识目标： （1）掌握正弦波振荡电路的原理框图及产生正弦波振荡的条件 （2）掌握RC文氏桥式正弦波振荡电路的工作原理 （3）掌握振荡电路的主要性能指标 能力目标： （1）掌握电阻器、电容器、二极管、集成运算放大器的识别与选取方法 （2）掌握双联电位器的使用 （3）掌握万用表、毫伏表、示波器的使用 （4）掌握正弦波振荡器的安装、调试与检测 素质目标： （1）培养沟通能力及团队协作精神 （2）培养良好的职业道德品质 （3）培养质量、安全、环保意识和求真精神\n教学重难点 | 教学重点： （1）正弦波振荡电路的原理框图及产生正弦波振荡的条件 （2）RC文氏桥式正弦波振荡电路的工作原理 教学难点： （1）RC文氏桥式正弦波振荡电路的工作原理\n教学方法 | 项目教学、模块化教学\n教学用具 | 多媒体课件、学习通、教材、实验",
+   "actual_answer": "项目五 正弦波振荡器制作 任务1 振荡条件与电路装调 16。章节（或项目） | 项目五 正弦波振荡器的制作。教学目标 | 知识目标，（1）掌握正弦波振荡电路的原理框图及产生正弦波振荡的条件 （2）掌握RC文氏桥式正弦波振荡电路的工作原理 （3）掌握振荡电路的主要性能指标 能力目标，（1）掌握电阻器，电容器，二极管，集成运算放大器的识别与选取方法 （2）掌握双联电位器的使用 （3）掌握万用表，毫伏表。章节（或项目） 项目五 正弦波振荡器的制作。1）掌握正弦波振荡电路的原理框图及产生正弦波振荡的条件。2）掌握 RC文氏桥式正弦波振荡电路的工作原理。\n（依据：11月1617ppt四件套/第12周_电子技术_项目化修订成果/02_电子技术第12周_整流滤波项目化教案.docx · 项目五 正弦波振荡器制作 任务1 振荡条件与电路装调\t16（第33段（Word 段落 unit_index=33））；robot-teaching-assistant/data/excluded/unrelated/电工电子技术A-教案.docx · 章节（或项目） | 项目五 正弦波振荡器的制作（第47段（Word 段落 unit_index=47））；【转换副本】99_归档_平时不用看/旧版文件/0918_修订版教案（转换副本）.pdf · 25（第25页（PDF 页码 unit_index=25）））",
+   "answer_body": "项目五 正弦波振荡器制作 任务1 振荡条件与电路装调 16。章节（或项目） | 项目五 正弦波振荡器的制作。教学目标 | 知识目标，（1）掌握正弦波振荡电路的原理框图及产生正弦波振荡的条件 （2）掌握RC文氏桥式正弦波振荡电路的工作原理 （3）掌握振荡电路的主要性能指标 能力目标，（1）掌握电阻器，电容器，二极管，集成运算放大器的识别与选取方法 （2）掌握双联电位器的使用 （3）掌握万用表，毫伏表。章节（或项目） 项目五 正弦波振荡器的制作。1）掌握正弦波振荡电路的原理框图及产生正弦波振荡的条件。2）掌握 RC文氏桥式正弦波振荡电路的工作原理。",
+   "n_citations": 5,
+   "citation_ids": [
+    "REAL-doc_b08094e40e3ae3aa-47",
+    "REAL-doc_522118f3f7ef6334-47",
+    "REAL-doc_5970ecfcb852d339-33",
+    "REAL-doc_db387a70b7da3fd3-25",
+    "REAL-doc_47040d1c64ab1a92-25"
+   ],
+   "auto_level": "L2_GROUNDED_CORRECT",
+   "gt_overlap": true,
+   "gt_frags": [
+    "章节（或项目）|项目五正",
+    "节（或项目）|项目五正弦",
+    "（或项目）|项目五正弦波"
+   ],
+   "pre_label": "CORRECT_CANDIDATE(has GT overlap)",
+   "human_label": "",
+   "review_note": "",
+   "reviewer": ""
+  }
+ ]
+}

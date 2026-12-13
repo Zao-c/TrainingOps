@@ -1,0 +1,120 @@
+{
+  "scenarios": [
+    {
+      "scenario": "no_c2",
+      "C1_default": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-001",
+        "class_id": "C1-SYN",
+        "version": 1
+      },
+      "C2_default": {
+        "status": "DENIED",
+        "fail_code": "FAIL_AUTHZ"
+      },
+      "C1_by_pt_own": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-001",
+        "class_id": "C1-SYN",
+        "version": 1
+      },
+      "C2_by_pt_own": {
+        "status": "DENIED",
+        "fail_code": "FAIL_NOT_FOUND"
+      },
+      "C1_cross_by_pt": {
+        "status": "DENIED",
+        "fail_code": "FAIL_NOT_FOUND"
+      },
+      "C2_cross_by_pt": {
+        "status": "DENIED",
+        "fail_code": "FAIL_AUTHZ"
+      },
+      "unknown_pt": {
+        "status": "DENIED",
+        "fail_code": "FAIL_NOT_FOUND"
+      }
+    },
+    {
+      "scenario": "c2_v1",
+      "C1_default": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-001",
+        "class_id": "C1-SYN",
+        "version": 1
+      },
+      "C2_default": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-OTHER-CLASS",
+        "class_id": "C2-SYN",
+        "version": 1
+      },
+      "C1_by_pt_own": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-001",
+        "class_id": "C1-SYN",
+        "version": 1
+      },
+      "C2_by_pt_own": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-OTHER-CLASS",
+        "class_id": "C2-SYN",
+        "version": 1
+      },
+      "C1_cross_by_pt": {
+        "status": "DENIED",
+        "fail_code": "FAIL_AUTHZ"
+      },
+      "C2_cross_by_pt": {
+        "status": "DENIED",
+        "fail_code": "FAIL_AUTHZ"
+      },
+      "unknown_pt": {
+        "status": "DENIED",
+        "fail_code": "FAIL_NOT_FOUND"
+      }
+    },
+    {
+      "scenario": "c2_v2",
+      "C1_default": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-001",
+        "class_id": "C1-SYN",
+        "version": 1
+      },
+      "C2_default": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-OTHER-CLASS",
+        "class_id": "C2-SYN",
+        "version": 2
+      },
+      "C1_by_pt_own": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-001",
+        "class_id": "C1-SYN",
+        "version": 1
+      },
+      "C2_by_pt_own": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-OTHER-CLASS",
+        "class_id": "C2-SYN",
+        "version": 2
+      },
+      "C1_cross_by_pt": {
+        "status": "DENIED",
+        "fail_code": "FAIL_AUTHZ"
+      },
+      "C2_cross_by_pt": {
+        "status": "DENIED",
+        "fail_code": "FAIL_AUTHZ"
+      },
+      "unknown_pt": {
+        "status": "DENIED",
+        "fail_code": "FAIL_NOT_FOUND"
+      }
+    }
+  ],
+  "verdict": {
+    "two_stage_fix_works": true
+  }
+}

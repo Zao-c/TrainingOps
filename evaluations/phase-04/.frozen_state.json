@@ -1,0 +1,18 @@
+{
+ "schema_version": "rag-eval-frozen/1",
+ "evaluations": {
+  "e26672f59c6668bf3d0a2afed801ad2496d7115536238c482e252eefd8be0a88": [
+   {
+    "at": "2026-11-10T13:40:00+08:00",
+    "golden_sha256": "e26672f59c6668bf3d0a2afed801ad2496d7115536238c482e252eefd8be0a88",
+    "purpose": "final_evaluation",
+    "modes": [
+     "baseline",
+     "improved",
+     "multipath"
+    ],
+    "by": "teammate-c / scripts/eval_round06.py"
+   }
+  ]
+ }
+}

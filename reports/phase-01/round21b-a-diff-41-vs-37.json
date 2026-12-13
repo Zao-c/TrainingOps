@@ -1,0 +1,101 @@
+{
+ "n_answerable": 69,
+ "a_top3_hit": 37,
+ "b_evidence_hit": 41,
+ "only_in_b": 4,
+ "only_in_a": 0,
+ "diff_rows": [
+  {
+   "sample_id": "R20-D-001",
+   "sub_id": "S2",
+   "query": "用集成计数器做任意进制计数器时，同步级联有哪两种接法？",
+   "gt": "REAL-doc_8ccfb7faf0205483-58",
+   "gt_unit": 58,
+   "b_citations": [
+    "REAL-doc_8ccfb7faf0205483-59",
+    "REAL-doc_8ccfb7faf0205483-61",
+    "REAL-doc_8ccfb7faf0205483-57",
+    "REAL-doc_8ccfb7faf0205483-60",
+    "REAL-doc_8ccfb7faf0205483-58"
+   ],
+   "b_n_cit": 5,
+   "a_service_rank": 5,
+   "a_fts_rank": 5,
+   "a_abstain": false,
+   "same_doc_cits": [
+    "REAL-doc_8ccfb7faf0205483-59",
+    "REAL-doc_8ccfb7faf0205483-61",
+    "REAL-doc_8ccfb7faf0205483-57",
+    "REAL-doc_8ccfb7faf0205483-60",
+    "REAL-doc_8ccfb7faf0205483-58"
+   ],
+   "same_doc_other_unit": false
+  },
+  {
+   "sample_id": "R20-D-015",
+   "sub_id": "S2",
+   "query": "MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+   "gt": "REAL-doc_3e46bb9bddc8fe88-19",
+   "gt_unit": 19,
+   "b_citations": [
+    "REAL-doc_def5827a4b1d77f7-138",
+    "REAL-doc_9d0bea6e394ec4cb-138",
+    "REAL-doc_a98a43553bb2877c-533",
+    "REAL-doc_6a5ff70f5a655c07-109",
+    "REAL-doc_3e46bb9bddc8fe88-19"
+   ],
+   "b_n_cit": 5,
+   "a_service_rank": 5,
+   "a_fts_rank": 3,
+   "a_abstain": false,
+   "same_doc_cits": [
+    "REAL-doc_3e46bb9bddc8fe88-19"
+   ],
+   "same_doc_other_unit": false
+  },
+  {
+   "sample_id": "R20-D-025",
+   "sub_id": "S2",
+   "query": "项目八数码显示器的知识目标里要掌握哪几类编解码器件？",
+   "gt": "REAL-doc_522118f3f7ef6334-66",
+   "gt_unit": 66,
+   "b_citations": [
+    "REAL-doc_30b834a590a4a40e-36",
+    "REAL-doc_30b834a590a4a40e-70",
+    "REAL-doc_b08094e40e3ae3aa-66",
+    "REAL-doc_522118f3f7ef6334-66",
+    "REAL-doc_7aa01593a3afcf02-66"
+   ],
+   "b_n_cit": 5,
+   "a_service_rank": 4,
+   "a_fts_rank": 10,
+   "a_abstain": false,
+   "same_doc_cits": [
+    "REAL-doc_522118f3f7ef6334-66"
+   ],
+   "same_doc_other_unit": false
+  },
+  {
+   "sample_id": "R20-D-033",
+   "sub_id": "S1",
+   "query": "MoveL 走什么路径、适合什么工艺？",
+   "gt": "REAL-doc_3e46bb9bddc8fe88-19",
+   "gt_unit": 19,
+   "b_citations": [
+    "REAL-doc_def5827a4b1d77f7-138",
+    "REAL-doc_9d0bea6e394ec4cb-138",
+    "REAL-doc_a98a43553bb2877c-533",
+    "REAL-doc_6a5ff70f5a655c07-109",
+    "REAL-doc_3e46bb9bddc8fe88-19"
+   ],
+   "b_n_cit": 5,
+   "a_service_rank": 5,
+   "a_fts_rank": 5,
+   "a_abstain": false,
+   "same_doc_cits": [
+    "REAL-doc_3e46bb9bddc8fe88-19"
+   ],
+   "same_doc_other_unit": false
+  }
+ ]
+}

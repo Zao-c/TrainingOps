@@ -1,0 +1,42 @@
+{
+ "denominator": "answerable_subs=69",
+ "results": {
+  "3": {
+   "selected_evidence_hit": 48,
+   "n": 69,
+   "recall": 0.6957,
+   "gt_dropped": 8,
+   "dropped_rate": 0.1159,
+   "dropped_samples": [
+    "R20-D-002/S1",
+    "R20-D-008/S1",
+    "R20-D-008/S2",
+    "R20-D-013/S2",
+    "R20-D-014/S1",
+    "R20-D-024/S2",
+    "R20-D-025/S1",
+    "R20-D-027/S3"
+   ]
+  },
+  "5": {
+   "selected_evidence_hit": 54,
+   "n": 69,
+   "recall": 0.7826,
+   "gt_dropped": 2,
+   "dropped_rate": 0.029,
+   "dropped_samples": [
+    "R20-D-002/S1",
+    "R20-D-008/S1"
+   ]
+  },
+  "10": {
+   "selected_evidence_hit": 56,
+   "n": 69,
+   "recall": 0.8116,
+   "gt_dropped": 0,
+   "dropped_rate": 0.0,
+   "dropped_samples": []
+  }
+ },
+ "note": "C 的 select-audit 用 k=10（无选择压力），dropped=0 是必然；本表用 k=3/5 暴露真实误删"
+}

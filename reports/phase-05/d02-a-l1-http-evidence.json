@@ -1,0 +1,146 @@
+{
+  "checks": [
+    {
+      "name": "创建草稿 201",
+      "pass": true,
+      "detail": "status=201 task_id=T-9c0883d6f2cb"
+    },
+    {
+      "name": "发布任务 201",
+      "pass": true,
+      "detail": "status=201 tv=TV-dd1d7af0135c"
+    },
+    {
+      "name": "新任务版本号形如 TV-<hash>",
+      "pass": true,
+      "detail": "TV-dd1d7af0135c"
+    },
+    {
+      "name": "领取成功 201",
+      "pass": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "AFTER: HTTP 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "AFTER: 注入的 task_version 是新任务",
+      "pass": true,
+      "detail": "TV-dd1d7af0135c vs TV-dd1d7af0135c"
+    },
+    {
+      "name": "AFTER: 第1层 decision=real_publish",
+      "pass": true,
+      "detail": {
+        "task_version_id": "TV-dd1d7af0135c",
+        "question_scope": "lesson_bound",
+        "decision": "real_publish",
+        "enforced": true,
+        "published_classes": [
+          "C1-SYN"
+        ],
+        "registry": {
+          "registry_kind": "core_session",
+          "status": "available",
+          "reason": null,
+          "query_count": 1,
+          "backend": "sqlite"
+        },
+        "note": "真实发布记录命中且属于本 ctx 班级"
+      }
+    },
+    {
+      "name": "AFTER: 第2层 PUBLISHED_AND_AUTHORIZED",
+      "pass": true,
+      "detail": {
+        "question_scope": "lesson_bound",
+        "task_version_id": "TV-dd1d7af0135c",
+        "enforced": true,
+        "reason": "PUBLISHED_AND_AUTHORIZED",
+        "published_classes": [
+          "C1-SYN"
+        ]
+      }
+    },
+    {
+      "name": "AFTER: 返回 >=1 条可回查引用",
+      "pass": true,
+      "detail": 3
+    },
+    {
+      "name": "BEFORE: 旧口径下被拒绝（证明 L1 真实存在）",
+      "pass": true,
+      "detail": "REJECTED FAIL_AUTHZ"
+    },
+    {
+      "name": "BEFORE: 第2层从未被调用（publish_check is None）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "未发布被拒绝",
+      "pass": true,
+      "detail": "FAIL_AUTHZ reason=NOT_IN_ANY_ALLOWLIST"
+    },
+    {
+      "name": "C2 跨班领取 C1 任务 -> 403",
+      "pass": true,
+      "detail": "status=403"
+    },
+    {
+      "name": "草稿在核心库注册表中不可见",
+      "pass": true,
+      "detail": "draft_tv=TV-DRAFT-T-0925a2ce53ed -> frozenset()"
+    }
+  ],
+  "task_version_id": "TV-dd1d7af0135c",
+  "before": {
+    "registry_kind": "asset_sqlite",
+    "result": "REJECTED FAIL_AUTHZ",
+    "rejected": true,
+    "layer1": "denied",
+    "publish_check": null
+  },
+  "after": {
+    "http_status": 200,
+    "rag_task_version_id": "TV-dd1d7af0135c",
+    "rag_layer1_check": {
+      "task_version_id": "TV-dd1d7af0135c",
+      "question_scope": "lesson_bound",
+      "decision": "real_publish",
+      "enforced": true,
+      "published_classes": [
+        "C1-SYN"
+      ],
+      "registry": {
+        "registry_kind": "core_session",
+        "status": "available",
+        "reason": null,
+        "query_count": 1,
+        "backend": "sqlite"
+      },
+      "note": "真实发布记录命中且属于本 ctx 班级"
+    },
+    "rag_publish_check": {
+      "question_scope": "lesson_bound",
+      "task_version_id": "TV-dd1d7af0135c",
+      "enforced": true,
+      "reason": "PUBLISHED_AND_AUTHORIZED",
+      "published_classes": [
+        "C1-SYN"
+      ]
+    },
+    "retrieval_status": "HIT",
+    "citations": 3,
+    "citation_ids": [
+      "REAL-doc_1b2417ca19390b41-31",
+      "REAL-doc_9d21aa85d8aac73c-44",
+      "REAL-doc_9d21aa85d8aac73c-112"
+    ],
+    "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx · 项目二 示教器操作环境的基本配置（第31段（Word 段落 unit_index=31））；robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程实训任务题"
+  },
+  "passed": 14,
+  "total": 14
+}

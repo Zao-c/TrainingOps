@@ -1,0 +1,146 @@
+Failed postgres command (1, ['D:\\work\\2026第一学期\\training-ai-platform-v2\\.venv\\lib\\site-packages\\pgserver\\pginstall\\bin\\initdb.exe', '-D', 'C:\\Users\\Lenovo\\AppData\\Local\\Temp\\d05_pg_isolated\\pgdata', '--auth=trust', '--auth-local=trust', '--encoding=utf8', '-U', 'postgres']) with kwargs: `{'user': None}`:
+error:
+Command '['D:\\work\\2026第一学期\\training-ai-platform-v2\\.venv\\lib\\site-packages\\pgserver\\pginstall\\bin\\initdb.exe', '-D', 'C:\\Users\\Lenovo\\AppData\\Local\\Temp\\d05_pg_isolated\\pgdata', '--auth=trust', '--auth-local=trust', '--encoding=utf8', '-U', 'postgres']' returned non-zero exit status 1.
+stdout:
+The files belonging to this database system will be owned by user "Lenovo".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "Chinese (Simplified)_China.936".
+The default text search configuration will be set to "simple".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory C:/Users/Lenovo/AppData/Local/Temp/d05_pg_isolated/pgdata ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... windows
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... GMT
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... 
+---
+stderr:
+initdb: could not find suitable text search configuration for locale "Chinese (Simplified)_China.936"
+2026-11-12 18:01:17.815 GMT [52656] FATAL:  invalid byte sequence for encoding "UTF8": 0xb5
+child process exited with exit code 1
+initdb: removing contents of data directory "C:/Users/Lenovo/AppData/Local/Temp/d05_pg_isolated/pgdata"
+
+---
+
+Traceback (most recent call last):
+  File "D:\work\2026第一学期\training-ai-platform-v2\scripts\d05_pg_server.py", line 104, in <module>
+    {"start": start, "info": info, "stop": stop}[cmd]()
+  File "D:\work\2026第一学期\training-ai-platform-v2\scripts\d05_pg_server.py", line 49, in start
+    srv = pgserver.get_server(str(PGDATA), cleanup_mode=None)
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\pgserver\postgres_server.py", line 291, in get_server
+    return PostgresServer(pgdata, cleanup_mode=cleanup_mode)
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\pgserver\postgres_server.py", line 63, in __init__
+    self.ensure_pgdata_inited()
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\pgserver\postgres_server.py", line 128, in ensure_pgdata_inited
+    initdb(['--auth=trust', '--auth-local=trust', '--encoding=utf8', '-U', self.postgres_user], pgdata=self.pgdata,
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\pgserver\_commands.py", line 55, in command
+    raise err
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\pgserver\_commands.py", line 40, in command
+    result = subprocess.run(full_command_line, check=True, stdout=stdout, stderr=stderr, text=True,
+  File "D:\anaconda\lib\subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['D:\\work\\2026第一学期\\training-ai-platform-v2\\.venv\\lib\\site-packages\\pgserver\\pginstall\\bin\\initdb.exe', '-D', 'C:\\Users\\Lenovo\\AppData\\Local\\Temp\\d05_pg_isolated\\pgdata', '--auth=trust', '--auth-local=trust', '--encoding=utf8', '-U', 'postgres']' returned non-zero exit status 1.
+EXIT_CODE=1
+--- RETRY with --locale=C workaround ---
+Failed postgres command (1, ['D:\\work\\2026第一学期\\training-ai-platform-v2\\.venv\\lib\\site-packages\\pgserver\\pginstall\\bin\\initdb.exe', '-D', 'C:\\Users\\Lenovo\\AppData\\Local\\Temp\\d05_pg_isolated\\pgdata', '--auth=trust', '--auth-local=trust', '--encoding=utf8', '-U', 'postgres', '--locale=C']) with kwargs: `{'user': None}`:
+error:
+Command '['D:\\work\\2026第一学期\\training-ai-platform-v2\\.venv\\lib\\site-packages\\pgserver\\pginstall\\bin\\initdb.exe', '-D', 'C:\\Users\\Lenovo\\AppData\\Local\\Temp\\d05_pg_isolated\\pgdata', '--auth=trust', '--auth-local=trust', '--encoding=utf8', '-U', 'postgres', '--locale=C']' returned non-zero exit status 1.
+stdout:
+The files belonging to this database system will be owned by user "Lenovo".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory C:/Users/Lenovo/AppData/Local/Temp/d05_pg_isolated/pgdata ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... windows
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... GMT
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... 
+---
+stderr:
+2026-11-12 18:02:22.880 GMT [38296] FATAL:  invalid byte sequence for encoding "UTF8": 0xb5
+child process exited with exit code 1
+initdb: removing contents of data directory "C:/Users/Lenovo/AppData/Local/Temp/d05_pg_isolated/pgdata"
+
+---
+
+Traceback (most recent call last):
+  File "D:\work\2026第一学期\training-ai-platform-v2\scripts\d05_pg_server.py", line 136, in <module>
+    {"start": start, "info": info, "stop": stop}[cmd]()
+  File "D:\work\2026第一学期\training-ai-platform-v2\scripts\d05_pg_server.py", line 81, in start
+    srv = pgserver.get_server(str(PGDATA), cleanup_mode=None)
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\pgserver\postgres_server.py", line 291, in get_server
+    return PostgresServer(pgdata, cleanup_mode=cleanup_mode)
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\pgserver\postgres_server.py", line 63, in __init__
+    self.ensure_pgdata_inited()
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\pgserver\postgres_server.py", line 128, in ensure_pgdata_inited
+    initdb(['--auth=trust', '--auth-local=trust', '--encoding=utf8', '-U', self.postgres_user], pgdata=self.pgdata,
+  File "D:\work\2026第一学期\training-ai-platform-v2\scripts\d05_pg_server.py", line 64, in initdb_c
+    return orig(list(args) + ["--locale=C"], pgdata=pgdata, **kwargs)
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\pgserver\_commands.py", line 55, in command
+    raise err
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\pgserver\_commands.py", line 40, in command
+    result = subprocess.run(full_command_line, check=True, stdout=stdout, stderr=stderr, text=True,
+  File "D:\anaconda\lib\subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['D:\\work\\2026第一学期\\training-ai-platform-v2\\.venv\\lib\\site-packages\\pgserver\\pginstall\\bin\\initdb.exe', '-D', 'C:\\Users\\Lenovo\\AppData\\Local\\Temp\\d05_pg_isolated\\pgdata', '--auth=trust', '--auth-local=trust', '--encoding=utf8', '-U', 'postgres', '--locale=C']' returned non-zero exit status 1.
+EXIT_CODE=1
+--- FINAL START (SQL_ASCII + no-locale pre-init, cleanup_mode=None) ---
+Traceback (most recent call last):
+  File "D:\work\2026第一学期\training-ai-platform-v2\scripts\d05_pg_server.py", line 135, in <module>
+    {"start": start, "info": info, "stop": stop}[cmd]()
+  File "D:\work\2026第一学期\training-ai-platform-v2\scripts\d05_pg_server.py", line 78, in start
+    _init_pgdata_windows_safe()
+  File "D:\work\2026第一学期\training-ai-platform-v2\scripts\d05_pg_server.py", line 63, in _init_pgdata_windows_safe
+    pgserver.initdb(
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\pgserver\_commands.py", line 44, in command
+    output = stdout.read()
+  File "D:\anaconda\lib\tempfile.py", line 478, in func_wrapper
+    return func(*args, **kwargs)
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xa7 in position 849: illegal multibyte sequence
+EXIT_CODE=1
+--- FINAL START v3 (direct initdb.exe, pre-inited PGDATA, cleanup_mode=None) ---
+Traceback (most recent call last):
+  File "D:\work\2026第一学期\training-ai-platform-v2\scripts\d05_pg_server.py", line 145, in <module>
+    {"start": start, "info": info, "stop": stop}[cmd]()
+  File "D:\work\2026第一学期\training-ai-platform-v2\scripts\d05_pg_server.py", line 116, in start
+    STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
+  File "D:\anaconda\lib\json\__init__.py", line 234, in dumps
+    return cls(
+  File "D:\anaconda\lib\json\encoder.py", line 201, in encode
+    chunks = list(chunks)
+  File "D:\anaconda\lib\json\encoder.py", line 431, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "D:\anaconda\lib\json\encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "D:\anaconda\lib\json\encoder.py", line 438, in _iterencode
+    o = _default(o)
+  File "D:\anaconda\lib\json\encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bytes is not JSON serializable
+EXIT_CODE=1
+
+=== SUMMARY (added by Agent A after the final successful start) ===
+The EXIT_CODE=1 markers above are REAL intermediate failures during the
+Windows-Chinese-locale workaround, preserved verbatim as evidence:
+  1) pgserver built-in initdb --encoding=utf8 -> 0xb5 invalid byte sequence
+  2) patched --locale=C still fails (Windows system locale from OS API)
+  3) direct pgserver.initdb() -> UnicodeDecodeError (GBK reading UTF-8 output)
+  4) first final attempt -> TypeError: bytes not JSON serializable (SQL_ASCII client)
+FINAL STATE (see pg_server_ready.log): postmaster PID 49832 on 127.0.0.1:8887,
+PostgreSQL 16.2 verified by psycopg SELECT version(), cleanup_mode=None keeps it
+running across processes. Business DBs are created UTF8 via template0.
+=== END SUMMARY ===

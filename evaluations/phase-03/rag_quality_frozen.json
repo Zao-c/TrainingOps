@@ -1,0 +1,21 @@
+{
+ "frozen": true,
+ "frozen_at": "2026-11-10T12:30:00+08:00",
+ "schema_version": "rag-eval-frozen/1",
+ "golden_sha256": "5cc96d8769b0b52d0619c8e0af49b8bdff11879fcf1ed05e5bb8e8bfb47ff0f3",
+ "n_samples": 60,
+ "n_dev": 30,
+ "n_test": 30,
+ "splits": {
+  "dev": 30,
+  "test": 30
+ },
+ "frozen_by": "ga05-b (teammate B)",
+ "protocol": {
+  "dev_visible_to_optimizer": true,
+  "test_visible_to_optimizer": false,
+  "test_first_eval_only": true,
+  "purpose_required": "final_evaluation",
+  "note": "split=test 样本在开发/调参阶段不可使用；A 只能读 split=dev。test 只在最终评测跑一次（guard_test_once 写入 .frozen_state.json）。任何人不得把 test 样本答案写进实现或领域词典。"
+ }
+}

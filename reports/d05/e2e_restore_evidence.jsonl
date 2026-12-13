@@ -1,0 +1,7 @@
+{"step": "R0_original_login", "ok": true, "detail": "synthetic account logged in before backup", "ts": "2026-11-12T18:38:03.310238+00:00"}
+{"step": "R1_logical_backup_taken", "ok": true, "detail": "dumped 5 tables / 10 rows -> e2e_restore_snapshot.json", "ts": "2026-11-12T18:38:03.604731+00:00"}
+{"step": "R2_disaster_drop_and_recreate", "ok": true, "detail": "database dropped and recreated empty", "ts": "2026-11-12T18:38:06.385722+00:00"}
+{"step": "R3_logical_restore", "ok": true, "detail": "restored 10 rows into fresh schema", "ts": "2026-11-12T18:38:07.279297+00:00"}
+{"step": "R4_session_valid_after_restore", "ok": true, "detail": "pre-disaster token still validates after restore (session shared truth)", "ts": "2026-11-12T18:38:07.309185+00:00"}
+{"step": "R5_audit_rows_preserved", "ok": true, "detail": "users=1 sessions=1 attempts=2 audits=2", "ts": "2026-11-12T18:38:07.330704+00:00"}
+{"step": "R6_no_password_hash_leak", "ok": true, "detail": "password_hash column stores only hashed values (never plaintext)", "ts": "2026-11-12T18:38:07.330704+00:00"}

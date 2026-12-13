@@ -1,0 +1,21 @@
+D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+{
+  "detail": "D:\\work\\2026第一学期\\training-ai-platform-v2\\reports\\phase-01\\test-evidence\\intent-eval-real-model-v3-detail.jsonl",
+  "summary": "D:\\work\\2026第一学期\\training-ai-platform-v2\\reports\\phase-01\\test-evidence\\intent-eval-real-model-v3-summary.json",
+  "sample_count": 53,
+  "intent_accuracy_model_only": 0.8919,
+  "negative_safety_rate": 0.8889,
+  "counting": {
+    "sample_count": 53,
+    "model_called": 37,
+    "program_direct": 16,
+    "clean_result": 37,
+    "pre_http_local": 16,
+    "post_http_degraded": 0,
+    "definition": "model_called := a real chat/completions HTTP request (paid API) was sent; program_direct := no paid API request (input guard, local short-circuit, prefilter, offline stub)",
+    "mismatch_vs_expected": [],
+    "guard_expectation_mismatch": [],
+    "assertion_passed": true
+  }
+}

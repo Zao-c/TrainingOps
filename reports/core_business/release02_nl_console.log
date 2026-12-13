@@ -1,0 +1,27 @@
+[2026-11-14T08:00:48.974081+00:00] SERVER 127.0.0.1:7688 auth_mode=real
+[2026-11-14T08:00:48.977179+00:00] STEP N00_real_auth_mode                             OK | auth_mode=real
+[2026-11-14T08:00:49.052037+00:00] STEP N01_login_nl_teacher_a                         OK | status=200
+[2026-11-14T08:00:49.097826+00:00] STEP N01_login_nl_student_a                         OK | status=200
+[2026-11-14T08:00:49.141729+00:00] STEP N01_login_nl_student_b                         OK | status=200
+[2026-11-14T08:00:49.171981+00:00] STEP N02_nl_query_intent                            OK | intent=query_booking_availability available=2
+[2026-11-14T08:00:49.173984+00:00] STEP N03_nl_query_options                           OK | options=2 first=2026-11-09T08:00
+[2026-11-14T08:00:49.192810+00:00] STEP N04_nl_query_readonly                          OK | 查询后库中预约数=0（真实只读）
+[2026-11-14T08:00:49.195205+00:00] STEP N05_rule_source_synthetic                      OK | rule_source=synthetic（非真实校规）
+[2026-11-14T08:00:49.211283+00:00] STEP N06_nl_propose                                 OK | proposal_id=BP-f976b8685147
+[2026-11-14T08:00:49.213287+00:00] STEP N07_propose_second_slot                        OK | time_slot=2026-11-09T10:00
+[2026-11-14T08:00:49.214536+00:00] STEP N08_propose_writes_zero                        OK | writes=0
+[2026-11-14T08:00:49.217919+00:00] STEP N09_proposal_carries_rules                     OK | rules=5 source=synthetic
+[2026-11-14T08:00:49.228241+00:00] STEP N10_no_write_before_confirm                    OK | count_before_confirm=0
+[2026-11-14T08:00:49.237239+00:00] STEP N11_forged_proposal_rejected                   OK | status=404 error=proposal_not_found
+[2026-11-14T08:00:49.253117+00:00] STEP N12_cross_class_confirm_denied                 OK | status=403 body={'ok': False, 'fail_code': 'FAIL_AUTHZ', 'message': 'class_id not in TrustedContext.class_scope_ids', 'detail': {}}
+[2026-11-14T08:00:49.276834+00:00] STEP N13_confirm_commits                            OK | status=pending booking=BK-e3e59dd58aa6
+[2026-11-14T08:00:49.285804+00:00] STEP N14_booking_visible                            OK | count_after_confirm=1
+[2026-11-14T08:00:49.302079+00:00] STEP N15_detail_matches_proposal                    OK | slot=2026-11-09T10:00 task=TV-SYN-001 status=pending
+[2026-11-14T08:00:49.304079+00:00] STEP N16_audit_record_present                       OK | audits=1 action=CREATE_BOOKING_PENDING
+[2026-11-14T08:00:49.306078+00:00] STEP N17_audit_actor_hashed                         OK | actor_hash_len=12（无明文 user_id）
+[2026-11-14T08:00:49.338183+00:00] STEP N18a_two_proposals_same_slot                   OK | pid_a=BP-83c3c7713 pid_b=BP-79982182c
+[2026-11-14T08:00:49.361615+00:00] STEP N18b_first_confirm_ok                          OK | status=200
+[2026-11-14T08:00:49.376130+00:00] STEP N18_double_booking_denied                      OK | status=400 fail_code=FAIL_BUSINESS_VALIDATION（服务端重新判定，不信任提案）
+[2026-11-14T08:00:49.388708+00:00] STEP N19_still_one_booking_per_slot                 OK | 总数=2（= 两天各 1 条，同一时段未重复占用）
+[2026-11-14T08:00:49.415923+00:00] STEP N20_cancel_decision_no_write                   OK | committed=False
+[2026-11-14T08:00:49.427122+00:00] STEP N21_count_unchanged_after_cancel               OK | count=2（取消未写库）

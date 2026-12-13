@@ -1,0 +1,6 @@
+{"step": "P0_original_login", "ok": true, "detail": "account logged in + one failed audit before dump", "ts": "2026-11-12T18:47:14.564290+00:00"}
+{"step": "P1_pg_dump_custom_format", "ok": true, "detail": "rc=0 bytes=54003 err=", "ts": "2026-11-12T18:47:14.750372+00:00"}
+{"step": "P2_disaster_drop_recreate", "ok": true, "detail": "database dropped and recreated empty", "ts": "2026-11-12T18:47:15.351658+00:00"}
+{"step": "P3_pg_restore_data_only", "ok": true, "detail": "rc=0 err=", "ts": "2026-11-12T18:47:15.910024+00:00"}
+{"step": "P4_session_valid_after_physical_restore", "ok": true, "detail": "pre-dump token validates after pg_restore", "ts": "2026-11-12T18:47:15.925299+00:00"}
+{"step": "P5_rows_preserved", "ok": true, "detail": "users=1 sessions=1 attempts=2 audits=2", "ts": "2026-11-12T18:47:15.945127+00:00"}

@@ -1,0 +1,8 @@
+{
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "failed_steps": [],
+  "backend": "SQLite file + real loopback HTTP (real auth mode)",
+  "ts": "2026-11-12T18:43:55.617827+00:00"
+}

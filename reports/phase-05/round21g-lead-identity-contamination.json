@@ -1,0 +1,62 @@
+{
+ "generated_for": "Round 21-G / RAG-RELEASE-CLOSURE-07 (Lead)",
+ "finding": {
+  "title": "Round 21-E/F 答案评测存在身份口径污染",
+  "detail": "eval_round21e_answers_v2.py 对所有 104 个子问题硬编码 SA={'X-Session-Token':'demo-student-a'}，而 demo-student-a 是 C1-SYN；数据集里 C2-SYN 的样本因此在自己的授权范围外检索。",
+  "config_gap": "demo-student-b 的 task_version_id 为 TV-SYN-OTHER-CLASS，但 published_tasks 表里没有 C2-SYN 的任何记录，因此 C2-SYN 样本无法通过合法身份正确评测。",
+  "impact": "C2-SYN 的有答案子问题指标**不可信**，B4 跨文档桶被显著放大。"
+ },
+ "contamination": {
+  "answerable_total": 69,
+  "by_identity": {
+   "C1-SYN": 56,
+   "C2-SYN": 13
+  },
+  "contaminated_answerable": 13,
+  "contaminated_ratio": 0.1884,
+  "b4_by_identity": {
+   "C1-SYN": 7,
+   "C2-SYN": 13
+  }
+ },
+ "metrics_by_identity": {
+  "C1-SYN": {
+   "n_answerable": 56,
+   "human_v2_correct": 35,
+   "human_v2_rate": 0.625,
+   "auto_L2": 47,
+   "auto_L2_rate": 0.8393,
+   "gt_support": 33,
+   "gt_support_rate": 0.5893
+  },
+  "C2-SYN": {
+   "n_answerable": 13,
+   "human_v2_correct": 3,
+   "human_v2_rate": 0.2308,
+   "auto_L2": 5,
+   "auto_L2_rate": 0.3846,
+   "gt_support": 0,
+   "gt_support_rate": 0.0
+  }
+ },
+ "authoritative_subset": {
+  "definition": "仅 C1-SYN 的有答案子问题（身份与评测所用 demo-student-a 一致）",
+  "n_answerable": 56,
+  "human_v2_correct": 35,
+  "human_v2_rate": 0.625,
+  "auto_L2": 47,
+  "auto_L2_rate": 0.8393,
+  "gt_support": 33,
+  "gt_support_rate": 0.5893
+ },
+ "invalid_subset": {
+  "definition": "C2-SYN 的有答案子问题（评测时用了 C1-SYN 身份，指标不可信）",
+  "n_answerable": 13,
+  "human_v2_correct": 3,
+  "human_v2_rate": 0.2308,
+  "auto_L2": 5,
+  "auto_L2_rate": 0.3846,
+  "gt_support": 0,
+  "gt_support_rate": 0.0
+ }
+}

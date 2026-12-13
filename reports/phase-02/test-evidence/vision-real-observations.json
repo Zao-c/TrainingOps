@@ -1,0 +1,164 @@
+{
+  "vision": {
+    "vision_id": "VisionClient(deepseek-flash)",
+    "model_id": "deepseek-flash",
+    "base_url": "https://api.deepseek.com/",
+    "key_fingerprint": "abb78adb",
+    "temperature": 0,
+    "max_tokens": 700,
+    "is_local_substitute": false,
+    "prompt_version": "vision-prompt-v1"
+  },
+  "scenes": [
+    {
+      "scene": "alarm_panel",
+      "bytes": 11987,
+      "image_sha256_12": "80564bec6605",
+      "ok": true,
+      "degraded": false,
+      "reason": "",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "latency_ms": 14137,
+      "visible_objects": [
+        "red glowing circular light",
+        "gray grid lines",
+        "gray panel background"
+      ],
+      "colors": [
+        "red",
+        "gray",
+        "white"
+      ],
+      "hazard_signals": [
+        "red glowing indicator light"
+      ],
+      "confidence": 0.85,
+      "is_clear": true,
+      "uncertainty": "无法判断这是真实设备上的红色指示灯还是示意图中的图形，也无法确认其代表的状态。",
+      "suggested_category": "OTHER",
+      "suggested_severity": 1,
+      "suggested_confidence": 0.3,
+      "suggestion_reason": "图像观察没有命中任何危险/设备/物料关键词，保守归类 OTHER（需人工确认）",
+      "notice_level": "NONE",
+      "notice_tier": "NONE",
+      "notice_matched": []
+    },
+    {
+      "scene": "warning_sign",
+      "bytes": 1215,
+      "image_sha256_12": "aee9258c3768",
+      "ok": true,
+      "degraded": false,
+      "reason": "",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "latency_ms": 6052,
+      "visible_objects": [
+        "warning sign",
+        "yellow triangle",
+        "exclamation mark symbol",
+        "black border"
+      ],
+      "colors": [
+        "yellow",
+        "black"
+      ],
+      "hazard_signals": [
+        "warning sign"
+      ],
+      "confidence": 0.95,
+      "is_clear": true,
+      "uncertainty": "无法从图中判断该警告标志所指的具体危险类型或现场实际情况。",
+      "suggested_category": "SAFETY",
+      "suggested_severity": 2,
+      "suggested_confidence": 0.75,
+      "suggestion_reason": "图像观察命中安全迹象（报警/警示类）：warning",
+      "notice_level": "WARN",
+      "notice_tier": "B",
+      "notice_matched": [
+        "vision:warning"
+      ]
+    },
+    {
+      "scene": "blank_white",
+      "bytes": 252,
+      "image_sha256_12": "784f74f2bd0b",
+      "ok": true,
+      "degraded": false,
+      "reason": "",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "latency_ms": 5903,
+      "visible_objects": [],
+      "colors": [],
+      "hazard_signals": [],
+      "confidence": 0.95,
+      "is_clear": true,
+      "uncertainty": "图片看起来是空白的，无法看到任何车间物体。",
+      "suggested_category": "OTHER",
+      "suggested_severity": 1,
+      "suggested_confidence": 0.3,
+      "suggestion_reason": "图像观察没有命中任何危险/设备/物料关键词，保守归类 OTHER（需人工确认）",
+      "notice_level": "NONE",
+      "notice_tier": "NONE",
+      "notice_matched": []
+    },
+    {
+      "scene": "smoke_scene",
+      "bytes": 18319,
+      "image_sha256_12": "81d6cf8b2fd7",
+      "ok": true,
+      "degraded": false,
+      "reason": "",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "latency_ms": 6062,
+      "visible_objects": [],
+      "colors": [
+        "white",
+        "gray",
+        "black"
+      ],
+      "hazard_signals": [],
+      "confidence": 0.3,
+      "is_clear": false,
+      "uncertainty": "这是一张模糊的抽象图像，无法判断其中是否有任何真实的设备或部件。",
+      "suggested_category": "OTHER",
+      "suggested_severity": 1,
+      "suggested_confidence": 0.18,
+      "suggestion_reason": "图像观察没有命中任何危险/设备/物料关键词，保守归类 OTHER（需人工确认）；但模型自述图像不够清晰，置信度已按 0.6 折减",
+      "notice_level": "WARN",
+      "notice_tier": "NONE",
+      "notice_matched": [
+        "vision_unclear"
+      ]
+    },
+    {
+      "scene": "solid",
+      "bytes": 136,
+      "image_sha256_12": "86afa4206067",
+      "ok": true,
+      "degraded": false,
+      "reason": "",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "latency_ms": 5887,
+      "visible_objects": [],
+      "colors": [
+        "blue"
+      ],
+      "hazard_signals": [],
+      "confidence": 0.95,
+      "is_clear": true,
+      "uncertainty": "图片看起来是纯蓝色空白画面，无法看到任何车间物体。",
+      "suggested_category": "OTHER",
+      "suggested_severity": 1,
+      "suggested_confidence": 0.3,
+      "suggestion_reason": "图像观察没有命中任何危险/设备/物料关键词，保守归类 OTHER（需人工确认）",
+      "notice_level": "NONE",
+      "notice_tier": "NONE",
+      "notice_matched": []
+    }
+  ]
+}

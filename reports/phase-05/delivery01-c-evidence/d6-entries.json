@@ -1,0 +1,355 @@
+{
+  "library_prod": "<ASSET_BASE>/training-ai-platform-v2/assets/real/library.db",
+  "library_copy": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\d6review-lve87pvh\\library-copy.db",
+  "note": "生产库只读；实验全部在副本上",
+  "caseA_c2_unpublished": {
+    "health": {
+      "status": 200,
+      "ok": "true",
+      "rag_source": "\"library\"",
+      "rag_library_available": "true",
+      "authz_provisioned": "true",
+      "authz_contract_version": "\"material-scope-v1\""
+    },
+    "rag_search_C1_TV-SYN-001": {
+      "status": 200,
+      "ok": "true",
+      "result": "{\"query\": \"轨迹规划\", \"task_version_id\": \"TV-SYN-001\", \"citations\": [{\"chunk_id\": \"CH-SYN-006\", \"file_version\": \"v1\", \"locator\": \"synthetic/lesson_step6.md#sec1\", \"title\": \"轨迹规划碰撞检测\", \"score\": 1.622873, \"reason\": \"BM25本地替代: "
+    },
+    "rag_answer_C1_TV-SYN-001": {
+      "status": 200,
+      "ok": "true",
+      "answer": "\"依据以下已授权课程片段（本地替代词法检索，仅引用本次回查通过的 chunk_id）：CH-SYN-003、CH-SYN-004、CH-SYN-006。本回答不虚构来源。\""
+    },
+    "rag_search_C1_TV-SYN-OTHER-CLASS": {
+      "status": 403,
+      "ok": "false",
+      "fail_code": "\"FAIL_AUTHZ\""
+    },
+    "rag_answer_C1_TV-SYN-OTHER-CLASS": {
+      "status": 200,
+      "ok": "true",
+      "answer": "\"无已授权依据，不虚构来源（FAIL_AUTHZ：请求版本不在授权范围内）\""
+    },
+    "rag_search_C1_TV-NOT-EXIST": {
+      "status": 403,
+      "ok": "false",
+      "fail_code": "\"FAIL_AUTHZ\""
+    },
+    "rag_answer_C1_TV-NOT-EXIST": {
+      "status": 200,
+      "ok": "true",
+      "answer": "\"无已授权依据，不虚构来源（FAIL_AUTHZ：请求版本不在授权范围内）\""
+    },
+    "rag_search_C1_TV-SYN-C2-001": {
+      "status": 403,
+      "ok": "false",
+      "fail_code": "\"FAIL_AUTHZ\""
+    },
+    "rag_answer_C1_TV-SYN-C2-001": {
+      "status": 200,
+      "ok": "true",
+      "answer": "\"无已授权依据，不虚构来源（FAIL_AUTHZ：请求版本不在授权范围内）\""
+    },
+    "rag_search_C2_TV-SYN-001": {
+      "status": 403,
+      "ok": "false",
+      "fail_code": "\"FAIL_AUTHZ\""
+    },
+    "rag_answer_C2_TV-SYN-001": {
+      "status": 200,
+      "ok": "true",
+      "answer": "\"无已授权依据，不虚构来源（FAIL_AUTHZ：请求版本不在授权范围内）\""
+    },
+    "rag_search_C2_TV-SYN-OTHER-CLASS": {
+      "status": 200,
+      "ok": "true",
+      "result": "{\"query\": \"轨迹规划\", \"task_version_id\": \"TV-SYN-OTHER-CLASS\", \"citations\": [{\"chunk_id\": \"CH-SYN-OTH-002\", \"file_version\": \"v1\", \"locator\": \"synthetic/lesson_other_step2.md#sec1\", \"title\": \"别班工件坐标系与轨迹规划案例（诱饵）\", \"score\": 0.9"
+    },
+    "rag_answer_C2_TV-SYN-OTHER-CLASS": {
+      "status": 200,
+      "ok": "true",
+      "answer": "\"依据以下已授权课程片段（本地替代词法检索，仅引用本次回查通过的 chunk_id）：CH-SYN-OTH-002、CH-SYN-OTH-001。本回答不虚构来源。\""
+    },
+    "rag_search_C2_TV-NOT-EXIST": {
+      "status": 403,
+      "ok": "false",
+      "fail_code": "\"FAIL_AUTHZ\""
+    },
+    "rag_answer_C2_TV-NOT-EXIST": {
+      "status": 200,
+      "ok": "true",
+      "answer": "\"无已授权依据，不虚构来源（FAIL_AUTHZ：请求版本不在授权范围内）\""
+    },
+    "rag_search_C2_TV-SYN-C2-001": {
+      "status": 403,
+      "ok": "false",
+      "fail_code": "\"FAIL_AUTHZ\""
+    },
+    "rag_answer_C2_TV-SYN-C2-001": {
+      "status": 200,
+      "ok": "true",
+      "answer": "\"无已授权依据，不虚构来源（FAIL_AUTHZ：请求版本不在授权范围内）\""
+    },
+    "materials_C1": {
+      "status": 200,
+      "ok": "true"
+    },
+    "materials_C2": {
+      "status": 404,
+      "ok": "false",
+      "fail_code": "\"FAIL_NOT_FOUND\""
+    },
+    "rag_library_C1": {
+      "status": 200,
+      "ok": "true"
+    },
+    "rag_library_C2": {
+      "status": 200,
+      "ok": "true"
+    },
+    "library_search_C1": {
+      "status": 200,
+      "ok": "true"
+    },
+    "library_search_C2": {
+      "status": 200,
+      "ok": "true"
+    },
+    "library_documents_shared": {
+      "status": 200,
+      "ok": "true",
+      "documents": "[{\"doc_id\": \"doc_563e12932fda074f\", \"source_root\": \"工业机器人操作与编程\", \"rel_path\": \"PPT/projects/工业机器人操作与编程_第三次课_20260929/exports/工业机器人操作与编程_第三次课_授课版.pptx\", \"ext\": \".pptx\", \"file_class\": \"slide\", \"size_bytes\": 2356871, \"course"
+    },
+    "library_documents_shared_C1": {
+      "status": 200,
+      "ok": "true",
+      "documents": "[{\"doc_id\": \"doc_b40567a9c82f94c1\", \"source_root\": \"918制教学计划表及教案\", \"rel_path\": \"2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx\", \"ext\": \".docx\", \"file_class\": \"document\", \"size_bytes\": 387828, \"course_code\": \"PLAN-918\", \"course_nam"
+    },
+    "rag_verify_C1": {
+      "status": 200,
+      "ok": "true",
+      "result": "{\"all_resolved\": false, \"per_id\": {\"CH-SYN-001\": \"RESOLVED\", \"CH-SYN-OTH-001\": \"OUT_OF_SCOPE\", \"NO-SUCH-ID\": \"NOT_FOUND_FABRICATED\"}, \"reason\": \"UNRESOLVED: 存在伪造/越权/未授权引用，禁止作为依据\", \"checked\": 3, \"resolved_count\": 1}"
+    },
+    "rag_verify_C2": {
+      "status": 200,
+      "ok": "true",
+      "result": "{\"all_resolved\": false, \"per_id\": {\"CH-SYN-001\": \"OUT_OF_SCOPE\", \"CH-SYN-OTH-001\": \"RESOLVED\", \"NO-SUCH-ID\": \"NOT_FOUND_FABRICATED\"}, \"reason\": \"UNRESOLVED: 存在伪造/越权/未授权引用，禁止作为依据\", \"checked\": 3, \"resolved_count\": 1}"
+    },
+    "library_search_C1_scope": {
+      "status": 403,
+      "ok": "false"
+    },
+    "library_search_C2_scope": {
+      "status": 403,
+      "ok": "false"
+    }
+  },
+  "caseB_c2_published": {
+    "health": {
+      "status": 200,
+      "ok": "true",
+      "rag_source": "\"library\"",
+      "rag_library_available": "true",
+      "authz_provisioned": "true",
+      "authz_contract_version": "\"material-scope-v1\""
+    },
+    "rag_search_C1_TV-SYN-001": {
+      "status": 200,
+      "ok": "true",
+      "result": "{\"query\": \"轨迹规划\", \"task_version_id\": \"TV-SYN-001\", \"citations\": [{\"chunk_id\": \"CH-SYN-006\", \"file_version\": \"v1\", \"locator\": \"synthetic/lesson_step6.md#sec1\", \"title\": \"轨迹规划碰撞检测\", \"score\": 1.622873, \"reason\": \"BM25本地替代: "
+    },
+    "rag_answer_C1_TV-SYN-001": {
+      "status": 200,
+      "ok": "true",
+      "answer": "\"依据以下已授权课程片段（本地替代词法检索，仅引用本次回查通过的 chunk_id）：CH-SYN-003、CH-SYN-004、CH-SYN-006。本回答不虚构来源。\""
+    },
+    "rag_search_C1_TV-SYN-OTHER-CLASS": {
+      "status": 403,
+      "ok": "false",
+      "fail_code": "\"FAIL_AUTHZ\""
+    },
+    "rag_answer_C1_TV-SYN-OTHER-CLASS": {
+      "status": 200,
+      "ok": "true",
+      "answer": "\"无已授权依据，不虚构来源（FAIL_AUTHZ：请求版本不在授权范围内）\""
+    },
+    "rag_search_C1_TV-NOT-EXIST": {
+      "status": 403,
+      "ok": "false",
+      "fail_code": "\"FAIL_AUTHZ\""
+    },
+    "rag_answer_C1_TV-NOT-EXIST": {
+      "status": 200,
+      "ok": "true",
+      "answer": "\"无已授权依据，不虚构来源（FAIL_AUTHZ：请求版本不在授权范围内）\""
+    },
+    "rag_search_C1_TV-SYN-C2-001": {
+      "status": 403,
+      "ok": "false",
+      "fail_code": "\"FAIL_AUTHZ\""
+    },
+    "rag_answer_C1_TV-SYN-C2-001": {
+      "status": 200,
+      "ok": "true",
+      "answer": "\"无已授权依据，不虚构来源（FAIL_AUTHZ：请求版本不在授权范围内）\""
+    },
+    "rag_search_C2_TV-SYN-001": {
+      "status": 403,
+      "ok": "false",
+      "fail_code": "\"FAIL_AUTHZ\""
+    },
+    "rag_answer_C2_TV-SYN-001": {
+      "status": 200,
+      "ok": "true",
+      "answer": "\"无已授权依据，不虚构来源（FAIL_AUTHZ：请求版本不在授权范围内）\""
+    },
+    "rag_search_C2_TV-SYN-OTHER-CLASS": {
+      "status": 200,
+      "ok": "true",
+      "result": "{\"query\": \"轨迹规划\", \"task_version_id\": \"TV-SYN-OTHER-CLASS\", \"citations\": [{\"chunk_id\": \"CH-SYN-OTH-002\", \"file_version\": \"v1\", \"locator\": \"synthetic/lesson_other_step2.md#sec1\", \"title\": \"别班工件坐标系与轨迹规划案例（诱饵）\", \"score\": 0.9"
+    },
+    "rag_answer_C2_TV-SYN-OTHER-CLASS": {
+      "status": 200,
+      "ok": "true",
+      "answer": "\"依据以下已授权课程片段（本地替代词法检索，仅引用本次回查通过的 chunk_id）：CH-SYN-OTH-002、CH-SYN-OTH-001。本回答不虚构来源。\""
+    },
+    "rag_search_C2_TV-NOT-EXIST": {
+      "status": 403,
+      "ok": "false",
+      "fail_code": "\"FAIL_AUTHZ\""
+    },
+    "rag_answer_C2_TV-NOT-EXIST": {
+      "status": 200,
+      "ok": "true",
+      "answer": "\"无已授权依据，不虚构来源（FAIL_AUTHZ：请求版本不在授权范围内）\""
+    },
+    "rag_search_C2_TV-SYN-C2-001": {
+      "status": 403,
+      "ok": "false",
+      "fail_code": "\"FAIL_AUTHZ\""
+    },
+    "rag_answer_C2_TV-SYN-C2-001": {
+      "status": 200,
+      "ok": "true",
+      "answer": "\"无已授权依据，不虚构来源（FAIL_AUTHZ：请求版本不在授权范围内）\""
+    },
+    "materials_C1": {
+      "status": 200,
+      "ok": "true"
+    },
+    "materials_C2": {
+      "status": 200,
+      "ok": "true"
+    },
+    "rag_library_C1": {
+      "status": 200,
+      "ok": "true"
+    },
+    "rag_library_C2": {
+      "status": 200,
+      "ok": "true"
+    },
+    "library_search_C1": {
+      "status": 200,
+      "ok": "true"
+    },
+    "library_search_C2": {
+      "status": 200,
+      "ok": "true"
+    },
+    "library_documents_shared": {
+      "status": 200,
+      "ok": "true",
+      "documents": "[{\"doc_id\": \"doc_563e12932fda074f\", \"source_root\": \"工业机器人操作与编程\", \"rel_path\": \"PPT/projects/工业机器人操作与编程_第三次课_20260929/exports/工业机器人操作与编程_第三次课_授课版.pptx\", \"ext\": \".pptx\", \"file_class\": \"slide\", \"size_bytes\": 2356871, \"course"
+    },
+    "library_documents_shared_C1": {
+      "status": 200,
+      "ok": "true",
+      "documents": "[{\"doc_id\": \"doc_b40567a9c82f94c1\", \"source_root\": \"918制教学计划表及教案\", \"rel_path\": \"2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx\", \"ext\": \".docx\", \"file_class\": \"document\", \"size_bytes\": 387828, \"course_code\": \"PLAN-918\", \"course_nam"
+    },
+    "rag_verify_C1": {
+      "status": 200,
+      "ok": "true",
+      "result": "{\"all_resolved\": false, \"per_id\": {\"CH-SYN-001\": \"RESOLVED\", \"CH-SYN-OTH-001\": \"OUT_OF_SCOPE\", \"NO-SUCH-ID\": \"NOT_FOUND_FABRICATED\"}, \"reason\": \"UNRESOLVED: 存在伪造/越权/未授权引用，禁止作为依据\", \"checked\": 3, \"resolved_count\": 1}"
+    },
+    "rag_verify_C2": {
+      "status": 200,
+      "ok": "true",
+      "result": "{\"all_resolved\": false, \"per_id\": {\"CH-SYN-001\": \"OUT_OF_SCOPE\", \"CH-SYN-OTH-001\": \"RESOLVED\", \"NO-SUCH-ID\": \"NOT_FOUND_FABRICATED\"}, \"reason\": \"UNRESOLVED: 存在伪造/越权/未授权引用，禁止作为依据\", \"checked\": 3, \"resolved_count\": 1}"
+    },
+    "library_search_C1_scope": {
+      "status": 403,
+      "ok": "false"
+    },
+    "library_search_C2_scope": {
+      "status": 403,
+      "ok": "false"
+    }
+  },
+  "verdicts": {
+    "caseA_c2_unpublished": {
+      "C2_rag_search_TV-SYN-OTHER-CLASS": {
+        "status": 200,
+        "ok": "true",
+        "result": "{\"query\": \"轨迹规划\", \"task_version_id\": \"TV-SYN-OTHER-CLASS\", \"citations\": [{\"chunk_id\": \"CH-SYN-OTH-002\", \"file_version\": \"v1\", \"locator\": \"synthetic/lesson_other_step2.md#sec1\", \"title\": \"别班工件坐标系与轨迹规划案例（诱饵）\", \"score\": 0.9"
+      },
+      "C2_rag_answer_TV-SYN-OTHER-CLASS": {
+        "status": 200,
+        "ok": "true",
+        "answer": "\"依据以下已授权课程片段（本地替代词法检索，仅引用本次回查通过的 chunk_id）：CH-SYN-OTH-002、CH-SYN-OTH-001。本回答不虚构来源。\""
+      },
+      "C2_materials_tool": {
+        "status": 404,
+        "ok": "false",
+        "fail_code": "\"FAIL_NOT_FOUND\""
+      },
+      "C2_rag_search_TV-NOT-EXIST": {
+        "status": 403,
+        "ok": "false",
+        "fail_code": "\"FAIL_AUTHZ\""
+      },
+      "C1_rag_search_TV-SYN-OTHER-CLASS": {
+        "status": 403,
+        "ok": "false",
+        "fail_code": "\"FAIL_AUTHZ\""
+      }
+    },
+    "caseB_c2_published": {
+      "C2_rag_search_TV-SYN-OTHER-CLASS": {
+        "status": 200,
+        "ok": "true",
+        "result": "{\"query\": \"轨迹规划\", \"task_version_id\": \"TV-SYN-OTHER-CLASS\", \"citations\": [{\"chunk_id\": \"CH-SYN-OTH-002\", \"file_version\": \"v1\", \"locator\": \"synthetic/lesson_other_step2.md#sec1\", \"title\": \"别班工件坐标系与轨迹规划案例（诱饵）\", \"score\": 0.9"
+      },
+      "C2_rag_answer_TV-SYN-OTHER-CLASS": {
+        "status": 200,
+        "ok": "true",
+        "answer": "\"依据以下已授权课程片段（本地替代词法检索，仅引用本次回查通过的 chunk_id）：CH-SYN-OTH-002、CH-SYN-OTH-001。本回答不虚构来源。\""
+      },
+      "C2_materials_tool": {
+        "status": 200,
+        "ok": "true"
+      },
+      "C2_rag_search_TV-NOT-EXIST": {
+        "status": 403,
+        "ok": "false",
+        "fail_code": "\"FAIL_AUTHZ\""
+      },
+      "C1_rag_search_TV-SYN-OTHER-CLASS": {
+        "status": 403,
+        "ok": "false",
+        "fail_code": "\"FAIL_AUTHZ\""
+      }
+    },
+    "D6_core_finding": {
+      "未发布TV-SYN-OTHER-CLASS_C2_rag_search_http": 200,
+      "完全不存在TV-NOT-EXIST_C2_rag_search_http": 403,
+      "工具层C2_/api/materials": {
+        "status": 404,
+        "ok": "false",
+        "fail_code": "\"FAIL_NOT_FOUND\""
+      },
+      "口径是否同源": true
+    }
+  }
+}

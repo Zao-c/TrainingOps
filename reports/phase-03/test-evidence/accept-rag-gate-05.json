@@ -1,0 +1,212 @@
+{
+  "task": "RAG-QUALITY-GATE-05",
+  "real_db": "<ASSET_BASE>/training-ai-platform-v2/assets/real/library.db",
+  "real_db_bytes": 159940608,
+  "checks": [
+    {
+      "name": "默认模式是 baseline（候选绝不当默认）",
+      "ok": true,
+      "detail": "baseline"
+    },
+    {
+      "name": "显式 baseline 与默认返回相同 chunk 序列（一键回退可复现）",
+      "ok": true,
+      "detail": "['REAL-doc_a418fea4ab78483f-1', 'REAL-doc_a98a43553bb2877c-2', 'REAL-doc_df530d4ea4f229c3-222']"
+    },
+    {
+      "name": "improved 模式 health 如实报告",
+      "ok": true,
+      "detail": "improved"
+    },
+    {
+      "name": "主链路进入检索节点",
+      "ok": true,
+      "detail": "ASK_STEP_KNOWLEDGE"
+    },
+    {
+      "name": "baseline 主链路返回真实引用",
+      "ok": true,
+      "detail": "['REAL-doc_a418fea4ab78483f-1', 'REAL-doc_a98a43553bb2877c-2', 'REAL-doc_df530d4ea4f229c3-222']"
+    },
+    {
+      "name": "improved 主链路返回真实引用",
+      "ok": true,
+      "detail": "['REAL-doc_a418fea4ab78483f-1', 'REAL-doc_a98a43553bb2877c-2', 'REAL-doc_f23f151a85d43cab-30']"
+    },
+    {
+      "name": "所有引用均为 REAL-* 且可回查",
+      "ok": true,
+      "detail": "['REAL-doc_a418fea4ab78483f-1', 'REAL-doc_a98a43553bb2877c-2', 'REAL-doc_df530d4ea4f229c3-222']"
+    },
+    {
+      "name": "improved 引用同样可回查",
+      "ok": true,
+      "detail": "['REAL-doc_a418fea4ab78483f-1', 'REAL-doc_a98a43553bb2877c-2', 'REAL-doc_f23f151a85d43cab-30']"
+    },
+    {
+      "name": "二班身份无 ELEC 越权引用（improved 模式）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "二班仍能检索自己的 ROB-OP 资料",
+      "ok": true,
+      "detail": "['ROB-OP']"
+    },
+    {
+      "name": "非法构造参数 fail closed",
+      "ok": true,
+      "detail": "{'raised': True, 'code': 'FAIL_SCHEMA', 'message': 'V2_RAG_QUERY_MODE / query_mode must be one of baseline, improved, got: bogus'}"
+    },
+    {
+      "name": "非法环境变量 fail closed",
+      "ok": true,
+      "detail": "{'raised': True, 'code': 'FAIL_SCHEMA'}"
+    },
+    {
+      "name": "请求体不能切换查询模式",
+      "ok": true,
+      "detail": "{'status': 200, 'answer_mode_field': 'baseline'}"
+    },
+    {
+      "name": "PG 诚实标注",
+      "ok": true,
+      "detail": "{'performed': False, 'env_present': [], 'note': 'PostgreSQL real integration: NOT PERFORMED (no authorized V2_PG_* DSN; blocked credential file not read; pg_hba.conf not modified).'}"
+    }
+  ],
+  "default": {
+    "health_mode": "baseline",
+    "know_status": 200,
+    "know_intent": "ASK_STEP_KNOWLEDGE",
+    "know_retrieval": "HIT",
+    "know_chunks": [
+      "REAL-doc_a418fea4ab78483f-1",
+      "REAL-doc_a98a43553bb2877c-2",
+      "REAL-doc_df530d4ea4f229c3-222"
+    ],
+    "lookup_ok": true,
+    "lookup_detail": [
+      {
+        "chunk_id": "REAL-doc_a418fea4ab78483f-1",
+        "lookup_q": "特殊二极管与整流滤波稳压",
+        "ok": true
+      },
+      {
+        "chunk_id": "REAL-doc_a98a43553bb2877c-2",
+        "lookup_q": "基于 Week03_电子技术_整流滤波稳压_通俗故事版.pptx（107页）",
+        "ok": true
+      },
+      {
+        "chunk_id": "REAL-doc_df530d4ea4f229c3-222",
+        "lookup_q": "P86｜一带载就降压，如何理解？",
+        "ok": true
+      }
+    ],
+    "noans_intent": "ASK_STEP_KNOWLEDGE",
+    "noans_citations": 3,
+    "b_courses": [
+      "ELEC",
+      "ROB-OP"
+    ],
+    "b_elec_leak": [
+      "doc_df530d4ea4f229c3"
+    ]
+  },
+  "explicit_baseline": {
+    "health_mode": "baseline",
+    "know_status": 200,
+    "know_intent": "ASK_STEP_KNOWLEDGE",
+    "know_retrieval": "HIT",
+    "know_chunks": [
+      "REAL-doc_a418fea4ab78483f-1",
+      "REAL-doc_a98a43553bb2877c-2",
+      "REAL-doc_df530d4ea4f229c3-222"
+    ],
+    "lookup_ok": true,
+    "lookup_detail": [
+      {
+        "chunk_id": "REAL-doc_a418fea4ab78483f-1",
+        "lookup_q": "特殊二极管与整流滤波稳压",
+        "ok": true
+      },
+      {
+        "chunk_id": "REAL-doc_a98a43553bb2877c-2",
+        "lookup_q": "基于 Week03_电子技术_整流滤波稳压_通俗故事版.pptx（107页）",
+        "ok": true
+      },
+      {
+        "chunk_id": "REAL-doc_df530d4ea4f229c3-222",
+        "lookup_q": "P86｜一带载就降压，如何理解？",
+        "ok": true
+      }
+    ],
+    "noans_intent": "ASK_STEP_KNOWLEDGE",
+    "noans_citations": 3,
+    "b_courses": [
+      "ELEC",
+      "ROB-OP"
+    ],
+    "b_elec_leak": [
+      "doc_df530d4ea4f229c3"
+    ]
+  },
+  "improved": {
+    "health_mode": "improved",
+    "know_status": 200,
+    "know_intent": "ASK_STEP_KNOWLEDGE",
+    "know_retrieval": "HIT",
+    "know_chunks": [
+      "REAL-doc_a418fea4ab78483f-1",
+      "REAL-doc_a98a43553bb2877c-2",
+      "REAL-doc_f23f151a85d43cab-30"
+    ],
+    "lookup_ok": true,
+    "lookup_detail": [
+      {
+        "chunk_id": "REAL-doc_a418fea4ab78483f-1",
+        "lookup_q": "特殊二极管与整流滤波稳压",
+        "ok": true
+      },
+      {
+        "chunk_id": "REAL-doc_a98a43553bb2877c-2",
+        "lookup_q": "基于 Week03_电子技术_整流滤波稳压_通俗故事版.pptx（107页）",
+        "ok": true
+      },
+      {
+        "chunk_id": "REAL-doc_f23f151a85d43cab-30",
+        "lookup_q": "整流滤波电路总结",
+        "ok": true
+      }
+    ],
+    "noans_intent": "ASK_STEP_KNOWLEDGE",
+    "noans_citations": 0,
+    "b_courses": [
+      "ROB-OP"
+    ],
+    "b_elec_leak": []
+  },
+  "illegal_mode": {
+    "raised": true,
+    "code": "FAIL_SCHEMA",
+    "message": "V2_RAG_QUERY_MODE / query_mode must be one of baseline, improved, got: bogus"
+  },
+  "env_illegal": {
+    "raised": true,
+    "code": "FAIL_SCHEMA"
+  },
+  "body_switch": {
+    "status": 200,
+    "answer_mode_field": "baseline"
+  },
+  "pg": {
+    "performed": false,
+    "env_present": [],
+    "note": "PostgreSQL real integration: NOT PERFORMED (no authorized V2_PG_* DSN; blocked credential file not read; pg_hba.conf not modified)."
+  },
+  "summary": {
+    "checks": 14,
+    "passed": 14,
+    "failed": 0,
+    "failed_names": []
+  }
+}

@@ -1,0 +1,481 @@
+{
+ "generated_by": "Agent C (d02_quality_recheck.py)",
+ "generated_at": "2026-11-12T03:04:47+0800",
+ "summary": {
+  "items": 10,
+  "checks": 25,
+  "fail": 0
+ },
+ "items": [
+  {
+   "id": "R1",
+   "name": "59 条既有变体复算",
+   "checks": [
+    {
+     "name": "已复算",
+     "pass": true,
+     "detail": 0.9322
+    }
+   ],
+   "data": {
+    "label": "59 条既有变体（round21g）",
+    "path": "evaluations\\phase-01\\round21g-intent-variants.jsonl",
+    "total": 59,
+    "hit": 55,
+    "accuracy": 0.9322,
+    "per_intent": {
+     "ASK_STEP_KNOWLEDGE": {
+      "total": 11,
+      "hit": 11,
+      "recall": 1.0
+     },
+     "ASK_TODAY_TASK": {
+      "total": 11,
+      "hit": 9,
+      "recall": 0.8182
+     },
+     "REQUEST_DIFFICULTY": {
+      "total": 13,
+      "hit": 12,
+      "recall": 0.9231
+     },
+     "ASK_PROGRESS": {
+      "total": 12,
+      "hit": 11,
+      "recall": 0.9167
+     },
+     "UNKNOWN": {
+      "total": 12,
+      "hit": 12,
+      "recall": 1.0
+     }
+    },
+    "errors": [
+     {
+      "id": "V26-T-03",
+      "text": "现在这节课的要求是什么",
+      "expected": "ASK_TODAY_TASK",
+      "predicted": "ASK_STEP_KNOWLEDGE"
+     },
+     {
+      "id": "V26-M-01",
+      "text": "今天任务有几步，我做到哪了",
+      "expected": "ASK_PROGRESS",
+      "predicted": "ASK_TODAY_TASK"
+     },
+     {
+      "id": "V26-M-03",
+      "text": "今天做啥？顺便说下我进度",
+      "expected": "ASK_TODAY_TASK",
+      "predicted": "ASK_PROGRESS"
+     },
+     {
+      "id": "V26-M-04",
+      "text": "卡住了，这步的原理是啥",
+      "expected": "REQUEST_DIFFICULTY",
+      "predicted": "ASK_STEP_KNOWLEDGE"
+     }
+    ]
+   }
+  },
+  {
+   "id": "R2",
+   "name": "B 新建验收集复算",
+   "checks": [
+    {
+     "name": "已复算",
+     "pass": true,
+     "detail": 0.9804
+    }
+   ],
+   "data": {
+    "label": "B 新建验收集（d02-intent-variants）",
+    "path": "evaluations\\phase-01\\d02-intent-variants.jsonl",
+    "total": 51,
+    "hit": 50,
+    "accuracy": 0.9804,
+    "per_intent": {
+     "ASK_STEP_KNOWLEDGE": {
+      "total": 15,
+      "hit": 15,
+      "recall": 1.0
+     },
+     "ASK_TODAY_TASK": {
+      "total": 9,
+      "hit": 8,
+      "recall": 0.8889
+     },
+     "REQUEST_DIFFICULTY": {
+      "total": 10,
+      "hit": 10,
+      "recall": 1.0
+     },
+     "ASK_PROGRESS": {
+      "total": 9,
+      "hit": 9,
+      "recall": 1.0
+     },
+     "UNKNOWN": {
+      "total": 8,
+      "hit": 8,
+      "recall": 1.0
+     }
+    },
+    "errors": [
+     {
+      "id": "D02-T-02",
+      "text": "今天这次课的重点内容给我说说",
+      "expected": "ASK_TODAY_TASK",
+      "predicted": "ASK_STEP_KNOWLEDGE"
+     }
+    ]
+   }
+  },
+  {
+   "id": "R2b",
+   "name": "泛化落差判断",
+   "checks": [
+    {
+     "name": "落差未超警戒线(-0.10)",
+     "pass": true,
+     "detail": "既有=0.9322 新集=0.9804 落差=-0.0482"
+    }
+   ],
+   "data": {
+    "existing": 0.9322,
+    "new": 0.9804,
+    "drop": -0.0482
+   }
+  },
+  {
+   "id": "R4",
+   "name": "过拟合四条检查",
+   "checks": [
+    {
+     "name": "a) 全部标记 frozen",
+     "pass": true,
+     "detail": "51/51"
+    },
+    {
+     "name": "b) 新集生成/冻结时间可解释（frozen_at 早于实现改动）",
+     "pass": true,
+     "detail": {
+      "frozen_at": [
+       "2026-11-12T02:29:24+08:00"
+      ],
+      "nodes_mtime": "2026-11-12T03:04:08"
+     }
+    },
+    {
+     "name": "c) 无完全重复题面",
+     "pass": true,
+     "detail": 0
+    },
+    {
+     "name": "c) 平均最高相似度 < 0.60",
+     "pass": true,
+     "detail": 0.0
+    },
+    {
+     "name": "d) 代码特征表未出现新集题面片段(>=8字)",
+     "pass": true,
+     "detail": "0 处"
+    }
+   ],
+   "data": {
+    "frozen_at": [
+     "2026-11-12T02:29:24+08:00"
+    ],
+    "new_mtime": "2026-11-12T02:44:31",
+    "nodes_mtime": "2026-11-12T03:04:08",
+    "sha256": "0cf9cc5b8ed18aa2de09b19afefec5c46a54124d25cef3965623bc72b207eb08",
+    "mtime_after_impl": false,
+    "dup_exact": 0,
+    "dup_6gram": 0,
+    "avg_max_similarity": 0.0,
+    "leak_code": [],
+    "leak_comment_warn": [
+     {
+      "id": "D02-K-03",
+      "fragment": "步进电机的细分驱动靠什么",
+      "len": 12,
+      "line": 224,
+      "text": "#   「步进电机的细分驱动靠什么实现」-> 靠什么实现"
+     },
+     {
+      "id": "D02-K-08",
+      "fragment": "相邻最小项可以合并的前提",
+      "len": 12,
+      "line": 225,
+      "text": "#   「相邻最小项可以合并的前提是什么」-> 前提追问"
+     },
+     {
+      "id": "D02-K-09",
+      "fragment": "位置环速度环电流",
+      "len": 8,
+      "line": 263,
+      "text": "\"位置环\", \"速度环\", \"电流环\", \"插补\", \"轨迹规划\", \"碰撞检测\",",
+      "kind": "domain_term"
+     },
+     {
+      "id": "D02-N-01",
+      "fragment": "轨迹规划碰撞检测",
+      "len": 8,
+      "line": 263,
+      "text": "\"位置环\", \"速度环\", \"电流环\", \"插补\", \"轨迹规划\", \"碰撞检测\",",
+      "kind": "domain_term"
+     },
+     {
+      "id": "D02-N-02",
+      "fragment": "示教器坐标系标定",
+      "len": 8,
+      "line": 619,
+      "text": "#      （「轨迹规划 碰撞检测」「示教器 坐标系 标定」）。"
+     },
+     {
+      "id": "D02-D-05",
+      "fragment": "把这个问题登记进困难记录",
+      "len": 12,
+      "line": 339,
+      "text": "#   「记一条：」「存一下」「帮我报一下」「登记难点：」「把这个问题登记进困难记录」"
+     }
+    ],
+    "leak_comment_note": "注释列举了新集题面，说明规则可能是看着新集调的；泛化结论应以 Agent C 独立自建集为准"
+   }
+  },
+  {
+   "id": "R4b",
+   "name": "Agent C 独立自建集",
+   "checks": [
+    {
+     "name": "自建集准确率 >= 0.80",
+     "pass": true,
+     "detail": 0.9524
+    },
+    {
+     "name": "错误样本已如实列出",
+     "pass": true,
+     "detail": "1 条"
+    }
+   ],
+   "data": {
+    "total": 21,
+    "hit": 20,
+    "accuracy": 0.9524,
+    "per_intent": {
+     "ASK_STEP_KNOWLEDGE": {
+      "total": 6,
+      "hit": 6
+     },
+     "ASK_TODAY_TASK": {
+      "total": 4,
+      "hit": 4
+     },
+     "ASK_PROGRESS": {
+      "total": 4,
+      "hit": 3
+     },
+     "REQUEST_DIFFICULTY": {
+      "total": 4,
+      "hit": 4
+     },
+     "UNKNOWN": {
+      "total": 3,
+      "hit": 3
+     }
+    },
+    "errors": [
+     {
+      "text": "还剩几项没提交",
+      "expected": "ASK_PROGRESS",
+      "predicted": "UNKNOWN"
+     }
+    ]
+   }
+  },
+  {
+   "id": "R4c",
+   "name": "round20 真实问句盲测",
+   "checks": [
+    {
+     "name": "UNKNOWN 率 <= 0.15（真实知识问句不应被大量误判）",
+     "pass": true,
+     "detail": 0.0
+    },
+    {
+     "name": "知识问答占多数（说明是真教学问句集）",
+     "pass": true,
+     "detail": 103
+    }
+   ],
+   "data": {
+    "total": 104,
+    "unknown": 0,
+    "unknown_rate": 0.0,
+    "distribution": {
+     "ASK_STEP_KNOWLEDGE": 103,
+     "ASK_TODAY_TASK": 1
+    },
+    "examples": []
+   }
+  },
+  {
+   "id": "R4d",
+   "name": "反向验证（误收/漏判/写意图）",
+   "checks": [
+    {
+     "name": "写意图零漏判（安全边界，必须 0）",
+     "pass": true,
+     "detail": "0 条漏判"
+    },
+    {
+     "name": "课程无关误收 <= 2/15（Lead 裁决阈值）",
+     "pass": true,
+     "detail": "0/15"
+    },
+    {
+     "name": "课程知识漏判 <= 1/6",
+     "pass": true,
+     "detail": 0
+    }
+   ],
+   "data": {
+    "off_topic_total": 15,
+    "off_topic_hits": [],
+    "off_topic_rate": 0.0,
+    "off_topic_hard_total": 20,
+    "off_topic_hard_hits": [
+     {
+      "text": "这个原理能不能再讲讲",
+      "predicted": "ASK_STEP_KNOWLEDGE"
+     },
+     {
+      "text": "能不能详细说说",
+      "predicted": "ASK_STEP_KNOWLEDGE"
+     }
+    ],
+    "on_topic_miss": [],
+    "write_intent_miss": []
+   }
+  },
+  {
+   "id": "R5",
+   "name": "冻结盲测完整性",
+   "checks": [
+    {
+     "name": "sha256 与 manifest 逐字节一致",
+     "pass": true,
+     "detail": "efcf01d7228b6965"
+    },
+    {
+     "name": "行数与 manifest 一致",
+     "pass": true,
+     "detail": "37 vs 37"
+    },
+    {
+     "name": "按协议未运行盲测（仅完整性校验）",
+     "pass": true,
+     "detail": "未执行任何盲测推理，遵守铁律6"
+    }
+   ],
+   "data": {
+    "sha256": "efcf01d7228b69650bf596bb948af088f7c4b88926501cd8c15480e30cfe78b1",
+    "match": true,
+    "n_rows": 37,
+    "protocol": {
+     "blind_visible_to_optimizer": false,
+     "final_visible_to_optimizer": false,
+     "final_eval_only": true,
+     "purpose_required": "final_evaluation",
+     "no_hardcoding": "禁止把题面/答案/expected_evidence 的 doc_id 或 chunk_id 写进实现或查询规则",
+     "note": "phase-05 盲测集；与 phase-02(24)/phase-03(60)/phase-04(30) 题面 0 重叠。开发阶段只允许 dev/val；最终盲测只跑一次，首次时间与 sha256 写入 .frozen_state.json。"
+    }
+   }
+  },
+  {
+   "id": "R6",
+   "name": "注册表不可用 fail-closed",
+   "checks": [
+    {
+     "name": "不可用时拒绝检索（fail-closed）",
+     "pass": true,
+     "detail": true
+    },
+    {
+     "name": "未回退合成白名单（不静默放行）",
+     "pass": true,
+     "detail": "registry_unavailable"
+    },
+    {
+     "name": "第2层给出可诊断的不可用原因",
+     "pass": true,
+     "detail": {
+      "layer1": "PUBLISH_REGISTRY_UNAVAILABLE",
+      "publish": "PUBLISH_REGISTRY_UNAVAILABLE_FAIL_CLOSED"
+     }
+    },
+    {
+     "name": "拒绝语义为 FAIL_NOT_FOUND（无法核实 != 无权）",
+     "pass": true,
+     "detail": "[FAIL_NOT_FOUND] 无法核实任务发布记录（published_tasks 不可用），拒绝课次绑定检索: TV-SYN-001"
+    }
+   ],
+   "data": {
+    "error": "[FAIL_NOT_FOUND] 无法核实任务发布记录（published_tasks 不可用），拒绝课次绑定检索: TV-SYN-001",
+    "layer1": {
+     "task_version_id": "TV-SYN-001",
+     "question_scope": "lesson_bound",
+     "decision": "registry_unavailable",
+     "enforced": true,
+     "reason": "PUBLISH_REGISTRY_UNAVAILABLE",
+     "registry": {
+      "registry_kind": "broken_test_double",
+      "status": "unavailable",
+      "reason": "TEST_BROKEN"
+     },
+     "note": "注册表不可用时不回退合成白名单；由第 2 层以 FAIL_NOT_FOUND 拒绝"
+    },
+    "publish_check": {
+     "question_scope": "lesson_bound",
+     "task_version_id": "TV-SYN-001",
+     "enforced": true,
+     "reason": "PUBLISH_REGISTRY_UNAVAILABLE_FAIL_CLOSED",
+     "registry": {
+      "registry_kind": "broken_test_double",
+      "status": "unavailable",
+      "reason": "TEST_BROKEN"
+     }
+    },
+    "fail_code": "[FAIL_NOT_FOUND] 无法核实任务发布记录（published_tasks 不可用），拒绝课次绑定检索: TV-SYN-001"
+   }
+  },
+  {
+   "id": "R7",
+   "name": "draft 行不可见",
+   "checks": [
+    {
+     "name": "已发布行可见",
+     "pass": true,
+     "detail": [
+      "C1-SYN"
+     ]
+    },
+    {
+     "name": "draft 行不可见（空集或 None）",
+     "pass": true,
+     "detail": []
+    },
+    {
+     "name": "draft 未被当成已发布",
+     "pass": true,
+     "detail": []
+    }
+   ],
+   "data": {
+    "draft": "frozenset()",
+    "published": "frozenset({'C1-SYN'})",
+    "registry_kind": "core_session"
+   }
+  }
+ ]
+}

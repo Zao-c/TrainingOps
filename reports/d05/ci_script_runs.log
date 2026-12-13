@@ -1,0 +1,12 @@
+# V2-D05 / Agent B — script real-run evidence (REAL exit codes)
+# Time: 2026-11-13T02:31:00+08:00
+[1] d05_deploy_preflight.py (synthetic env, production posture)
+    -> 20 checks, 18 hard PASS, 2 soft WARN/PASS, summary failed=0, REAL_EXIT=0
+    Output includes TGT.describe() redacted snapshot:
+      core/business/checkpoint backend=postgresql host=db port=5432 (NO passwords).
+[2] d05_deploy_log.py http://127.0.0.1:8765 (server NOT started)
+    -> health_ok=false, error=URLError, REAL_EXIT=1  (never softened to a pass)
+[3] d05_deploy_init.py (default env, no opt-in)
+    -> "REFUSED: V2_DEMO_DATA must be 1", REAL_EXIT=2 (fail closed)
+[4] d05_deploy_init.py flags off are the DEFAULT; production posture refuses.
+[5] docker compose up / docker build -> NOT PERFORMED (no docker, see ci_environment.log)

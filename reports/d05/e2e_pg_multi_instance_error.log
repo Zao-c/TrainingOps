@@ -1,0 +1,52 @@
+Traceback (most recent call last):
+  File "D:\work\2026第一学期\training-ai-platform-v2\reports\d05\e2e_pg_multi_instance.py", line 136, in <module>
+    rc = main()
+  File "D:\work\2026第一学期\training-ai-platform-v2\reports\d05\e2e_pg_multi_instance.py", line 46, in main
+    with admin.connect() as c:
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 3311, in connect
+    return self._connection_cls(self)
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 149, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 3335, in raw_connection
+    return self.pool.connect()
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\pool\base.py", line 1326, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\pool\impl.py", line 179, in _do_get
+    self._dec_overflow()
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\pool\base.py", line 957, in __connect
+    self.dbapi_connection = None
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\pool\base.py", line 934, in __connect
+    pool.dispatch.connect.for_modify(
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\event\attr.py", line 502, in _exec_w_sync_on_first_run
+    self(*args, **kw)
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\event\attr.py", line 516, in __call__
+    fn(*args, **kw)
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 1916, in go
+    return once_fn(*arg, **kw)
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\engine\create.py", line 772, in first_connect
+    dialect.initialize(c)
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 468, in initialize
+    super().initialize(connection)
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\dialects\postgresql\base.py", line 3443, in initialize
+    super().initialize(connection)
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\engine\default.py", line 529, in initialize
+    self.server_version_info = self._get_server_version_info(
+  File "D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\sqlalchemy\dialects\postgresql\base.py", line 3726, in _get_server_version_info
+    m = re.match(
+  File "D:\anaconda\lib\re.py", line 191, in match
+    return _compile(pattern, flags).match(string)
+TypeError: cannot use a string pattern on a bytes-like object

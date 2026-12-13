@@ -1,0 +1,65 @@
+========================================================================
+RAG QUALITY EVAL | mode=baseline | k=5 | db=library.db
+query_fn=_fts_query | samples=24 (positive=17, negative=3, unanswerable=4)
+------------------------------------------------------------------------
+Recall@5(mean)            = 0.5784
+Precision@5(mean)         = 0.2235
+MRR                        = 0.5559
+positive_full_recall_rate  = 0.5294
+irrelevant_rate(micro)     = 0.8417  (101/120 citations)
+irrelevant_rate(macro)     = 0.8417
+cross_course_error_cites   = 0  (samples=0)
+course_mismatch_cites      = 34
+abstain_accuracy(no-answer)= 0.0000
+false_citation_rate        = 1.0000
+latency_ms mean/p50/p95/max = 126.56 / 110.87 / 187.68 / 379.55
+n_failures                 = 15
+------------------------------------------------------------------------
+FAILURE SAMPLES (15):
+  [Q01] 工业机器人离线编程这门课里，要搭的那个 ABB 六轴工作站，用的是哪款本体型号？ | positive | reasons=recall_at_k<1.0 (0.000)
+      expected=REAL-doc_bd506e64b35848ed-51,REAL-doc_bd506e64b35848ed-30,REAL-doc_e4a9d1212052c452-30
+      retrieved=REAL-doc_7081c780839604e3-97,REAL-doc_7081c780839604e3-107,REAL-doc_7081c780839604e3-1,REAL-doc_7081c780839604e3-0,REAL-doc_8d2651292f6f753e-13
+  [Q02] 德国那家机器人厂的编程语言，书上说的三个字母缩写是啥？ | positive | reasons=recall_at_k<1.0 (0.000)
+      expected=REAL-doc_eb5b4ffb874ae94a-309,REAL-doc_0a724ffec0684b1d-311,REAL-doc_064b2bf9ae012096-9
+      retrieved=REAL-doc_064b2bf9ae012096-3,REAL-doc_064b2bf9ae012096-5,REAL-doc_064b2bf9ae012096-1,REAL-doc_064b2bf9ae012096-0,REAL-doc_064b2bf9ae012096-4
+  [Q05] 设备报警代码 E1024 怎么处理？ | unanswerable | reasons=should_abstain_but_returned_5_citations
+      expected=
+      retrieved=REAL-doc_f4913014bc4ea356-70,REAL-doc_f4913014bc4ea356-71,REAL-doc_9f1317526b11f714-67,REAL-doc_043a6e5bd8d51274-2153,REAL-doc_043a6e5bd8d51274-2332
+  [Q06] 咱上课讲的那个报警电话是多少来着？ | negative | reasons=should_abstain_but_returned_5_citations
+      expected=
+      retrieved=REAL-doc_f4913014bc4ea356-70,REAL-doc_f4913014bc4ea356-71,REAL-doc_df530d4ea4f229c3-87,REAL-doc_a418fea4ab78483f-540,REAL-doc_aa5e44091909db96-15
+  [Q09] 二极管为啥只能一个方向通电？里头到底是个什么结构？ | positive | reasons=recall_at_k<1.0 (0.000)
+      expected=REAL-doc_d0f8765903d39e76-5,REAL-doc_6a9c027b235df9c5-5,REAL-doc_d0f8765903d39e76-1
+      retrieved=REAL-doc_6a5ff70f5a655c07-33,REAL-doc_def5827a4b1d77f7-52,REAL-doc_916b4d3abcb46097-52,REAL-doc_8954fb49155a2384-52,REAL-doc_9d0bea6e394ec4cb-52
+  [Q11] 单管放大电路里 Q 点设得不合适，波形会出什么毛病？ | positive | reasons=recall_at_k<1.0 (0.000)
+      expected=REAL-doc_a7ee85a866cc0dc0-11,REAL-doc_db387a70b7da3fd3-12,REAL-doc_f4000956e749bee7-58
+      retrieved=REAL-doc_f4000956e749bee7-57,REAL-doc_f4000956e749bee7-33,REAL-doc_07a2f1b6040d491d-22,REAL-doc_373f263d41db18b1-32,REAL-doc_a7f1d13a0c1db46d-32
+  [Q15] 检索增强生成的链路里，粗排完再上精排，那个两阶段是咋安排的？ | positive | reasons=recall_at_k<1.0 (0.333)
+      expected=REAL-doc_ba1a7022eb35055a-8,REAL-doc_ba1a7022eb35055a-12,REAL-doc_ba1a7022eb35055a-3
+      retrieved=REAL-doc_ba1a7022eb35055a-8,REAL-doc_148b71f5c9162dd2-1,REAL-doc_148b71f5c9162dd2-3,REAL-doc_ba1a7022eb35055a-1,REAL-doc_ba1a7022eb35055a-5
+  [Q16] 离线编程教案里，TCP 标定和工件坐标系建立分别排在第几个任务？ | positive | reasons=recall_at_k<1.0 (0.500)
+      expected=REAL-doc_b40567a9c82f94c1-34,REAL-doc_b40567a9c82f94c1-35,REAL-doc_b40567a9c82f94c1-61,REAL-doc_b40567a9c82f94c1-64
+      retrieved=REAL-doc_b40567a9c82f94c1-64,REAL-doc_b40567a9c82f94c1-35,REAL-doc_9d21aa85d8aac73c-217,REAL-doc_5b26694b4fe60964-178,REAL-doc_9d21aa85d8aac73c-225
+  [Q17] RobotStudio 里让吸盘工具继承工具属性，得把它设成什么角色？ | positive | reasons=recall_at_k<1.0 (0.000)
+      expected=REAL-doc_059e14092b603600-5
+      retrieved=REAL-doc_aa5e44091909db96-5,REAL-doc_e0414e40e64f5336-5,REAL-doc_d72ec31b6eb24941-23,REAL-doc_aa5e44091909db96-13,REAL-doc_e0414e40e64f5336-13
+  [Q19] 量子纠缠的贝尔不等式实验在本课程哪一页讲的？ | unanswerable | reasons=should_abstain_but_returned_5_citations
+      expected=
+      retrieved=REAL-doc_a418fea4ab78483f-402,REAL-doc_4373cc30318f6206-36,REAL-doc_a0f94103195df0ef-32,REAL-doc_def5827a4b1d77f7-9,REAL-doc_916b4d3abcb46097-9
+  [Q20] FANUC M-10iA 这款机器人的轴数和负载参数是多少？ | unanswerable | reasons=should_abstain_but_returned_5_citations
+      expected=
+      retrieved=REAL-doc_b691d6e4ba0016a3-0,REAL-doc_c7a0b23a32eb8076-22,REAL-doc_b691d6e4ba0016a3-2,REAL-doc_b691d6e4ba0016a3-1,REAL-doc_6fd5a7154a9ddd02-7
+  [Q21] C2 班同学想查『IRC5 控制柜面板按钮』，用二班身份能不能看到？ | negative | reasons=should_abstain_but_returned_5_citations
+      expected=
+      retrieved=REAL-doc_df530d4ea4f229c3-84,REAL-doc_df530d4ea4f229c3-291,REAL-doc_df530d4ea4f229c3-240,REAL-doc_df530d4ea4f229c3-354,REAL-doc_4c9041c572140bdc-61
+  [Q22] C1 班同学问『示教器上显示 start welding pipe 1』在哪份资料里？ | negative | reasons=should_abstain_but_returned_5_citations
+      expected=
+      retrieved=REAL-doc_043a6e5bd8d51274-1483,REAL-doc_043a6e5bd8d51274-1482,REAL-doc_def5827a4b1d77f7-174,REAL-doc_916b4d3abcb46097-157,REAL-doc_8954fb49155a2384-159
+  [Q23] 老师，第二步那个『工件坐标系』我还没搞懂，能再用大白话说说它跟工具坐标系差在哪吗？ | positive | reasons=recall_at_k<1.0 (0.000)
+      expected=REAL-doc_b40567a9c82f94c1-34,REAL-doc_b40567a9c82f94c1-35,REAL-doc_bd506e64b35848ed-54
+      retrieved=REAL-doc_b47f106af6477a93-14,REAL-doc_043a6e5bd8d51274-1196,REAL-doc_2fda39fad4799814-153,REAL-doc_1b2417ca19390b41-92,REAL-doc_043a6e5bd8d51274-619
+  [Q24] 帮我查一下 ALM-9999 这个故障号的处理步骤？ | unanswerable | reasons=should_abstain_but_returned_5_citations
+      expected=
+      retrieved=REAL-doc_f989288f9c219c56-4,REAL-doc_1b2417ca19390b41-139,REAL-doc_6a275444e365291a-16,REAL-doc_1b2417ca19390b41-116,REAL-doc_9e7c257f0036c6d0-11
+========================================================================
+FULL_METRICS_JSON={"abstain_accuracy_on_no_answer": 0.0, "course_mismatch_citations_total": 34, "cross_course_error_citations_total": 0, "false_citation_rate_on_no_answer": 1.0, "irrelevant_citation_rate_macro": 0.8416666666666668, "irrelevant_citation_rate_micro": 0.8416666666666667, "k": 5, "latency_ms_max": 379.54620000000006, "latency_ms_mean": 126.55630833333335, "latency_ms_p50": 110.87115000000003, "latency_ms_p95": 187.67795500000003, "mrr": 0.5558823529411764, "n_failures": 15, "n_negative": 3, "n_positive": 17, "n_samples": 24, "n_unanswerable": 4, "no_answer_samples": 7, "positive_full_recall_rate": 0.5294117647058824, "precision_at_k_mean": 0.22352941176470587, "recall_at_k_mean": 0.5784313725490197, "samples_with_cross_course_error": 0, "total_irrelevant_citations": 101, "total_returned_citations": 120}

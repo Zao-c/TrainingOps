@@ -1,0 +1,179 @@
+{
+  "generated_at": "2026-11-09T13:25:58.242Z",
+  "source": "real tools.list_agents() + tools.team_task_list() inside run_code (DSH Agent Teams)",
+  "note": "RAG-REAL-AUTHZ-02 team evidence snapshot taken by the Lead before final integration",
+  "members": [
+    {
+      "target": "lead",
+      "role": "lead",
+      "status": "running",
+      "model": "deepseek-v4.1-flash",
+      "diagnostics": []
+    },
+    {
+      "target": "teammate-a",
+      "role": "teammate",
+      "status": "inactive",
+      "description": "授权模型 + 数据库表 + Alembic 迁移 + 授权解析契约（src/authz/）",
+      "provider": "spawn",
+      "context": "fresh",
+      "model": "deepseek-v4.1-flash",
+      "diagnostics": []
+    },
+    {
+      "target": "teammate-b",
+      "role": "teammate",
+      "status": "running",
+      "description": "RAG 检索阶段权限过滤（SQL 下推）+ library API 越权封堵",
+      "provider": "spawn",
+      "context": "fresh",
+      "model": "deepseek-v4.1-flash",
+      "diagnostics": []
+    },
+    {
+      "target": "teammate-c",
+      "role": "teammate",
+      "status": "running",
+      "description": "双班权限安全测试（正反例）+ A/B 独立审查",
+      "provider": "spawn",
+      "context": "fresh",
+      "model": "deepseek-v4.1-flash",
+      "diagnostics": []
+    }
+  ],
+  "task_board": [
+    {
+      "id": "task-1",
+      "revision": 3,
+      "subject": "A: 课程资料授权模型 + 数据库表 + Alembic 迁移 + 数据访问层",
+      "description": "RAG-REAL-AUTHZ-02 / Teammate A（授权模型与 PostgreSQL）。\n\n目标：为真实教学资产库建立「班级 → 课程 → 资料」的可维护授权模型，作为 RAG 与 library API 权限过滤的唯一数据来源。\n\n必须交付：\n1. 核心域 ORM 表（src/persistence/models.py 追加，禁止改既有表/列）：\n   - course_grants: 班级级课程授权（class_id, course_code, grant_id UNIQUE, operation_id UNIQUE, granted_by, granted_at, note；UNIQUE(class_id, course_code)）\n   - material_grants: 单文档授权（class_id, doc_id, course_code, grant_id UNIQUE, operation_id UNIQUE, granted_by, granted_at, note；UNIQUE(class_id, doc_id)）\n   - material_shares: 显式公共共享（doc_id, scope='all_classes', share_id UNIQUE, operation_id UNIQUE, granted_by, granted_at, note）\n   注意：真实库 docs 在 SQLite assets/real/library.db，跨库不得建外键，doc_id/course_code 为纯字符串镜像。\n2. Alembic 迁移：migrations/versions/core/ 新 revision，down_revision = d962b85a378c；升级/回滚都必须可用，含唯一约束与索引。\n3. 授权解析契约（新包 src/authz/，B 依赖它）：\n   - frozen dataclass MaterialScope(class_ids: tuple[str,...], course_codes: tuple[str,...], doc_ids: tuple[str,...], shared_doc_ids: tuple[str,...], empty: bool)\n   - resolve_material_scope(session, ctx) -> MaterialScope：只按服务端 TrustedContext.class_scope_ids 解析，绝不接受客户端参数；无任何授权 → empty=True（fail closed，绝不等于「全放行」）。\n   - grant_course / grant_material / share_material 写入函数（幂等 + operation_id 唯一 + 审计语义）。\n   - MATERIAL_SCOPE_CONTRACT_VERSION 常量。\n4. seed（src/persistence/seed.py 内追加幂等函数，不改既有 seed_synthetic_p01 语义）：C1-SYN→ELEC,ROB-OFL；C2-SYN→ROB-OP；一份显式公共共享样例文档。\n5. 测试：tests/unit/test_authz_model.py（唯一约束、幂等、无授权 fail closed、跨班隔离）、tests/integration/test_authz_pg.py（真实 PG，V2_PG_MIG_DSN/V2_PG_BIZ_DSN 缺失时 skip 并写 NOT PERFORMED，不得用 SQLite 冒充）。\n\n完成后：把 MaterialScope 契约用 send_message 发给 teammate-b 和 lead；报告实际改动文件、测试命令与真实输出、未解决问题。\n禁止：改 src/rag/、src/api/、src/library/（B/Lead 范围）；改既有表；升级依赖；修改原始教学目录或 V1 仓库；读取被安全系统拦截的凭据文件。",
+      "status": "completed",
+      "blockedBy": [],
+      "writeScopes": [
+        "training-ai-platform-v2/src/persistence/models.py",
+        "training-ai-platform-v2/src/persistence/seed.py",
+        "training-ai-platform-v2/src/authz",
+        "training-ai-platform-v2/migrations/versions/core",
+        "training-ai-platform-v2/tests/unit/test_authz_model.py",
+        "training-ai-platform-v2/tests/integration/test_authz_pg.py"
+      ],
+      "ownerName": "teammate-a",
+      "ready": false,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-2",
+      "revision": 3,
+      "subject": "B: RAG 检索阶段权限过滤（SQL 下推）+ library API 越权封堵",
+      "description": "RAG-REAL-AUTHZ-02 / Teammate B（RAG 权限执行）。\n\n前置：依赖 A 的 MaterialScope 契约（team message 会确认）。在契约确认前先做不与契约冲突的部分（SQL 参数化、回查路径、测试骨架）。\n\n必须交付：\n1. src/rag/library_service.py：RealLibraryRAGService 接受 material_scope；授权/敏感过滤必须发生在 SQL WHERE（FILTER BEFORE RANK），不接受事后过滤：\n   - 课程级：d.course_code IN (scope.course_codes)\n   - 文档级：d.doc_id IN (scope.doc_ids)\n   - 共享：d.doc_id IN (scope.shared_doc_ids)\n   - empty=True → 直接 0 命中（fail closed，不得退化为全库）\n2. verify_citations 用同一套 scope（伪造/越权引用 → NOT_FOUND_FABRICATED；不得因 scope 缺失而放行）。\n3. src/rag/source.py build_rag_service 增加 material_scope 透传；默认 None 保持向后兼容（既有 312 测试不得回归）。\n4. src/library/search.py：search_contexts/search_assets 增加 scope 过滤参数（SQL 下推），保持 safe_only 语义；默认不传时行为字节级不变。\n5. src/api/library_api.py：/api/rag/library、/api/rag/search?scope=library、/api/library/documents、/api/library/asset、/api/library/image、POST /api/library/reuse 全部按服务端 ctx 解析的 scope 过滤；越权 → 403 FAIL_AUTHZ 或 404 FAIL_NOT_FOUND（不得泄漏存在性）；教师 /api/library/search 的既有可见性保持不变。\n6. tests/unit/test_rag_scope.py：SQL 下推验证（打印/断言 SQL 含过滤且排序前）、empty fail closed、跨课程 0 命中、verify_citations 越权拒绝。\n\n完成后 send_message 给 lead：改动文件、测试真实输出、与既有行为差异、未解决问题。\n禁止：改 src/persistence/、src/authz/、src/api/app.py、src/agent/（A/Lead 范围）；放宽既有断言；升级依赖。",
+      "status": "completed",
+      "blockedBy": [
+        "task-1"
+      ],
+      "writeScopes": [
+        "training-ai-platform-v2/src/rag",
+        "training-ai-platform-v2/src/library/search.py",
+        "training-ai-platform-v2/src/api/library_api.py",
+        "training-ai-platform-v2/tests/unit/test_rag_scope.py"
+      ],
+      "ownerName": "teammate-b",
+      "ready": false,
+      "writeScopeWarnings": [
+        "write scopes overlap with task-8"
+      ]
+    },
+    {
+      "id": "task-3",
+      "revision": 3,
+      "subject": "C: 双班权限安全测试设计与实现（正反例）",
+      "description": "RAG-REAL-AUTHZ-02 / Teammate C（安全测试，先设计后执行）。\n\n阶段一（现在立即开始，不依赖 A/B 完成）：设计并写出测试，测试逻辑只依赖 HTTP 契约与 MaterialScope 语义，不修改生产代码。\n阶段二：A/B 完成后执行独立审查（见后续任务）。\n\n必须覆盖（正反例）：\n1. 一班学生能检索自己被授权课程的真实资料（HTTP /api/agent/turn + /api/rag/library）。\n2. 二班学生不能检索一班独有资料（0 命中，且不出现一班 doc_id）。\n3. 合法公共资料仅在显式 material_shares 授权下共享；未共享的 SAFE 资料对无权班级仍不可见。\n4. SAFE ≠ 全班可访问：SAFE 但未授权课程 → 不可见。\n5. 未授权资料不进入知识回答与引用结果（检索/verify 双路径）。\n6. 直接访问 /api/library/documents、/api/library/asset、/api/library/image、/api/rag/library 不能绕过权限（docs/asset/image 越权必须 403/404，不得泄漏）。\n7. 已授权资料仍能完成 Agent 问答、证据回查、来源定位（不因过滤而全挂）。\n8. 旧检索显式回退（V2_RAG_SOURCE=synthetic / use_rag=True）、任务书兜底、既有业务流程不回归。\n9. 伪造身份字段 400 FAIL_SCHEMA；伪造引用 NOT_FOUND_FABRICATED。\n10. PostgreSQL 集成测试真实执行；凭据不可用须写 NOT PERFORMED，不得用 SQLite 冒充。\n\n测试文件：tests/unit/test_authz_isolation.py、tests/unit/test_authz_api.py（自包含 fixture，可用 mini library + 真实 loopback HTTP，参考 tests/unit/test_rag_real_default.py 与 tests/unit/test_library_real.py）。\n禁止：放宽权限或断言、修改 A/B/Lead 的生产代码、为了让测试通过而改 seed 语义。若发现生产代码缺陷，写进报告并 send_message 给 lead 与对应 owner。",
+      "status": "completed",
+      "blockedBy": [],
+      "writeScopes": [
+        "training-ai-platform-v2/tests/unit/test_authz_isolation.py",
+        "training-ai-platform-v2/tests/unit/test_authz_api.py"
+      ],
+      "ownerName": "teammate-c",
+      "ready": false,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-4",
+      "revision": 3,
+      "subject": "C: A/B 修改的独立审查报告 + 权限回归执行",
+      "description": "RAG-REAL-AUTHZ-02 / Teammate C（独立审查）。\n\n在 A、B 完成并通过各自测试后：\n1. 逐文件审查 A 的模型/迁移/解析契约与 B 的 SQL 过滤实现：过滤是否真的在 SQL WHERE 阶段；empty 是否 fail closed；回查与检索是否同一套 scope；是否存在越权旁路（asset/image/documents/reuse）。\n2. 运行：.venv/Scripts/python.exe -m pytest tests/unit/test_authz_isolation.py tests/unit/test_authz_api.py -q -o addopts=\"\"；再运行完整 tests/ 并记录真实输出。\n3. 写独立审查报告 reports/phase-01/authz-review.md：审查清单、发现的问题（分级）、证据、结论、未解决风险。\n4. send_message 给 lead：审查结论 + 是否可合并（BLOCK/GO）。\n禁止：自行修改生产代码；只读审查 + 报告。",
+      "status": "completed",
+      "blockedBy": [
+        "task-1",
+        "task-2"
+      ],
+      "writeScopes": [
+        "training-ai-platform-v2/reports/phase-01/authz-review.md"
+      ],
+      "ownerName": "teammate-c",
+      "ready": false,
+      "writeScopeWarnings": [
+        "write scopes overlap with task-7"
+      ]
+    },
+    {
+      "id": "task-5",
+      "revision": 3,
+      "subject": "B(预备): 检索链路权限改造设计 + 与 A 确认 MaterialScope 契约",
+      "description": "RAG-REAL-AUTHZ-02 / Teammate B 预备任务（可与 A 并行，不写生产过滤代码）。\n\n内容：\n1. 通读 src/rag/library_service.py（_SQL / search / verify_citations / _lookup_chunk）、src/library/search.py（search_contexts / search_assets / provenance / asset）、src/api/library_api.py 全部分支，列出**每一处**需要权限过滤的入口，以及当前越权面（哪些接口只按 SAFE 过滤而不看班级/课程）。\n2. 产出设计说明（写进报告文件或 send_message，不写生产代码）：过滤 SQL 片段形状（course/doc/share 三类如何合并成 OR 组 + 与 SAFE/indexed/authorized_roots 的 AND 关系）、LIMIT 与 bm25 排序顺序、empty=True 的短路、verify_citations 与 _lookup_chunk 的一致性、library_api 各分支的越权返回码策略（403 vs 404 不泄漏存在性）。\n3. 主动 send_message 给 teammate-a：确认 MaterialScope 字段名/语义/导入路径与 resolve_material_scope 签名，并说明你需要的能力（例如：能否只拿 course_codes 与 doc_ids 而无需知道 grant 表细节）。\n4. 收到 A 的契约确认后，send_message 给 lead 报告「契约已确认」，然后认领 task-2 开始实现。\n\n交付：越权面清单 + 设计说明 + 与 A 的契约确认消息。\n禁止：在契约确认前修改 src/rag/、src/library/search.py、src/api/library_api.py 的过滤逻辑（可以读、可以写测试骨架）。",
+      "status": "completed",
+      "blockedBy": [],
+      "writeScopes": [
+        "training-ai-platform-v2/reports/phase-01/authz-design-b.md"
+      ],
+      "ownerName": "teammate-b",
+      "ready": false,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-6",
+      "revision": 3,
+      "subject": "B: 修复 C 审查发现 1（asset 详情跨班元数据泄漏）",
+      "description": "C 的独立审查发现 1（MEDIUM/P2）：Library.asset(asset_id, material_scope) 的 SQL 只约束被选中那一行 documents 的 doc_id，但返回值仍带出跨文档共享元数据：(a) assets.first_doc_id 可能是别班文档；(b) knowledge_points / annotations 按 asset_id 单查，完全没有 scope。真实库实测：C2 可达 167 个 asset 中 68 个带越权 first_doc_id、26 个 annotation.label 写着 C1 课程代码。虽不泄漏正文，但违反验收第 6 条「直接访问文档详情或图片不能绕过权限」。\n\n要求（只改 src/library/search.py 的 Library.asset，material_scope=None 时行为必须与今天逐字节一致，因为 tests/unit/test_library_real.py:157-158 断言了 annotations[0].label 与 knowledge_points）：\n1) material_scope 非 None 时，first_doc_id 只有在 scope.admits_doc(first_doc_id, 该文档的 course_code) 为真才回显，否则置 None（不要删字段，字段名与类型不变）。\n2) annotations 查询在 scope 非 None 时加授权条件：annotations 有 doc_id 列，用 scope_conditions(scope,'d2') 渲染到「exists 子查询 / 直接 where 别名」上，只返回其 doc_id 在 scope 内的标注；scope 为 None 时保持原样（不过滤）。\n3) knowledge_points 无 doc_id 列，加 exists(select 1 from occurrences o2 join documents d2 on d2.doc_id=o2.doc_id where o2.asset_id=a.asset_id and <scope 片段>) 约束；scope 为 None 时不加。\n4) 不得放宽任何既有过滤；不得改 tests/unit/test_library_real.py、test_rag_scope.py、test_rag_real_default.py、test_authz_isolation.py、test_authz_api.py 的断言。\n5) 验证命令（真实跑、贴原文）：\n   .venv/Scripts/python.exe -m pytest tests/unit/test_library_real.py tests/unit/test_rag_scope.py tests/unit/test_rag_real_default.py tests/unit/test_authz_isolation.py tests/unit/test_authz_api.py -q -o addopts='' -rs\n   并在真实库 assets/real/library.db 上跑一次只读探针：C2 scope 请求 img_05c6a6c35ea31ceb，必须 first_doc_id is None（原来会给出 doc_043a6e5bd8d51274）、annotations 里不出现越权 label、knowledge_points 不再带越权文档来源；同时用 C1 scope 请求同一 asset 仍能正常返回（能力不回归）。\n完成后回消息给 lead 与 teammate-c，附真实输出。",
+      "status": "completed",
+      "blockedBy": [],
+      "writeScopes": [
+        "training-ai-platform-v2/src/library/search.py"
+      ],
+      "ownerName": "teammate-b",
+      "ready": false,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-7",
+      "revision": 2,
+      "subject": "C: 独立复验发现 1 修复（asset 元数据跨班泄漏归零 + 无回归）",
+      "description": "B 完成 task-6（修 Library.asset 的跨班元数据泄漏）后，C 做一次只读独立复验，禁止修改 src/ 与他人测试。\n\n必须真实执行并回贴原文：\n1) 真实库 assets/real/library.db 只读探针：对 demo-student-b（C2-SYN）scope 可达的全部 asset（此前 167 个），逐个数 first_doc_id 不为 None 但 scope.admits_doc(first_doc_id, 该文档 course_code) 为假的个数、annotations 中出现非本班文档 label 的个数、knowledge_points 中出现非本班文档来源的个数 —— 三项必须全部为 0（修复前分别是 68 / 26 / 部分）。用 Library(...) 直接调用 asset(asset_id, material_scope=scope) 或等价 HTTP，任选但要说明；探针脚本请放 _c_probe_task7.py 并在报告里贴关键输出。\n2) 对照 C1（demo-student-a）同 scope 请求同一批 asset，确认能力未回归：asset 返回非空、annotations 与 knowledge_points 仍能看到本班内容（抽查 img_05c6a6c35ea31ceb 在 C1 下仍返回 RAG-V1 相关标注；C2 下应为空或 None）。\n3) material_scope=None 路径不回归：pytest tests/unit/test_library_real.py -q -o addopts='' 必须全绿，且 test_library_real.py:157-158 的 annotations[0].label=='示教器组成' / knowledge_points==['示教器'] 断言未改动（git diff 该文件必须为空）。\n4) 越权与不存在同形 404 不回归：HTTP GET /api/library/asset?asset_id=<C1 独占 asset> 用 demo-student-b 取 404，且与不存在 asset 的响应体在把 id 归一后完全一致。\n5) 全量回归：pytest tests/ -q -o addopts='' -rs，贴末尾统计行与 EXIT。\n6) 把结论（GO/BLOCK）与上述真实输出追加到 reports/phase-01/authz-review.md（你的文件），并说明发现 1 是否可关闭。",
+      "status": "in_progress",
+      "blockedBy": [
+        "task-6"
+      ],
+      "writeScopes": [
+        "training-ai-platform-v2/reports/phase-01/authz-review.md"
+      ],
+      "ownerName": "teammate-c",
+      "ready": false,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-8",
+      "revision": 2,
+      "subject": "B: 为 asset 授权元数据过滤补自动化回归用例（test_rag_scope.py）",
+      "description": "task-6 修好了 Library.asset() 的跨班元数据泄漏（first_doc_id / annotations / knowledge_points 三类），但当时没有 pytest 用例锁死，只有一次性探针证据。后续任何重构都可能悄悄回退。\n\n要求（write scope 只有 tests/unit/test_rag_scope.py，这是你自己建的测试文件）：\n1) 用该文件已有的 mini 库 fixture（含 asset + annotation + knowledge_point + 双班 scope）加 3-4 个用例：\n   a. C2 scope 请求一个只在 C1 文档上出现过的 asset → first_doc_id is None、annotations == []、knowledge_points 不含 C1 文档来源的点；\n   b. C1 scope 请求同一 asset → first_doc_id 仍正常、annotations 仍能看到本班标注（能力不回归）；\n   c. material_scope=None 请求同一 asset → 结果与既有基线一致（annotations 与 knowledge_points 不被过滤）；\n   d. empty scope → 所有路径 0 命中 / None（fail closed 不变）。\n2) 不许改 tests/unit/test_library_real.py、test_rag_real_default.py、test_authz_isolation.py、test_authz_api.py 的任何断言；不许为此改 src/（如果断言逼你改 src 说明你对实现的期望写错了，报我）。\n3) 真实跑并回贴原文：pytest tests/unit/test_rag_scope.py -q -o addopts='' ；再跑 pytest tests/ -q -o addopts='' -rs 贴末尾统计行与 EXIT。\n4) 完成后 team_task_update claim→complete，并回消息给 lead 与 teammate-c（C 正在做独立复验，需要知道用例已落盘）。",
+      "status": "in_progress",
+      "blockedBy": [],
+      "writeScopes": [
+        "training-ai-platform-v2/tests/unit/test_rag_scope.py"
+      ],
+      "ownerName": "teammate-b",
+      "ready": false,
+      "writeScopeWarnings": []
+    }
+  ],
+  "task_board_next_cursor": null
+}

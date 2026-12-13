@@ -1,0 +1,3007 @@
+{
+ "summary": {
+  "n_subs": 104,
+  "identity_of_all_hashes": true,
+  "n_diff": 0,
+  "diff_samples": [],
+  "recall_default": 0.5362,
+  "recall_explicit": 0.5362,
+  "D_G15": "PASS（逐字节等价）"
+ },
+ "default": [
+  {
+   "q": "时序电路分析时一般要先写出哪几种方程？",
+   "ids": [
+    "REAL-doc_8ccfb7faf0205483-9",
+    "REAL-doc_8ccfb7faf0205483-8",
+    "REAL-doc_8ccfb7faf0205483-14"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "074ec350b09d84e3cc6521448cc58b2e9e98e73088c3157a92cb1d48fb948153",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "用集成计数器做任意进制计数器时，同步级联有哪两种接法？",
+   "ids": [
+    "REAL-doc_8ccfb7faf0205483-59",
+    "REAL-doc_8ccfb7faf0205483-61",
+    "REAL-doc_8ccfb7faf0205483-57"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "20740913e1962a818099a398bf805930137750c43faaf4af18d44d3bee5187c1",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "简易频率计数码管不显示时应该按什么顺序逐级排查？",
+   "ids": [
+    "REAL-doc_8ccfb7faf0205483-132",
+    "REAL-doc_8ccfb7faf0205483-122",
+    "REAL-doc_47040d1c64ab1a92-54"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "dfe336695adf30f460b2a28fe75ad0d773e1efcd2f6459e8319581e90939050c",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "用万用表怎么区分双向晶闸管的门极和主端子？",
+   "ids": [
+    "REAL-doc_c13c98465a5c390f-19",
+    "REAL-doc_c13c98465a5c390f-6",
+    "REAL-doc_db387a70b7da3fd3-33"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "3b5c1f9eb76cface3d46cc9b12a1ed3a402388fa228dca1db29e158bb7226480",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "双向可控硅的四种触发方式分别落在哪个象限？",
+   "ids": [
+    "REAL-doc_c13c98465a5c390f-22",
+    "REAL-doc_c13c98465a5c390f-18",
+    "REAL-doc_c13c98465a5c390f-19"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "3956268ff1aede028e1b86f87f8bb05e38a6c60ad7e5f720815c5173cd2e662d",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "电力安全工作规程里哪些工作应该填用第二种工作票？",
+   "ids": [
+    "REAL-doc_418d45c42eab58c6-55",
+    "REAL-doc_418d45c42eab58c6-54",
+    "REAL-doc_418d45c42eab58c6-46"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "6d688e73fcb3e08a3a670cac019576b5b00e85796bbbe8868a8da9098779c0a7",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "逻辑代数里的变量能取哪些值，0 和 1 表示数值大小吗？",
+   "ids": [
+    "REAL-doc_cc538688833ba5cf-27",
+    "REAL-doc_cc538688833ba5cf-52",
+    "REAL-doc_95eb85cf441de32f-42"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "b56a26f98bc68858b175d67b17d108ce914b41cfd7f86499f7918246170c4b91",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "二极管的单向导电性在正偏和反偏时分别是什么表现？",
+   "ids": [
+    "REAL-doc_a8b8642ea125a53b-4",
+    "REAL-doc_6a9c027b235df9c5-4",
+    "REAL-doc_d0f8765903d39e76-4"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "d421605d16480cc5765aed01a8da3df96baa7e31fbbe1616e301932d41f0ab93",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "发光二极管正向导通电压大概多少、正常工作电流范围是多少？",
+   "ids": [
+    "REAL-doc_d0f8765903d39e76-29",
+    "REAL-doc_a8b8642ea125a53b-29",
+    "REAL-doc_6a9c027b235df9c5-29"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "f7f66d6892d7ea8b82e9f7cf319e0d1e586c2037de64eae9d353dd48f9fc400d",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "理想运放的几个理想化参数分别趋向什么值？",
+   "ids": [
+    "REAL-doc_b4e3d8d54ae3673d-27",
+    "REAL-doc_b4e3d8d54ae3673d-28",
+    "REAL-doc_e9a304e1f62c4c83-78"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "d401ccb4efa8e7cbd40229d0e80d31abe26825ef033f5f5fc6ee8029b1e4a096",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "工业机器人手动运行这一章建议多少课时、授课地点在哪？",
+   "ids": [
+    "REAL-doc_772e6098bf7f81c1-1",
+    "REAL-doc_772e6098bf7f81c1-3",
+    "REAL-doc_a8c2f4b192611271-36"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "228a55377419a5844dd5b9b9033b6e5fb6dd56ddff73fb4b00d118a893a32c4f",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板？",
+   "ids": [
+    "REAL-doc_93379c66a4647558-1",
+    "REAL-doc_043a6e5bd8d51274-825",
+    "REAL-doc_84796119254b7982-37"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "1c0855ad1f00c78a21f5339b8adce8585c1d441541ab6656d67d14dd2cd9a38f",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么？",
+   "ids": [
+    "REAL-doc_6b9589eccd42a953-3",
+    "REAL-doc_1154a3492334992f-3",
+    "REAL-doc_59a42b3a19a421c1-74"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "f1ab6d2c5c209d46534c1881ab736ad28248f49abec3a115980b6f7eaae12fa2",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+   "ids": [
+    "REAL-doc_6a9c027b235df9c5-4",
+    "REAL-doc_a8b8642ea125a53b-4",
+    "REAL-doc_d0f8765903d39e76-4"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "acbe6f28e56aa32756dc6bddf9a1d9ce1f23c6a50742b5e6360fd05ef9b91869",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "直流稳压电源一般由哪几个环节组成，每个环节把电压变成什么样？",
+   "ids": [
+    "REAL-doc_f23f151a85d43cab-39",
+    "REAL-doc_caebd8beb40c8b40-86",
+    "REAL-doc_b7c2765b244aab9b-39"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "e462bc5c7e8207cbdc714dbbf6dc128968f4722c8cb4f53d26aff969d90a4209",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "往硅或锗里掺五价元素和掺三价元素，多数载流子分别是什么？",
+   "ids": [
+    "REAL-doc_caebd8beb40c8b40-10",
+    "REAL-doc_83240bab8d9921e5-13",
+    "REAL-doc_55bcccafb8062321-20"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "48ce569e8d4eac39be6ccef62edc7794fce8c9b1fa06f646ea5460959b4c6692",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "共射放大电路里集电极电阻和基极电阻各自起什么作用？",
+   "ids": [
+    "REAL-doc_712dba8aa85b090f-59",
+    "REAL-doc_b59259be0a35d0df-34",
+    "REAL-doc_7ae4accca7b8b7e0-14"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "14b4e5a248b6af2982eed09e879f40809364fe29109dbb956794658c2c12e97a",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "什么叫反馈，正反馈和负反馈分别让输出量怎么变？",
+   "ids": [
+    "REAL-doc_a98a43553bb2877c-622",
+    "REAL-doc_712dba8aa85b090f-128",
+    "REAL-doc_e9a304e1f62c4c83-73"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "4d9bd0df18eae094743d0b982daf02b5b8db966fdff5aeb6e5336a2b8299b08e",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "工作点过低引起的失真叫什么，NPN 和 PNP 管分别在哪一侧失真？",
+   "ids": [
+    "REAL-doc_e9a304e1f62c4c83-48",
+    "REAL-doc_c1cc5d5f3ff3a637-48",
+    "REAL-doc_e9a304e1f62c4c83-49"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "34bcf880b0d540fa5dedc4129d080dba4cd15c89bae59e00595a8d1429018fef",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "测得三极管三个电极电位后，怎么判断它工作在放大、饱和还是截止？",
+   "ids": [
+    "REAL-doc_7ae4accca7b8b7e0-26",
+    "REAL-doc_856e6e0e0d462d73-26",
+    "REAL-doc_48f1c7750d86a9ae-27"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "d5d4c24ebfb3169888df992fbd9dfb1b88060105b09e1e5a41b1bf09fb433d13",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "画放大电路交流通路有哪两条原则？",
+   "ids": [
+    "REAL-doc_e9a304e1f62c4c83-37",
+    "REAL-doc_c1cc5d5f3ff3a637-37",
+    "REAL-doc_e9a304e1f62c4c83-38"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "7dd3a68f5ef60077c17b34d72eca9d2e2072b2f94695ae597df21c9d3a1e6008",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "滞回比较器靠什么产生回差，改变什么可以调整门限电平？",
+   "ids": [
+    "REAL-doc_e9a304e1f62c4c83-88",
+    "REAL-doc_c1cc5d5f3ff3a637-88",
+    "REAL-doc_95eb85cf441de32f-26"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "1e5f134c986e5b661fc4dccc0907b1b9423c5814cf258c02a3e8eb06b99ad5a0",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "三极管内部三块半导体的结构特点是什么，基区为什么要做得很薄？",
+   "ids": [
+    "REAL-doc_6a5ff70f5a655c07-4",
+    "REAL-doc_def5827a4b1d77f7-4",
+    "REAL-doc_916b4d3abcb46097-4"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "b83887bac9acbf55c86f986dc1336ec19b7d70df68e6f97e4beeb1b6c9910294",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "电容滤波时电容什么时候充电、什么时候放电？",
+   "ids": [
+    "REAL-doc_a98a43553bb2877c-162",
+    "REAL-doc_a98a43553bb2877c-161",
+    "REAL-doc_61d975f3446db549-21"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "6a2d2d6743e83192c27352b17d9b33007e5fd243203a048de45e5e9bf70289c4",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "产线上直接拿真机调程序会付出哪几类代价？",
+   "ids": [
+    "REAL-doc_b7571f07dd24de3d-5",
+    "REAL-doc_3e46bb9bddc8fe88-10",
+    "REAL-doc_e52d6511cbbf02e2-9"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "010ad94b1e21ca0d3242d3dddd751c4b740768f12d8b5598e72898d3b7a3ec03",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "RobotStudio 能提前回答哪几个工程问题？",
+   "ids": [
+    "REAL-doc_b7571f07dd24de3d-6",
+    "REAL-doc_e52d6511cbbf02e2-11",
+    "REAL-doc_3a42bf097806475f-11"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "d3888868055ff384985d4b7fcacbef366962c88804362ecc395b2ee2464b372a",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "六轴机器人为什么正好六根轴，自由度和位置姿态怎么对应？",
+   "ids": [
+    "REAL-doc_3e46bb9bddc8fe88-15",
+    "REAL-doc_e52d6511cbbf02e2-15",
+    "REAL-doc_3a42bf097806475f-15"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "244d9adb62b84102e001d04495a060a863a85928df367d082c8634627941368e",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "机器人描述一个目标位姿要给出几个数、分别是哪几个？",
+   "ids": [
+    "REAL-doc_e52d6511cbbf02e2-14",
+    "REAL-doc_3a42bf097806475f-14",
+    "REAL-doc_1afec02a8501c55f-14"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "b44b64e3b983c164551bdc36b7abb98462a7bdbf4f0698bdf1127e5fbb5c45cf",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "MoveJ 走什么路径、适合什么场合、有什么风险？",
+   "ids": [
+    "REAL-doc_a98a43553bb2877c-533",
+    "REAL-doc_6a5ff70f5a655c07-109",
+    "REAL-doc_def5827a4b1d77f7-138"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "959c9c9e95ddbd565a21d0bb222aa8254a9ae10a2cb6730c2d5abd437254d761",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+   "ids": [
+    "REAL-doc_def5827a4b1d77f7-138",
+    "REAL-doc_9d0bea6e394ec4cb-138",
+    "REAL-doc_a98a43553bb2877c-533"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "e1316bee46ab0650841d64cd1aa396b3be33db5bf057de7bf7a5b871c0f62c22",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能？",
+   "ids": [
+    "REAL-doc_4373cc30318f6206-68",
+    "REAL-doc_4373cc30318f6206-69",
+    "REAL-doc_e9ff09810ae0b6ab-41"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "bb2e7d1ca6edb35cdae9e70b0cdc3b59c6b1851e1cdbe3251c97d3a1412da93c",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "安川那款仿真软件能在电脑上做哪些事，配什么软件可以少润色载入控制器？",
+   "ids": [
+    "REAL-doc_3a42bf097806475f-27",
+    "REAL-doc_0185e7e191543de2-13",
+    "REAL-doc_b7571f07dd24de3d-7"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "2b79373f05c296e2f44cdadc28aeb94a1b38778e9626c36783e29bc0489d25db",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "吸盘模块由哪四个子组件构成，各自起什么作用？",
+   "ids": [
+    "REAL-doc_aa5e44091909db96-7",
+    "REAL-doc_e0414e40e64f5336-7",
+    "REAL-doc_d72ec31b6eb24941-25"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "8a1c670491c725a46e60c7ac6263ed189a9c26a051e09d3abc8f20b06e6c61aa",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "吸盘有吸取命令但检测输出仍为 0，应优先检查哪些位置？",
+   "ids": [
+    "REAL-doc_aa5e44091909db96-27",
+    "REAL-doc_e0414e40e64f5336-27",
+    "REAL-doc_d72ec31b6eb24941-45"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "03676d5c5f527208d403b0e68ff87751a68066226b2dd2efb249065eeaf90e5a",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "把队首件移出队列和暂停队列线性运动，对集合里其余工件影响有什么不同？",
+   "ids": [
+    "REAL-doc_aa5e44091909db96-41",
+    "REAL-doc_e0414e40e64f5336-41",
+    "REAL-doc_d72ec31b6eb24941-16"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "40c4734d18791adfcdc0b9393702d261b67dd4e2fcc856814959446cff365878",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "第九周基础供料和本节定时供料在触发方式上有什么不同？",
+   "ids": [
+    "REAL-doc_aa5e44091909db96-29",
+    "REAL-doc_e0414e40e64f5336-29",
+    "REAL-doc_d72ec31b6eb24941-4"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "6ffe015e6d085c1081f6f8384c3ddef57247187c320f3d73ee1827c12e96830c",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别？",
+   "ids": [
+    "REAL-doc_d53efe9e977434e0-15",
+    "REAL-doc_3056de1c6dd5cf92-15",
+    "REAL-doc_4c9041c572140bdc-14"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "88d6444b466a8a1bdd775881d7bb3926c60751c0a5abf71406284ecea47478e7",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+   "ids": [
+    "REAL-doc_d53efe9e977434e0-16",
+    "REAL-doc_3056de1c6dd5cf92-16",
+    "REAL-doc_26361a4092c49218-156"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "e832b8cb47ef756ddbd518fdb15634c4ff8efde3a315ee1e3ea51301d8d6371c",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "RAPID 程序架构由哪几部分组成，为什么只能有一个主程序？",
+   "ids": [
+    "REAL-doc_d53efe9e977434e0-5",
+    "REAL-doc_3056de1c6dd5cf92-5",
+    "REAL-doc_4c9041c572140bdc-25"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "dcd6c32f0a1ab23583d2ba379565d7e180c30c61552a7f7413f4943958e484df",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "程序调不通时应该按什么顺序排查，原则是什么？",
+   "ids": [
+    "REAL-doc_07951ac9f780657c-28",
+    "REAL-doc_d53efe9e977434e0-36",
+    "REAL-doc_3056de1c6dd5cf92-36"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "abed0cf7e2fcc3224ba413148f7eff1e7a78f0c0564aca33f2bd8461afa64ed8",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "只判断一次、多分支、条件重复、次数已知、按值分多路，分别该选哪条逻辑指令？",
+   "ids": [
+    "REAL-doc_07951ac9f780657c-13",
+    "REAL-doc_07951ac9f780657c-9",
+    "REAL-doc_07951ac9f780657c-8"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "929ba1afa190a9febb81238dd21767a0f10d8f4232eb071cdc928a72801466e3",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "每个逻辑程序都要回答哪三个问题？",
+   "ids": [
+    "REAL-doc_07951ac9f780657c-4",
+    "REAL-doc_07951ac9f780657c-3",
+    "REAL-doc_df530d4ea4f229c3-254"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "f85d7bf81a226ea3873c13137383f0ae2544f22f4c2f5e1c1c31fd60ae668b0b",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景？",
+   "ids": [
+    "REAL-doc_26361a4092c49218-185",
+    "REAL-doc_36996c7c13821c91-29",
+    "REAL-doc_4c9041c572140bdc-15"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "eee492bb7aee0d36482c2a7077f6839c4fb3078bae8365c04c93300fa5b909c9",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "新建例行程序并调试有哪 5 个步骤？",
+   "ids": [
+    "REAL-doc_d53efe9e977434e0-7",
+    "REAL-doc_3056de1c6dd5cf92-7",
+    "REAL-doc_5a0b105cc7d71ace-30"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "99b2c968e93ff5b56d4d58f228ddb5c36c26df493520ac6dfa1bf78ef135e659",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "验收标准里安全规范、程序结构、逻辑正确各占多少分？",
+   "ids": [
+    "REAL-doc_d53efe9e977434e0-37",
+    "REAL-doc_07951ac9f780657c-29",
+    "REAL-doc_3056de1c6dd5cf92-37"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "365102a1cb7cf4323540b7a46b6a3469b16cdb868e39074575ad8df59f0c002f",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性？",
+   "ids": [
+    "REAL-doc_30b834a590a4a40e-30",
+    "REAL-doc_30b834a590a4a40e-52",
+    "REAL-doc_5970ecfcb852d339-51"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "9b26046d149e66308b3153871513e29c89251b4c894395cc8c975a97debb3458",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？",
+   "ids": [
+    "REAL-doc_30b834a590a4a40e-31",
+    "REAL-doc_30b834a590a4a40e-55",
+    "REAL-doc_49a005961b92de08-53"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "0f0223b9e08ec832ca5004bf1ebd714f3565cf11c151712d15ac47750ab7ffeb",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容？",
+   "ids": [
+    "REAL-doc_b08094e40e3ae3aa-47",
+    "REAL-doc_522118f3f7ef6334-47",
+    "REAL-doc_5970ecfcb852d339-57"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "557a43437509be571b2dadab1bee7eeb245d9d183b0b2350a2edad0a4e1c045b",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "项目八数码显示器的知识目标里要掌握哪几类编解码器件？",
+   "ids": [
+    "REAL-doc_30b834a590a4a40e-36",
+    "REAL-doc_30b834a590a4a40e-70",
+    "REAL-doc_b08094e40e3ae3aa-66"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "82ad71c80b5d08bd4727609e9ce8584aeba6649fadbdc2bf30575b78c0db53e5",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "时序电路分析一般要先写出哪几种方程？",
+   "ids": [
+    "REAL-doc_8ccfb7faf0205483-9",
+    "REAL-doc_8ccfb7faf0205483-14",
+    "REAL-doc_8ccfb7faf0205483-15"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "c66a9aec2ddebda1bbd0b55d51eb1327bdafa95bb6a7b70114ae5eec3b7bee8b",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "这套设备的谐波减速器设计寿命是多少小时？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "双向可控硅的四种触发方式各对应什么主端子和门极极性？",
+   "ids": [
+    "REAL-doc_c13c98465a5c390f-22",
+    "REAL-doc_c13c98465a5c390f-19",
+    "REAL-doc_c13c98465a5c390f-17"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "45afdf7090c068d55eaf670bff62b5b6c6f521289ccd3bd1de8f02836cbb67c2",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "这台机器人控制柜的 EtherCAT 从站数量上限是多少？",
+   "ids": [
+    "REAL-doc_fb7c49bf6f9e9e6d-0",
+    "REAL-doc_1e472a83d303da7a-0",
+    "REAL-doc_97a79f1e13d76789-41"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "fd28786e29286321b6e47449a8aeaba9bd93284566973d9e4521a356bb523d3d",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+   "ids": [
+    "REAL-doc_c13c98465a5c390f-19",
+    "REAL-doc_c13c98465a5c390f-6",
+    "REAL-doc_db387a70b7da3fd3-33"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "3b5c1f9eb76cface3d46cc9b12a1ed3a402388fa228dca1db29e158bb7226480",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "雷雨天巡视室外高压设备要穿什么？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "GB/T 12345 规定的接地电阻上限是多少欧？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "直流稳压电源由哪几个环节组成？",
+   "ids": [
+    "REAL-doc_f23f151a85d43cab-39",
+    "REAL-doc_caebd8beb40c8b40-86",
+    "REAL-doc_b7c2765b244aab9b-39"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "e462bc5c7e8207cbdc714dbbf6dc128968f4722c8cb4f53d26aff969d90a4209",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "实验室那台示波器的带宽和采样率是多少？",
+   "ids": [
+    "REAL-doc_a418fea4ab78483f-540",
+    "REAL-doc_a98a43553bb2877c-474",
+    "REAL-doc_aaea3db2dd9b7a9d-103"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "8f1e65fce60132a26798f8674a16faf886ea8c48702ed7d18acd12652efbeb11",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "电容滤波时电容什么时候充电？",
+   "ids": [
+    "REAL-doc_a98a43553bb2877c-162",
+    "REAL-doc_a98a43553bb2877c-161",
+    "REAL-doc_61d975f3446db549-21"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "6a2d2d6743e83192c27352b17d9b33007e5fd243203a048de45e5e9bf70289c4",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "共射放大电路里集电极电阻起什么作用？",
+   "ids": [
+    "REAL-doc_b59259be0a35d0df-34",
+    "REAL-doc_712dba8aa85b090f-59",
+    "REAL-doc_de5d4a6fa6af4b66-45"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "444e835d2bca18e2329aba60180046def9c482b994544f28597233c40894fe53",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？",
+   "ids": [
+    "REAL-doc_df530d4ea4f229c3-319",
+    "REAL-doc_df530d4ea4f229c3-38",
+    "REAL-doc_e9a952910824e3a8-2"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "d9801886b26d4887a91719f8ccdad6e7cdd6c7571b1d33a6900f79a44ec40b34",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "工作点过低引起的失真叫什么？",
+   "ids": [
+    "REAL-doc_e9a304e1f62c4c83-48",
+    "REAL-doc_c1cc5d5f3ff3a637-48",
+    "REAL-doc_e9a304e1f62c4c83-64"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "fd85b7b3b836c20b9c9fdd30465b24909897f1884a77e67caf59cb261e327b27",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？",
+   "ids": [
+    "REAL-doc_df530d4ea4f229c3-41",
+    "REAL-doc_df530d4ea4f229c3-212",
+    "REAL-doc_3a511bd60c69686e-23"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "f5c976688e9bf818f9fffe625fa7a5bf17c538893bce4b756faae3f2834b797f",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "为什么不能一直拿真机器人试程序，停机撞机这些代价指什么？",
+   "ids": [
+    "REAL-doc_e52d6511cbbf02e2-9",
+    "REAL-doc_3a42bf097806475f-9",
+    "REAL-doc_1afec02a8501c55f-9"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "4e27cba6c5a7d6b6cb5760679a9aab210e75d3d33c2c3858e91411e4e08839b1",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "仿真里测出的这条轨迹节拍是多少秒？",
+   "ids": [
+    "REAL-doc_3e46bb9bddc8fe88-11",
+    "REAL-doc_8b84ae6496d6b54e-38",
+    "REAL-doc_8b84ae6496d6b54e-49"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "029e29eb00b9fa5b1dbdd549ad806f7053c499643ae76efd7125a8a56c0bb373",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "MoveL 走什么路径、适合什么工艺？",
+   "ids": [
+    "REAL-doc_def5827a4b1d77f7-138",
+    "REAL-doc_9d0bea6e394ec4cb-138",
+    "REAL-doc_a98a43553bb2877c-533"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "e1316bee46ab0650841d64cd1aa396b3be33db5bf057de7bf7a5b871c0f62c22",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置？",
+   "ids": [
+    "REAL-doc_1f12a60247e7d61e-45",
+    "REAL-doc_2ed70e81cc2273b0-5",
+    "REAL-doc_7e11e4c9fe476d65-6"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "7f4cd719450d9e46be6b6a45fa9ac7ddc47459d44f68a6c4b86f01ee83c8631d",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "MoveJ 适合什么场合、有什么风险？",
+   "ids": [
+    "REAL-doc_a98a43553bb2877c-533",
+    "REAL-doc_6a5ff70f5a655c07-109",
+    "REAL-doc_def5827a4b1d77f7-138"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "959c9c9e95ddbd565a21d0bb222aa8254a9ae10a2cb6730c2d5abd437254d761",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "吸盘模块由哪四个子组件构成？",
+   "ids": [
+    "REAL-doc_aa5e44091909db96-7",
+    "REAL-doc_e0414e40e64f5336-7",
+    "REAL-doc_d72ec31b6eb24941-25"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "8a1c670491c725a46e60c7ac6263ed189a9c26a051e09d3abc8f20b06e6c61aa",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "Delmia 里做焊枪碰撞检测要打开哪个许可模块？",
+   "ids": [
+    "REAL-doc_4d66bcc320324428-70",
+    "REAL-doc_4d66bcc320324428-67",
+    "REAL-doc_4d66bcc320324428-68"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "23071f49d81850705ede4872791b49560e95e5ed68c30d7d616d82c4ea772d43",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别？",
+   "ids": [
+    "REAL-doc_d53efe9e977434e0-15",
+    "REAL-doc_3056de1c6dd5cf92-15",
+    "REAL-doc_4c9041c572140bdc-14"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "88d6444b466a8a1bdd775881d7bb3926c60751c0a5abf71406284ecea47478e7",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+   "ids": [
+    "REAL-doc_df530d4ea4f229c3-87",
+    "REAL-doc_df530d4ea4f229c3-121",
+    "REAL-doc_df530d4ea4f229c3-110"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "d2ddedd4669e22999ec9f2edbab1584b6c50bc5b29e4ece594a964e6fdbf318d",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "程序调不通时应该按什么顺序排查？",
+   "ids": [
+    "REAL-doc_07951ac9f780657c-28",
+    "REAL-doc_d53efe9e977434e0-36",
+    "REAL-doc_3056de1c6dd5cf92-36"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "abed0cf7e2fcc3224ba413148f7eff1e7a78f0c0564aca33f2bd8461afa64ed8",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "ALM 7742 这个报警指向哪一根伺服轴？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "本次课要掌握的 5 种常用数据分别是什么？",
+   "ids": [
+    "REAL-doc_d53efe9e977434e0-16",
+    "REAL-doc_3056de1c6dd5cf92-16",
+    "REAL-doc_26361a4092c49218-156"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "e832b8cb47ef756ddbd518fdb15634c4ff8efde3a315ee1e3ea51301d8d6371c",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+   "ids": [
+    "REAL-doc_2ba4f0f330da176b-6",
+    "REAL-doc_4c9041c572140bdc-11",
+    "REAL-doc_de6f6a08c80ab4b4-0"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "5d69819ca7971c46906a7a7af3b8832f808c0e4b3410dabe9b4053f6878be68f",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "项目二单管音频放大电路这个教案安排几课时？",
+   "ids": [
+    "REAL-doc_30b834a590a4a40e-30",
+    "REAL-doc_30b834a590a4a40e-52",
+    "REAL-doc_5970ecfcb852d339-51"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "9b26046d149e66308b3153871513e29c89251b4c894395cc8c975a97debb3458",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "教学督导对这门课的听课评价结论是什么？",
+   "ids": [
+    "REAL-doc_9f1317526b11f714-189",
+    "REAL-doc_9f1317526b11f714-194",
+    "REAL-doc_9f1317526b11f714-193"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "5a001ebd1144f31e984ba1c92658827ef0a811607366c5f24538b829c8d7f097",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "项目八数码显示器的知识目标里要掌握哪几类器件？",
+   "ids": [
+    "REAL-doc_30b834a590a4a40e-36",
+    "REAL-doc_30b834a590a4a40e-70",
+    "REAL-doc_49a005961b92de08-63"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "1a8decc0e0cdbbc6a1273ae0c68c69f025b296deeae20277c54fe502061bd186",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "这门课要求配套机房有多少个工位？",
+   "ids": [
+    "REAL-doc_1b2417ca19390b41-36",
+    "REAL-doc_a98a43553bb2877c-574",
+    "REAL-doc_13c32a0f4abc7a38-7"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "1df64ff7e6ef7791d8dadfd7fbb9ccb7b79dd48338737d09cdfdbb309862ddbc",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "项目五正弦波振荡器要掌握哪两种振荡电路？",
+   "ids": [
+    "REAL-doc_b08094e40e3ae3aa-47",
+    "REAL-doc_522118f3f7ef6334-47",
+    "REAL-doc_5970ecfcb852d339-57"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "557a43437509be571b2dadab1bee7eeb245d9d183b0b2350a2edad0a4e1c045b",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "IRB6700 作为七轴机器人它的第七轴减速比是多少？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少？",
+   "ids": [
+    "REAL-doc_df530d4ea4f229c3-87",
+    "REAL-doc_6a5ff70f5a655c07-45",
+    "REAL-doc_40286cefbd4a467b-19"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "cc44ab98d6b4f5dbe6bc1369e43d8ea2bfac1f131ecd422aa8a46088e2216a2a",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "示教器报出报警码 E9001 时按哪个步骤复位？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "控制柜报 ALM 4471 对应的故障原因是什么？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "液氮杜瓦瓶真空度低于多少必须重新抽真空？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "LM317 这只三端稳压器最大能输出多大电流？",
+   "ids": [
+    "REAL-doc_a418fea4ab78483f-444",
+    "REAL-doc_6a5ff70f5a655c07-125",
+    "REAL-doc_a98a43553bb2877c-626"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "c7e1742a750b51b870a598d1cc0b36cb8f7ec55f3ec8975a5aa60b4b3c3e4ed0",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "STM32F407 的 ADC 采样时钟最高能配到多少兆？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "画这块板 PCB 时走线线宽按多少 mil 设计？",
+   "ids": [
+    "REAL-doc_77ed120683737cdd-35",
+    "REAL-doc_8c2696c3537b489c-35",
+    "REAL-doc_df530d4ea4f229c3-199"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "c74fc1e1ea6789b5838a4454d47d5c836a9d21b1a20b52c890b527ec95b43dec",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "这只 NTC 热敏电阻的 B 值是多少？",
+   "ids": [
+    "REAL-doc_df530d4ea4f229c3-39",
+    "REAL-doc_df530d4ea4f229c3-87",
+    "REAL-doc_e9a952910824e3a8-2"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "d8dfe917978c8bd4439fcc478babc8d351d75a490ced3524584776a763b7c7b7",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "Delmia 里做焊枪碰撞检测要用哪个许可模块？",
+   "ids": [
+    "REAL-doc_4d66bcc320324428-70",
+    "REAL-doc_4d66bcc320324428-67",
+    "REAL-doc_4d66bcc320324428-68"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "23071f49d81850705ede4872791b49560e95e5ed68c30d7d616d82c4ea772d43",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？",
+   "ids": [
+    "REAL-doc_1f12a60247e7d61e-45",
+    "REAL-doc_2ed70e81cc2273b0-5",
+    "REAL-doc_7e11e4c9fe476d65-6"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "7f4cd719450d9e46be6b6a45fa9ac7ddc47459d44f68a6c4b86f01ee83c8631d",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "这条轨迹在仿真里跑出来的节拍是多少秒？",
+   "ids": [
+    "REAL-doc_3e46bb9bddc8fe88-11",
+    "REAL-doc_8b84ae6496d6b54e-38",
+    "REAL-doc_8b84ae6496d6b54e-49"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "029e29eb00b9fa5b1dbdd549ad806f7053c499643ae76efd7125a8a56c0bb373",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "涂装机器人雾化器的转速一般设到多少？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "KRL 语言里声明全局变量要用哪个关键字？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "KUKA KRC4 控制柜蓄电池组更换周期是多少？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "这套机器人用 Profinet 通信时设备名怎么分配？",
+   "ids": [
+    "REAL-doc_2ba4f0f330da176b-6",
+    "REAL-doc_4c9041c572140bdc-11",
+    "REAL-doc_de6f6a08c80ab4b4-0"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "5d69819ca7971c46906a7a7af3b8832f808c0e4b3410dabe9b4053f6878be68f",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "控制柜报 ALM 7742 时是哪一根轴的伺服报警？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "这份教学计划里教学督导的听课评价结论写了什么？",
+   "ids": [
+    "REAL-doc_9f1317526b11f714-189",
+    "REAL-doc_9f1317526b11f714-194",
+    "REAL-doc_9f1317526b11f714-193"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "5a001ebd1144f31e984ba1c92658827ef0a811607366c5f24538b829c8d7f097",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "配套机房一共要配多少个工位？",
+   "ids": [
+    "REAL-doc_13c32a0f4abc7a38-7",
+    "REAL-doc_a418fea4ab78483f-395",
+    "REAL-doc_a418fea4ab78483f-195"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "9bb1ee040e3d07e1930daea09c29ea0325c50d330d1d8f6ababefdea19097200",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "这门课指定教材的 ISBN 号是多少？",
+   "ids": [
+    "REAL-doc_df530d4ea4f229c3-87",
+    "REAL-doc_a418fea4ab78483f-540",
+    "REAL-doc_a86e556c9359f2c1-91"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "166de22d946692f42b4fbf4e552275c05ba7cd742ca6d8ea0685a57db5e161fd",
+   "hit": false,
+   "answerable": false
+  }
+ ],
+ "explicit": [
+  {
+   "q": "时序电路分析时一般要先写出哪几种方程？",
+   "ids": [
+    "REAL-doc_8ccfb7faf0205483-9",
+    "REAL-doc_8ccfb7faf0205483-8",
+    "REAL-doc_8ccfb7faf0205483-14"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "074ec350b09d84e3cc6521448cc58b2e9e98e73088c3157a92cb1d48fb948153",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "用集成计数器做任意进制计数器时，同步级联有哪两种接法？",
+   "ids": [
+    "REAL-doc_8ccfb7faf0205483-59",
+    "REAL-doc_8ccfb7faf0205483-61",
+    "REAL-doc_8ccfb7faf0205483-57"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "20740913e1962a818099a398bf805930137750c43faaf4af18d44d3bee5187c1",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "简易频率计数码管不显示时应该按什么顺序逐级排查？",
+   "ids": [
+    "REAL-doc_8ccfb7faf0205483-132",
+    "REAL-doc_8ccfb7faf0205483-122",
+    "REAL-doc_47040d1c64ab1a92-54"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "dfe336695adf30f460b2a28fe75ad0d773e1efcd2f6459e8319581e90939050c",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "用万用表怎么区分双向晶闸管的门极和主端子？",
+   "ids": [
+    "REAL-doc_c13c98465a5c390f-19",
+    "REAL-doc_c13c98465a5c390f-6",
+    "REAL-doc_db387a70b7da3fd3-33"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "3b5c1f9eb76cface3d46cc9b12a1ed3a402388fa228dca1db29e158bb7226480",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "双向可控硅的四种触发方式分别落在哪个象限？",
+   "ids": [
+    "REAL-doc_c13c98465a5c390f-22",
+    "REAL-doc_c13c98465a5c390f-18",
+    "REAL-doc_c13c98465a5c390f-19"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "3956268ff1aede028e1b86f87f8bb05e38a6c60ad7e5f720815c5173cd2e662d",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "电力安全工作规程里哪些工作应该填用第二种工作票？",
+   "ids": [
+    "REAL-doc_418d45c42eab58c6-55",
+    "REAL-doc_418d45c42eab58c6-54",
+    "REAL-doc_418d45c42eab58c6-46"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "6d688e73fcb3e08a3a670cac019576b5b00e85796bbbe8868a8da9098779c0a7",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "逻辑代数里的变量能取哪些值，0 和 1 表示数值大小吗？",
+   "ids": [
+    "REAL-doc_cc538688833ba5cf-27",
+    "REAL-doc_cc538688833ba5cf-52",
+    "REAL-doc_95eb85cf441de32f-42"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "b56a26f98bc68858b175d67b17d108ce914b41cfd7f86499f7918246170c4b91",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "二极管的单向导电性在正偏和反偏时分别是什么表现？",
+   "ids": [
+    "REAL-doc_a8b8642ea125a53b-4",
+    "REAL-doc_6a9c027b235df9c5-4",
+    "REAL-doc_d0f8765903d39e76-4"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "d421605d16480cc5765aed01a8da3df96baa7e31fbbe1616e301932d41f0ab93",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "发光二极管正向导通电压大概多少、正常工作电流范围是多少？",
+   "ids": [
+    "REAL-doc_d0f8765903d39e76-29",
+    "REAL-doc_a8b8642ea125a53b-29",
+    "REAL-doc_6a9c027b235df9c5-29"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "f7f66d6892d7ea8b82e9f7cf319e0d1e586c2037de64eae9d353dd48f9fc400d",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "理想运放的几个理想化参数分别趋向什么值？",
+   "ids": [
+    "REAL-doc_b4e3d8d54ae3673d-27",
+    "REAL-doc_b4e3d8d54ae3673d-28",
+    "REAL-doc_e9a304e1f62c4c83-78"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "d401ccb4efa8e7cbd40229d0e80d31abe26825ef033f5f5fc6ee8029b1e4a096",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "工业机器人手动运行这一章建议多少课时、授课地点在哪？",
+   "ids": [
+    "REAL-doc_772e6098bf7f81c1-1",
+    "REAL-doc_772e6098bf7f81c1-3",
+    "REAL-doc_a8c2f4b192611271-36"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "228a55377419a5844dd5b9b9033b6e5fb6dd56ddff73fb4b00d118a893a32c4f",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板？",
+   "ids": [
+    "REAL-doc_93379c66a4647558-1",
+    "REAL-doc_043a6e5bd8d51274-825",
+    "REAL-doc_84796119254b7982-37"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "1c0855ad1f00c78a21f5339b8adce8585c1d441541ab6656d67d14dd2cd9a38f",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么？",
+   "ids": [
+    "REAL-doc_6b9589eccd42a953-3",
+    "REAL-doc_1154a3492334992f-3",
+    "REAL-doc_59a42b3a19a421c1-74"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "f1ab6d2c5c209d46534c1881ab736ad28248f49abec3a115980b6f7eaae12fa2",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+   "ids": [
+    "REAL-doc_6a9c027b235df9c5-4",
+    "REAL-doc_a8b8642ea125a53b-4",
+    "REAL-doc_d0f8765903d39e76-4"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "acbe6f28e56aa32756dc6bddf9a1d9ce1f23c6a50742b5e6360fd05ef9b91869",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "直流稳压电源一般由哪几个环节组成，每个环节把电压变成什么样？",
+   "ids": [
+    "REAL-doc_f23f151a85d43cab-39",
+    "REAL-doc_caebd8beb40c8b40-86",
+    "REAL-doc_b7c2765b244aab9b-39"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "e462bc5c7e8207cbdc714dbbf6dc128968f4722c8cb4f53d26aff969d90a4209",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "往硅或锗里掺五价元素和掺三价元素，多数载流子分别是什么？",
+   "ids": [
+    "REAL-doc_caebd8beb40c8b40-10",
+    "REAL-doc_83240bab8d9921e5-13",
+    "REAL-doc_55bcccafb8062321-20"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "48ce569e8d4eac39be6ccef62edc7794fce8c9b1fa06f646ea5460959b4c6692",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "共射放大电路里集电极电阻和基极电阻各自起什么作用？",
+   "ids": [
+    "REAL-doc_712dba8aa85b090f-59",
+    "REAL-doc_b59259be0a35d0df-34",
+    "REAL-doc_7ae4accca7b8b7e0-14"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "14b4e5a248b6af2982eed09e879f40809364fe29109dbb956794658c2c12e97a",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "什么叫反馈，正反馈和负反馈分别让输出量怎么变？",
+   "ids": [
+    "REAL-doc_a98a43553bb2877c-622",
+    "REAL-doc_712dba8aa85b090f-128",
+    "REAL-doc_e9a304e1f62c4c83-73"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "4d9bd0df18eae094743d0b982daf02b5b8db966fdff5aeb6e5336a2b8299b08e",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "工作点过低引起的失真叫什么，NPN 和 PNP 管分别在哪一侧失真？",
+   "ids": [
+    "REAL-doc_e9a304e1f62c4c83-48",
+    "REAL-doc_c1cc5d5f3ff3a637-48",
+    "REAL-doc_e9a304e1f62c4c83-49"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "34bcf880b0d540fa5dedc4129d080dba4cd15c89bae59e00595a8d1429018fef",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "测得三极管三个电极电位后，怎么判断它工作在放大、饱和还是截止？",
+   "ids": [
+    "REAL-doc_7ae4accca7b8b7e0-26",
+    "REAL-doc_856e6e0e0d462d73-26",
+    "REAL-doc_48f1c7750d86a9ae-27"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "d5d4c24ebfb3169888df992fbd9dfb1b88060105b09e1e5a41b1bf09fb433d13",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "画放大电路交流通路有哪两条原则？",
+   "ids": [
+    "REAL-doc_e9a304e1f62c4c83-37",
+    "REAL-doc_c1cc5d5f3ff3a637-37",
+    "REAL-doc_e9a304e1f62c4c83-38"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "7dd3a68f5ef60077c17b34d72eca9d2e2072b2f94695ae597df21c9d3a1e6008",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "滞回比较器靠什么产生回差，改变什么可以调整门限电平？",
+   "ids": [
+    "REAL-doc_e9a304e1f62c4c83-88",
+    "REAL-doc_c1cc5d5f3ff3a637-88",
+    "REAL-doc_95eb85cf441de32f-26"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "1e5f134c986e5b661fc4dccc0907b1b9423c5814cf258c02a3e8eb06b99ad5a0",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "三极管内部三块半导体的结构特点是什么，基区为什么要做得很薄？",
+   "ids": [
+    "REAL-doc_6a5ff70f5a655c07-4",
+    "REAL-doc_def5827a4b1d77f7-4",
+    "REAL-doc_916b4d3abcb46097-4"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "b83887bac9acbf55c86f986dc1336ec19b7d70df68e6f97e4beeb1b6c9910294",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "电容滤波时电容什么时候充电、什么时候放电？",
+   "ids": [
+    "REAL-doc_a98a43553bb2877c-162",
+    "REAL-doc_a98a43553bb2877c-161",
+    "REAL-doc_61d975f3446db549-21"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "6a2d2d6743e83192c27352b17d9b33007e5fd243203a048de45e5e9bf70289c4",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "产线上直接拿真机调程序会付出哪几类代价？",
+   "ids": [
+    "REAL-doc_b7571f07dd24de3d-5",
+    "REAL-doc_3e46bb9bddc8fe88-10",
+    "REAL-doc_e52d6511cbbf02e2-9"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "010ad94b1e21ca0d3242d3dddd751c4b740768f12d8b5598e72898d3b7a3ec03",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "RobotStudio 能提前回答哪几个工程问题？",
+   "ids": [
+    "REAL-doc_b7571f07dd24de3d-6",
+    "REAL-doc_e52d6511cbbf02e2-11",
+    "REAL-doc_3a42bf097806475f-11"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "d3888868055ff384985d4b7fcacbef366962c88804362ecc395b2ee2464b372a",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "六轴机器人为什么正好六根轴，自由度和位置姿态怎么对应？",
+   "ids": [
+    "REAL-doc_3e46bb9bddc8fe88-15",
+    "REAL-doc_e52d6511cbbf02e2-15",
+    "REAL-doc_3a42bf097806475f-15"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "244d9adb62b84102e001d04495a060a863a85928df367d082c8634627941368e",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "机器人描述一个目标位姿要给出几个数、分别是哪几个？",
+   "ids": [
+    "REAL-doc_e52d6511cbbf02e2-14",
+    "REAL-doc_3a42bf097806475f-14",
+    "REAL-doc_1afec02a8501c55f-14"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "b44b64e3b983c164551bdc36b7abb98462a7bdbf4f0698bdf1127e5fbb5c45cf",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "MoveJ 走什么路径、适合什么场合、有什么风险？",
+   "ids": [
+    "REAL-doc_a98a43553bb2877c-533",
+    "REAL-doc_6a5ff70f5a655c07-109",
+    "REAL-doc_def5827a4b1d77f7-138"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "959c9c9e95ddbd565a21d0bb222aa8254a9ae10a2cb6730c2d5abd437254d761",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+   "ids": [
+    "REAL-doc_def5827a4b1d77f7-138",
+    "REAL-doc_9d0bea6e394ec4cb-138",
+    "REAL-doc_a98a43553bb2877c-533"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "e1316bee46ab0650841d64cd1aa396b3be33db5bf057de7bf7a5b871c0f62c22",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能？",
+   "ids": [
+    "REAL-doc_4373cc30318f6206-68",
+    "REAL-doc_4373cc30318f6206-69",
+    "REAL-doc_e9ff09810ae0b6ab-41"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "bb2e7d1ca6edb35cdae9e70b0cdc3b59c6b1851e1cdbe3251c97d3a1412da93c",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "安川那款仿真软件能在电脑上做哪些事，配什么软件可以少润色载入控制器？",
+   "ids": [
+    "REAL-doc_3a42bf097806475f-27",
+    "REAL-doc_0185e7e191543de2-13",
+    "REAL-doc_b7571f07dd24de3d-7"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "2b79373f05c296e2f44cdadc28aeb94a1b38778e9626c36783e29bc0489d25db",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "吸盘模块由哪四个子组件构成，各自起什么作用？",
+   "ids": [
+    "REAL-doc_aa5e44091909db96-7",
+    "REAL-doc_e0414e40e64f5336-7",
+    "REAL-doc_d72ec31b6eb24941-25"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "8a1c670491c725a46e60c7ac6263ed189a9c26a051e09d3abc8f20b06e6c61aa",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "吸盘有吸取命令但检测输出仍为 0，应优先检查哪些位置？",
+   "ids": [
+    "REAL-doc_aa5e44091909db96-27",
+    "REAL-doc_e0414e40e64f5336-27",
+    "REAL-doc_d72ec31b6eb24941-45"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "03676d5c5f527208d403b0e68ff87751a68066226b2dd2efb249065eeaf90e5a",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "把队首件移出队列和暂停队列线性运动，对集合里其余工件影响有什么不同？",
+   "ids": [
+    "REAL-doc_aa5e44091909db96-41",
+    "REAL-doc_e0414e40e64f5336-41",
+    "REAL-doc_d72ec31b6eb24941-16"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "40c4734d18791adfcdc0b9393702d261b67dd4e2fcc856814959446cff365878",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "第九周基础供料和本节定时供料在触发方式上有什么不同？",
+   "ids": [
+    "REAL-doc_aa5e44091909db96-29",
+    "REAL-doc_e0414e40e64f5336-29",
+    "REAL-doc_d72ec31b6eb24941-4"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "6ffe015e6d085c1081f6f8384c3ddef57247187c320f3d73ee1827c12e96830c",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别？",
+   "ids": [
+    "REAL-doc_d53efe9e977434e0-15",
+    "REAL-doc_3056de1c6dd5cf92-15",
+    "REAL-doc_4c9041c572140bdc-14"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "88d6444b466a8a1bdd775881d7bb3926c60751c0a5abf71406284ecea47478e7",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+   "ids": [
+    "REAL-doc_d53efe9e977434e0-16",
+    "REAL-doc_3056de1c6dd5cf92-16",
+    "REAL-doc_26361a4092c49218-156"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "e832b8cb47ef756ddbd518fdb15634c4ff8efde3a315ee1e3ea51301d8d6371c",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "RAPID 程序架构由哪几部分组成，为什么只能有一个主程序？",
+   "ids": [
+    "REAL-doc_d53efe9e977434e0-5",
+    "REAL-doc_3056de1c6dd5cf92-5",
+    "REAL-doc_4c9041c572140bdc-25"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "dcd6c32f0a1ab23583d2ba379565d7e180c30c61552a7f7413f4943958e484df",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "程序调不通时应该按什么顺序排查，原则是什么？",
+   "ids": [
+    "REAL-doc_07951ac9f780657c-28",
+    "REAL-doc_d53efe9e977434e0-36",
+    "REAL-doc_3056de1c6dd5cf92-36"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "abed0cf7e2fcc3224ba413148f7eff1e7a78f0c0564aca33f2bd8461afa64ed8",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "只判断一次、多分支、条件重复、次数已知、按值分多路，分别该选哪条逻辑指令？",
+   "ids": [
+    "REAL-doc_07951ac9f780657c-13",
+    "REAL-doc_07951ac9f780657c-9",
+    "REAL-doc_07951ac9f780657c-8"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "929ba1afa190a9febb81238dd21767a0f10d8f4232eb071cdc928a72801466e3",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "每个逻辑程序都要回答哪三个问题？",
+   "ids": [
+    "REAL-doc_07951ac9f780657c-4",
+    "REAL-doc_07951ac9f780657c-3",
+    "REAL-doc_df530d4ea4f229c3-254"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "f85d7bf81a226ea3873c13137383f0ae2544f22f4c2f5e1c1c31fd60ae668b0b",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景？",
+   "ids": [
+    "REAL-doc_26361a4092c49218-185",
+    "REAL-doc_36996c7c13821c91-29",
+    "REAL-doc_4c9041c572140bdc-15"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "eee492bb7aee0d36482c2a7077f6839c4fb3078bae8365c04c93300fa5b909c9",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "新建例行程序并调试有哪 5 个步骤？",
+   "ids": [
+    "REAL-doc_d53efe9e977434e0-7",
+    "REAL-doc_3056de1c6dd5cf92-7",
+    "REAL-doc_5a0b105cc7d71ace-30"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "99b2c968e93ff5b56d4d58f228ddb5c36c26df493520ac6dfa1bf78ef135e659",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "验收标准里安全规范、程序结构、逻辑正确各占多少分？",
+   "ids": [
+    "REAL-doc_d53efe9e977434e0-37",
+    "REAL-doc_07951ac9f780657c-29",
+    "REAL-doc_3056de1c6dd5cf92-37"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "365102a1cb7cf4323540b7a46b6a3469b16cdb868e39074575ad8df59f0c002f",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性？",
+   "ids": [
+    "REAL-doc_30b834a590a4a40e-30",
+    "REAL-doc_30b834a590a4a40e-52",
+    "REAL-doc_5970ecfcb852d339-51"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "9b26046d149e66308b3153871513e29c89251b4c894395cc8c975a97debb3458",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？",
+   "ids": [
+    "REAL-doc_30b834a590a4a40e-31",
+    "REAL-doc_30b834a590a4a40e-55",
+    "REAL-doc_49a005961b92de08-53"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "0f0223b9e08ec832ca5004bf1ebd714f3565cf11c151712d15ac47750ab7ffeb",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容？",
+   "ids": [
+    "REAL-doc_b08094e40e3ae3aa-47",
+    "REAL-doc_522118f3f7ef6334-47",
+    "REAL-doc_5970ecfcb852d339-57"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "557a43437509be571b2dadab1bee7eeb245d9d183b0b2350a2edad0a4e1c045b",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "项目八数码显示器的知识目标里要掌握哪几类编解码器件？",
+   "ids": [
+    "REAL-doc_30b834a590a4a40e-36",
+    "REAL-doc_30b834a590a4a40e-70",
+    "REAL-doc_b08094e40e3ae3aa-66"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "82ad71c80b5d08bd4727609e9ce8584aeba6649fadbdc2bf30575b78c0db53e5",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "时序电路分析一般要先写出哪几种方程？",
+   "ids": [
+    "REAL-doc_8ccfb7faf0205483-9",
+    "REAL-doc_8ccfb7faf0205483-14",
+    "REAL-doc_8ccfb7faf0205483-15"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "c66a9aec2ddebda1bbd0b55d51eb1327bdafa95bb6a7b70114ae5eec3b7bee8b",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "这套设备的谐波减速器设计寿命是多少小时？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "双向可控硅的四种触发方式各对应什么主端子和门极极性？",
+   "ids": [
+    "REAL-doc_c13c98465a5c390f-22",
+    "REAL-doc_c13c98465a5c390f-19",
+    "REAL-doc_c13c98465a5c390f-17"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "45afdf7090c068d55eaf670bff62b5b6c6f521289ccd3bd1de8f02836cbb67c2",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "这台机器人控制柜的 EtherCAT 从站数量上限是多少？",
+   "ids": [
+    "REAL-doc_fb7c49bf6f9e9e6d-0",
+    "REAL-doc_1e472a83d303da7a-0",
+    "REAL-doc_97a79f1e13d76789-41"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "fd28786e29286321b6e47449a8aeaba9bd93284566973d9e4521a356bb523d3d",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+   "ids": [
+    "REAL-doc_c13c98465a5c390f-19",
+    "REAL-doc_c13c98465a5c390f-6",
+    "REAL-doc_db387a70b7da3fd3-33"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "3b5c1f9eb76cface3d46cc9b12a1ed3a402388fa228dca1db29e158bb7226480",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "雷雨天巡视室外高压设备要穿什么？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "GB/T 12345 规定的接地电阻上限是多少欧？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "直流稳压电源由哪几个环节组成？",
+   "ids": [
+    "REAL-doc_f23f151a85d43cab-39",
+    "REAL-doc_caebd8beb40c8b40-86",
+    "REAL-doc_b7c2765b244aab9b-39"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "e462bc5c7e8207cbdc714dbbf6dc128968f4722c8cb4f53d26aff969d90a4209",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "实验室那台示波器的带宽和采样率是多少？",
+   "ids": [
+    "REAL-doc_a418fea4ab78483f-540",
+    "REAL-doc_a98a43553bb2877c-474",
+    "REAL-doc_aaea3db2dd9b7a9d-103"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "8f1e65fce60132a26798f8674a16faf886ea8c48702ed7d18acd12652efbeb11",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "电容滤波时电容什么时候充电？",
+   "ids": [
+    "REAL-doc_a98a43553bb2877c-162",
+    "REAL-doc_a98a43553bb2877c-161",
+    "REAL-doc_61d975f3446db549-21"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "6a2d2d6743e83192c27352b17d9b33007e5fd243203a048de45e5e9bf70289c4",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "共射放大电路里集电极电阻起什么作用？",
+   "ids": [
+    "REAL-doc_b59259be0a35d0df-34",
+    "REAL-doc_712dba8aa85b090f-59",
+    "REAL-doc_de5d4a6fa6af4b66-45"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "444e835d2bca18e2329aba60180046def9c482b994544f28597233c40894fe53",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？",
+   "ids": [
+    "REAL-doc_df530d4ea4f229c3-319",
+    "REAL-doc_df530d4ea4f229c3-38",
+    "REAL-doc_e9a952910824e3a8-2"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "d9801886b26d4887a91719f8ccdad6e7cdd6c7571b1d33a6900f79a44ec40b34",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "工作点过低引起的失真叫什么？",
+   "ids": [
+    "REAL-doc_e9a304e1f62c4c83-48",
+    "REAL-doc_c1cc5d5f3ff3a637-48",
+    "REAL-doc_e9a304e1f62c4c83-64"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "fd85b7b3b836c20b9c9fdd30465b24909897f1884a77e67caf59cb261e327b27",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？",
+   "ids": [
+    "REAL-doc_df530d4ea4f229c3-41",
+    "REAL-doc_df530d4ea4f229c3-212",
+    "REAL-doc_3a511bd60c69686e-23"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "f5c976688e9bf818f9fffe625fa7a5bf17c538893bce4b756faae3f2834b797f",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "为什么不能一直拿真机器人试程序，停机撞机这些代价指什么？",
+   "ids": [
+    "REAL-doc_e52d6511cbbf02e2-9",
+    "REAL-doc_3a42bf097806475f-9",
+    "REAL-doc_1afec02a8501c55f-9"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "4e27cba6c5a7d6b6cb5760679a9aab210e75d3d33c2c3858e91411e4e08839b1",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "仿真里测出的这条轨迹节拍是多少秒？",
+   "ids": [
+    "REAL-doc_3e46bb9bddc8fe88-11",
+    "REAL-doc_8b84ae6496d6b54e-38",
+    "REAL-doc_8b84ae6496d6b54e-49"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "029e29eb00b9fa5b1dbdd549ad806f7053c499643ae76efd7125a8a56c0bb373",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "MoveL 走什么路径、适合什么工艺？",
+   "ids": [
+    "REAL-doc_def5827a4b1d77f7-138",
+    "REAL-doc_9d0bea6e394ec4cb-138",
+    "REAL-doc_a98a43553bb2877c-533"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "e1316bee46ab0650841d64cd1aa396b3be33db5bf057de7bf7a5b871c0f62c22",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置？",
+   "ids": [
+    "REAL-doc_1f12a60247e7d61e-45",
+    "REAL-doc_2ed70e81cc2273b0-5",
+    "REAL-doc_7e11e4c9fe476d65-6"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "7f4cd719450d9e46be6b6a45fa9ac7ddc47459d44f68a6c4b86f01ee83c8631d",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "MoveJ 适合什么场合、有什么风险？",
+   "ids": [
+    "REAL-doc_a98a43553bb2877c-533",
+    "REAL-doc_6a5ff70f5a655c07-109",
+    "REAL-doc_def5827a4b1d77f7-138"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "959c9c9e95ddbd565a21d0bb222aa8254a9ae10a2cb6730c2d5abd437254d761",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "吸盘模块由哪四个子组件构成？",
+   "ids": [
+    "REAL-doc_aa5e44091909db96-7",
+    "REAL-doc_e0414e40e64f5336-7",
+    "REAL-doc_d72ec31b6eb24941-25"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "8a1c670491c725a46e60c7ac6263ed189a9c26a051e09d3abc8f20b06e6c61aa",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "Delmia 里做焊枪碰撞检测要打开哪个许可模块？",
+   "ids": [
+    "REAL-doc_4d66bcc320324428-70",
+    "REAL-doc_4d66bcc320324428-67",
+    "REAL-doc_4d66bcc320324428-68"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "23071f49d81850705ede4872791b49560e95e5ed68c30d7d616d82c4ea772d43",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别？",
+   "ids": [
+    "REAL-doc_d53efe9e977434e0-15",
+    "REAL-doc_3056de1c6dd5cf92-15",
+    "REAL-doc_4c9041c572140bdc-14"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "88d6444b466a8a1bdd775881d7bb3926c60751c0a5abf71406284ecea47478e7",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+   "ids": [
+    "REAL-doc_df530d4ea4f229c3-87",
+    "REAL-doc_df530d4ea4f229c3-121",
+    "REAL-doc_df530d4ea4f229c3-110"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "d2ddedd4669e22999ec9f2edbab1584b6c50bc5b29e4ece594a964e6fdbf318d",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "程序调不通时应该按什么顺序排查？",
+   "ids": [
+    "REAL-doc_07951ac9f780657c-28",
+    "REAL-doc_d53efe9e977434e0-36",
+    "REAL-doc_3056de1c6dd5cf92-36"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "abed0cf7e2fcc3224ba413148f7eff1e7a78f0c0564aca33f2bd8461afa64ed8",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "ALM 7742 这个报警指向哪一根伺服轴？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "本次课要掌握的 5 种常用数据分别是什么？",
+   "ids": [
+    "REAL-doc_d53efe9e977434e0-16",
+    "REAL-doc_3056de1c6dd5cf92-16",
+    "REAL-doc_26361a4092c49218-156"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "e832b8cb47ef756ddbd518fdb15634c4ff8efde3a315ee1e3ea51301d8d6371c",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+   "ids": [
+    "REAL-doc_2ba4f0f330da176b-6",
+    "REAL-doc_4c9041c572140bdc-11",
+    "REAL-doc_de6f6a08c80ab4b4-0"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "5d69819ca7971c46906a7a7af3b8832f808c0e4b3410dabe9b4053f6878be68f",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "项目二单管音频放大电路这个教案安排几课时？",
+   "ids": [
+    "REAL-doc_30b834a590a4a40e-30",
+    "REAL-doc_30b834a590a4a40e-52",
+    "REAL-doc_5970ecfcb852d339-51"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "9b26046d149e66308b3153871513e29c89251b4c894395cc8c975a97debb3458",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "教学督导对这门课的听课评价结论是什么？",
+   "ids": [
+    "REAL-doc_9f1317526b11f714-189",
+    "REAL-doc_9f1317526b11f714-194",
+    "REAL-doc_9f1317526b11f714-193"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "5a001ebd1144f31e984ba1c92658827ef0a811607366c5f24538b829c8d7f097",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "项目八数码显示器的知识目标里要掌握哪几类器件？",
+   "ids": [
+    "REAL-doc_30b834a590a4a40e-36",
+    "REAL-doc_30b834a590a4a40e-70",
+    "REAL-doc_49a005961b92de08-63"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "1a8decc0e0cdbbc6a1273ae0c68c69f025b296deeae20277c54fe502061bd186",
+   "hit": false,
+   "answerable": true
+  },
+  {
+   "q": "这门课要求配套机房有多少个工位？",
+   "ids": [
+    "REAL-doc_1b2417ca19390b41-36",
+    "REAL-doc_a98a43553bb2877c-574",
+    "REAL-doc_13c32a0f4abc7a38-7"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "1df64ff7e6ef7791d8dadfd7fbb9ccb7b79dd48338737d09cdfdbb309862ddbc",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "项目五正弦波振荡器要掌握哪两种振荡电路？",
+   "ids": [
+    "REAL-doc_b08094e40e3ae3aa-47",
+    "REAL-doc_522118f3f7ef6334-47",
+    "REAL-doc_5970ecfcb852d339-57"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "557a43437509be571b2dadab1bee7eeb245d9d183b0b2350a2edad0a4e1c045b",
+   "hit": true,
+   "answerable": true
+  },
+  {
+   "q": "IRB6700 作为七轴机器人它的第七轴减速比是多少？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少？",
+   "ids": [
+    "REAL-doc_df530d4ea4f229c3-87",
+    "REAL-doc_6a5ff70f5a655c07-45",
+    "REAL-doc_40286cefbd4a467b-19"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "cc44ab98d6b4f5dbe6bc1369e43d8ea2bfac1f131ecd422aa8a46088e2216a2a",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "示教器报出报警码 E9001 时按哪个步骤复位？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "控制柜报 ALM 4471 对应的故障原因是什么？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "液氮杜瓦瓶真空度低于多少必须重新抽真空？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "LM317 这只三端稳压器最大能输出多大电流？",
+   "ids": [
+    "REAL-doc_a418fea4ab78483f-444",
+    "REAL-doc_6a5ff70f5a655c07-125",
+    "REAL-doc_a98a43553bb2877c-626"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "c7e1742a750b51b870a598d1cc0b36cb8f7ec55f3ec8975a5aa60b4b3c3e4ed0",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "STM32F407 的 ADC 采样时钟最高能配到多少兆？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "画这块板 PCB 时走线线宽按多少 mil 设计？",
+   "ids": [
+    "REAL-doc_77ed120683737cdd-35",
+    "REAL-doc_8c2696c3537b489c-35",
+    "REAL-doc_df530d4ea4f229c3-199"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "c74fc1e1ea6789b5838a4454d47d5c836a9d21b1a20b52c890b527ec95b43dec",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "这只 NTC 热敏电阻的 B 值是多少？",
+   "ids": [
+    "REAL-doc_df530d4ea4f229c3-39",
+    "REAL-doc_df530d4ea4f229c3-87",
+    "REAL-doc_e9a952910824e3a8-2"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "d8dfe917978c8bd4439fcc478babc8d351d75a490ced3524584776a763b7c7b7",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "Delmia 里做焊枪碰撞检测要用哪个许可模块？",
+   "ids": [
+    "REAL-doc_4d66bcc320324428-70",
+    "REAL-doc_4d66bcc320324428-67",
+    "REAL-doc_4d66bcc320324428-68"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "23071f49d81850705ede4872791b49560e95e5ed68c30d7d616d82c4ea772d43",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？",
+   "ids": [
+    "REAL-doc_1f12a60247e7d61e-45",
+    "REAL-doc_2ed70e81cc2273b0-5",
+    "REAL-doc_7e11e4c9fe476d65-6"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "7f4cd719450d9e46be6b6a45fa9ac7ddc47459d44f68a6c4b86f01ee83c8631d",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "这条轨迹在仿真里跑出来的节拍是多少秒？",
+   "ids": [
+    "REAL-doc_3e46bb9bddc8fe88-11",
+    "REAL-doc_8b84ae6496d6b54e-38",
+    "REAL-doc_8b84ae6496d6b54e-49"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "029e29eb00b9fa5b1dbdd549ad806f7053c499643ae76efd7125a8a56c0bb373",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "涂装机器人雾化器的转速一般设到多少？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "KRL 语言里声明全局变量要用哪个关键字？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "KUKA KRC4 控制柜蓄电池组更换周期是多少？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "这套机器人用 Profinet 通信时设备名怎么分配？",
+   "ids": [
+    "REAL-doc_2ba4f0f330da176b-6",
+    "REAL-doc_4c9041c572140bdc-11",
+    "REAL-doc_de6f6a08c80ab4b4-0"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "5d69819ca7971c46906a7a7af3b8832f808c0e4b3410dabe9b4053f6878be68f",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "控制柜报 ALM 7742 时是哪一根轴的伺服报警？",
+   "ids": [],
+   "n_cand": 3,
+   "n_cit": 0,
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "resolved": false,
+   "ids_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "这份教学计划里教学督导的听课评价结论写了什么？",
+   "ids": [
+    "REAL-doc_9f1317526b11f714-189",
+    "REAL-doc_9f1317526b11f714-194",
+    "REAL-doc_9f1317526b11f714-193"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "5a001ebd1144f31e984ba1c92658827ef0a811607366c5f24538b829c8d7f097",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "配套机房一共要配多少个工位？",
+   "ids": [
+    "REAL-doc_13c32a0f4abc7a38-7",
+    "REAL-doc_a418fea4ab78483f-395",
+    "REAL-doc_a418fea4ab78483f-195"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "9bb1ee040e3d07e1930daea09c29ea0325c50d330d1d8f6ababefdea19097200",
+   "hit": false,
+   "answerable": false
+  },
+  {
+   "q": "这门课指定教材的 ISBN 号是多少？",
+   "ids": [
+    "REAL-doc_df530d4ea4f229c3-87",
+    "REAL-doc_a418fea4ab78483f-540",
+    "REAL-doc_a86e556c9359f2c1-91"
+   ],
+   "n_cand": 3,
+   "n_cit": 3,
+   "reason": "OK",
+   "resolved": true,
+   "ids_hash": "166de22d946692f42b4fbf4e552275c05ba7cd742ca6d8ea0685a57db5e161fd",
+   "hit": false,
+   "answerable": false
+  }
+ ]
+}

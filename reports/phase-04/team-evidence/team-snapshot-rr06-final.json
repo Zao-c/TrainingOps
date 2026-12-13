@@ -1,0 +1,198 @@
+{
+  "captured_at": "2026-11-10T05:49:55.956Z",
+  "phase": "final",
+  "commits": {
+    "main": "149372d1b7796bbad53c29eaf803652274a4b268",
+    "docs": "f5171ca"
+  },
+  "note": "workbuddy subagents rr06-a/rr06-b failed repeatedly; Lead reassigned task-14/15 to spawn members teammate-a/b and completed task-15/16/17/18 takeover with honest record in HANDOFF §9.23.9.",
+  "agents": [
+    {
+      "target": "lead",
+      "role": "lead",
+      "status": "running",
+      "model": "deepseek-flash",
+      "diagnostics": []
+    },
+    {
+      "target": "teammate-a",
+      "role": "teammate",
+      "status": "inactive",
+      "description": "权限边界收口：知识点来源 + 内部特权严格类型",
+      "provider": "spawn",
+      "context": "fresh",
+      "model": "deepseek-flash",
+      "diagnostics": []
+    },
+    {
+      "target": "teammate-b",
+      "role": "teammate",
+      "status": "inactive",
+      "description": "真实 RAG 检索评测与优化",
+      "provider": "spawn",
+      "context": "fresh",
+      "model": "deepseek-flash",
+      "diagnostics": []
+    },
+    {
+      "target": "teammate-c",
+      "role": "teammate",
+      "status": "inactive",
+      "description": "独立测试与质量审查",
+      "provider": "spawn",
+      "context": "fresh",
+      "model": "deepseek-flash",
+      "diagnostics": []
+    },
+    {
+      "target": "ga05-a",
+      "role": "teammate",
+      "status": "inactive",
+      "description": "检索质量与问题修复（Q10/术语精确匹配/拒答）",
+      "provider": "spawn",
+      "context": "fresh",
+      "model": "deepseek-flash",
+      "diagnostics": []
+    },
+    {
+      "target": "ga05-b",
+      "role": "teammate",
+      "status": "inactive",
+      "description": "评测集扩充与效果验证（冻结测试集/逐样本A/B）",
+      "provider": "spawn",
+      "context": "fresh",
+      "model": "deepseek-flash",
+      "diagnostics": []
+    },
+    {
+      "target": "ga05-c",
+      "role": "teammate",
+      "status": "inactive",
+      "description": "独立安全和回归审查（跨班/引用校验/旧验收兼容）",
+      "provider": "spawn",
+      "context": "fresh",
+      "model": "deepseek-flash",
+      "diagnostics": []
+    },
+    {
+      "target": "rr06-a",
+      "role": "teammate",
+      "status": "inactive",
+      "description": "Agent 知识意图路由修复与 top_k 实测",
+      "provider": "spawn",
+      "context": "fresh",
+      "model": "deepseek-flash",
+      "diagnostics": []
+    },
+    {
+      "target": "rr06-b",
+      "role": "teammate",
+      "status": "inactive",
+      "description": "多路召回、RRF 融合与同页去重",
+      "provider": "spawn",
+      "context": "fresh",
+      "model": "deepseek-flash",
+      "diagnostics": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-14",
+      "revision": 4,
+      "subject": "task-14 A：Agent 知识问题识别（意图路由）+ top_k 实测",
+      "description": "Owner: rr06-a。写作用域：src/agent/nodes.py 仅 DeterministicRouter.classify 及其辅助常量/函数；tests/unit/test_intent_routing_06.py；reports/phase-04/a-*。\nLead 实测事实（可复现）：示教器是什么→UNKNOWN；9V 电源点亮 LED 压降按多少算→UNKNOWN；二极管为啥只能一个方向通电→UNKNOWN；设备异响要上报异常→UNKNOWN；整流滤波稳压如何理解→ASK_STEP_KNOWLEDGE；机器人报警 10036 怎么处理→ASK_STEP_KNOWLEDGE；我今天训练遇到困难帮我记录→REQUEST_DIFFICULTY；今天要做什么→ASK_TODAY_TASK；我的进度如何→ASK_PROGRESS。\n要求：① 可解释可审计的知识问题识别（疑问/求解释句式 + 学科术语命中），写意图优先不被误路由；② 三条知识样本必须进 ASK_STEP_KNOWLEDGE，五条写入/其它样本分类不变；③ top_k=3 vs 5 真实对照实测（不凭经验直接改）；若要改 nodes.py 的 top_k 必须显式可配置、默认不变；④ 真实 HTTP Agent 主链路证据（intent/retrieval_status/rag_citations）；⑤ 若用真实模型路由须区分模型成功/降级/规则路由，本轮建议不引入；⑥ 写 tests/unit/test_intent_routing_06.py 全绿 + 既有路由测试零回归。\n禁止：改 graph.py、AgentState、FailCode、其它节点、src/rag/、src/library/、evaluations/、scripts/accept_*。",
+      "status": "completed",
+      "blockedBy": [],
+      "writeScopes": [
+        "src/agent/nodes.py",
+        "tests/unit/test_intent_routing_06.py",
+        "reports/phase-04/a-"
+      ],
+      "ownerName": "teammate-a",
+      "ready": false,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-15",
+      "revision": 4,
+      "subject": "task-15 B：多路召回 + 可解释融合（RRF 可选）+ 同页去重 + 有依据拒答",
+      "description": "Owner: rr06-b。写作用域：src/rag/retrieval.py（新增多路召回/融合/去重函数，保留 baseline_fts_query 与 build_fts_query 语义不变）；src/rag/library_service.py 仅 search() 内部与新增可选参数（不改授权/SAFE/provenance/FailCode）；tests/unit/test_retrieval_multipath_06.py；reports/phase-04/b-*。\nLead 已确认事实：Q10 正确证据 REAL-doc_99a8bc2667be009b-5 在 baseline bm25 第 5 命中，improved 收窄后第 6（差 1 位）；同页 4 份副本 doc_40286c/5dd4df/2a7773/75d4b1（heading 同为「9V电源接LED：电阻要承担什么？」）占据多个名额；虚构型号 KR 1000 titan 会被硬匹配。\n重点：① 多路候选合并（baseline OR + improved 术语/ASCII/短语召回）并用**对照实验**决定融合方式（简单并集 vs RRF k=60 等），不得因叫 RRF 就保留；② 同 (doc_id, unit_index) 只占一个名额，同 heading+body 副本合并但**必须保留一条真实 doc_id/页码/授权来源**，不同课程相似文档不得合并权限；给出**去重前后真实例子**（Q10 最典型）；③ 报警码/型号/术语精确匹配优先；④ 虚构型号无真实锚点命中时拒答，但不误拒真实 10036；⑤ baseline 逐字节等价路径保留，新能力通过显式参数/模式开启供灰度接入；⑥ 写 tests/unit/test_retrieval_multipath_06.py + 既有 retrieval 测试零回归。\n禁止：改 src/agent/、src/library/、src/authz/、src/contracts/、evaluations/、scripts/accept_*。",
+      "status": "completed",
+      "blockedBy": [],
+      "writeScopes": [
+        "src/rag/retrieval.py",
+        "src/rag/library_service.py",
+        "tests/unit/test_retrieval_multipath_06.py",
+        "reports/phase-04/b-"
+      ],
+      "ownerName": "teammate-b",
+      "ready": false,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-16",
+      "revision": 3,
+      "subject": "task-16 C：独立盲测集 + 多方案对照 + 安全审查（依赖 task-14/15）",
+      "description": "Owner: ga05-c（复用为本轮独立审查）。写作用域：evaluations/phase-04/、scripts/eval_round06.py、tests/unit/test_round06_security.py、reports/phase-04/independent-*.md、reports/phase-04/test-evidence/independent-*。\n已公开答案的 phase-02(24)/phase-03(60) **不得**再当盲测集。要求：① 保留历史数据与指标不改不删；② 新建独立盲测集（20-30 条），从真实库 contexts 逐条 SQL 取证（doc_id+unit_index+SAFE+indexed+课程一致），覆盖 5 门课/多类型/口语化/无答案，不得抄 phase-02/03 题；开发阶段不得使用该盲测集，只由 C 在最终评测跑一次并记录首次时间与 sha256；③ 多方案对照 baseline / improved / 新方案 的 Recall@3、Recall@5、Precision@3、Precision@5、MRR、误引用率、拒答率，逐样本记录改善/退化，用配对差值与置信区间判断，不以样本条数作为有效理由；④ 独立安全复测：跨班权限、SAFE/NEEDS_REVIEW/BLOCKED 过滤、伪造引用、直接访问旁路；⑤ 审查题面答案泄漏（AST 扫硬编码）、硬编码 doc_id、只为过评测的特殊分支；⑥ 复核旧验收脚本 72/73 失败，按新知识点来源契约升级断言，不得删安全检查。\n禁止：改 src/rag/、src/agent/、src/library/、src/authz/、evaluations/phase-02|03（只读）、scripts/accept_gate_05.py、scripts/accept_rag_quality_04.py。",
+      "status": "completed",
+      "blockedBy": [
+        "task-14",
+        "task-15"
+      ],
+      "writeScopes": [
+        "evaluations/phase-04",
+        "scripts/eval_round06.py",
+        "tests/unit/test_round06_security.py",
+        "reports/phase-04/independent-review.md",
+        "reports/phase-04/test-evidence"
+      ],
+      "ownerName": "lead",
+      "ready": false,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-17",
+      "revision": 3,
+      "subject": "task-17 Lead：接口契约 + 灰度接入 + 真实 HTTP 全链路 + 一键回退",
+      "description": "Owner: Lead。① 明确 Agent 路由 / 知识检索 / 引用核验三处接口契约（docs/specs/rag-round06-contract.md）；② 候选检索接入真实 Agent 显式灰度路径，默认 baseline 不替换；③ 真实 HTTP 验证完整链路（学生提问→意图识别→权限过滤→多路召回→去重→引用核验→回答）；④ 分别记录路由正确率/证据召回率/拒答质量/端到端回答结果，不混用指标；⑤ 保留 baseline 一键回退；⑥ 只有相关性、拒答、权限、主要正例退化都满足才考虑切换默认；⑦ 不改 AgentState/FailCode/人工确认/Checkpoint/业务事务。\n写作用域：src/rag/source.py、src/api/app.py、src/agent/runner.py、scripts/accept_round06.py、tests/unit/test_round06_mode_switch.py、reports/phase-04/lead-*、docs/specs/rag-round06-contract.md、reports/phase-04/team-evidence/。",
+      "status": "completed",
+      "blockedBy": [
+        "task-14",
+        "task-15",
+        "task-16"
+      ],
+      "writeScopes": [
+        "docs/specs/rag-round06-contract.md",
+        "src/rag/source.py",
+        "src/api/app.py",
+        "src/agent/runner.py",
+        "scripts/accept_round06.py",
+        "tests/unit/test_round06_mode_switch.py",
+        "reports/phase-04/lead-acceptance.md",
+        "reports/phase-04/team-evidence"
+      ],
+      "ownerName": "lead",
+      "ready": false,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-18",
+      "revision": 3,
+      "subject": "task-18 Lead：全量回归 + PG 状态 + HANDOFF/文档/Git 收口",
+      "description": "Owner: Lead（依赖 task-17）。① 全量 pytest 真实 stdout（含 skip 逐字原因）；② 旧验收脚本兼容（accept_rag_authz_03 / accept_rag_quality_04 / accept_rag_gate_05）+ 新 accept_round06；③ PG 仅观测端口/DSN，无 V2_PG_* → NOT PERFORMED（不读凭据文件、不改 pg_hba.conf、不设假 DSN）；④ 更新 docs/HANDOFF.md §9.23、learning 中文学习文档、reports/phase-04/final-risk-register.md；⑤ Git 全量 diff 复核（无测试被删/断言弱化）、commit、SHA；⑥ 验收逐项对照，完成后 STOP。",
+      "status": "completed",
+      "blockedBy": [
+        "task-17"
+      ],
+      "writeScopes": [
+        "docs/HANDOFF.md",
+        "learning",
+        "reports/phase-04/final-risk-register.md",
+        "reports/phase-04/test-evidence"
+      ],
+      "ownerName": "lead",
+      "ready": false,
+      "writeScopeWarnings": []
+    }
+  ]
+}

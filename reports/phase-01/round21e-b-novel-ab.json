@@ -1,0 +1,1878 @@
+{
+ "A": [
+  {
+   "id": "R20-D-001",
+   "sub": "S1",
+   "q": "时序电路分析时一般要先写出哪几种方程？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-001",
+   "sub": "S2",
+   "q": "用集成计数器做任意进制计数器时，同步级联有哪两种接法？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-001",
+   "sub": "S3",
+   "q": "简易频率计数码管不显示时应该按什么顺序逐级排查？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-002",
+   "sub": "S1",
+   "q": "用万用表怎么区分双向晶闸管的门极和主端子？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-002",
+   "sub": "S2",
+   "q": "双向可控硅的四种触发方式分别落在哪个象限？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-003",
+   "sub": "S1",
+   "q": "电力安全工作规程里哪些工作应该填用第二种工作票？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-003",
+   "sub": "S2",
+   "q": "雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？",
+   "ans": true,
+   "n": 0,
+   "abstain": true,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-004",
+   "sub": "S1",
+   "q": "逻辑代数里的变量能取哪些值，0 和 1 表示数值大小吗？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-004",
+   "sub": "S2",
+   "q": "二极管的单向导电性在正偏和反偏时分别是什么表现？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-005",
+   "sub": "S1",
+   "q": "发光二极管正向导通电压大概多少、正常工作电流范围是多少？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-005",
+   "sub": "S2",
+   "q": "理想运放的几个理想化参数分别趋向什么值？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-006",
+   "sub": "S1",
+   "q": "工业机器人手动运行这一章建议多少课时、授课地点在哪？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-006",
+   "sub": "S2",
+   "q": "I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-007",
+   "sub": "S1",
+   "q": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-007",
+   "sub": "S2",
+   "q": "用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-008",
+   "sub": "S1",
+   "q": "直流稳压电源一般由哪几个环节组成，每个环节把电压变成什么样？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-008",
+   "sub": "S2",
+   "q": "往硅或锗里掺五价元素和掺三价元素，多数载流子分别是什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-009",
+   "sub": "S1",
+   "q": "共射放大电路里集电极电阻和基极电阻各自起什么作用？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-009",
+   "sub": "S2",
+   "q": "什么叫反馈，正反馈和负反馈分别让输出量怎么变？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-010",
+   "sub": "S1",
+   "q": "工作点过低引起的失真叫什么，NPN 和 PNP 管分别在哪一侧失真？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-010",
+   "sub": "S2",
+   "q": "测得三极管三个电极电位后，怎么判断它工作在放大、饱和还是截止？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-011",
+   "sub": "S1",
+   "q": "画放大电路交流通路有哪两条原则？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-011",
+   "sub": "S2",
+   "q": "滞回比较器靠什么产生回差，改变什么可以调整门限电平？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-012",
+   "sub": "S1",
+   "q": "三极管内部三块半导体的结构特点是什么，基区为什么要做得很薄？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-012",
+   "sub": "S2",
+   "q": "电容滤波时电容什么时候充电、什么时候放电？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-013",
+   "sub": "S1",
+   "q": "产线上直接拿真机调程序会付出哪几类代价？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-013",
+   "sub": "S2",
+   "q": "RobotStudio 能提前回答哪几个工程问题？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-014",
+   "sub": "S1",
+   "q": "六轴机器人为什么正好六根轴，自由度和位置姿态怎么对应？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-014",
+   "sub": "S2",
+   "q": "机器人描述一个目标位姿要给出几个数、分别是哪几个？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-015",
+   "sub": "S1",
+   "q": "MoveJ 走什么路径、适合什么场合、有什么风险？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-015",
+   "sub": "S2",
+   "q": "MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-016",
+   "sub": "S1",
+   "q": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-016",
+   "sub": "S2",
+   "q": "安川那款仿真软件能在电脑上做哪些事，配什么软件可以少润色载入控制器？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-017",
+   "sub": "S1",
+   "q": "吸盘模块由哪四个子组件构成，各自起什么作用？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-017",
+   "sub": "S2",
+   "q": "吸盘有吸取命令但检测输出仍为 0，应优先检查哪些位置？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-018",
+   "sub": "S1",
+   "q": "把队首件移出队列和暂停队列线性运动，对集合里其余工件影响有什么不同？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-018",
+   "sub": "S2",
+   "q": "第九周基础供料和本节定时供料在触发方式上有什么不同？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-019",
+   "sub": "S1",
+   "q": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-019",
+   "sub": "S2",
+   "q": "本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-020",
+   "sub": "S1",
+   "q": "RAPID 程序架构由哪几部分组成，为什么只能有一个主程序？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-020",
+   "sub": "S2",
+   "q": "程序调不通时应该按什么顺序排查，原则是什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-021",
+   "sub": "S1",
+   "q": "只判断一次、多分支、条件重复、次数已知、按值分多路，分别该选哪条逻辑指令？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-021",
+   "sub": "S2",
+   "q": "每个逻辑程序都要回答哪三个问题？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-022",
+   "sub": "S1",
+   "q": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-022",
+   "sub": "S2",
+   "q": "新建例行程序并调试有哪 5 个步骤？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-023",
+   "sub": "S1",
+   "q": "验收标准里安全规范、程序结构、逻辑正确各占多少分？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-023",
+   "sub": "S2",
+   "q": "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+   "ans": true,
+   "n": 0,
+   "abstain": true,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-024",
+   "sub": "S1",
+   "q": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-024",
+   "sub": "S2",
+   "q": "项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-025",
+   "sub": "S1",
+   "q": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-025",
+   "sub": "S2",
+   "q": "项目八数码显示器的知识目标里要掌握哪几类编解码器件？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-026",
+   "sub": "S1",
+   "q": "时序电路分析一般要先写出哪几种方程？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-026",
+   "sub": "S2",
+   "q": "这套设备的谐波减速器设计寿命是多少小时？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-027",
+   "sub": "S1",
+   "q": "双向可控硅的四种触发方式各对应什么主端子和门极极性？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-027",
+   "sub": "S2",
+   "q": "这台机器人控制柜的 EtherCAT 从站数量上限是多少？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-027",
+   "sub": "S3",
+   "q": "万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-028",
+   "sub": "S1",
+   "q": "雷雨天巡视室外高压设备要穿什么？",
+   "ans": true,
+   "n": 0,
+   "abstain": true,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-028",
+   "sub": "S2",
+   "q": "GB/T 12345 规定的接地电阻上限是多少欧？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "ENTITY_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-029",
+   "sub": "S1",
+   "q": "直流稳压电源由哪几个环节组成？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-029",
+   "sub": "S2",
+   "q": "实验室那台示波器的带宽和采样率是多少？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-029",
+   "sub": "S3",
+   "q": "电容滤波时电容什么时候充电？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-030",
+   "sub": "S1",
+   "q": "共射放大电路里集电极电阻起什么作用？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-030",
+   "sub": "S2",
+   "q": "这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-031",
+   "sub": "S1",
+   "q": "工作点过低引起的失真叫什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-031",
+   "sub": "S2",
+   "q": "用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-032",
+   "sub": "S1",
+   "q": "为什么不能一直拿真机器人试程序，停机撞机这些代价指什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-032",
+   "sub": "S2",
+   "q": "仿真里测出的这条轨迹节拍是多少秒？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-033",
+   "sub": "S1",
+   "q": "MoveL 走什么路径、适合什么工艺？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-033",
+   "sub": "S2",
+   "q": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-033",
+   "sub": "S3",
+   "q": "MoveJ 适合什么场合、有什么风险？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-034",
+   "sub": "S1",
+   "q": "吸盘模块由哪四个子组件构成？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-034",
+   "sub": "S2",
+   "q": "Delmia 里做焊枪碰撞检测要打开哪个许可模块？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-035",
+   "sub": "S1",
+   "q": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-035",
+   "sub": "S2",
+   "q": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-036",
+   "sub": "S1",
+   "q": "程序调不通时应该按什么顺序排查？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-036",
+   "sub": "S2",
+   "q": "ALM 7742 这个报警指向哪一根伺服轴？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "ENTITY_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-037",
+   "sub": "S1",
+   "q": "本次课要掌握的 5 种常用数据分别是什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-037",
+   "sub": "S2",
+   "q": "这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-038",
+   "sub": "S1",
+   "q": "项目二单管音频放大电路这个教案安排几课时？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-038",
+   "sub": "S2",
+   "q": "教学督导对这门课的听课评价结论是什么？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-039",
+   "sub": "S1",
+   "q": "项目八数码显示器的知识目标里要掌握哪几类器件？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-039",
+   "sub": "S2",
+   "q": "这门课要求配套机房有多少个工位？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-039",
+   "sub": "S3",
+   "q": "项目五正弦波振荡器要掌握哪两种振荡电路？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-040",
+   "sub": "S1",
+   "q": "IRB6700 作为七轴机器人它的第七轴减速比是多少？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "ENTITY_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-040",
+   "sub": "S2",
+   "q": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-041",
+   "sub": "S1",
+   "q": "示教器报出报警码 E9001 时按哪个步骤复位？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "ENTITY_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-041",
+   "sub": "S2",
+   "q": "控制柜报 ALM 4471 对应的故障原因是什么？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "ENTITY_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-041",
+   "sub": "S3",
+   "q": "液氮杜瓦瓶真空度低于多少必须重新抽真空？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-042",
+   "sub": "S1",
+   "q": "LM317 这只三端稳压器最大能输出多大电流？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-042",
+   "sub": "S2",
+   "q": "按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "ENTITY_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-043",
+   "sub": "S1",
+   "q": "STM32F407 的 ADC 采样时钟最高能配到多少兆？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "ENTITY_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-043",
+   "sub": "S2",
+   "q": "画这块板 PCB 时走线线宽按多少 mil 设计？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-043",
+   "sub": "S3",
+   "q": "这只 NTC 热敏电阻的 B 值是多少？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-044",
+   "sub": "S1",
+   "q": "Delmia 里做焊枪碰撞检测要用哪个许可模块？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-044",
+   "sub": "S2",
+   "q": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-045",
+   "sub": "S1",
+   "q": "这条轨迹在仿真里跑出来的节拍是多少秒？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-045",
+   "sub": "S2",
+   "q": "涂装机器人雾化器的转速一般设到多少？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-046",
+   "sub": "S1",
+   "q": "KRL 语言里声明全局变量要用哪个关键字？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-046",
+   "sub": "S2",
+   "q": "KUKA KRC4 控制柜蓄电池组更换周期是多少？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "ENTITY_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-047",
+   "sub": "S1",
+   "q": "这套机器人用 Profinet 通信时设备名怎么分配？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-047",
+   "sub": "S2",
+   "q": "控制柜报 ALM 7742 时是哪一根轴的伺服报警？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "ENTITY_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-048",
+   "sub": "S1",
+   "q": "这份教学计划里教学督导的听课评价结论写了什么？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-048",
+   "sub": "S2",
+   "q": "配套机房一共要配多少个工位？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-048",
+   "sub": "S3",
+   "q": "这门课指定教材的 ISBN 号是多少？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  }
+ ],
+ "B": [
+  {
+   "id": "R20-D-001",
+   "sub": "S1",
+   "q": "时序电路分析时一般要先写出哪几种方程？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-001",
+   "sub": "S2",
+   "q": "用集成计数器做任意进制计数器时，同步级联有哪两种接法？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-001",
+   "sub": "S3",
+   "q": "简易频率计数码管不显示时应该按什么顺序逐级排查？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-002",
+   "sub": "S1",
+   "q": "用万用表怎么区分双向晶闸管的门极和主端子？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-002",
+   "sub": "S2",
+   "q": "双向可控硅的四种触发方式分别落在哪个象限？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-003",
+   "sub": "S1",
+   "q": "电力安全工作规程里哪些工作应该填用第二种工作票？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-003",
+   "sub": "S2",
+   "q": "雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-004",
+   "sub": "S1",
+   "q": "逻辑代数里的变量能取哪些值，0 和 1 表示数值大小吗？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-004",
+   "sub": "S2",
+   "q": "二极管的单向导电性在正偏和反偏时分别是什么表现？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-005",
+   "sub": "S1",
+   "q": "发光二极管正向导通电压大概多少、正常工作电流范围是多少？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-005",
+   "sub": "S2",
+   "q": "理想运放的几个理想化参数分别趋向什么值？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-006",
+   "sub": "S1",
+   "q": "工业机器人手动运行这一章建议多少课时、授课地点在哪？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-006",
+   "sub": "S2",
+   "q": "I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-007",
+   "sub": "S1",
+   "q": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-007",
+   "sub": "S2",
+   "q": "用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-008",
+   "sub": "S1",
+   "q": "直流稳压电源一般由哪几个环节组成，每个环节把电压变成什么样？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-008",
+   "sub": "S2",
+   "q": "往硅或锗里掺五价元素和掺三价元素，多数载流子分别是什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-009",
+   "sub": "S1",
+   "q": "共射放大电路里集电极电阻和基极电阻各自起什么作用？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-009",
+   "sub": "S2",
+   "q": "什么叫反馈，正反馈和负反馈分别让输出量怎么变？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-010",
+   "sub": "S1",
+   "q": "工作点过低引起的失真叫什么，NPN 和 PNP 管分别在哪一侧失真？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-010",
+   "sub": "S2",
+   "q": "测得三极管三个电极电位后，怎么判断它工作在放大、饱和还是截止？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-011",
+   "sub": "S1",
+   "q": "画放大电路交流通路有哪两条原则？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-011",
+   "sub": "S2",
+   "q": "滞回比较器靠什么产生回差，改变什么可以调整门限电平？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-012",
+   "sub": "S1",
+   "q": "三极管内部三块半导体的结构特点是什么，基区为什么要做得很薄？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-012",
+   "sub": "S2",
+   "q": "电容滤波时电容什么时候充电、什么时候放电？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-013",
+   "sub": "S1",
+   "q": "产线上直接拿真机调程序会付出哪几类代价？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-013",
+   "sub": "S2",
+   "q": "RobotStudio 能提前回答哪几个工程问题？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-014",
+   "sub": "S1",
+   "q": "六轴机器人为什么正好六根轴，自由度和位置姿态怎么对应？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-014",
+   "sub": "S2",
+   "q": "机器人描述一个目标位姿要给出几个数、分别是哪几个？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-015",
+   "sub": "S1",
+   "q": "MoveJ 走什么路径、适合什么场合、有什么风险？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-015",
+   "sub": "S2",
+   "q": "MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-016",
+   "sub": "S1",
+   "q": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-016",
+   "sub": "S2",
+   "q": "安川那款仿真软件能在电脑上做哪些事，配什么软件可以少润色载入控制器？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-017",
+   "sub": "S1",
+   "q": "吸盘模块由哪四个子组件构成，各自起什么作用？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-017",
+   "sub": "S2",
+   "q": "吸盘有吸取命令但检测输出仍为 0，应优先检查哪些位置？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-018",
+   "sub": "S1",
+   "q": "把队首件移出队列和暂停队列线性运动，对集合里其余工件影响有什么不同？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-018",
+   "sub": "S2",
+   "q": "第九周基础供料和本节定时供料在触发方式上有什么不同？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-019",
+   "sub": "S1",
+   "q": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-019",
+   "sub": "S2",
+   "q": "本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-020",
+   "sub": "S1",
+   "q": "RAPID 程序架构由哪几部分组成，为什么只能有一个主程序？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-020",
+   "sub": "S2",
+   "q": "程序调不通时应该按什么顺序排查，原则是什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-021",
+   "sub": "S1",
+   "q": "只判断一次、多分支、条件重复、次数已知、按值分多路，分别该选哪条逻辑指令？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-021",
+   "sub": "S2",
+   "q": "每个逻辑程序都要回答哪三个问题？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-022",
+   "sub": "S1",
+   "q": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-022",
+   "sub": "S2",
+   "q": "新建例行程序并调试有哪 5 个步骤？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-023",
+   "sub": "S1",
+   "q": "验收标准里安全规范、程序结构、逻辑正确各占多少分？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-023",
+   "sub": "S2",
+   "q": "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-024",
+   "sub": "S1",
+   "q": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-024",
+   "sub": "S2",
+   "q": "项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-025",
+   "sub": "S1",
+   "q": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-025",
+   "sub": "S2",
+   "q": "项目八数码显示器的知识目标里要掌握哪几类编解码器件？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-026",
+   "sub": "S1",
+   "q": "时序电路分析一般要先写出哪几种方程？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-026",
+   "sub": "S2",
+   "q": "这套设备的谐波减速器设计寿命是多少小时？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-027",
+   "sub": "S1",
+   "q": "双向可控硅的四种触发方式各对应什么主端子和门极极性？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-027",
+   "sub": "S2",
+   "q": "这台机器人控制柜的 EtherCAT 从站数量上限是多少？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-027",
+   "sub": "S3",
+   "q": "万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-028",
+   "sub": "S1",
+   "q": "雷雨天巡视室外高压设备要穿什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-028",
+   "sub": "S2",
+   "q": "GB/T 12345 规定的接地电阻上限是多少欧？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "ENTITY_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-029",
+   "sub": "S1",
+   "q": "直流稳压电源由哪几个环节组成？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-029",
+   "sub": "S2",
+   "q": "实验室那台示波器的带宽和采样率是多少？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-029",
+   "sub": "S3",
+   "q": "电容滤波时电容什么时候充电？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-030",
+   "sub": "S1",
+   "q": "共射放大电路里集电极电阻起什么作用？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-030",
+   "sub": "S2",
+   "q": "这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-031",
+   "sub": "S1",
+   "q": "工作点过低引起的失真叫什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-031",
+   "sub": "S2",
+   "q": "用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-032",
+   "sub": "S1",
+   "q": "为什么不能一直拿真机器人试程序，停机撞机这些代价指什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-032",
+   "sub": "S2",
+   "q": "仿真里测出的这条轨迹节拍是多少秒？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-033",
+   "sub": "S1",
+   "q": "MoveL 走什么路径、适合什么工艺？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-033",
+   "sub": "S2",
+   "q": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-033",
+   "sub": "S3",
+   "q": "MoveJ 适合什么场合、有什么风险？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-034",
+   "sub": "S1",
+   "q": "吸盘模块由哪四个子组件构成？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-034",
+   "sub": "S2",
+   "q": "Delmia 里做焊枪碰撞检测要打开哪个许可模块？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-035",
+   "sub": "S1",
+   "q": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-035",
+   "sub": "S2",
+   "q": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-036",
+   "sub": "S1",
+   "q": "程序调不通时应该按什么顺序排查？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-036",
+   "sub": "S2",
+   "q": "ALM 7742 这个报警指向哪一根伺服轴？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "ENTITY_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-037",
+   "sub": "S1",
+   "q": "本次课要掌握的 5 种常用数据分别是什么？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-037",
+   "sub": "S2",
+   "q": "这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-038",
+   "sub": "S1",
+   "q": "项目二单管音频放大电路这个教案安排几课时？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-038",
+   "sub": "S2",
+   "q": "教学督导对这门课的听课评价结论是什么？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-039",
+   "sub": "S1",
+   "q": "项目八数码显示器的知识目标里要掌握哪几类器件？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-039",
+   "sub": "S2",
+   "q": "这门课要求配套机房有多少个工位？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-039",
+   "sub": "S3",
+   "q": "项目五正弦波振荡器要掌握哪两种振荡电路？",
+   "ans": true,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-040",
+   "sub": "S1",
+   "q": "IRB6700 作为七轴机器人它的第七轴减速比是多少？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "ENTITY_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-040",
+   "sub": "S2",
+   "q": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-041",
+   "sub": "S1",
+   "q": "示教器报出报警码 E9001 时按哪个步骤复位？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "ENTITY_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-041",
+   "sub": "S2",
+   "q": "控制柜报 ALM 4471 对应的故障原因是什么？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "ENTITY_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-041",
+   "sub": "S3",
+   "q": "液氮杜瓦瓶真空度低于多少必须重新抽真空？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-042",
+   "sub": "S1",
+   "q": "LM317 这只三端稳压器最大能输出多大电流？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-042",
+   "sub": "S2",
+   "q": "按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "ENTITY_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-043",
+   "sub": "S1",
+   "q": "STM32F407 的 ADC 采样时钟最高能配到多少兆？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "ENTITY_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-043",
+   "sub": "S2",
+   "q": "画这块板 PCB 时走线线宽按多少 mil 设计？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-043",
+   "sub": "S3",
+   "q": "这只 NTC 热敏电阻的 B 值是多少？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-044",
+   "sub": "S1",
+   "q": "Delmia 里做焊枪碰撞检测要用哪个许可模块？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-044",
+   "sub": "S2",
+   "q": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-045",
+   "sub": "S1",
+   "q": "这条轨迹在仿真里跑出来的节拍是多少秒？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-045",
+   "sub": "S2",
+   "q": "涂装机器人雾化器的转速一般设到多少？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-046",
+   "sub": "S1",
+   "q": "KRL 语言里声明全局变量要用哪个关键字？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-046",
+   "sub": "S2",
+   "q": "KUKA KRC4 控制柜蓄电池组更换周期是多少？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "ENTITY_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-047",
+   "sub": "S1",
+   "q": "这套机器人用 Profinet 通信时设备名怎么分配？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-047",
+   "sub": "S2",
+   "q": "控制柜报 ALM 7742 时是哪一根轴的伺服报警？",
+   "ans": false,
+   "n": 0,
+   "abstain": true,
+   "code": "ENTITY_NOT_IN_CORPUS"
+  },
+  {
+   "id": "R20-D-048",
+   "sub": "S1",
+   "q": "这份教学计划里教学督导的听课评价结论写了什么？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-048",
+   "sub": "S2",
+   "q": "配套机房一共要配多少个工位？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  },
+  {
+   "id": "R20-D-048",
+   "sub": "S3",
+   "q": "这门课指定教材的 ISBN 号是多少？",
+   "ans": false,
+   "n": 3,
+   "abstain": false,
+   "code": "HAS_EVIDENCE"
+  }
+ ]
+}

@@ -1,0 +1,425 @@
+{
+ "A": {
+  "group": "A_with_markers",
+  "markers_cleared": false,
+  "markers_count": 9,
+  "marker_dependent": [
+   {
+    "query": "量子纠缠焊接机的脉冲频率是多少",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "贝尔不等式实验在本课程哪一页讲的",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "股票K线图怎么分析",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "核磁共振的原理",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "5G基站的建设成本",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "区块链技术的应用",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   }
+  ],
+  "other_no_answer": [
+   {
+    "query": "液氮杜瓦瓶的真空度低于多少要返厂检漏",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "报警码 7A3F 对应的伺服驱动器故障怎么复位",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "KR 9999 TITAN 机械臂的负载参数是多少",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "HX-8800 型焊接机器人的焊接电流标定参数是多少",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "超导磁悬浮车间的安全距离是多少",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "反重力推进器的功率是多少",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "量子计算机的退相干时间是多少",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   }
+  ],
+  "normal": [
+   {
+    "query": "示教器是什么",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_043a6e5bd8d51274-245",
+     "REAL-doc_043a6e5bd8d51274-347",
+     "REAL-doc_043a6e5bd8d51274-242"
+    ]
+   },
+   {
+    "query": "二极管为啥只能一个方向通电",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_def5827a4b1d77f7-52",
+     "REAL-doc_916b4d3abcb46097-52",
+     "REAL-doc_9f2e23661b5f84d6-14"
+    ]
+   },
+   {
+    "query": "9V 电源点亮 LED 压降按多少算",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_99a8bc2667be009b-5",
+     "REAL-doc_75d4b130195e64e9-4",
+     "REAL-doc_a418fea4ab78483f-37"
+    ]
+   },
+   {
+    "query": "报警码 10036 是什么意思",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_043a6e5bd8d51274-2153",
+     "REAL-doc_043a6e5bd8d51274-2332",
+     "REAL-doc_1b2417ca19390b41-256"
+    ]
+   },
+   {
+    "query": "整流滤波稳压电路的作用",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_a418fea4ab78483f-1",
+     "REAL-doc_a98a43553bb2877c-2",
+     "REAL-doc_95eb85cf441de32f-32"
+    ]
+   },
+   {
+    "query": "工件坐标系如何标定",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_b40567a9c82f94c1-64",
+     "REAL-doc_b40567a9c82f94c1-35",
+     "REAL-doc_043a6e5bd8d51274-637"
+    ]
+   },
+   {
+    "query": "轨迹规划 碰撞检测",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_8b84ae6496d6b54e-3",
+     "REAL-doc_4d66bcc320324428-70",
+     "REAL-doc_69f2358167e0f774-4"
+    ]
+   },
+   {
+    "query": "急停按钮的作用",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_fb7c49bf6f9e9e6d-15",
+     "REAL-doc_fb7c49bf6f9e9e6d-16",
+     "REAL-doc_23a7d31d44fbfeaa-6"
+    ]
+   },
+   {
+    "query": "PLC 与机器人的通讯方式",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_2c78416fd7890e78-3",
+     "REAL-doc_cb13399ce70ef321-6",
+     "REAL-doc_017dc1a99e737230-6"
+    ]
+   }
+  ]
+ },
+ "B": {
+  "group": "B_markers_cleared",
+  "markers_cleared": true,
+  "markers_count": 0,
+  "marker_dependent": [
+   {
+    "query": "量子纠缠焊接机的脉冲频率是多少",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "贝尔不等式实验在本课程哪一页讲的",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_a418fea4ab78483f-402",
+     "REAL-doc_4373cc30318f6206-36",
+     "REAL-doc_a0f94103195df0ef-32"
+    ]
+   },
+   {
+    "query": "股票K线图怎么分析",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_c21fbfe65bb36a6c-27",
+     "REAL-doc_a7f1d13a0c1db46d-27",
+     "REAL-doc_df530d4ea4f229c3-40"
+    ]
+   },
+   {
+    "query": "核磁共振的原理",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "5G基站的建设成本",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "区块链技术的应用",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   }
+  ],
+  "other_no_answer": [
+   {
+    "query": "液氮杜瓦瓶的真空度低于多少要返厂检漏",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "报警码 7A3F 对应的伺服驱动器故障怎么复位",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "KR 9999 TITAN 机械臂的负载参数是多少",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "HX-8800 型焊接机器人的焊接电流标定参数是多少",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "超导磁悬浮车间的安全距离是多少",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "反重力推进器的功率是多少",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   },
+   {
+    "query": "量子计算机的退相干时间是多少",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "abstain": true,
+    "chunk_ids": []
+   }
+  ],
+  "normal": [
+   {
+    "query": "示教器是什么",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_043a6e5bd8d51274-245",
+     "REAL-doc_043a6e5bd8d51274-347",
+     "REAL-doc_043a6e5bd8d51274-242"
+    ]
+   },
+   {
+    "query": "二极管为啥只能一个方向通电",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_def5827a4b1d77f7-52",
+     "REAL-doc_916b4d3abcb46097-52",
+     "REAL-doc_9f2e23661b5f84d6-14"
+    ]
+   },
+   {
+    "query": "9V 电源点亮 LED 压降按多少算",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_99a8bc2667be009b-5",
+     "REAL-doc_75d4b130195e64e9-4",
+     "REAL-doc_a418fea4ab78483f-37"
+    ]
+   },
+   {
+    "query": "报警码 10036 是什么意思",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_043a6e5bd8d51274-2153",
+     "REAL-doc_043a6e5bd8d51274-2332",
+     "REAL-doc_1b2417ca19390b41-256"
+    ]
+   },
+   {
+    "query": "整流滤波稳压电路的作用",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_a418fea4ab78483f-1",
+     "REAL-doc_a98a43553bb2877c-2",
+     "REAL-doc_95eb85cf441de32f-32"
+    ]
+   },
+   {
+    "query": "工件坐标系如何标定",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_b40567a9c82f94c1-64",
+     "REAL-doc_b40567a9c82f94c1-35",
+     "REAL-doc_043a6e5bd8d51274-637"
+    ]
+   },
+   {
+    "query": "轨迹规划 碰撞检测",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_8b84ae6496d6b54e-3",
+     "REAL-doc_4d66bcc320324428-70",
+     "REAL-doc_69f2358167e0f774-4"
+    ]
+   },
+   {
+    "query": "急停按钮的作用",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_fb7c49bf6f9e9e6d-15",
+     "REAL-doc_fb7c49bf6f9e9e6d-16",
+     "REAL-doc_23a7d31d44fbfeaa-6"
+    ]
+   },
+   {
+    "query": "PLC 与机器人的通讯方式",
+    "n": 3,
+    "reason": "HAS_EVIDENCE",
+    "abstain": false,
+    "chunk_ids": [
+     "REAL-doc_2c78416fd7890e78-3",
+     "REAL-doc_cb13399ce70ef321-6",
+     "REAL-doc_017dc1a99e737230-6"
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "markers_cleared_refused": 4,
+  "markers_cleared_total": 6,
+  "no_answer_refused": 7,
+  "no_answer_total": 7,
+  "normal_hit": 9,
+  "normal_total": 9,
+  "failures": [
+   "MARKER_DEPENDENT_LEAK: 贝尔不等式实验在本课程哪一页讲的 -> n=3",
+   "MARKER_DEPENDENT_LEAK: 股票K线图怎么分析 -> n=3"
+  ],
+  "ok": false
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "before": {
+  "label": "before",
+  "db": "biz.db",
+  "counts": {
+   "published_tasks": 1,
+   "task_claims": 0,
+   "training_progress_events": 0,
+   "training_runs": 2,
+   "audit_records": 0,
+   "difficulty_records": 0,
+   "enrollments": 3
+  },
+  "rows": {
+   "task_claims": [],
+   "published_tasks": [
+    {
+     "task_id": "TASK-SYN-001",
+     "task_version_id": "TV-SYN-001",
+     "published_task_id": "PT-SYN-001",
+     "class_id": "C1-SYN",
+     "status": "published",
+     "version": 1,
+     "published_at": "2026-11-01T00:00:00+00:00"
+    }
+   ],
+   "progress_events": [],
+   "audit_actions": []
+  }
+ },
+ "after": {
+  "label": "after",
+  "db": "biz.db",
+  "counts": {
+   "published_tasks": 3,
+   "task_claims": 2,
+   "training_progress_events": 2,
+   "training_runs": 4,
+   "audit_records": 9,
+   "difficulty_records": 0,
+   "enrollments": 3
+  },
+  "rows": {
+   "task_claims": [
+    {
+     "claim_id": "CLM-bd7381a2fef3",
+     "user_id": "U-SYN-A",
+     "class_id": "C1-SYN",
+     "task_version_id": "TV-8ea5aa15c4ba",
+     "training_run_id": "TR-33886f8dd9ac",
+     "status": "submitted",
+     "submitted_at": "2026-11-12T17:08:49+00:00"
+    },
+    {
+     "claim_id": "CLM-620eb8a94fcd",
+     "user_id": "U-SYN-A",
+     "class_id": "C1-SYN",
+     "task_version_id": "TV-e797c60105b9",
+     "training_run_id": "TR-e988a8fda0cc",
+     "status": "claimed",
+     "submitted_at": null
+    }
+   ],
+   "published_tasks": [
+    {
+     "task_id": "TASK-SYN-001",
+     "task_version_id": "TV-SYN-001",
+     "published_task_id": "PT-SYN-001",
+     "class_id": "C1-SYN",
+     "status": "published",
+     "version": 1,
+     "published_at": "2026-11-01T00:00:00+00:00"
+    },
+    {
+     "task_id": "T-b594ac58819e",
+     "task_version_id": "TV-8ea5aa15c4ba",
+     "published_task_id": "PT-ac297d1d64e0",
+     "class_id": "C1-SYN",
+     "status": "published",
+     "version": 2,
+     "published_at": "2026-11-12T17:08:49+00:00"
+    },
+    {
+     "task_id": "T-cfa8ecdf6cfa",
+     "task_version_id": "TV-e797c60105b9",
+     "published_task_id": "PT-19fb99fabcc9",
+     "class_id": "C1-SYN",
+     "status": "published",
+     "version": 3,
+     "published_at": "2026-11-12T17:08:49+00:00"
+    }
+   ],
+   "progress_events": [
+    {
+     "training_run_id": "TR-33886f8dd9ac",
+     "step_no": 1,
+     "event": "step_done"
+    },
+    {
+     "training_run_id": "TR-e988a8fda0cc",
+     "step_no": 1,
+     "event": "step_done"
+    }
+   ],
+   "audit_actions": [
+    {
+     "action": "TEACHER_CREATE_TASK",
+     "operation_id": "OP-TASK-CREATE-cc9a436c642c",
+     "actor_hash": "3277a6c47684"
+    },
+    {
+     "action": "TEACHER_PUBLISH_TASK",
+     "operation_id": "OP-TASK-PUBLISH-0796521acbf7",
+     "actor_hash": "3277a6c47684"
+    },
+    {
+     "action": "STUDENT_CLAIM_TASK",
+     "operation_id": "OP-CLAIM-16fb13eba08d50fb",
+     "actor_hash": "ccec4bcbb4a2"
+    },
+    {
+     "action": "STUDENT_PROGRESS_EVENT",
+     "operation_id": "OP-PRG-a1fccb05d646",
+     "actor_hash": "ccec4bcbb4a2"
+    },
+    {
+     "action": "STUDENT_SUBMIT_TASK",
+     "operation_id": "OP-SUBMIT-bda9cbbdad5152e9",
+     "actor_hash": "ccec4bcbb4a2"
+    },
+    {
+     "action": "TEACHER_CREATE_TASK",
+     "operation_id": "OP-TASK-CREATE-1c20d0f3a044",
+     "actor_hash": "3277a6c47684"
+    },
+    {
+     "action": "TEACHER_PUBLISH_TASK",
+     "operation_id": "OP-TASK-PUBLISH-ac6658f5a0b7",
+     "actor_hash": "3277a6c47684"
+    },
+    {
+     "action": "STUDENT_CLAIM_TASK",
+     "operation_id": "OP-CLAIM-f36bff9a053d54ac",
+     "actor_hash": "ccec4bcbb4a2"
+    },
+    {
+     "action": "STUDENT_PROGRESS_EVENT",
+     "operation_id": "OP-PRG-e6b426094f20",
+     "actor_hash": "ccec4bcbb4a2"
+    }
+   ]
+  }
+ }
+}

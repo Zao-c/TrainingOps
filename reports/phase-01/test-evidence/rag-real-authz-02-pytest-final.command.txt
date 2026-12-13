@@ -1,0 +1,2 @@
+2026-11-09 22:18:25 +0800
+CMD: .venv/Scripts/python.exe -m pytest tests/ -q -o addopts="" -rs

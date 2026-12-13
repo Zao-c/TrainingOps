@@ -1,0 +1,153 @@
+{
+  "C1_scope": {
+    "class_ids": [
+      "C1-SYN"
+    ],
+    "course_codes": [
+      "ELEC",
+      "ROB-OFL",
+      "RAG-V1",
+      "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+      "doc_df530d4ea4f229c3",
+      "doc_public_sample_001"
+    ],
+    "granted_doc_ids": [
+      "doc_df530d4ea4f229c3",
+      "doc_public_sample_001"
+    ],
+    "empty": false,
+    "contract_version": "material-scope-v1"
+  },
+  "C2_scope": {
+    "class_ids": [
+      "C2-SYN"
+    ],
+    "course_codes": [
+      "ROB-OP"
+    ],
+    "doc_ids": [
+      "doc_4c9041c572140bdc"
+    ],
+    "shared_doc_ids": [
+      "doc_df530d4ea4f229c3",
+      "doc_public_sample_001"
+    ],
+    "granted_doc_ids": [
+      "doc_4c9041c572140bdc",
+      "doc_df530d4ea4f229c3",
+      "doc_public_sample_001"
+    ],
+    "empty": false,
+    "contract_version": "material-scope-v1"
+  },
+  "T1_scope": {
+    "class_ids": [
+      "C1-SYN"
+    ],
+    "course_codes": [
+      "ELEC",
+      "ROB-OFL",
+      "RAG-V1",
+      "PLAN-918"
+    ],
+    "doc_ids": [],
+    "shared_doc_ids": [
+      "doc_df530d4ea4f229c3",
+      "doc_public_sample_001"
+    ],
+    "granted_doc_ids": [
+      "doc_df530d4ea4f229c3",
+      "doc_public_sample_001"
+    ],
+    "empty": false,
+    "contract_version": "material-scope-v1"
+  },
+  "EMPTY_scope": {
+    "class_ids": [],
+    "course_codes": [],
+    "doc_ids": [],
+    "shared_doc_ids": [],
+    "granted_doc_ids": [],
+    "empty": true,
+    "contract_version": "material-scope-v1"
+  },
+  "UNKNOWN_scope": {
+    "class_ids": [
+      "C9-UNKNOWN"
+    ],
+    "course_codes": [],
+    "doc_ids": [],
+    "shared_doc_ids": [
+      "doc_df530d4ea4f229c3",
+      "doc_public_sample_001"
+    ],
+    "granted_doc_ids": [
+      "doc_df530d4ea4f229c3",
+      "doc_public_sample_001"
+    ],
+    "empty": false,
+    "contract_version": "material-scope-v1"
+  },
+  "shared_doc_checks": {
+    "doc_id": "doc_df530d4ea4f229c3",
+    "ghost_doc_id": "doc_public_sample_001",
+    "granted_doc_id_C2": "doc_4c9041c572140bdc",
+    "C1_has_shared": true,
+    "C2_has_shared": true,
+    "C1_has_C2_granted_doc": false,
+    "C2_has_C2_granted_doc": true,
+    "C1_has_ghost": true,
+    "C2_has_ghost": true
+  },
+  "shared_doc_retrievable": {
+    "C1": {
+      "n_hits": 10,
+      "doc_ids": [
+        "doc_30b834a590a4a40e",
+        "doc_49a005961b92de08",
+        "doc_55bcccafb8062321",
+        "doc_5970ecfcb852d339",
+        "doc_5e2e725e91efaf8f",
+        "doc_60ea3b233fdd8e3c",
+        "doc_6b9589eccd42a953",
+        "doc_83240bab8d9921e5"
+      ],
+      "shared_hit": false
+    },
+    "C2": {
+      "n_hits": 10,
+      "doc_ids": [
+        "doc_22031321e278a830",
+        "doc_6360c986997f1150",
+        "doc_c4dd3a786f8e201d",
+        "doc_df530d4ea4f229c3"
+      ],
+      "shared_hit": true
+    }
+  },
+  "cross_run_reads": {
+    "C2_reads_TR-A": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ"
+    },
+    "C1_reads_TR-B": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ"
+    },
+    "C1_reads_TR-A": {
+      "ok": true,
+      "run": "TR-SYN-A"
+    },
+    "C2_reads_TR-B": {
+      "ok": true,
+      "run": "TR-SYN-B"
+    },
+    "T1_reads_TR-B": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# D-05 / Agent A: concurrent-edit-period evidence (preserved)
+# This is NOT a PostgreSQL failure. It is the REAL first-run result of
+# tests/integration/test_d05_pg_business.py (run tag V2_D05_RUN=b1), captured on
+# 2026-11-13 before Agent C finished src/auth/throttle.py (R-1). The log file
+# reports/d05/pg_business.log was later overwritten by the final green rerun;
+# this file keeps the original failure facts verbatim as evidence.
+
+FIRST_RUN_EXIT_CODE = 1
+FIRST_RUN_SUMMARY = "2 failed, 4 passed in 5.60s"
+FIRST_RUN_DB = "v2_d05_biz_b1 (REAL UTF8 PostgreSQL, 127.0.0.1:8887)"
+
+FAILED_1 = test_D05_B4_teacher_bulk_review_is_item_atomic
+CAUSE_1 = "Test-design issue (mine): student2 was given C2-SYN scope while the published task is C1-SYN; require_claimable() correctly raised FAIL_AUTHZ 'task_version belongs to another class'. Fixed by placing student2 in C1-SYN (and the 403 itself confirms cross-class isolation on real PG)."
+
+FAILED_2 = test_D05_B5_disabled_account_invalidates_live_session
+CAUSE_2 = "Concurrent-edit integration defect (Agent C R-1 in flight): AuthService.login() -> _attempt_source() -> THR.normalize_source -> AttributeError: module 'src.auth.throttle' has no attribute 'normalize_source'. src/auth/service.py already referenced normalize_source/source_digest; src/auth/throttle.py declared them in __all__ but had not defined them yet. Reported to Lead + Agent C; Agent C landed the functions (D-04 regression 88 passed / 2 skipped). B5 was then restored to the real login() full-chain."
+
+VERBATIM_TRACEBACK_EXCERPT:
+  AttributeError: module 'src.auth.throttle' has no attribute 'normalize_source'
+  src\auth\service.py:434: in login
+      source = self._attempt_source(client_hint)
+  src\auth\service.py:271: in _attempt_source
+      return THR.normalize_source(client_hint)
+  src\auth\service.py:264: in _record_attempt
+      client_hint=THR.source_digest(THR.normalize_source(client_hint)),
+
+FINAL_RERUN = "V2_D05_RUN=final2 -> 6 passed in 5.22s, EXIT_CODE=0 (reports/d05/pg_business.log)"

@@ -1,0 +1,768 @@
+{
+  "demo": "round10-pg-web-flow",
+  "databases": {
+    "core": "v2_pg_r10_core",
+    "business": "v2_pg_r10_biz"
+  },
+  "migrations": {
+    "core": "d962b85a378c",
+    "business": "92c3f41da314"
+  },
+  "credential_file_fingerprint": "80d27eda",
+  "health": {
+    "ok": true,
+    "service": "V2 local demo",
+    "db": "PostgreSQL 127.0.0.1:5433/v2_pg_r10_core (core, real server)",
+    "checkpointer": "PostgreSQL 127.0.0.1:5433/v2_pg_r10_core (checkpoint, real server)",
+    "persistence": {
+      "core": {
+        "backend": "postgresql",
+        "user": "v2admin",
+        "host": "127.0.0.1",
+        "port": 5433,
+        "database": "v2_pg_r10_core"
+      },
+      "business": {
+        "backend": "postgresql",
+        "user": "v2admin",
+        "host": "127.0.0.1",
+        "port": 5433,
+        "database": "v2_pg_r10_biz"
+      },
+      "checkpoint": {
+        "backend": "postgresql",
+        "user": "v2admin",
+        "host": "127.0.0.1",
+        "port": 5433,
+        "database": "v2_pg_r10_core"
+      },
+      "postgres_configured": true,
+      "env_names": [
+        "V2_PG_CORE_DSN",
+        "V2_PG_BIZ_DSN",
+        "V2_PG_CKPT_DSN"
+      ]
+    },
+    "router": "real DeepSeek flash model (explicitly configured)",
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "model_role": "intent_routing_only",
+    "model_role_note": "The real model only classifies the student's intent and may choose a whitelisted read-only tool. Answers come from the authorized task book / course materials, and every write still needs a human confirmation plus a DB transaction.",
+    "rag_enabled": false,
+    "class_aliases": "class-aliases-v2",
+    "halt_4_open": true,
+    "router_detail": {
+      "router_id": "RealModelRouter(deepseek-flash)",
+      "model_id": "deepseek-flash",
+      "is_local_substitute": false,
+      "key_configured": true,
+      "note": "real DeepSeek flash model, distinct from DSH dev model HY4"
+    }
+  },
+  "t1": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "R10-PG-9ee71d",
+    "identity": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "role": "student"
+    },
+    "intent": "REQUEST_DIFFICULTY",
+    "answer": "",
+    "next": [
+      "human_confirm"
+    ],
+    "interrupt_value": {
+      "kind": "HUMAN_CONFIRM_REQUIRED",
+      "training_run_id": "TR-SYN-A",
+      "proposal_id": "PR-dab08a131313",
+      "operation_id": "OP-SYN-1ed51a3b4898",
+      "summary": "第二步的轨迹规划我还不会，帮我记录一下这个困难",
+      "evidence_refs": [],
+      "proposal_version": 1,
+      "preview": "待保存的困难（请确认）：\n- 训练运行：TR-SYN-A\n- 摘要：第二步的轨迹规划我还不会，帮我记录一下这个困难\n- 证据引用：（无）\n- 提案版本：v1\n确认 / 修改 / 取消？确认前不会写入任何业务记录。",
+      "choices": [
+        "CONFIRM",
+        "MODIFY",
+        "CANCEL"
+      ]
+    },
+    "operation_id": "OP-SYN-1ed51a3b4898",
+    "proposal_id": "PR-dab08a131313",
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 0,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "router_degraded": false,
+    "router_reason": "",
+    "route_meta": {
+      "router_kind": "real_model",
+      "http_status": 200,
+      "finish_reason": "tool_calls",
+      "model_tool_call": "REQUEST_DIFFICULTY",
+      "latency_ms": 5787,
+      "degraded": false,
+      "reason": "",
+      "key_fingerprint": "abb78adb",
+      "model_id": "deepseek-flash",
+      "model_write": {
+        "write_kind": "difficulty"
+      }
+    },
+    "rag_enabled": false,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": null,
+    "failure_reason": null
+  },
+  "operation_id": "OP-SYN-1ed51a3b4898",
+  "t2": {
+    "ok": true,
+    "mode": "resume",
+    "thread_id": "R10-PG-9ee71d",
+    "identity": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "role": "student"
+    },
+    "intent": "REQUEST_DIFFICULTY",
+    "answer": "已保存并从业务库读回：record_id=DR-aad38a2f30ef，status=student_reported，created=True，读回命中=True",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": "OP-SYN-1ed51a3b4898",
+    "proposal_id": "PR-dab08a131313",
+    "confirm_action": "CONFIRM",
+    "created": true,
+    "readback_found": true,
+    "difficulty_count": 1,
+    "audit_count": 1,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "router_degraded": false,
+    "router_reason": "",
+    "route_meta": {
+      "router_kind": "real_model",
+      "http_status": 200,
+      "finish_reason": "tool_calls",
+      "model_tool_call": "REQUEST_DIFFICULTY",
+      "latency_ms": 5787,
+      "degraded": false,
+      "reason": "",
+      "key_fingerprint": "abb78adb",
+      "model_id": "deepseek-flash",
+      "model_write": {
+        "write_kind": "difficulty"
+      }
+    },
+    "rag_enabled": false,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": null,
+    "failure_reason": null
+  },
+  "pg_difficulty_row": [
+    [
+      "DR-aad38a2f30ef",
+      "C1-SYN",
+      "student_reported",
+      "OP-SYN-1ed51a3b4898"
+    ]
+  ],
+  "record_id": "DR-aad38a2f30ef",
+  "pg_audit_row": [
+    [
+      "STUDENT_REPORTED_DIFFICULTY",
+      "ccec4bcbb4a2"
+    ]
+  ],
+  "teacher_before": {
+    "ok": true,
+    "class_id": "C1-SYN",
+    "count": 1,
+    "verified_count": 0,
+    "verification_readable": true,
+    "records": [
+      {
+        "record_id": "DR-aad38a2f30ef",
+        "training_run_id": "TR-SYN-A",
+        "summary": "第二步的轨迹规划我还不会，帮我记录一下这个困难",
+        "status": "student_reported",
+        "operation_id": "OP-SYN-1ed51a3b4898",
+        "teacher_verification": null,
+        "has_teacher_verification": false
+      }
+    ],
+    "note": "student_reported 不等于 teacher_verified；核验需教师显式写入。has_teacher_verification 只是「另有教师核验行」，不改变 records[*].status。"
+  },
+  "verify": {
+    "status": 200,
+    "body": {
+      "ok": true,
+      "local_substitute": true,
+      "result": {
+        "record_id": "VR-fb4eb4a53131",
+        "operation_id": "OP-R10-VERIFY-R10-PG-9ee71d",
+        "created": true,
+        "status": "teacher_verified",
+        "trace_id": "TRC-cb353864b55c",
+        "masked_trace": {
+          "trace_id": "TRC-cb353864b55c",
+          "request_id": "REQ-41bbb21875d2",
+          "node_name": "",
+          "tool_name": "verify_difficulty",
+          "response_status": "ok",
+          "error_category": "",
+          "user_hash": "3277a6c47684",
+          "tenant_id": "TEN-SYN",
+          "class_scope_ids": [
+            "C1-SYN",
+            "CLASS-SYN-BUS-1"
+          ],
+          "training_run_id": "",
+          "thread_id": "",
+          "model_id": "",
+          "prompt_version": "",
+          "validation_result": "",
+          "evidence_ids": [],
+          "duration_ms": 0,
+          "operation_id": "OP-R10-VERIFY-R10-PG-9ee71d",
+          "record_id": "VR-fb4eb4a53131"
+        },
+        "extra": {
+          "verdict": "teacher_verified",
+          "comment": "课堂现场确认（合成演示，第十轮 PostgreSQL 全链路）",
+          "idempotent": false
+        }
+      },
+      "note": "教师显式核验落独立表；学生自报 student_reported 绝不自动升级（F09）。"
+    }
+  },
+  "pg_verification_row": [
+    [
+      "C1-SYN",
+      "U-SYN-T1",
+      "teacher_verified",
+      "DR-aad38a2f30ef"
+    ]
+  ],
+  "my_records_after": {
+    "ok": true,
+    "training_run_id": "TR-SYN-A",
+    "count": 1,
+    "verified_count": 1,
+    "feedback_readable": true,
+    "records": [
+      {
+        "record_id": "DR-aad38a2f30ef",
+        "summary": "第二步的轨迹规划我还不会，帮我记录一下这个困难",
+        "status": "student_reported",
+        "operation_id": "OP-SYN-1ed51a3b4898",
+        "teacher_feedback": {
+          "verdict": "teacher_verified",
+          "comment": "课堂现场确认（合成演示，第十轮 PostgreSQL 全链路）"
+        }
+      }
+    ],
+    "note": "学生自报状态永远是 student_reported；teacher_feedback 是教师另行写入的独立核验事实，不会把你的自报升级成已核验。"
+  },
+  "t3": {
+    "ok": true,
+    "mode": "turn",
+    "thread_id": "R10-PG-9ee71d",
+    "identity": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "role": "student"
+    },
+    "intent": "REQUEST_DIFFICULTY",
+    "answer": "",
+    "next": [
+      "human_confirm"
+    ],
+    "interrupt_value": {
+      "kind": "HUMAN_CONFIRM_REQUIRED",
+      "write_kind": "anomaly",
+      "training_run_id": "TR-SYN-A",
+      "proposal_id": "OP-0d0353251ee8",
+      "operation_id": "OP-0d0353251ee8",
+      "summary": "现在设备还有焦味，帮我上报这个异常",
+      "category": "SAFETY",
+      "severity": 2,
+      "evidence_refs": [],
+      "proposal_version": 1,
+      "preview": "[异常上报预览 / LOCAL-SUBSTITUTE 规则建议，非真实图像理解]\n类别(学生选择)=SAFETY | 严重度=2\n规范化描述=现在设备还有焦味，帮我上报这个异常\n建议类别=OTHER | 置信度=0.3\n建议理由=无规则命中：特征不足以判定，保守归类 OTHER（需人工确认）\n确认后才写库；CONFIRM 写入 / MODIFY 返回修改 / CANCEL 取消。\n安全提醒：若现场仍在冒烟/异味/异响/异常运动，请先停止操作、保持安全距离并联系现场教师；本条只是待确认记录，不是系统停机指令。",
+      "choices": [
+        "CONFIRM",
+        "MODIFY",
+        "CANCEL"
+      ],
+      "safety_notice": "STOP",
+      "advisory": "检测到可能涉及设备或人身安全的描述：请立即停止操作，保持安全距离，并马上联系现场教师确认。本条是文字提醒，不代表系统已为您停机或断电。",
+      "safety_matched": [
+        "焦味"
+      ],
+      "safety_negated": false
+    },
+    "operation_id": "OP-0d0353251ee8",
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 1,
+    "audit_count": 1,
+    "error_code": null,
+    "safety_level": "STOP",
+    "safety_advisory": "检测到可能涉及设备或人身安全的描述：请立即停止操作，保持安全距离，并马上联系现场教师确认。本条是文字提醒，不代表系统已为您停机或断电。",
+    "write_kind": "anomaly",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "router_degraded": false,
+    "router_reason": "",
+    "route_meta": {
+      "router_kind": "real_model",
+      "http_status": 200,
+      "finish_reason": "tool_calls",
+      "model_tool_call": "REQUEST_DIFFICULTY",
+      "latency_ms": 6671,
+      "degraded": false,
+      "reason": "",
+      "key_fingerprint": "abb78adb",
+      "model_id": "deepseek-flash",
+      "model_write": {
+        "write_kind": "anomaly",
+        "category": "EQUIPMENT",
+        "severity": 2
+      }
+    },
+    "rag_enabled": false,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": null,
+    "failure_reason": null
+  },
+  "t4": {
+    "ok": true,
+    "mode": "resume",
+    "thread_id": "R10-PG-9ee71d",
+    "identity": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "role": "student"
+    },
+    "intent": "REQUEST_DIFFICULTY",
+    "answer": "已保存并从业务库读回：record_id=AR-e05720463d56，status=student_reported，created=True，读回命中=True",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": "OP-0d0353251ee8",
+    "proposal_id": null,
+    "confirm_action": "CONFIRM",
+    "created": true,
+    "readback_found": true,
+    "difficulty_count": 1,
+    "audit_count": 1,
+    "error_code": null,
+    "safety_level": "STOP",
+    "safety_advisory": "检测到可能涉及设备或人身安全的描述：请立即停止操作，保持安全距离，并马上联系现场教师确认。本条是文字提醒，不代表系统已为您停机或断电。",
+    "write_kind": "anomaly",
+    "anomaly_report_count": 1,
+    "anomaly_audit_count": 1,
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "router_degraded": false,
+    "router_reason": "",
+    "route_meta": {
+      "router_kind": "real_model",
+      "http_status": 200,
+      "finish_reason": "tool_calls",
+      "model_tool_call": "REQUEST_DIFFICULTY",
+      "latency_ms": 6671,
+      "degraded": false,
+      "reason": "",
+      "key_fingerprint": "abb78adb",
+      "model_id": "deepseek-flash",
+      "model_write": {
+        "write_kind": "anomaly",
+        "category": "EQUIPMENT",
+        "severity": 2
+      }
+    },
+    "rag_enabled": false,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": null,
+    "failure_reason": null
+  },
+  "pg_anomaly_row": [
+    [
+      "C1-SYN",
+      "student_reported",
+      "U-SYN-A",
+      "SAFETY"
+    ]
+  ],
+  "queue": {
+    "ok": true,
+    "local_substitute": true,
+    "count": 1,
+    "queue": [
+      {
+        "record_id": "AR-e05720463d56",
+        "class_id": "C1-SYN",
+        "category": "SAFETY",
+        "severity": 2,
+        "severity_label": "high",
+        "description": "现在设备还有焦味，帮我上报这个异常",
+        "image_ref": "",
+        "status": "student_reported",
+        "claim_status": "student_reported",
+        "verified": false,
+        "reporter_hash": "ccec4bcbb4a2",
+        "created_at": "2026-11-08T15:54:00+00:00"
+      }
+    ],
+    "priority_rule": "category=SAFETY first, then severity desc, then newest",
+    "class_aliases": "class-aliases-v2",
+    "note": "status 恒为 student_reported；verified 只反映是否存在教师核验行；本接口不写业务表（F09）。"
+  },
+  "my_records_student_b": {
+    "ok": true,
+    "training_run_id": "TR-SYN-B",
+    "count": 0,
+    "verified_count": 0,
+    "feedback_readable": true,
+    "records": [],
+    "note": "学生自报状态永远是 student_reported；teacher_feedback 是教师另行写入的独立核验事实，不会把你的自报升级成已核验。"
+  },
+  "pg_checkpoint_rows": [
+    [
+      18
+    ]
+  ],
+  "trace": {
+    "lines": 7,
+    "bytes": 3214,
+    "plaintext_user_id": false,
+    "has_user_hash": true,
+    "has_key_fragment": false
+  },
+  "sqlite_leftovers": [],
+  "checks": [
+    {
+      "name": "A1 schema for both contexts came from alembic upgrade",
+      "ok": true,
+      "detail": "('d962b85a378c', '92c3f41da314')"
+    },
+    {
+      "name": "A2 no application table existed before upgrade completed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A3 core DB label is a real PostgreSQL server",
+      "ok": true,
+      "detail": "PostgreSQL 127.0.0.1:5433/v2_pg_r10_core (core, real server)"
+    },
+    {
+      "name": "A4 checkpoint store is PostgreSQL too",
+      "ok": true,
+      "detail": "PostgreSQL 127.0.0.1:5433/v2_pg_r10_core (checkpoint, real server)"
+    },
+    {
+      "name": "A5 business context resolved to PostgreSQL",
+      "ok": true,
+      "detail": "{'backend': 'postgresql', 'user': 'v2admin', 'host': '127.0.0.1', 'port': 5433, 'database': 'v2_pg_r10_biz'}"
+    },
+    {
+      "name": "A6 class alias version is v2",
+      "ok": true,
+      "detail": "class-aliases-v2"
+    },
+    {
+      "name": "A7 router is the real model",
+      "ok": true,
+      "detail": "real_model"
+    },
+    {
+      "name": "A8 key is configured but never exposed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A9 seed rows really live in PostgreSQL",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "A10 published task really lives in PostgreSQL",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "B1 student turn waits for confirmation",
+      "ok": true,
+      "detail": "['human_confirm']"
+    },
+    {
+      "name": "B2 real model routed REQUEST_DIFFICULTY",
+      "ok": true,
+      "detail": "REQUEST_DIFFICULTY"
+    },
+    {
+      "name": "B3 nothing written before confirmation",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B4 router not degraded, model really answered",
+      "ok": true,
+      "detail": "(False, {'router_kind': 'real_model', 'http_status': 200, 'finish_reason': 'tool_calls', 'model_tool_call': 'REQUEST_DIFFICULTY', 'latency_ms': 5787, 'degraded': False, 'reason': '', 'key_fingerprint': 'abb78adb', 'model_id': 'deepseek-flash', 'model_write': {'write_kind': 'difficulty'}})"
+    },
+    {
+      "name": "B5 proposal carries an operation id",
+      "ok": true,
+      "detail": "OP-SYN-1ed51a3b4898"
+    },
+    {
+      "name": "B6 PostgreSQL has zero difficulty rows before the human confirms",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "C1 resume after a full app restart still works (PG checkpoint)",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "C2 the resume reuses the SAME operation id",
+      "ok": true,
+      "detail": "('OP-SYN-1ed51a3b4898', 'OP-SYN-1ed51a3b4898')"
+    },
+    {
+      "name": "C3 exactly one record created",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "C4 the row is physically in PostgreSQL, read by psycopg",
+      "ok": true,
+      "detail": "[('DR-aad38a2f30ef', 'C1-SYN', 'student_reported', 'OP-SYN-1ed51a3b4898')]"
+    },
+    {
+      "name": "C5 stored class id is the canonical form",
+      "ok": true,
+      "detail": "C1-SYN"
+    },
+    {
+      "name": "C6 status stays student_reported (F09)",
+      "ok": true,
+      "detail": "student_reported"
+    },
+    {
+      "name": "C7 the audit row is in PostgreSQL too",
+      "ok": true,
+      "detail": "[('STUDENT_REPORTED_DIFFICULTY', 'ccec4bcbb4a2')]"
+    },
+    {
+      "name": "C8 audit stores a hash, never the plaintext user id",
+      "ok": true,
+      "detail": "[('STUDENT_REPORTED_DIFFICULTY', 'ccec4bcbb4a2')]"
+    },
+    {
+      "name": "D1 teacher sees the student record from PostgreSQL",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "D2 teacher view says unverified before verification",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D3 teacher view keeps status student_reported",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D4 teacher verification accepted over HTTP",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "D5 verification row is physically in the PostgreSQL business DB",
+      "ok": true,
+      "detail": "[('C1-SYN', 'U-SYN-T1', 'teacher_verified', 'DR-aad38a2f30ef')]"
+    },
+    {
+      "name": "D6 legacy alias was canonicalised on write",
+      "ok": true,
+      "detail": "C1-SYN"
+    },
+    {
+      "name": "D7 the real logged-in teacher id is stored (no synthetic mapping)",
+      "ok": true,
+      "detail": "U-SYN-T1"
+    },
+    {
+      "name": "D8 verdict is teacher_verified",
+      "ok": true,
+      "detail": "teacher_verified"
+    },
+    {
+      "name": "E1 the student sees the teacher feedback",
+      "ok": true,
+      "detail": "{'verdict': 'teacher_verified', 'comment': '课堂现场确认（合成演示，第十轮 PostgreSQL 全链路）'}"
+    },
+    {
+      "name": "E2 the self-report status never flips to verified",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "E3 reading with the legacy alias returns the same row",
+      "ok": true,
+      "detail": "CLASS-SYN-BUS-1"
+    },
+    {
+      "name": "E4 teacher view still does not rewrite the status",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F1 anomaly proposal waits for confirmation",
+      "ok": true,
+      "detail": "['human_confirm']"
+    },
+    {
+      "name": "F2 the anomaly channel is selected",
+      "ok": true,
+      "detail": "anomaly"
+    },
+    {
+      "name": "F3 safety advisory tells the student to stop",
+      "ok": true,
+      "detail": "检测到可能涉及设备或人身安全的描述：请立即停止操作，保持安全距离，并马上联系现场教师确认。本条是文字提醒，不代表系统已为您停机或断电。"
+    },
+    {
+      "name": "F4 no anomaly row exists before confirmation",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "F5 anomaly written after confirmation",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "F6 anomaly row is physically in the PostgreSQL business DB",
+      "ok": true,
+      "detail": "[('C1-SYN', 'student_reported', 'U-SYN-A', 'SAFETY')]"
+    },
+    {
+      "name": "F7 anomaly class id canonical",
+      "ok": true,
+      "detail": "C1-SYN"
+    },
+    {
+      "name": "F8 anomaly status is student_reported",
+      "ok": true,
+      "detail": "student_reported"
+    },
+    {
+      "name": "F9 anomaly stores the real reporter id",
+      "ok": true,
+      "detail": "U-SYN-A"
+    },
+    {
+      "name": "F10 teacher queue reads it back from PostgreSQL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F11 queue has no plaintext student id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "G1 a student cannot read the teacher view",
+      "ok": true,
+      "detail": "403"
+    },
+    {
+      "name": "G2 a teacher cannot read another class",
+      "ok": true,
+      "detail": "403"
+    },
+    {
+      "name": "G3 student B sees none of student A rows",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "H1 the conversation checkpoint really lives in PostgreSQL",
+      "ok": true,
+      "detail": "[(18,)]"
+    },
+    {
+      "name": "H2 trace has events",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "H3 trace has no plaintext student id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "H4 trace carries user_hash",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "H5 trace has no key fragment",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "H6 no SQLite database file was created by the PostgreSQL run",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "summary": {
+    "total": 56,
+    "passed": 56,
+    "failed": 0
+  },
+  "pg_version": "PostgreSQL 16.9, compiled by Visual C++ build 1943, 64-bit",
+  "note": "Real V2Application over real loopback HTTP, real deepseek-flash router, real PostgreSQL 16 for core + business + checkpoint. Every write is re-read with an independent psycopg connection."
+}

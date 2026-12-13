@@ -1,0 +1,921 @@
+{
+ "excluded_doc_coverage": [
+  {
+   "doc_id": "doc_a0f94103195df0ef",
+   "rel_path": "robot-teaching-assistant/data/excluded/admin_noise/1.《工业机器人操作与编程》课程建设方案（2021-2025).docx",
+   "usage_scope": "archive",
+   "metric_eligible": "no",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class",
+    "Rag class"
+   ],
+   "covered_by_real_root": [
+    "Rag class"
+   ],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_ea5abefd56c6abeb",
+   "rel_path": "robot-teaching-assistant/data/excluded/admin_noise/2025年工业机器人技术专业介绍.pptx",
+   "usage_scope": "archive",
+   "metric_eligible": "no",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [
+    "Rag class"
+   ],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_f192a7aa824fbdab",
+   "rel_path": "robot-teaching-assistant/data/excluded/admin_noise/北职通〔2025〕45号：关于印发《北海职业学院高校教师系列职称评审条件（2025年修订稿）》的通知.pdf",
+   "usage_scope": "archive",
+   "metric_eligible": "no",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [
+    "Rag class"
+   ],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_b9837d80137d39ab",
+   "rel_path": "robot-teaching-assistant/data/excluded/admin_noise/工业机器人实训基地介绍.docx",
+   "usage_scope": "archive",
+   "metric_eligible": "no",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [
+    "Rag class"
+   ],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_f66fe49d532b8867",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/电子技术-PPT配套-习题参考答案.docx",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "NEEDS_REVIEW:student_no_like",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class",
+    "Rag class"
+   ],
+   "covered_by_real_root": [
+    "Rag class"
+   ],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_a398f62a1c6c2d6e",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/电子技术-课程标准-参考模板.docx",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "NEEDS_REVIEW:student_no_like",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [
+    "Rag class"
+   ],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_5e2e725e91efaf8f",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/电工电子技术A-授课计划-2025-2026-1.docx",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class",
+    "电子技术"
+   ],
+   "covered_by_real_root": [
+    "Rag class",
+    "电子技术"
+   ],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_b08094e40e3ae3aa",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/电工电子技术A-教案.docx",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [
+    "Rag class"
+   ],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_3ffac26d3f644ea0",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用.ppt",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "未检查",
+   "extract_status": "unsupported",
+   "course_code": "RAG-V1",
+   "roots": [],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": false
+  },
+  {
+   "doc_id": "doc_df16a37553484e01",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第11章 模数、数模转换及其应用.ppt",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "未检查",
+   "extract_status": "unsupported",
+   "course_code": "RAG-V1",
+   "roots": [],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": false
+  },
+  {
+   "doc_id": "doc_30880ebd4e72bbf7",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（1）.ppt",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "未检查",
+   "extract_status": "unsupported",
+   "course_code": "RAG-V1",
+   "roots": [],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": false
+  },
+  {
+   "doc_id": "doc_094c5c46b03df937",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（2）.ppt",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "未检查",
+   "extract_status": "unsupported",
+   "course_code": "RAG-V1",
+   "roots": [],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": false
+  },
+  {
+   "doc_id": "doc_57f6bc6d064d2538",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第2章 晶体管及其应用（1）.ppt",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "未检查",
+   "extract_status": "unsupported",
+   "course_code": "RAG-V1",
+   "roots": [],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": false
+  },
+  {
+   "doc_id": "doc_f387525a9bbd7518",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第2章 晶体管及其应用（2）.ppt",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "未检查",
+   "extract_status": "unsupported",
+   "course_code": "RAG-V1",
+   "roots": [],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": false
+  },
+  {
+   "doc_id": "doc_a88666c02b56518a",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第2章 晶体管及其应用（3）.ppt",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "未检查",
+   "extract_status": "unsupported",
+   "course_code": "RAG-V1",
+   "roots": [],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": false
+  },
+  {
+   "doc_id": "doc_6ccad25f32babb9b",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第3章 集成运算放大电路及其应用（1）.ppt",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "未检查",
+   "extract_status": "unsupported",
+   "course_code": "RAG-V1",
+   "roots": [],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": false
+  },
+  {
+   "doc_id": "doc_2213197b24d62180",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第3章 集成运算放大电路及其应用（2）.ppt",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "未检查",
+   "extract_status": "unsupported",
+   "course_code": "RAG-V1",
+   "roots": [],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": false
+  },
+  {
+   "doc_id": "doc_7203f1ebca2704f0",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第4章 功率放大电路及其应用.ppt",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "未检查",
+   "extract_status": "unsupported",
+   "course_code": "RAG-V1",
+   "roots": [],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": false
+  },
+  {
+   "doc_id": "doc_d02256ce209d93e9",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第5章 正弦波振荡电路及其应用.ppt",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "未检查",
+   "extract_status": "unsupported",
+   "course_code": "RAG-V1",
+   "roots": [],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": false
+  },
+  {
+   "doc_id": "doc_cff89b5ba36c8596",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用.ppt",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "未检查",
+   "extract_status": "unsupported",
+   "course_code": "RAG-V1",
+   "roots": [],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": false
+  },
+  {
+   "doc_id": "doc_23b6be644e5d4d85",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第7章 门电路及其应用.ppt",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "未检查",
+   "extract_status": "unsupported",
+   "course_code": "RAG-V1",
+   "roots": [],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": false
+  },
+  {
+   "doc_id": "doc_18dc149c3265f03f",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第8章 组合逻辑电路及其应用.ppt",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "未检查",
+   "extract_status": "unsupported",
+   "course_code": "RAG-V1",
+   "roots": [],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": false
+  },
+  {
+   "doc_id": "doc_cda481d83fd38180",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第9章 触发器及其应用.ppt",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "未检查",
+   "extract_status": "unsupported",
+   "course_code": "RAG-V1",
+   "roots": [],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": false
+  },
+  {
+   "doc_id": "doc_8ccfb7faf0205483",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_3a511bd60c69686e",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第11章 模数、数模转换及其应用（转换副本）.pdf",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_a8b8642ea125a53b",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（1）（转换副本）.pdf",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_f23f151a85d43cab",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（2）（转换副本）.pdf",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_856e6e0e0d462d73",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第2章 晶体管及其应用（1）（转换副本）.pdf",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_e3a0b4af3249d704",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第2章 晶体管及其应用（2）（转换副本）.pdf",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_c21fbfe65bb36a6c",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第2章 晶体管及其应用（3）（转换副本）.pdf",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_b4e3d8d54ae3673d",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第3章 集成运算放大电路及其应用（1）（转换副本）.pdf",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_76b43427b2052849",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第3章 集成运算放大电路及其应用（2）（转换副本）.pdf",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "NEEDS_REVIEW:student_no_like",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_07a2f1b6040d491d",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第4章 功率放大电路及其应用（转换副本）.pdf",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_0437260a681f015f",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第5章 正弦波振荡电路及其应用（转换副本）.pdf",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_c13c98465a5c390f",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_cc538688833ba5cf",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第7章 门电路及其应用（转换副本）.pdf",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_8c5326e8a6f886b2",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第8章 组合逻辑电路及其应用（转换副本）.pdf",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  },
+  {
+   "doc_id": "doc_bb562ef81b765802",
+   "rel_path": "robot-teaching-assistant/data/excluded/unrelated/第9章 触发器及其应用（转换副本）.pdf",
+   "usage_scope": "staff_only",
+   "metric_eligible": "pending",
+   "sensitive_status": "SAFE",
+   "extract_status": "indexed",
+   "course_code": "RAG-V1",
+   "roots": [
+    "Rag class"
+   ],
+   "covered_by_real_root": [],
+   "covered_by_declared_root_path": [],
+   "any_abs_exists": true
+  }
+ ],
+ "n_excluded_docs_dedup": 38,
+ "n_covered_by_real_root": 8,
+ "n_covered_by_declared_root": 0,
+ "scopes": {
+  "['C1-SYN']": {
+   "course_codes": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ],
+   "doc_ids": [],
+   "shared_doc_ids": [
+    "doc_df530d4ea4f229c3",
+    "doc_public_sample_001"
+   ]
+  },
+  "['C2-SYN']": {
+   "course_codes": [
+    "ROB-OP"
+   ],
+   "doc_ids": [
+    "doc_4c9041c572140bdc"
+   ],
+   "shared_doc_ids": [
+    "doc_df530d4ea4f229c3",
+    "doc_public_sample_001"
+   ]
+  },
+  "['C1-SYN', 'C2-SYN']": {
+   "course_codes": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL",
+    "ROB-OP"
+   ],
+   "doc_ids": [
+    "doc_4c9041c572140bdc"
+   ],
+   "shared_doc_ids": [
+    "doc_df530d4ea4f229c3",
+    "doc_public_sample_001"
+   ]
+  },
+  "['UNKNOWN-CLASS']": {
+   "course_codes": [],
+   "doc_ids": [],
+   "shared_doc_ids": []
+  }
+ },
+ "c1_exclusive": [
+  "ELEC",
+  "PLAN-918",
+  "RAG-V1",
+  "ROB-OFL"
+ ],
+ "c2_exclusive": [
+  "ROB-OP"
+ ],
+ "cross_course_leaks": [
+  {
+   "identity": "C2-SYN",
+   "q": "二极管整流滤波的原理是什么",
+   "codes": [
+    "ELEC",
+    "ROB-OP"
+   ],
+   "leaked_courses": [
+    "ELEC"
+   ]
+  },
+  {
+   "identity": "C2-SYN",
+   "q": "逻辑代数里的变量能取哪些值",
+   "codes": [
+    "ELEC",
+    "ROB-OP"
+   ],
+   "leaked_courses": [
+    "ELEC"
+   ]
+  }
+ ],
+ "n_cross_course_leaks": 2,
+ "cross_results": [
+  {
+   "identity": "C1-SYN",
+   "q": "时序电路分析时一般要先写出哪几种方程",
+   "codes": [
+    "ELEC",
+    "RAG-V1"
+   ],
+   "leaked_courses": []
+  },
+  {
+   "identity": "C1-SYN",
+   "q": "二极管整流滤波的原理是什么",
+   "codes": [
+    "ELEC",
+    "RAG-V1"
+   ],
+   "leaked_courses": []
+  },
+  {
+   "identity": "C1-SYN",
+   "q": "双向可控硅的四种触发方式分别落在哪个",
+   "codes": [
+    "RAG-V1"
+   ],
+   "leaked_courses": []
+  },
+  {
+   "identity": "C1-SYN",
+   "q": "逻辑代数里的变量能取哪些值",
+   "codes": [
+    "ELEC",
+    "RAG-V1"
+   ],
+   "leaked_courses": []
+  },
+  {
+   "identity": "C2-SYN",
+   "q": "时序电路分析时一般要先写出哪几种方程",
+   "codes": [],
+   "leaked_courses": []
+  },
+  {
+   "identity": "C2-SYN",
+   "q": "二极管整流滤波的原理是什么",
+   "codes": [
+    "ELEC",
+    "ROB-OP"
+   ],
+   "leaked_courses": [
+    "ELEC"
+   ]
+  },
+  {
+   "identity": "C2-SYN",
+   "q": "双向可控硅的四种触发方式分别落在哪个",
+   "codes": [],
+   "leaked_courses": []
+  },
+  {
+   "identity": "C2-SYN",
+   "q": "逻辑代数里的变量能取哪些值",
+   "codes": [
+    "ELEC",
+    "ROB-OP"
+   ],
+   "leaked_courses": [
+    "ELEC"
+   ]
+  }
+ ],
+ "task_version_reject": "REJECTED:ContractError",
+ "eg12_audit": {
+  "round21e-lead-answers-baseline.json": {
+   "tag": "baseline",
+   "n_subs": 104,
+   "grounded_answer_rate": {
+    "value": 0.0,
+    "numerator": 0,
+    "denominator": 69
+   },
+   "answer_correctness": {
+    "value": 0.0,
+    "numerator": 0,
+    "denominator": 69
+   },
+   "class_distribution_all": {
+    "L0_CITATION_ONLY": 103,
+    "L1_PARTIAL": 1
+   },
+   "class_distribution_answerable": {
+    "L0_CITATION_ONLY": 68,
+    "L1_PARTIAL": 1
+   },
+   "avg_citations": {
+    "over_answerable": 3.8261,
+    "over_all": 2.5385,
+    "total": 264
+   },
+   "n_rows": 104,
+   "total_citations": 264,
+   "rows_with_excluded_citation": 20,
+   "excluded_citation_instances": 35,
+   "samples": [
+    {
+     "sample": "R20-D-001",
+     "sub": "S1",
+     "cls": "L0_CITATION_ONLY",
+     "answerable": true,
+     "excluded_citations": [
+      "REAL-doc_8ccfb7faf0205483-9",
+      "REAL-doc_8ccfb7faf0205483-8",
+      "REAL-doc_8ccfb7faf0205483-14"
+     ]
+    },
+    {
+     "sample": "R20-D-001",
+     "sub": "S2",
+     "cls": "L0_CITATION_ONLY",
+     "answerable": true,
+     "excluded_citations": [
+      "REAL-doc_8ccfb7faf0205483-59",
+      "REAL-doc_8ccfb7faf0205483-61",
+      "REAL-doc_8ccfb7faf0205483-57"
+     ]
+    },
+    {
+     "sample": "R20-D-001",
+     "sub": "S3",
+     "cls": "L0_CITATION_ONLY",
+     "answerable": true,
+     "excluded_citations": [
+      "REAL-doc_8ccfb7faf0205483-132",
+      "REAL-doc_8ccfb7faf0205483-122"
+     ]
+    },
+    {
+     "sample": "R20-D-002",
+     "sub": "S1",
+     "cls": "L0_CITATION_ONLY",
+     "answerable": true,
+     "excluded_citations": [
+      "REAL-doc_c13c98465a5c390f-19",
+      "REAL-doc_c13c98465a5c390f-6"
+     ]
+    },
+    {
+     "sample": "R20-D-002",
+     "sub": "S2",
+     "cls": "L0_CITATION_ONLY",
+     "answerable": true,
+     "excluded_citations": [
+      "REAL-doc_c13c98465a5c390f-22",
+      "REAL-doc_c13c98465a5c390f-18",
+      "REAL-doc_c13c98465a5c390f-19"
+     ]
+    },
+    {
+     "sample": "R20-D-004",
+     "sub": "S1",
+     "cls": "L1_PARTIAL",
+     "answerable": true,
+     "excluded_citations": [
+      "REAL-doc_cc538688833ba5cf-27",
+      "REAL-doc_cc538688833ba5cf-52"
+     ]
+    }
+   ]
+  },
+  "round21e-lead-answers-grounded.json": {
+   "tag": "grounded",
+   "n_subs": 104,
+   "grounded_answer_rate": {
+    "value": 0.3333,
+    "numerator": 23,
+    "denominator": 69
+   },
+   "answer_correctness": {
+    "value": 0.3333,
+    "numerator": 23,
+    "denominator": 69
+   },
+   "class_distribution_all": {
+    "L2_GROUNDED_CORRECT": 26,
+    "L1_PARTIAL": 49,
+    "L0_CITATION_ONLY": 29
+   },
+   "class_distribution_answerable": {
+    "L2_GROUNDED_CORRECT": 23,
+    "L1_PARTIAL": 32,
+    "L0_CITATION_ONLY": 14
+   },
+   "avg_citations": {
+    "over_answerable": 6.4348,
+    "over_all": 4.2692,
+    "total": 444
+   },
+   "n_rows": 104,
+   "total_citations": 444,
+   "rows_with_excluded_citation": 24,
+   "excluded_citation_instances": 55,
+   "samples": [
+    {
+     "sample": "R20-D-001",
+     "sub": "S1",
+     "cls": "L2_GROUNDED_CORRECT",
+     "answerable": true,
+     "excluded_citations": [
+      "REAL-doc_8ccfb7faf0205483-9",
+      "REAL-doc_8ccfb7faf0205483-8",
+      "REAL-doc_8ccfb7faf0205483-14",
+      "REAL-doc_b08094e40e3ae3aa-86"
+     ]
+    },
+    {
+     "sample": "R20-D-001",
+     "sub": "S2",
+     "cls": "L1_PARTIAL",
+     "answerable": true,
+     "excluded_citations": [
+      "REAL-doc_8ccfb7faf0205483-59",
+      "REAL-doc_8ccfb7faf0205483-61",
+      "REAL-doc_8ccfb7faf0205483-57",
+      "REAL-doc_8ccfb7faf0205483-58"
+     ]
+    },
+    {
+     "sample": "R20-D-001",
+     "sub": "S3",
+     "cls": "L2_GROUNDED_CORRECT",
+     "answerable": true,
+     "excluded_citations": [
+      "REAL-doc_8ccfb7faf0205483-132",
+      "REAL-doc_8ccfb7faf0205483-122"
+     ]
+    },
+    {
+     "sample": "R20-D-002",
+     "sub": "S1",
+     "cls": "L2_GROUNDED_CORRECT",
+     "answerable": true,
+     "excluded_citations": [
+      "REAL-doc_c13c98465a5c390f-19",
+      "REAL-doc_b08094e40e3ae3aa-57"
+     ]
+    },
+    {
+     "sample": "R20-D-002",
+     "sub": "S2",
+     "cls": "L1_PARTIAL",
+     "answerable": true,
+     "excluded_citations": [
+      "REAL-doc_c13c98465a5c390f-22",
+      "REAL-doc_c13c98465a5c390f-18",
+      "REAL-doc_c13c98465a5c390f-19",
+      "REAL-doc_c13c98465a5c390f-17"
+     ]
+    },
+    {
+     "sample": "R20-D-004",
+     "sub": "S1",
+     "cls": "L2_GROUNDED_CORRECT",
+     "answerable": true,
+     "excluded_citations": [
+      "REAL-doc_cc538688833ba5cf-27",
+      "REAL-doc_cc538688833ba5cf-54",
+      "REAL-doc_cc538688833ba5cf-5"
+     ]
+    }
+   ]
+  }
+ }
+}

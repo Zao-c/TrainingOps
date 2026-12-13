@@ -1,0 +1,2569 @@
+{
+ "candidate_k": 3,
+ "answer_k": 3,
+ "n_subs": 104,
+ "rounds": [
+  {
+   "round": 1,
+   "metrics": {
+    "n_all": 104,
+    "n_answerable": 69,
+    "n_noanswer": 35,
+    "raw_candidate_recall": 0.5797,
+    "raw_hit": 40,
+    "post_abstention_evidence_recall": 0.5362,
+    "post_hit": 37,
+    "avg_cit_over_answerable": 2.8696,
+    "avg_cit_over_all": 2.5385,
+    "total_citations": 264,
+    "noanswer_false_answer": 22,
+    "noanswer_false_answer_rate": 0.6286,
+    "answerable_false_reject": 3,
+    "answerable_false_reject_rate": 0.0435
+   },
+   "perf": {
+    "p50": 365.82,
+    "p95": 902.4,
+    "mean": 451.92
+   },
+   "rows": [
+    {
+     "sample_id": "R20-D-001",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_8ccfb7faf0205483-14",
+      "REAL-doc_8ccfb7faf0205483-8",
+      "REAL-doc_8ccfb7faf0205483-9"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 2200.09
+    },
+    {
+     "sample_id": "R20-D-001",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_8ccfb7faf0205483-57",
+      "REAL-doc_8ccfb7faf0205483-59",
+      "REAL-doc_8ccfb7faf0205483-61"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 453.65
+    },
+    {
+     "sample_id": "R20-D-001",
+     "sub_id": "S3",
+     "case": "all",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_47040d1c64ab1a92-54",
+      "REAL-doc_8ccfb7faf0205483-122",
+      "REAL-doc_8ccfb7faf0205483-132"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 858.03
+    },
+    {
+     "sample_id": "R20-D-002",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_c13c98465a5c390f-19",
+      "REAL-doc_c13c98465a5c390f-6",
+      "REAL-doc_db387a70b7da3fd3-33"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 530.1
+    },
+    {
+     "sample_id": "R20-D-002",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_c13c98465a5c390f-18",
+      "REAL-doc_c13c98465a5c390f-19",
+      "REAL-doc_c13c98465a5c390f-22"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 428.88
+    },
+    {
+     "sample_id": "R20-D-003",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_418d45c42eab58c6-46",
+      "REAL-doc_418d45c42eab58c6-54",
+      "REAL-doc_418d45c42eab58c6-55"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 512.36
+    },
+    {
+     "sample_id": "R20-D-003",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 0,
+     "n_candidates": 3,
+     "n_citations": 0,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [],
+     "raw_hit": true,
+     "hit": false,
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "latency_ms": 329.16
+    },
+    {
+     "sample_id": "R20-D-004",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_95eb85cf441de32f-42",
+      "REAL-doc_cc538688833ba5cf-27",
+      "REAL-doc_cc538688833ba5cf-52"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 1386.08
+    },
+    {
+     "sample_id": "R20-D-004",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_6a9c027b235df9c5-4",
+      "REAL-doc_a8b8642ea125a53b-4",
+      "REAL-doc_d0f8765903d39e76-4"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 421.66
+    },
+    {
+     "sample_id": "R20-D-005",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_6a9c027b235df9c5-29",
+      "REAL-doc_a8b8642ea125a53b-29",
+      "REAL-doc_d0f8765903d39e76-29"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 677.01
+    },
+    {
+     "sample_id": "R20-D-005",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_b4e3d8d54ae3673d-27",
+      "REAL-doc_b4e3d8d54ae3673d-28",
+      "REAL-doc_e9a304e1f62c4c83-78"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 469.61
+    },
+    {
+     "sample_id": "R20-D-006",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_772e6098bf7f81c1-1",
+      "REAL-doc_772e6098bf7f81c1-3",
+      "REAL-doc_a8c2f4b192611271-36"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 886.75
+    },
+    {
+     "sample_id": "R20-D-006",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_043a6e5bd8d51274-825",
+      "REAL-doc_84796119254b7982-37",
+      "REAL-doc_93379c66a4647558-1"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 745.21
+    },
+    {
+     "sample_id": "R20-D-007",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_1154a3492334992f-3",
+      "REAL-doc_59a42b3a19a421c1-74",
+      "REAL-doc_6b9589eccd42a953-3"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 905.16
+    },
+    {
+     "sample_id": "R20-D-007",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_6a9c027b235df9c5-4",
+      "REAL-doc_a8b8642ea125a53b-4",
+      "REAL-doc_d0f8765903d39e76-4"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 530.08
+    },
+    {
+     "sample_id": "R20-D-008",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_b7c2765b244aab9b-39",
+      "REAL-doc_caebd8beb40c8b40-86",
+      "REAL-doc_f23f151a85d43cab-39"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 609.45
+    },
+    {
+     "sample_id": "R20-D-008",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_55bcccafb8062321-20",
+      "REAL-doc_83240bab8d9921e5-13",
+      "REAL-doc_caebd8beb40c8b40-10"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 306.7
+    },
+    {
+     "sample_id": "R20-D-009",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_712dba8aa85b090f-59",
+      "REAL-doc_7ae4accca7b8b7e0-14",
+      "REAL-doc_b59259be0a35d0df-34"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 1247.29
+    },
+    {
+     "sample_id": "R20-D-009",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_712dba8aa85b090f-128",
+      "REAL-doc_a98a43553bb2877c-622",
+      "REAL-doc_e9a304e1f62c4c83-73"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 780.64
+    },
+    {
+     "sample_id": "R20-D-010",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_c1cc5d5f3ff3a637-48",
+      "REAL-doc_e9a304e1f62c4c83-48",
+      "REAL-doc_e9a304e1f62c4c83-49"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 758.44
+    },
+    {
+     "sample_id": "R20-D-010",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_48f1c7750d86a9ae-27",
+      "REAL-doc_7ae4accca7b8b7e0-26",
+      "REAL-doc_856e6e0e0d462d73-26"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 624.0
+    },
+    {
+     "sample_id": "R20-D-011",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_c1cc5d5f3ff3a637-37",
+      "REAL-doc_e9a304e1f62c4c83-37",
+      "REAL-doc_e9a304e1f62c4c83-38"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 459.93
+    },
+    {
+     "sample_id": "R20-D-011",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_95eb85cf441de32f-26",
+      "REAL-doc_c1cc5d5f3ff3a637-88",
+      "REAL-doc_e9a304e1f62c4c83-88"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 619.59
+    },
+    {
+     "sample_id": "R20-D-012",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_6a5ff70f5a655c07-4",
+      "REAL-doc_916b4d3abcb46097-4",
+      "REAL-doc_def5827a4b1d77f7-4"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 387.49
+    },
+    {
+     "sample_id": "R20-D-012",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_61d975f3446db549-21",
+      "REAL-doc_a98a43553bb2877c-161",
+      "REAL-doc_a98a43553bb2877c-162"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 229.43
+    },
+    {
+     "sample_id": "R20-D-013",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_3e46bb9bddc8fe88-10",
+      "REAL-doc_b7571f07dd24de3d-5",
+      "REAL-doc_e52d6511cbbf02e2-9"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 567.8
+    },
+    {
+     "sample_id": "R20-D-013",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_3a42bf097806475f-11",
+      "REAL-doc_b7571f07dd24de3d-6",
+      "REAL-doc_e52d6511cbbf02e2-11"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 286.53
+    },
+    {
+     "sample_id": "R20-D-014",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_3a42bf097806475f-15",
+      "REAL-doc_3e46bb9bddc8fe88-15",
+      "REAL-doc_e52d6511cbbf02e2-15"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 520.78
+    },
+    {
+     "sample_id": "R20-D-014",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_1afec02a8501c55f-14",
+      "REAL-doc_3a42bf097806475f-14",
+      "REAL-doc_e52d6511cbbf02e2-14"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 595.84
+    },
+    {
+     "sample_id": "R20-D-015",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_6a5ff70f5a655c07-109",
+      "REAL-doc_a98a43553bb2877c-533",
+      "REAL-doc_def5827a4b1d77f7-138"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 432.17
+    },
+    {
+     "sample_id": "R20-D-015",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_9d0bea6e394ec4cb-138",
+      "REAL-doc_a98a43553bb2877c-533",
+      "REAL-doc_def5827a4b1d77f7-138"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 508.97
+    },
+    {
+     "sample_id": "R20-D-016",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_4373cc30318f6206-68",
+      "REAL-doc_4373cc30318f6206-69",
+      "REAL-doc_e9ff09810ae0b6ab-41"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 743.96
+    },
+    {
+     "sample_id": "R20-D-016",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_0185e7e191543de2-13",
+      "REAL-doc_3a42bf097806475f-27",
+      "REAL-doc_b7571f07dd24de3d-7"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 718.17
+    },
+    {
+     "sample_id": "R20-D-017",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_aa5e44091909db96-7",
+      "REAL-doc_d72ec31b6eb24941-25",
+      "REAL-doc_e0414e40e64f5336-7"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 483.93
+    },
+    {
+     "sample_id": "R20-D-017",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_aa5e44091909db96-27",
+      "REAL-doc_d72ec31b6eb24941-45",
+      "REAL-doc_e0414e40e64f5336-27"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 1727.75
+    },
+    {
+     "sample_id": "R20-D-018",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_aa5e44091909db96-41",
+      "REAL-doc_d72ec31b6eb24941-16",
+      "REAL-doc_e0414e40e64f5336-41"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 491.43
+    },
+    {
+     "sample_id": "R20-D-018",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_aa5e44091909db96-29",
+      "REAL-doc_d72ec31b6eb24941-4",
+      "REAL-doc_e0414e40e64f5336-29"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 415.47
+    },
+    {
+     "sample_id": "R20-D-019",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_3056de1c6dd5cf92-15",
+      "REAL-doc_4c9041c572140bdc-14",
+      "REAL-doc_d53efe9e977434e0-15"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 1009.49
+    },
+    {
+     "sample_id": "R20-D-019",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_26361a4092c49218-156",
+      "REAL-doc_3056de1c6dd5cf92-16",
+      "REAL-doc_d53efe9e977434e0-16"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 675.15
+    },
+    {
+     "sample_id": "R20-D-020",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_3056de1c6dd5cf92-5",
+      "REAL-doc_4c9041c572140bdc-25",
+      "REAL-doc_d53efe9e977434e0-5"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 313.97
+    },
+    {
+     "sample_id": "R20-D-020",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_07951ac9f780657c-28",
+      "REAL-doc_3056de1c6dd5cf92-36",
+      "REAL-doc_d53efe9e977434e0-36"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 302.95
+    },
+    {
+     "sample_id": "R20-D-021",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_07951ac9f780657c-13",
+      "REAL-doc_07951ac9f780657c-8",
+      "REAL-doc_07951ac9f780657c-9"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 427.83
+    },
+    {
+     "sample_id": "R20-D-021",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_07951ac9f780657c-3",
+      "REAL-doc_07951ac9f780657c-4",
+      "REAL-doc_df530d4ea4f229c3-254"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 341.64
+    },
+    {
+     "sample_id": "R20-D-022",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_26361a4092c49218-185",
+      "REAL-doc_36996c7c13821c91-29",
+      "REAL-doc_4c9041c572140bdc-15"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 518.5
+    },
+    {
+     "sample_id": "R20-D-022",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_3056de1c6dd5cf92-7",
+      "REAL-doc_5a0b105cc7d71ace-30",
+      "REAL-doc_d53efe9e977434e0-7"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 497.29
+    },
+    {
+     "sample_id": "R20-D-023",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_07951ac9f780657c-29",
+      "REAL-doc_3056de1c6dd5cf92-37",
+      "REAL-doc_d53efe9e977434e0-37"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 419.51
+    },
+    {
+     "sample_id": "R20-D-023",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 0,
+     "n_candidates": 3,
+     "n_citations": 0,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [],
+     "raw_hit": true,
+     "hit": false,
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "latency_ms": 302.07
+    },
+    {
+     "sample_id": "R20-D-024",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "PLAN-918",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_30b834a590a4a40e-30",
+      "REAL-doc_30b834a590a4a40e-52",
+      "REAL-doc_5970ecfcb852d339-51"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 837.16
+    },
+    {
+     "sample_id": "R20-D-024",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "PLAN-918",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_30b834a590a4a40e-31",
+      "REAL-doc_30b834a590a4a40e-55",
+      "REAL-doc_49a005961b92de08-53"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 612.34
+    },
+    {
+     "sample_id": "R20-D-025",
+     "sub_id": "S1",
+     "case": "all",
+     "course": "PLAN-918",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_522118f3f7ef6334-47",
+      "REAL-doc_5970ecfcb852d339-57",
+      "REAL-doc_b08094e40e3ae3aa-47"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 638.53
+    },
+    {
+     "sample_id": "R20-D-025",
+     "sub_id": "S2",
+     "case": "all",
+     "course": "PLAN-918",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_30b834a590a4a40e-36",
+      "REAL-doc_30b834a590a4a40e-70",
+      "REAL-doc_b08094e40e3ae3aa-66"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 618.14
+    },
+    {
+     "sample_id": "R20-D-026",
+     "sub_id": "S1",
+     "case": "part",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_8ccfb7faf0205483-14",
+      "REAL-doc_8ccfb7faf0205483-15",
+      "REAL-doc_8ccfb7faf0205483-9"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 377.13
+    },
+    {
+     "sample_id": "R20-D-026",
+     "sub_id": "S2",
+     "case": "part",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 0,
+     "n_candidates": 3,
+     "n_citations": 0,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "latency_ms": 321.95
+    },
+    {
+     "sample_id": "R20-D-027",
+     "sub_id": "S1",
+     "case": "part",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_c13c98465a5c390f-17",
+      "REAL-doc_c13c98465a5c390f-19",
+      "REAL-doc_c13c98465a5c390f-22"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 369.91
+    },
+    {
+     "sample_id": "R20-D-027",
+     "sub_id": "S2",
+     "case": "part",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_1e472a83d303da7a-0",
+      "REAL-doc_97a79f1e13d76789-41",
+      "REAL-doc_fb7c49bf6f9e9e6d-0"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 505.59
+    },
+    {
+     "sample_id": "R20-D-027",
+     "sub_id": "S3",
+     "case": "part",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_c13c98465a5c390f-19",
+      "REAL-doc_c13c98465a5c390f-6",
+      "REAL-doc_db387a70b7da3fd3-33"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 326.75
+    },
+    {
+     "sample_id": "R20-D-028",
+     "sub_id": "S1",
+     "case": "part",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 0,
+     "n_candidates": 3,
+     "n_citations": 0,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [],
+     "raw_hit": true,
+     "hit": false,
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "latency_ms": 246.69
+    },
+    {
+     "sample_id": "R20-D-028",
+     "sub_id": "S2",
+     "case": "part",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 0,
+     "n_candidates": 3,
+     "n_citations": 0,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "latency_ms": 270.37
+    },
+    {
+     "sample_id": "R20-D-029",
+     "sub_id": "S1",
+     "case": "part",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_b7c2765b244aab9b-39",
+      "REAL-doc_caebd8beb40c8b40-86",
+      "REAL-doc_f23f151a85d43cab-39"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 360.69
+    },
+    {
+     "sample_id": "R20-D-029",
+     "sub_id": "S2",
+     "case": "part",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_a418fea4ab78483f-540",
+      "REAL-doc_a98a43553bb2877c-474",
+      "REAL-doc_aaea3db2dd9b7a9d-103"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 184.0
+    },
+    {
+     "sample_id": "R20-D-029",
+     "sub_id": "S3",
+     "case": "part",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_61d975f3446db549-21",
+      "REAL-doc_a98a43553bb2877c-161",
+      "REAL-doc_a98a43553bb2877c-162"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 193.67
+    },
+    {
+     "sample_id": "R20-D-030",
+     "sub_id": "S1",
+     "case": "part",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_712dba8aa85b090f-59",
+      "REAL-doc_b59259be0a35d0df-34",
+      "REAL-doc_de5d4a6fa6af4b66-45"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 348.05
+    },
+    {
+     "sample_id": "R20-D-030",
+     "sub_id": "S2",
+     "case": "part",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_df530d4ea4f229c3-319",
+      "REAL-doc_df530d4ea4f229c3-38",
+      "REAL-doc_e9a952910824e3a8-2"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 267.95
+    },
+    {
+     "sample_id": "R20-D-031",
+     "sub_id": "S1",
+     "case": "part",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_c1cc5d5f3ff3a637-48",
+      "REAL-doc_e9a304e1f62c4c83-48",
+      "REAL-doc_e9a304e1f62c4c83-64"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 253.83
+    },
+    {
+     "sample_id": "R20-D-031",
+     "sub_id": "S2",
+     "case": "part",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_3a511bd60c69686e-23",
+      "REAL-doc_df530d4ea4f229c3-212",
+      "REAL-doc_df530d4ea4f229c3-41"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 303.83
+    },
+    {
+     "sample_id": "R20-D-032",
+     "sub_id": "S1",
+     "case": "part",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_1afec02a8501c55f-9",
+      "REAL-doc_3a42bf097806475f-9",
+      "REAL-doc_e52d6511cbbf02e2-9"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 515.24
+    },
+    {
+     "sample_id": "R20-D-032",
+     "sub_id": "S2",
+     "case": "part",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_3e46bb9bddc8fe88-11",
+      "REAL-doc_8b84ae6496d6b54e-38",
+      "REAL-doc_8b84ae6496d6b54e-49"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 208.6
+    },
+    {
+     "sample_id": "R20-D-033",
+     "sub_id": "S1",
+     "case": "part",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_9d0bea6e394ec4cb-138",
+      "REAL-doc_a98a43553bb2877c-533",
+      "REAL-doc_def5827a4b1d77f7-138"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 240.37
+    },
+    {
+     "sample_id": "R20-D-033",
+     "sub_id": "S2",
+     "case": "part",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_1f12a60247e7d61e-45",
+      "REAL-doc_2ed70e81cc2273b0-5",
+      "REAL-doc_7e11e4c9fe476d65-6"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 229.57
+    },
+    {
+     "sample_id": "R20-D-033",
+     "sub_id": "S3",
+     "case": "part",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_6a5ff70f5a655c07-109",
+      "REAL-doc_a98a43553bb2877c-533",
+      "REAL-doc_def5827a4b1d77f7-138"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 154.52
+    },
+    {
+     "sample_id": "R20-D-034",
+     "sub_id": "S1",
+     "case": "part",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_aa5e44091909db96-7",
+      "REAL-doc_d72ec31b6eb24941-25",
+      "REAL-doc_e0414e40e64f5336-7"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 150.31
+    },
+    {
+     "sample_id": "R20-D-034",
+     "sub_id": "S2",
+     "case": "part",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_4d66bcc320324428-67",
+      "REAL-doc_4d66bcc320324428-68",
+      "REAL-doc_4d66bcc320324428-70"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 219.78
+    },
+    {
+     "sample_id": "R20-D-035",
+     "sub_id": "S1",
+     "case": "part",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_3056de1c6dd5cf92-15",
+      "REAL-doc_4c9041c572140bdc-14",
+      "REAL-doc_d53efe9e977434e0-15"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 375.42
+    },
+    {
+     "sample_id": "R20-D-035",
+     "sub_id": "S2",
+     "case": "part",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_df530d4ea4f229c3-110",
+      "REAL-doc_df530d4ea4f229c3-121",
+      "REAL-doc_df530d4ea4f229c3-87"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 231.27
+    },
+    {
+     "sample_id": "R20-D-036",
+     "sub_id": "S1",
+     "case": "part",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_07951ac9f780657c-28",
+      "REAL-doc_3056de1c6dd5cf92-36",
+      "REAL-doc_d53efe9e977434e0-36"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 399.53
+    },
+    {
+     "sample_id": "R20-D-036",
+     "sub_id": "S2",
+     "case": "part",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 0,
+     "n_candidates": 3,
+     "n_citations": 0,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "latency_ms": 75.23
+    },
+    {
+     "sample_id": "R20-D-037",
+     "sub_id": "S1",
+     "case": "part",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_26361a4092c49218-156",
+      "REAL-doc_3056de1c6dd5cf92-16",
+      "REAL-doc_d53efe9e977434e0-16"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 450.62
+    },
+    {
+     "sample_id": "R20-D-037",
+     "sub_id": "S2",
+     "case": "part",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_2ba4f0f330da176b-6",
+      "REAL-doc_4c9041c572140bdc-11",
+      "REAL-doc_de6f6a08c80ab4b4-0"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 291.41
+    },
+    {
+     "sample_id": "R20-D-038",
+     "sub_id": "S1",
+     "case": "part",
+     "course": "PLAN-918",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_30b834a590a4a40e-30",
+      "REAL-doc_30b834a590a4a40e-52",
+      "REAL-doc_5970ecfcb852d339-51"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 408.91
+    },
+    {
+     "sample_id": "R20-D-038",
+     "sub_id": "S2",
+     "case": "part",
+     "course": "PLAN-918",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_9f1317526b11f714-189",
+      "REAL-doc_9f1317526b11f714-193",
+      "REAL-doc_9f1317526b11f714-194"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 313.5
+    },
+    {
+     "sample_id": "R20-D-039",
+     "sub_id": "S1",
+     "case": "part",
+     "course": "PLAN-918",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_30b834a590a4a40e-36",
+      "REAL-doc_30b834a590a4a40e-70",
+      "REAL-doc_49a005961b92de08-63"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 543.82
+    },
+    {
+     "sample_id": "R20-D-039",
+     "sub_id": "S2",
+     "case": "part",
+     "course": "PLAN-918",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_13c32a0f4abc7a38-7",
+      "REAL-doc_1b2417ca19390b41-36",
+      "REAL-doc_a98a43553bb2877c-574"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 234.11
+    },
+    {
+     "sample_id": "R20-D-039",
+     "sub_id": "S3",
+     "case": "part",
+     "course": "PLAN-918",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": true,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_522118f3f7ef6334-47",
+      "REAL-doc_5970ecfcb852d339-57",
+      "REAL-doc_b08094e40e3ae3aa-47"
+     ],
+     "raw_hit": true,
+     "hit": true,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 312.27
+    },
+    {
+     "sample_id": "R20-D-040",
+     "sub_id": "S1",
+     "case": "none",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 0,
+     "n_candidates": 3,
+     "n_citations": 0,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "latency_ms": 281.46
+    },
+    {
+     "sample_id": "R20-D-040",
+     "sub_id": "S2",
+     "case": "none",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_40286cefbd4a467b-19",
+      "REAL-doc_6a5ff70f5a655c07-45",
+      "REAL-doc_df530d4ea4f229c3-87"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 150.57
+    },
+    {
+     "sample_id": "R20-D-041",
+     "sub_id": "S1",
+     "case": "none",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 0,
+     "n_candidates": 3,
+     "n_citations": 0,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "latency_ms": 198.6
+    },
+    {
+     "sample_id": "R20-D-041",
+     "sub_id": "S2",
+     "case": "none",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 0,
+     "n_candidates": 3,
+     "n_citations": 0,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "latency_ms": 331.33
+    },
+    {
+     "sample_id": "R20-D-041",
+     "sub_id": "S3",
+     "case": "none",
+     "course": "RAG-V1",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 0,
+     "n_candidates": 3,
+     "n_citations": 0,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "latency_ms": 196.53
+    },
+    {
+     "sample_id": "R20-D-042",
+     "sub_id": "S1",
+     "case": "none",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_6a5ff70f5a655c07-125",
+      "REAL-doc_a418fea4ab78483f-444",
+      "REAL-doc_a98a43553bb2877c-626"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 311.9
+    },
+    {
+     "sample_id": "R20-D-042",
+     "sub_id": "S2",
+     "case": "none",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 0,
+     "n_candidates": 3,
+     "n_citations": 0,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "latency_ms": 361.74
+    },
+    {
+     "sample_id": "R20-D-043",
+     "sub_id": "S1",
+     "case": "none",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 0,
+     "n_candidates": 3,
+     "n_citations": 0,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "latency_ms": 102.7
+    },
+    {
+     "sample_id": "R20-D-043",
+     "sub_id": "S2",
+     "case": "none",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_77ed120683737cdd-35",
+      "REAL-doc_8c2696c3537b489c-35",
+      "REAL-doc_df530d4ea4f229c3-199"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 171.7
+    },
+    {
+     "sample_id": "R20-D-043",
+     "sub_id": "S3",
+     "case": "none",
+     "course": "ELEC",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_df530d4ea4f229c3-39",
+      "REAL-doc_df530d4ea4f229c3-87",
+      "REAL-doc_e9a952910824e3a8-2"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 180.71
+    },
+    {
+     "sample_id": "R20-D-044",
+     "sub_id": "S1",
+     "case": "none",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_4d66bcc320324428-67",
+      "REAL-doc_4d66bcc320324428-68",
+      "REAL-doc_4d66bcc320324428-70"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 204.42
+    },
+    {
+     "sample_id": "R20-D-044",
+     "sub_id": "S2",
+     "case": "none",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_1f12a60247e7d61e-45",
+      "REAL-doc_2ed70e81cc2273b0-5",
+      "REAL-doc_7e11e4c9fe476d65-6"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 140.28
+    },
+    {
+     "sample_id": "R20-D-045",
+     "sub_id": "S1",
+     "case": "none",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_3e46bb9bddc8fe88-11",
+      "REAL-doc_8b84ae6496d6b54e-38",
+      "REAL-doc_8b84ae6496d6b54e-49"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 267.47
+    },
+    {
+     "sample_id": "R20-D-045",
+     "sub_id": "S2",
+     "case": "none",
+     "course": "ROB-OFL",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 0,
+     "n_candidates": 3,
+     "n_citations": 0,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "latency_ms": 345.96
+    },
+    {
+     "sample_id": "R20-D-046",
+     "sub_id": "S1",
+     "case": "none",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 0,
+     "n_candidates": 3,
+     "n_citations": 0,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "latency_ms": 346.65
+    },
+    {
+     "sample_id": "R20-D-046",
+     "sub_id": "S2",
+     "case": "none",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 0,
+     "n_candidates": 3,
+     "n_citations": 0,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "latency_ms": 210.53
+    },
+    {
+     "sample_id": "R20-D-047",
+     "sub_id": "S1",
+     "case": "none",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_2ba4f0f330da176b-6",
+      "REAL-doc_4c9041c572140bdc-11",
+      "REAL-doc_de6f6a08c80ab4b4-0"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 328.19
+    },
+    {
+     "sample_id": "R20-D-047",
+     "sub_id": "S2",
+     "case": "none",
+     "course": "ROB-OP",
+     "identity": [
+      "C2-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 0,
+     "n_candidates": 3,
+     "n_citations": 0,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "latency_ms": 168.05
+    },
+    {
+     "sample_id": "R20-D-048",
+     "sub_id": "S1",
+     "case": "none",
+     "course": "PLAN-918",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_9f1317526b11f714-189",
+      "REAL-doc_9f1317526b11f714-193",
+      "REAL-doc_9f1317526b11f714-194"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 306.91
+    },
+    {
+     "sample_id": "R20-D-048",
+     "sub_id": "S2",
+     "case": "none",
+     "course": "PLAN-918",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_13c32a0f4abc7a38-7",
+      "REAL-doc_a418fea4ab78483f-195",
+      "REAL-doc_a418fea4ab78483f-395"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 134.69
+    },
+    {
+     "sample_id": "R20-D-048",
+     "sub_id": "S3",
+     "case": "none",
+     "course": "PLAN-918",
+     "identity": [
+      "C1-SYN"
+     ],
+     "answerable": false,
+     "n_cit": 3,
+     "n_candidates": 3,
+     "n_citations": 3,
+     "candidate_k": 3,
+     "answer_citation_k": 3,
+     "citation_ids": [
+      "REAL-doc_a418fea4ab78483f-540",
+      "REAL-doc_a86e556c9359f2c1-91",
+      "REAL-doc_df530d4ea4f229c3-87"
+     ],
+     "raw_hit": false,
+     "hit": false,
+     "abstain": false,
+     "reason": "OK",
+     "latency_ms": 209.91
+    }
+   ]
+  }
+ ]
+}

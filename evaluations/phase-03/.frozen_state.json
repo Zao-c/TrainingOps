@@ -1,0 +1,19 @@
+{
+ "evaluations": {
+  "5cc96d8769b0b52d0619c8e0af49b8bdff11879fcf1ed05e5bb8e8bfb47ff0f3": [
+   {
+    "at": "2026-11-10T12:37:57+08:00",
+    "golden_sha256": "5cc96d8769b0b52d0619c8e0af49b8bdff11879fcf1ed05e5bb8e8bfb47ff0f3",
+    "mode": "baseline",
+    "split": "test"
+   },
+   {
+    "at": "2026-11-10T12:37:57+08:00",
+    "golden_sha256": "5cc96d8769b0b52d0619c8e0af49b8bdff11879fcf1ed05e5bb8e8bfb47ff0f3",
+    "mode": "improved",
+    "split": "test"
+   }
+  ]
+ },
+ "schema_version": "rag-eval-frozen/1"
+}

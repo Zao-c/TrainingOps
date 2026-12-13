@@ -1,0 +1,23 @@
+D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+  ...20/104
+  ...40/104
+  ...60/104
+  ...80/104
+  ...100/104
+
+=== 五级分布(全部 104) ===
+  L0_CITATION_ONLY         30
+  L1_PARTIAL               3
+  L2_GROUNDED_CORRECT      71
+  L3_GAP_ABSTAIN           0
+  L4_UNSUPPORTED_CERTAIN   0
+  ERROR                    0
+=== 有答案 69 ===
+  L0_CITATION_ONLY         14
+  L1_PARTIAL               3
+  L2_GROUNDED_CORRECT      52
+grounded_answer_rate = 52/69 = 0.7536
+gt_support_rate      = 33/69 = 0.4783
+avg_cit(69)=6.3478 (104)=4.2115  P50=949.0ms
+saved: D:\work\2026第一学期\training-ai-platform-v2\reports\phase-05\round21e-lead-answers-v2-grounded.json

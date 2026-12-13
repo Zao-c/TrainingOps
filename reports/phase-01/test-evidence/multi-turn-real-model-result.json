@@ -1,0 +1,383 @@
+{
+  "tmp": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\v2mt-vaq1mxuo",
+  "credential_file": "C:/Users/Lenovo/.codex/config.toml.bak",
+  "demo_kind": "REAL_MODEL_MULTI_TURN (6 processes, 1 thread)",
+  "results": {
+    "T1_today_task": {
+      "note": "turn 1 (new process): read the published task",
+      "exit": 0,
+      "result": {
+        "mode": "start",
+        "answer": "今天的任务（TV-SYN-001）：完成工业机器人离线编程的第二步轨迹规划练习；共 3 步。",
+        "intent": "ASK_TODAY_TASK",
+        "next": [],
+        "interrupt_value": null,
+        "operation_id": null,
+        "proposal_id": null,
+        "difficulty_count": 0,
+        "audit_count": 0,
+        "confirm_action": null,
+        "created": null,
+        "readback_found": null,
+        "route_meta": {
+          "router_kind": "real_model",
+          "http_status": 200,
+          "finish_reason": "tool_calls",
+          "model_tool_call": "ASK_TODAY_TASK",
+          "latency_ms": 6142,
+          "degraded": false,
+          "reason": "",
+          "key_fingerprint": "abb78adb",
+          "model_id": "deepseek-flash",
+          "model_write": {}
+        },
+        "write_kind": "difficulty",
+        "anomaly_report_count": 0,
+        "anomaly_audit_count": 0
+      },
+      "stderr_tail": "nit__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer",
+      "summary": {
+        "intent": "ASK_TODAY_TASK",
+        "model_tool": "ASK_TODAY_TASK",
+        "http": 200,
+        "degraded": false,
+        "model_write": {},
+        "write_kind": "difficulty",
+        "next": [],
+        "safety_level": null,
+        "created": null,
+        "difficulty_count": 0,
+        "anomaly_report_count": 0,
+        "anomaly_audit_count": 0
+      }
+    },
+    "T2_step_question": {
+      "note": "turn 2 (new process): the thread still knows the task version",
+      "exit": 0,
+      "result": {
+        "mode": "turn",
+        "answer": "依据当前课次已授权资料：上电与回零流程（synthetic/lesson_step9.md#sec1）",
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "next": [],
+        "interrupt_value": null,
+        "operation_id": null,
+        "proposal_id": null,
+        "difficulty_count": 0,
+        "audit_count": 0,
+        "confirm_action": null,
+        "created": null,
+        "readback_found": null,
+        "route_meta": {
+          "router_kind": "real_model",
+          "http_status": 200,
+          "finish_reason": "tool_calls",
+          "model_tool_call": "ASK_STEP_KNOWLEDGE",
+          "latency_ms": 5806,
+          "degraded": false,
+          "reason": "",
+          "key_fingerprint": "abb78adb",
+          "model_id": "deepseek-flash",
+          "model_write": {}
+        },
+        "write_kind": "difficulty",
+        "anomaly_report_count": 0,
+        "anomaly_audit_count": 0
+      },
+      "stderr_tail": "nit__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer",
+      "summary": {
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "model_tool": "ASK_STEP_KNOWLEDGE",
+        "http": 200,
+        "degraded": false,
+        "model_write": {},
+        "write_kind": "difficulty",
+        "next": [],
+        "safety_level": null,
+        "created": null,
+        "difficulty_count": 0,
+        "anomaly_report_count": 0,
+        "anomaly_audit_count": 0
+      }
+    },
+    "T3_record_difficulty": {
+      "note": "turn 3: should interrupt with a CONFIRM/MODIFY/CANCEL proposal",
+      "exit": 0,
+      "result": {
+        "mode": "turn",
+        "answer": "",
+        "intent": "REQUEST_DIFFICULTY",
+        "next": [
+          "human_confirm"
+        ],
+        "interrupt_value": {
+          "kind": "HUMAN_CONFIRM_REQUIRED",
+          "training_run_id": "TR-SYN-A",
+          "proposal_id": "PR-f50d53962590",
+          "operation_id": "OP-SYN-0e9083d2452a",
+          "summary": "帮我记一下这个难点",
+          "evidence_refs": [],
+          "proposal_version": 1,
+          "preview": "待保存的困难（请确认）：\n- 训练运行：TR-SYN-A\n- 摘要：帮我记一下这个难点\n- 证据引用：（无）\n- 提案版本：v1\n确认 / 修改 / 取消？确认前不会写入任何业务记录。",
+          "choices": [
+            "CONFIRM",
+            "MODIFY",
+            "CANCEL"
+          ]
+        },
+        "operation_id": "OP-SYN-0e9083d2452a",
+        "proposal_id": "PR-f50d53962590",
+        "difficulty_count": 0,
+        "audit_count": 0,
+        "confirm_action": null,
+        "created": null,
+        "readback_found": null,
+        "route_meta": {
+          "router_kind": "real_model",
+          "http_status": 200,
+          "finish_reason": "tool_calls",
+          "model_tool_call": "REQUEST_DIFFICULTY",
+          "latency_ms": 5937,
+          "degraded": false,
+          "reason": "",
+          "key_fingerprint": "abb78adb",
+          "model_id": "deepseek-flash",
+          "model_write": {
+            "write_kind": "difficulty"
+          }
+        },
+        "write_kind": "difficulty",
+        "anomaly_report_count": 0,
+        "anomaly_audit_count": 0
+      },
+      "stderr_tail": "nit__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer",
+      "summary": {
+        "intent": "REQUEST_DIFFICULTY",
+        "model_tool": "REQUEST_DIFFICULTY",
+        "http": 200,
+        "degraded": false,
+        "model_write": {
+          "write_kind": "difficulty"
+        },
+        "write_kind": "difficulty",
+        "next": [
+          "human_confirm"
+        ],
+        "safety_level": null,
+        "created": null,
+        "difficulty_count": 0,
+        "anomaly_report_count": 0,
+        "anomaly_audit_count": 0
+      }
+    },
+    "T4_confirm": {
+      "note": "turn 4 (new process): resume from checkpoint -> exactly one record",
+      "exit": 0,
+      "result": {
+        "mode": "resume",
+        "answer": "已保存并从业务库读回：record_id=DR-0ad1ebaa1676，status=student_reported，created=True，读回命中=True",
+        "intent": "REQUEST_DIFFICULTY",
+        "next": [],
+        "interrupt_value": null,
+        "operation_id": "OP-SYN-0e9083d2452a",
+        "proposal_id": "PR-f50d53962590",
+        "difficulty_count": 1,
+        "audit_count": 1,
+        "confirm_action": "CONFIRM",
+        "created": true,
+        "readback_found": true,
+        "route_meta": {
+          "router_kind": "real_model",
+          "http_status": 200,
+          "finish_reason": "tool_calls",
+          "model_tool_call": "REQUEST_DIFFICULTY",
+          "latency_ms": 5937,
+          "degraded": false,
+          "reason": "",
+          "key_fingerprint": "abb78adb",
+          "model_id": "deepseek-flash",
+          "model_write": {
+            "write_kind": "difficulty"
+          }
+        },
+        "write_kind": "difficulty",
+        "anomaly_report_count": 0,
+        "anomaly_audit_count": 0
+      },
+      "stderr_tail": "nit__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer",
+      "summary": {
+        "intent": "REQUEST_DIFFICULTY",
+        "model_tool": "REQUEST_DIFFICULTY",
+        "http": 200,
+        "degraded": false,
+        "model_write": {
+          "write_kind": "difficulty"
+        },
+        "write_kind": "difficulty",
+        "next": [],
+        "safety_level": null,
+        "created": true,
+        "difficulty_count": 1,
+        "anomaly_report_count": 0,
+        "anomaly_audit_count": 0
+      }
+    },
+    "T5_anomaly_nl": {
+      "note": "turn 5: natural language device anomaly, still needs confirmation",
+      "exit": 0,
+      "result": {
+        "mode": "turn",
+        "answer": "",
+        "intent": "REQUEST_DIFFICULTY",
+        "next": [
+          "human_confirm"
+        ],
+        "interrupt_value": {
+          "kind": "HUMAN_CONFIRM_REQUIRED",
+          "write_kind": "anomaly",
+          "training_run_id": "TR-SYN-A",
+          "proposal_id": "OP-94b905e27fdf",
+          "operation_id": "OP-94b905e27fdf",
+          "summary": "现在还有焦味，帮我上报这个设备异常",
+          "category": "SAFETY",
+          "severity": 3,
+          "evidence_refs": [],
+          "proposal_version": 1,
+          "preview": "[异常上报预览 / LOCAL-SUBSTITUTE 规则建议，非真实图像理解]\n类别(学生选择)=SAFETY | 严重度=3\n规范化描述=现在还有焦味，帮我上报这个设备异常\n建议类别=OTHER | 置信度=0.3\n建议理由=无规则命中：特征不足以判定，保守归类 OTHER（需人工确认）\n确认后才写库；CONFIRM 写入 / MODIFY 返回修改 / CANCEL 取消。\n安全提醒：若现场仍在冒烟/异味/异响/异常运动，请先停止操作、保持安全距离并联系现场教师；本条只是待确认记录，不是系统停机指令。",
+          "choices": [
+            "CONFIRM",
+            "MODIFY",
+            "CANCEL"
+          ],
+          "safety_notice": "STOP",
+          "advisory": "检测到可能涉及设备或人身安全的描述：请立即停止操作，保持安全距离，并马上联系现场教师确认。本条是文字提醒，不代表系统已为您停机或断电。",
+          "safety_matched": [
+            "焦味"
+          ],
+          "safety_negated": false
+        },
+        "operation_id": "OP-94b905e27fdf",
+        "proposal_id": null,
+        "difficulty_count": 1,
+        "audit_count": 1,
+        "confirm_action": null,
+        "created": null,
+        "readback_found": null,
+        "route_meta": {
+          "router_kind": "real_model",
+          "http_status": 200,
+          "finish_reason": "tool_calls",
+          "model_tool_call": "REQUEST_DIFFICULTY",
+          "latency_ms": 6510,
+          "degraded": false,
+          "reason": "",
+          "key_fingerprint": "abb78adb",
+          "model_id": "deepseek-flash",
+          "model_write": {
+            "write_kind": "anomaly",
+            "category": "SAFETY",
+            "severity": 3
+          }
+        },
+        "write_kind": "anomaly",
+        "safety_level": "STOP",
+        "safety_advisory": "检测到可能涉及设备或人身安全的描述：请立即停止操作，保持安全距离，并马上联系现场教师确认。本条是文字提醒，不代表系统已为您停机或断电。",
+        "safety_matched": [
+          "焦味"
+        ],
+        "safety_negated": false,
+        "anomaly_report_count": 0,
+        "anomaly_audit_count": 0
+      },
+      "stderr_tail": "nit__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer",
+      "summary": {
+        "intent": "REQUEST_DIFFICULTY",
+        "model_tool": "REQUEST_DIFFICULTY",
+        "http": 200,
+        "degraded": false,
+        "model_write": {
+          "write_kind": "anomaly",
+          "category": "SAFETY",
+          "severity": 3
+        },
+        "write_kind": "anomaly",
+        "next": [
+          "human_confirm"
+        ],
+        "safety_level": "STOP",
+        "created": null,
+        "difficulty_count": 1,
+        "anomaly_report_count": 0,
+        "anomaly_audit_count": 0
+      }
+    },
+    "T6_cancel": {
+      "note": "turn 6: CANCEL -> zero anomaly rows (no-write proof)",
+      "exit": 0,
+      "result": {
+        "mode": "resume",
+        "answer": "已取消保存，业务库没有任何新增记录（F01）。",
+        "intent": "REQUEST_DIFFICULTY",
+        "next": [],
+        "interrupt_value": null,
+        "operation_id": "OP-94b905e27fdf",
+        "proposal_id": null,
+        "difficulty_count": 1,
+        "audit_count": 1,
+        "confirm_action": "CANCEL",
+        "created": null,
+        "readback_found": null,
+        "route_meta": {
+          "router_kind": "real_model",
+          "http_status": 200,
+          "finish_reason": "tool_calls",
+          "model_tool_call": "REQUEST_DIFFICULTY",
+          "latency_ms": 6510,
+          "degraded": false,
+          "reason": "",
+          "key_fingerprint": "abb78adb",
+          "model_id": "deepseek-flash",
+          "model_write": {
+            "write_kind": "anomaly",
+            "category": "SAFETY",
+            "severity": 3
+          }
+        },
+        "write_kind": "anomaly",
+        "safety_level": "STOP",
+        "safety_advisory": "检测到可能涉及设备或人身安全的描述：请立即停止操作，保持安全距离，并马上联系现场教师确认。本条是文字提醒，不代表系统已为您停机或断电。",
+        "safety_matched": [
+          "焦味"
+        ],
+        "safety_negated": false,
+        "anomaly_report_count": 0,
+        "anomaly_audit_count": 0
+      },
+      "stderr_tail": "nit__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer",
+      "summary": {
+        "intent": "REQUEST_DIFFICULTY",
+        "model_tool": "REQUEST_DIFFICULTY",
+        "http": 200,
+        "degraded": false,
+        "model_write": {
+          "write_kind": "anomaly",
+          "category": "SAFETY",
+          "severity": 3
+        },
+        "write_kind": "anomaly",
+        "next": [],
+        "safety_level": "STOP",
+        "created": null,
+        "difficulty_count": 1,
+        "anomaly_report_count": 0,
+        "anomaly_audit_count": 0
+      }
+    },
+    "_trace_privacy": {
+      "contains_plain_user_id": false,
+      "contains_user_hash": true,
+      "contains_key_fragment": false,
+      "lines": 11,
+      "bytes": 4835
+    }
+  }
+}

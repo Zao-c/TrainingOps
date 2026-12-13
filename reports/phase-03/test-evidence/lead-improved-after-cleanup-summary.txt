@@ -1,0 +1,12 @@
+LEAD INDEPENDENT RUN after A's alias cleanup (retrieval.py 12:27)
+command: .venv/Scripts/python.exe scripts/eval_rag_quality.py --mode improved --k 5
+Recall@5 = 0.4902 (was 0.6176 before cleanup)
+Precision@5 = 0.1882 (was 0.2706)
+MRR = 0.5196 (was 0.6667)
+irrelevant(micro) = 0.8400 (was 0.7810)
+abstain(no-answer) = 0.5714 (was 0.4286)  <-- improved
+cross_course_error = 0
+n_failures = 13 (was 12)
+total_returned_citations = 100 (was 120)
+per-sample: Q02 0.0->0.0 | Q04 1.0->0.5 | Q09 0.0->0.0 | Q10 1.0->0.0 | Q15 0.333->0.333 | Q23 0.0->0.0
+CONCLUSION: alias cleanup costs recall/precision but raises abstain correctness; Q10 still regressed

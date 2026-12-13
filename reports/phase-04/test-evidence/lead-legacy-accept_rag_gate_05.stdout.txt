@@ -1,0 +1,120 @@
+<ASSET_BASE>\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+{"step": "00_health", "rag_source": "library", "rag_query_mode": "baseline", "authz_enforced": true, "authz_contract_version": "material-scope-v1", "rag_library_available": true}
+{"step": "CHECK", "name": "默认真实库", "ok": true, "detail": ""}
+{"step": "CHECK", "name": "授权已装配", "ok": true, "detail": ""}
+{"step": "CHECK", "name": "授权契约版本", "ok": true, "detail": ""}
+{"step": "CHECK", "name": "默认查询模式为 baseline（灰度默认安全）", "ok": true, "detail": "baseline"}
+{"step": "KP_A", "n": 1, "sample": ["RobotStudio"]}
+{"step": "KP_B", "n": 0, "sample": []}
+{"step": "KP_SOURCES", "total": 4072, "verified_rows": 3, "verified_courses": ["ROB-OFL"], "needs_review_rows": 4069}
+{"step": "CHECK", "name": "来源行总数 >= 4069（真实库未被裁剪）", "ok": true, "detail": "4072"}
+{"step": "CHECK", "name": "绝大多数来源行仍是 NEEDS_REVIEW", "ok": true, "detail": "4069"}
+{"step": "CHECK", "name": "一班知识点 'RobotStudio' 有 scope 内 VERIFIED 来源", "ok": true, "detail": "可见=['RobotStudio'] C1内VERIFIED=['RobotStudio']"}
+{"step": "CHECK", "name": "一班知识点不超出 scope 内 VERIFIED 集合", "ok": true, "detail": "visible=['RobotStudio'] allowed=['RobotStudio']"}
+{"step": "KP_NEEDS_REVIEW", "only_needs_review_points": 120, "visible_overlap": []}
+{"step": "CHECK", "name": "只有 NEEDS_REVIEW 来源的知识点未被任何班级看到", "ok": true, "detail": "[]"}
+{"step": "CHECK", "name": "二班知识点不超出自己 scope 内 VERIFIED 集合", "ok": true, "detail": "[]"}
+{"step": "CHECK", "name": "二班看不到只属 ROB-OFL 的 VERIFIED 知识点", "ok": true, "detail": "rob_ofl_only=['RobotStudio'] b=[]"}
+{"step": "KP_INTERNAL", "n": 30, "sample": ["电路", "工具", "二极管", "工作站", "RobotStudio"]}
+{"step": "CHECK", "name": "internal 凭据仍可见全库知识点基线（>=1）", "ok": true, "detail": "30"}
+{"step": "CHECK", "name": "库层一班与 HTTP 点集一致", "ok": true, "detail": "(['RobotStudio'], ['RobotStudio'])"}
+{"step": "CHECK", "name": "库层二班与 HTTP 点集一致", "ok": true, "detail": "([], [])"}
+{"step": "ISO_A", "n": 8, "courses": ["ELEC"], "has_elec": true}
+{"step": "ISO_B", "n": 6, "courses": ["ROB-OP"], "has_elec": false}
+{"step": "CHECK", "name": "一班能看到本班 ELEC 资料（正例）", "ok": true, "detail": "['doc_a418fea4ab78483f', 'doc_a98a43553bb2877c', 'doc_84449c892b24ebf6', 'doc_f9510ae5ad0e26cb', 'doc_1f9e1d31cf6df4a6']"}
+{"step": "CHECK", "name": "一班命中课程只有 ELEC", "ok": true, "detail": "['ELEC']"}
+{"step": "CHECK", "name": "二班看不到一班独占文档（反例）", "ok": true, "detail": "['doc_22031321e278a830', 'doc_22031321e278a830', 'doc_c4dd3a786f8e201d', 'doc_c4dd3a786f8e201d', 'doc_22031321e278a830']"}
+{"step": "CHECK", "name": "二班命中课程不越界", "ok": true, "detail": "['ROB-OP']"}
+{"step": "CHECK", "name": "二班仍能查到自己 ROB-OP 的资料（不是把库关死）", "ok": true, "detail": "['ROB-OP']"}
+{"step": "CHECK", "name": "白名单存在合法 task_version (C1-SYN)", "ok": true, "detail": "['TV-SYN-001']"}
+{"step": "CANDIDATE", "mode": "baseline", "classes": ["C1-SYN"], "n": 5, "docs": ["doc_043a6e5bd8d51274", "doc_bd3ea35344812dfb", "doc_043a6e5bd8d51274", "doc_ae59923e38eb1671", "doc_043a6e5bd8d51274"], "reported_mode": "baseline"}
+{"step": "CHECK", "name": "baseline 模式观测面如实上报", "ok": true, "detail": "baseline"}
+{"step": "CHECK", "name": "baseline 模式 C1-SYN 有命中（不是把库关死）", "ok": true, "detail": "5"}
+{"step": "CHECK", "name": "baseline 模式 authz_enforced=True", "ok": true, "detail": "True"}
+{"step": "CHECK", "name": "baseline 命中 doc_043a6e5bd8d51274 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "baseline 命中 doc_043a6e5bd8d51274 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "baseline 命中 doc_bd3ea35344812dfb 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "baseline 命中 doc_bd3ea35344812dfb 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "baseline 命中 doc_043a6e5bd8d51274 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "baseline 命中 doc_043a6e5bd8d51274 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "baseline 命中 doc_ae59923e38eb1671 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "baseline 命中 doc_ae59923e38eb1671 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "baseline 命中 doc_043a6e5bd8d51274 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "baseline 命中 doc_043a6e5bd8d51274 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "白名单存在合法 task_version (C2-SYN)", "ok": true, "detail": "['TV-SYN-OTHER-CLASS']"}
+{"step": "CANDIDATE", "mode": "baseline", "classes": ["C2-SYN"], "n": 5, "docs": ["doc_26361a4092c49218", "doc_e79b5dc85e7e6571", "doc_e79b5dc85e7e6571", "doc_3054f297af9dfa4f", "doc_3054f297af9dfa4f"], "reported_mode": "baseline"}
+{"step": "CHECK", "name": "baseline 模式观测面如实上报", "ok": true, "detail": "baseline"}
+{"step": "CHECK", "name": "baseline 模式 C2-SYN 有命中（不是把库关死）", "ok": true, "detail": "5"}
+{"step": "CHECK", "name": "baseline 模式 authz_enforced=True", "ok": true, "detail": "True"}
+{"step": "CHECK", "name": "baseline 命中 doc_26361a4092c49218 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "baseline 命中 doc_26361a4092c49218 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "baseline 命中 doc_e79b5dc85e7e6571 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "baseline 命中 doc_e79b5dc85e7e6571 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "baseline 命中 doc_e79b5dc85e7e6571 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "baseline 命中 doc_e79b5dc85e7e6571 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "baseline 命中 doc_3054f297af9dfa4f 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "baseline 命中 doc_3054f297af9dfa4f 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "baseline 命中 doc_3054f297af9dfa4f 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "baseline 命中 doc_3054f297af9dfa4f 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "baseline 模式两班命中无交集", "ok": true, "detail": "[]"}
+{"step": "CHECK", "name": "baseline 模式一班不越界到 ROB-OP", "ok": true, "detail": "['RAG-V1']"}
+{"step": "CHECK", "name": "baseline 模式二班不越界到 ELEC", "ok": true, "detail": "['ROB-OP']"}
+{"step": "CHECK", "name": "白名单存在合法 task_version (C1-SYN)", "ok": true, "detail": "['TV-SYN-001']"}
+{"step": "CANDIDATE", "mode": "improved", "classes": ["C1-SYN"], "n": 5, "docs": ["doc_043a6e5bd8d51274", "doc_043a6e5bd8d51274", "doc_043a6e5bd8d51274", "doc_043a6e5bd8d51274", "doc_043a6e5bd8d51274"], "reported_mode": "improved"}
+{"step": "CHECK", "name": "improved 模式观测面如实上报", "ok": true, "detail": "improved"}
+{"step": "CHECK", "name": "improved 模式 C1-SYN 有命中（不是把库关死）", "ok": true, "detail": "5"}
+{"step": "CHECK", "name": "improved 模式 authz_enforced=True", "ok": true, "detail": "True"}
+{"step": "CHECK", "name": "improved 命中 doc_043a6e5bd8d51274 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "improved 命中 doc_043a6e5bd8d51274 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "improved 命中 doc_043a6e5bd8d51274 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "improved 命中 doc_043a6e5bd8d51274 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "improved 命中 doc_043a6e5bd8d51274 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "improved 命中 doc_043a6e5bd8d51274 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "improved 命中 doc_043a6e5bd8d51274 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "improved 命中 doc_043a6e5bd8d51274 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "improved 命中 doc_043a6e5bd8d51274 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "improved 命中 doc_043a6e5bd8d51274 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "白名单存在合法 task_version (C2-SYN)", "ok": true, "detail": "['TV-SYN-OTHER-CLASS']"}
+{"step": "CANDIDATE", "mode": "improved", "classes": ["C2-SYN"], "n": 5, "docs": ["doc_26361a4092c49218", "doc_e79b5dc85e7e6571", "doc_e79b5dc85e7e6571", "doc_3054f297af9dfa4f", "doc_3054f297af9dfa4f"], "reported_mode": "improved"}
+{"step": "CHECK", "name": "improved 模式观测面如实上报", "ok": true, "detail": "improved"}
+{"step": "CHECK", "name": "improved 模式 C2-SYN 有命中（不是把库关死）", "ok": true, "detail": "5"}
+{"step": "CHECK", "name": "improved 模式 authz_enforced=True", "ok": true, "detail": "True"}
+{"step": "CHECK", "name": "improved 命中 doc_26361a4092c49218 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "improved 命中 doc_26361a4092c49218 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "improved 命中 doc_e79b5dc85e7e6571 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "improved 命中 doc_e79b5dc85e7e6571 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "improved 命中 doc_e79b5dc85e7e6571 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "improved 命中 doc_e79b5dc85e7e6571 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "improved 命中 doc_3054f297af9dfa4f 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "improved 命中 doc_3054f297af9dfa4f 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "improved 命中 doc_3054f297af9dfa4f 为 SAFE", "ok": true, "detail": "SAFE"}
+{"step": "CHECK", "name": "improved 命中 doc_3054f297af9dfa4f 为 indexed", "ok": true, "detail": "indexed"}
+{"step": "CHECK", "name": "improved 模式两班命中无交集", "ok": true, "detail": "[]"}
+{"step": "CHECK", "name": "improved 模式一班不越界到 ROB-OP", "ok": true, "detail": "['RAG-V1']"}
+{"step": "CHECK", "name": "improved 模式二班不越界到 ELEC", "ok": true, "detail": "['ROB-OP']"}
+{"step": "CHECK", "name": "白名单存在合法 task_version (C2-SYN)", "ok": true, "detail": "['TV-SYN-OTHER-CLASS']"}
+{"step": "VERIFY", "mode": "baseline", "ok_ids": ["REAL-doc_26361a4092c49218-48", "REAL-doc_e79b5dc85e7e6571-224", "REAL-doc_e79b5dc85e7e6571-215"], "per_id": {"REAL-doc_26361a4092c49218-48": "RESOLVED", "REAL-doc_e79b5dc85e7e6571-224": "RESOLVED", "REAL-doc_e79b5dc85e7e6571-215": "RESOLVED", "REAL-doc_a418fea4ab78483f-1": "NOT_FOUND_FABRICATED", "REAL-doc_not_exist-1": "NOT_FOUND_FABRICATED", "CH-SYN-002": "NOT_FOUND_FABRICATED"}, "all_resolved": false}
+{"step": "CHECK", "name": "baseline 模式合法引用 REAL-doc_26361a4092c49218-48 可回查", "ok": true, "detail": "RESOLVED"}
+{"step": "CHECK", "name": "baseline 模式合法引用 REAL-doc_e79b5dc85e7e6571-224 可回查", "ok": true, "detail": "RESOLVED"}
+{"step": "CHECK", "name": "baseline 模式合法引用 REAL-doc_e79b5dc85e7e6571-215 可回查", "ok": true, "detail": "RESOLVED"}
+{"step": "CHECK", "name": "baseline 模式越权/伪造引用 REAL-doc_a418fea4ab78483f-1 判 NOT_FOUND_FABRICATED", "ok": true, "detail": "NOT_FOUND_FABRICATED"}
+{"step": "CHECK", "name": "baseline 模式越权/伪造引用 REAL-doc_not_exist-1 判 NOT_FOUND_FABRICATED", "ok": true, "detail": "NOT_FOUND_FABRICATED"}
+{"step": "CHECK", "name": "baseline 模式越权/伪造引用 CH-SYN-002 判 NOT_FOUND_FABRICATED", "ok": true, "detail": "NOT_FOUND_FABRICATED"}
+{"step": "CHECK", "name": "baseline 模式含越权引用时 all_resolved=False", "ok": true, "detail": "False"}
+{"step": "CHECK", "name": "白名单存在合法 task_version (C2-SYN)", "ok": true, "detail": "['TV-SYN-OTHER-CLASS']"}
+{"step": "VERIFY", "mode": "improved", "ok_ids": ["REAL-doc_26361a4092c49218-48", "REAL-doc_e79b5dc85e7e6571-224", "REAL-doc_e79b5dc85e7e6571-215"], "per_id": {"REAL-doc_26361a4092c49218-48": "RESOLVED", "REAL-doc_e79b5dc85e7e6571-224": "RESOLVED", "REAL-doc_e79b5dc85e7e6571-215": "RESOLVED", "REAL-doc_a418fea4ab78483f-1": "NOT_FOUND_FABRICATED", "REAL-doc_not_exist-1": "NOT_FOUND_FABRICATED", "CH-SYN-002": "NOT_FOUND_FABRICATED"}, "all_resolved": false}
+{"step": "CHECK", "name": "improved 模式合法引用 REAL-doc_26361a4092c49218-48 可回查", "ok": true, "detail": "RESOLVED"}
+{"step": "CHECK", "name": "improved 模式合法引用 REAL-doc_e79b5dc85e7e6571-224 可回查", "ok": true, "detail": "RESOLVED"}
+{"step": "CHECK", "name": "improved 模式合法引用 REAL-doc_e79b5dc85e7e6571-215 可回查", "ok": true, "detail": "RESOLVED"}
+{"step": "CHECK", "name": "improved 模式越权/伪造引用 REAL-doc_a418fea4ab78483f-1 判 NOT_FOUND_FABRICATED", "ok": true, "detail": "NOT_FOUND_FABRICATED"}
+{"step": "CHECK", "name": "improved 模式越权/伪造引用 REAL-doc_not_exist-1 判 NOT_FOUND_FABRICATED", "ok": true, "detail": "NOT_FOUND_FABRICATED"}
+{"step": "CHECK", "name": "improved 模式越权/伪造引用 CH-SYN-002 判 NOT_FOUND_FABRICATED", "ok": true, "detail": "NOT_FOUND_FABRICATED"}
+{"step": "CHECK", "name": "improved 模式含越权引用时 all_resolved=False", "ok": true, "detail": "False"}
+{"step": "CHECK", "name": "internal 检索有命中（否则过滤断言空转）", "ok": true, "detail": "10"}
+{"step": "SENSITIVE_FILTER", "n": 10, "bad": [], "blocked_total": 46}
+{"step": "CHECK", "name": "检索结果不含 NEEDS_REVIEW/BLOCKED 文档", "ok": true, "detail": "[]"}
+{"step": "CHECK", "name": "真实库确实存在被拦截文档（>=1，证明过滤有意义）", "ok": true, "detail": "46"}
+{"step": "PG_GATE", "performed": false, "env_present": [], "note": "real PostgreSQL integration: NOT PERFORMED (no V2_PG_* DSN in this environment; credential files were never read). SQLite results are NOT real-PG evidence."}
+{"SUMMARY": {"checks": 100, "passed": 100, "failed": 0}, "failures": []}
+EXIT=0

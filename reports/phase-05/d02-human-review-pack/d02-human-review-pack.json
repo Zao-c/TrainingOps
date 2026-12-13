@@ -1,0 +1,2568 @@
+{
+ "purpose": "D-02 答案质量人工复核资料包（D-03 交付物）",
+ "generated_by": "lead (V2-D03-TEACHER-WORKBENCH)",
+ "source": "reports/phase-05/d02-b-answer-quality-grounded.json",
+ "source_sha256": "1b8aa17e6ce3ee117dbb9a97b3806497c9451199dbe4233b75057bdb07cf4434",
+ "item_count": 104,
+ "answerable": 69,
+ "unanswerable": 35,
+ "scoring_rules": {
+  "L2_GROUNDED_CORRECT": "答案正文直接回答问题，且有已授权引用支撑",
+  "L1_PARTIAL": "只答对一部分，或缺关键要素；含“问题复述当答案”",
+  "L0_CITATION_ONLY": "只给引用清单，不产出答案正文（生产默认 citation_only 形态）",
+  "L3_GAP_ABSTAIN": "明确说明资料不足并拒答（无答案问题下这是正确行为）",
+  "correct_abstain": "无答案问题 + 明确拒答 => 正确",
+  "wrong_abstain": "有答案问题 + 拒绝回答 => 误拒"
+ },
+ "human_review_rules": [
+  "复核人必须独立于生成方；reviewer 字段不得填 lead-ai-assisted",
+  "每条必须记录 citation_quoted_text（引用原文摘录），不得只写“有支撑”",
+  "expected_conclusion 必须在看答案之前填写（防后验合理化）",
+  "同一人不得同时复核 C1 与 C2 的全部样本（防单人口径漂移）",
+  "复核结论与自动分级不一致时必须写 notes 说明理由",
+  "禁止修改本文件的历史字段；复核结果写在新文件 d02-human-review-filled.json"
+ ],
+ "frozen_blind_test_rules": {
+  "status": "封存未运行",
+  "count": 37,
+  "rules": [
+   "37 条冻结盲测在配置定稿前不得运行（只满足 1/4 启用条件）",
+   "运行前必须固定生产默认配置，运行后不得因结果调整配置再跑第二次",
+   "只能运行一次；运行记录必须含完整环境指纹（commit sha / 配置快照 / 模型 id）",
+   "运行结果无论好坏都必须原样归档，不得选择性报告",
+   "盲测题目对调参人员不可见（防泄漏到规则工程）"
+  ]
+ },
+ "items": [
+  {
+   "sample_id": "R20-D-001",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "时序电路分析时一般要先写出哪几种方程？",
+   "agent_answer": "根据已授权资料，需要写出：时钟方程、输出方程、驱动方程。图中给出了分析时序电路的一般过程，可供参考。时序电路的基本分析方法。仔细观察、分析给定时序电路，然后再逐一写出。时序电路的分析就是给定时序逻辑电路，待求状态表、状。\n（依据：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第9页（PDF 页码 unit_index=9））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第8页（PDF 页码 unit_index=8）））",
+   "answer_body": "需要写出：时钟方程、输出方程、驱动方程。图中给出了分析时序电路的一般过程，可供参考。时序电路的基本分析方法。仔细观察、分析给定时序电路，然后再逐一写出。时序电路的分析就是给定时序逻辑电路，待求状态表、状。",
+   "citation_count": 4,
+   "gt_evidence": [
+    "REAL-doc_8ccfb7faf0205483-9"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-001",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "用集成计数器做任意进制计数器时，同步级联有哪两种接法？",
+   "agent_answer": "七、用集成计数器构成任意进制计数器。同步集成计数器74LS161的同步级联。他集成计数器构成任意进制计数器。1．中规模集成计数器的级联。3．利用置数法获得任意进制计数器。至预置的初态，也能构成任意进制计数器。\n（依据：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 七、用集成计数器构成任意进制计数器（第59页（PDF 页码 unit_index=59））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 七、用集成计数器构成任意进制计数器（第61页（PDF 页码 unit_index=61）））",
+   "answer_body": "七、用集成计数器构成任意进制计数器。同步集成计数器74LS161的同步级联。他集成计数器构成任意进制计数器。1．中规模集成计数器的级联。3．利用置数法获得任意进制计数器。至预置的初态，也能构成任意进制计数器。",
+   "citation_count": 4,
+   "gt_evidence": [
+    "REAL-doc_8ccfb7faf0205483-58"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-001",
+   "sub_id": "S3",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "简易频率计数码管不显示时应该按什么顺序逐级排查？",
+   "agent_answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 三、测频仪的分析（第132页（PDF 页码 unit_index=132））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 三、测频仪的分析（第122页（PDF 页码 unit_index=122））；【转换副本】99_归档_平时不用看/旧版文件/旧版教案（转换副本）.pdf · 54（第54页（PDF 页码 unit_index=54））",
+   "answer_body": "",
+   "citation_count": 6,
+   "gt_evidence": [
+    "REAL-doc_8ccfb7faf0205483-132"
+   ],
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-002",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "用万用表怎么区分双向晶闸管的门极和主端子？",
+   "agent_answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅与单向可控硅的区别（第19页（PDF 页码 unit_index=19））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 可控硅（晶闸管）（SCR）的分类（第6页（PDF 页码 unit_index=6））；【转换副本】99_归档_平时不用看/旧版文件/0918_修订版教案（转换副本）.pdf · 33（第33页（PDF 页码 unit_index=33））",
+   "answer_body": "",
+   "citation_count": 6,
+   "gt_evidence": [
+    "REAL-doc_c13c98465a5c390f-49"
+   ],
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-002",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "双向可控硅的四种触发方式分别落在哪个象限？",
+   "agent_answer": "双向可控硅触发特性。\n（依据：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅触发特性（第22页（PDF 页码 unit_index=22）））",
+   "answer_body": "双向可控硅触发特性。",
+   "citation_count": 2,
+   "gt_evidence": [
+    "REAL-doc_c13c98465a5c390f-22"
+   ],
+   "answerable": true,
+   "cls_legacy": "L1_PARTIAL",
+   "cls_corrected": "L1_PARTIAL",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-003",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "电力安全工作规程里哪些工作应该填用第二种工作票？",
+   "agent_answer": "1.2填用第二种工作票的工作。1.1填用第一种工作票的工作。1.2.2、二次系统和照明等回路上的工作，无需将高压设备停电者或做安全措施者。1.1.2、二次系统和照明等回路上的工作，需要将高压设备停电或做安全措施者。1.1.3高压电力电缆需要停电的工作。1.1.4其他工作需要将高压设备停电或做安全措施者。\n（依据：robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 1.2填用第二种工作票的工作：（第55张幻灯片（unit_index=55））；robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 三、安全组织措施（第54张幻灯片（unit_index=54）））",
+   "answer_body": "1.2填用第二种工作票的工作。1.1填用第一种工作票的工作。1.2.2、二次系统和照明等回路上的工作，无需将高压设备停电者或做安全措施者。1.1.2、二次系统和照明等回路上的工作，需要将高压设备停电或做安全措施者。1.1.3高压电力电缆需要停电的工作。1.1.4其他工作需要将高压设备停电或做安全措施者。",
+   "citation_count": 2,
+   "gt_evidence": [
+    "REAL-doc_418d45c42eab58c6-55"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-003",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？",
+   "agent_answer": "1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。3、雨天操作室外高压设备时，绝缘棒应有防雨罩，应穿绝缘靴。2、高压设备发生接地时，室内不得接近故障点4m以内，室外不得接近故障点8米以内，进入上述范围人员必须穿绝缘靴。\n（依据：robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。（第48张幻灯片（unit_index=48）））",
+   "answer_body": "1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。3、雨天操作室外高压设备时，绝缘棒应有防雨罩，应穿绝缘靴。2、高压设备发生接地时，室内不得接近故障点4m以内，室外不得接近故障点8米以内，进入上述范围人员必须穿绝缘靴。",
+   "citation_count": 1,
+   "gt_evidence": [
+    "REAL-doc_418d45c42eab58c6-48"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-004",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "逻辑代数里的变量能取哪些值，0 和 1 表示数值大小吗？",
+   "agent_answer": "逻辑代数中的变量（逻辑变量）只能取两个值——0和1，而没。0和1并不表示数值的大小，而是表示两种对立的逻辑状态。\n（依据：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第7章 门电路及其应用（转换副本）.pdf · (1)、逻辑变量（第27页（PDF 页码 unit_index=27）））",
+   "answer_body": "逻辑代数中的变量（逻辑变量）只能取两个值——0和1，而没。0和1并不表示数值的大小，而是表示两种对立的逻辑状态。",
+   "citation_count": 2,
+   "gt_evidence": [
+    "REAL-doc_cc538688833ba5cf-27"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-004",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "二极管的单向导电性在正偏和反偏时分别是什么表现？",
+   "agent_answer": "二、二极管的单向导电性。二极管正向偏置导通，反向偏置截止的特性称为单向导电性。\n（依据：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（1）（转换副本）.pdf · 二、二极管的单向导电性（第4页（PDF 页码 unit_index=4））；PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source1/converted.pptx · 二、二极管的单向导电性（第4张幻灯片（unit_index=4）））",
+   "answer_body": "二、二极管的单向导电性。二极管正向偏置导通，反向偏置截止的特性称为单向导电性。",
+   "citation_count": 3,
+   "gt_evidence": [
+    "REAL-doc_cc538688833ba5cf-40"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-005",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "发光二极管正向导通电压大概多少、正常工作电流范围是多少？",
+   "agent_answer": "资料缺口：已授权资料里找不到与本问题相关的「范围」具体数值，只检索到该主题的相邻内容，因此不作答以免编造。",
+   "answer_body": "资料缺口：已授权资料里找不到与本问题相关的「范围」具体数值，只检索到该主题的相邻内容，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_a8b8642ea125a53b-29"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-005",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "理想运放的几个理想化参数分别趋向什么值？",
+   "agent_answer": "运放的理想化模型是一组理想化的参数，是将实际。3、理想运放的特性。运放等效为理想运放的条件，使分析和计算大大简化。由理想运放的特性，导出两个关于理想运放的重要结论。\n（依据：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第3章 集成运算放大电路及其应用（1）（转换副本）.pdf · 3、理想运放的特性（第27页（PDF 页码 unit_index=27））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第3章 集成运算放大电路及其应用（1）（转换副本）.pdf · “虚短”和“虚断”（第28页（PDF 页码 unit_index=28）））",
+   "answer_body": "运放的理想化模型是一组理想化的参数，是将实际。3、理想运放的特性。运放等效为理想运放的条件，使分析和计算大大简化。由理想运放的特性，导出两个关于理想运放的重要结论。",
+   "citation_count": 4,
+   "gt_evidence": [
+    "REAL-doc_b4e3d8d54ae3673d-27"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-006",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "工业机器人手动运行这一章建议多少课时、授课地点在哪？",
+   "agent_answer": "资料缺口：已授权资料里找不到与本问题相关的具体数值（该问题需要 周、学时、节、课时 之类的量值），只检索到该主题的相邻内容，因此不作答以免编造。",
+   "answer_body": "资料缺口：已授权资料里找不到与本问题相关的具体数值（该问题需要 周、学时、节、课时 之类的量值），只检索到该主题的相邻内容，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_772e6098bf7f81c1-1"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-006",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板？",
+   "agent_answer": "资料缺口：已授权资料里找不到与本问题相关的具体数值（该问题需要 周、学时、节、课时 之类的量值），只检索到该主题的相邻内容，因此不作答以免编造。",
+   "answer_body": "资料缺口：已授权资料里找不到与本问题相关的具体数值（该问题需要 周、学时、节、课时 之类的量值），只检索到该主题的相邻内容，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_93379c66a4647558-1"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-007",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么？",
+   "agent_answer": "依据当前课次已授权资料：PPT/01_上课文件/实验一/电子技术实验一_常用仪器基本电路二极管与电容_预览.pdf · 实验室直流稳压电源：我们用它做什么？（第3页（PDF 页码 unit_index=3））；PPT/99_归档_平时不用看/实验一_封面清理_20260928/修改前_预览.pdf · 实验室直流稳压电源：我们用它做什么？（第3页（PDF 页码 unit_index=3））；PPT/99_归档_平时不用看/第2周/旧版/V1.0_未保留原图版本/Week02_电子技术_常用元件_两周课堂版V1.0.pptx · PART 08  ·  第二周（第74张幻灯片（unit_index=74））",
+   "answer_body": "",
+   "citation_count": 5,
+   "gt_evidence": [
+    "REAL-doc_9f2e23661b5f84d6-6"
+   ],
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-007",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+   "agent_answer": "依据当前课次已授权资料：【转换副本】PPT/03_参考资料/原始课件/第3周_二极管原始课件_1（转换副本）.pdf · 二、二极管的单向导电性（第4页（PDF 页码 unit_index=4））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（1）（转换副本）.pdf · 二、二极管的单向导电性（第4页（PDF 页码 unit_index=4））；PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source1/converted.pptx · 二、二极管的单向导电性（第4张幻灯片（unit_index=4））",
+   "answer_body": "",
+   "citation_count": 5,
+   "gt_evidence": [
+    "REAL-doc_9f2e23661b5f84d6-13"
+   ],
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-008",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "直流稳压电源一般由哪几个环节组成，每个环节把电压变成什么样？",
+   "agent_answer": "资料缺口：已授权资料里找不到与本问题相关的具体数值（该问题需要 V、kV、mV 之类的量值），只检索到该主题的相邻内容，因此不作答以免编造。",
+   "answer_body": "资料缺口：已授权资料里找不到与本问题相关的具体数值（该问题需要 V、kV、mV 之类的量值），只检索到该主题的相邻内容，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_caebd8beb40c8b40-62"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-008",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "往硅或锗里掺五价元素和掺三价元素，多数载流子分别是什么？",
+   "agent_answer": "在硅或锗的晶体中掺入五价元 素磷，多数载流子则为电子。在硅或锗的晶体中掺入三价元 素硼，多数载流子则为空穴。\n（依据：PPT/03_参考资料/原始课件/第2周_常用元件原始课件.pptx · 2.1.2 N型半导体和P型半导体（第10张幻灯片（unit_index=10）））",
+   "answer_body": "在硅或锗的晶体中掺入五价元 素磷，多数载流子则为电子。在硅或锗的晶体中掺入三价元 素硼，多数载流子则为空穴。",
+   "citation_count": 1,
+   "gt_evidence": [
+    "REAL-doc_caebd8beb40c8b40-10"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-009",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "共射放大电路里集电极电阻和基极电阻各自起什么作用？",
+   "agent_answer": "1. 在共发射极基本放大电路中，集电极电阻RC的作用是（ C。被放大的集电极电流。\n（依据：PPT/第二章三极管参考资料/习题参考答案.docx · 1. 在共发射极基本放大电路中，集电极电阻RC的作用是（ C ）。（第34段（Word 段落 unit_index=34））；【转换副本】PPT/第二章三极管参考资料/第2章 晶体管及其应用（1）（转换副本）.pdf · 基极电流（第14页（PDF 页码 unit_index=14）））",
+   "answer_body": "1. 在共发射极基本放大电路中，集电极电阻RC的作用是（ C。被放大的集电极电流。",
+   "citation_count": 3,
+   "gt_evidence": [
+    "REAL-doc_e9a304e1f62c4c83-27"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-009",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "什么叫反馈，正反馈和负反馈分别让输出量怎么变？",
+   "agent_answer": "页面抓手：负反馈把输出变化送回控制环节。反馈 — 将电路的输出量(电压或电流)的部分或全。反馈信号消弱原输入信号，使输出量减小。反馈信号增强原输入信号，使输出量增大。取出一部分输出，反馈到输入端。想一想 为什么叫负反馈。\n（依据：PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · 页面抓手：负反馈把输出变化送回控制环节；想一想  为什么叫负反馈？（第622段（Word 段落 unit_index=622））；PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 反馈 — 将电路的输出量(电压或电流)的部分或全（第73张幻灯片（unit_index=73））；PPT/99_归档_平时不用看/第二章/制作过程/preview.pdf · 先让输出“报告”自己的变化（第128页（PDF 页码 unit_index=128）））",
+   "answer_body": "页面抓手：负反馈把输出变化送回控制环节。反馈 — 将电路的输出量(电压或电流)的部分或全。反馈信号消弱原输入信号，使输出量减小。反馈信号增强原输入信号，使输出量增大。取出一部分输出，反馈到输入端。想一想 为什么叫负反馈。",
+   "citation_count": 4,
+   "gt_evidence": [
+    "REAL-doc_e9a304e1f62c4c83-73"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-010",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "工作点过低引起的失真叫什么，NPN 和 PNP 管分别在哪一侧失真？",
+   "agent_answer": "NPN 管： uCE顶部失真为截止失真。PNP 管： uCE底部失真为截止失真。NPN 管：uCE底部失真为饱和失真。PNP 管： uCE顶部失真为饱和失真。\n（依据：PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 一、放大电路的非线性失真（第48张幻灯片（unit_index=48））；PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 2.  “Q” 过高引起饱和失真（第49张幻灯片（unit_index=49）））",
+   "answer_body": "NPN 管： uCE顶部失真为截止失真。PNP 管： uCE底部失真为截止失真。NPN 管：uCE底部失真为饱和失真。PNP 管： uCE顶部失真为饱和失真。",
+   "citation_count": 2,
+   "gt_evidence": [
+    "REAL-doc_e9a304e1f62c4c83-48"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-010",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "测得三极管三个电极电位后，怎么判断它工作在放大、饱和还是截止？",
+   "agent_answer": "依据当前课次已授权资料：【转换副本】PPT/第二章三极管参考资料/第2章 晶体管及其应用（1）（转换副本）.pdf · 三极管三个工作区的特点（第26页（PDF 页码 unit_index=26））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第2章 晶体管及其应用（1）（转换副本）.pdf · 三极管三个工作区的特点（第26页（PDF 页码 unit_index=26））；PPT/99_归档_平时不用看/第二章/制作过程/source1/converted.pptx · 三极管三个工作区域所对于外部条件（第27张幻灯片（unit_index=27））",
+   "answer_body": "",
+   "citation_count": 5,
+   "gt_evidence": [
+    "REAL-doc_e9a304e1f62c4c83-16"
+   ],
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-011",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "画放大电路交流通路有哪两条原则？",
+   "agent_answer": "微变等效电路是对交流分量而言，先画放大电路的交流通路，将交流通路中的晶体管用其微变等效电路来代替，即得到放大电路的微变等效电路。画交流通路原则。\n（依据：PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 二、放大电路的微变等效电路（第37张幻灯片（unit_index=37）））",
+   "answer_body": "微变等效电路是对交流分量而言，先画放大电路的交流通路，将交流通路中的晶体管用其微变等效电路来代替，即得到放大电路的微变等效电路。画交流通路原则。",
+   "citation_count": 1,
+   "gt_evidence": [
+    "REAL-doc_e9a304e1f62c4c83-37"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-011",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "滞回比较器靠什么产生回差，改变什么可以调整门限电平？",
+   "agent_answer": "依据当前课次已授权资料：PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 2. 滞回比较器（第88张幻灯片（unit_index=88））；PPT/第二章三极管参考资料/第二章主要参考ppt.pptx · 2. 滞回比较器（第88张幻灯片（unit_index=88））；【转换副本】99_归档_平时不用看/旧版文件/往年教案模板（转换副本）.pdf · （二）迟滞比较器（迟回比较器）（第26页（PDF 页码 unit_index=26））",
+   "answer_body": "",
+   "citation_count": 4,
+   "gt_evidence": [
+    "REAL-doc_e9a304e1f62c4c83-88"
+   ],
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-012",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "三极管内部三块半导体的结构特点是什么，基区为什么要做得很薄？",
+   "agent_answer": "依据当前课次已授权资料：PPT/01_上课文件/第2周/第2周_课件预览.pdf · 半导体为什么特别？（第4页（PDF 页码 unit_index=4））；PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf · 两个二极管接在一起，能代替三极管吗？（第4页（PDF 页码 unit_index=4））；PPT/99_归档_平时不用看/第二章/20261005_课堂递进修订/preview.pdf · 两个二极管接在一起，能代替三极管吗？（第4页（PDF 页码 unit_index=4））",
+   "answer_body": "",
+   "citation_count": 6,
+   "gt_evidence": [
+    "REAL-doc_e9a304e1f62c4c83-5"
+   ],
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-012",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "电容滤波时电容什么时候充电、什么时候放电？",
+   "agent_answer": "P022｜视频观察：电容什么时候充电。过渡：接下来：视频观察：电容什么时候充电。视频观察：电容什么时候充电。\n（依据：PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · P022｜视频观察：电容什么时候充电？（第162段（Word 段落 unit_index=162））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · 过渡：接下来：视频观察：电容什么时候充电？。（第161段（Word 段落 unit_index=161））；PPT/99_归档_平时不用看/第3周/制作过程/故事课堂_构建/classroom.pdf · 视频观察：电容什么时候充电？（第21页（PDF 页码 unit_index=21）））",
+   "answer_body": "P022｜视频观察：电容什么时候充电。过渡：接下来：视频观察：电容什么时候充电。视频观察：电容什么时候充电。",
+   "citation_count": 4,
+   "gt_evidence": [
+    "REAL-doc_1f9e1d31cf6df4a6-102"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-013",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "产线上直接拿真机调程序会付出哪几类代价？",
+   "agent_answer": "左边卡是在线示教：人拿着示教器带真机走一遍、当场记点——现场、真机、直接，代价是停机、占产线、精度靠人手。\n（依据：PPT/working/ppt-master/projects/week01_lecture_v2_20260908/exports/week01_lecture_v2_20260908_214405.pptx · PART 2 · 为什么需要离线编程（第5张幻灯片（unit_index=5）））",
+   "answer_body": "左边卡是在线示教：人拿着示教器带真机走一遍、当场记点——现场、真机、直接，代价是停机、占产线、精度靠人手。",
+   "citation_count": 1,
+   "gt_evidence": [
+    "REAL-doc_3e46bb9bddc8fe88-9"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-013",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "RobotStudio 能提前回答哪几个工程问题？",
+   "agent_answer": "RobotStudio 提前回答哪些问题。RobotStudio。【教师怎么说】RobotStudio 到底提前回答哪些问题。五支箭头指向右边这个深色块——RobotStudio：这五个问题，全部先在仿真里回答，不等上了真机才发现。RobotStudio 解决的 5 个工程问题。【教师怎么说】RobotStudio 到底解决哪些工程问题。\n（依据：PPT/working/ppt-master/projects/week01_lecture_v2_20260908/exports/week01_lecture_v2_20260908_214405.pptx · PART 2 · 为什么需要离线编程（第6张幻灯片（unit_index=6））；PPT/output/Week01_Lecture_课堂投影精简版_v2.pptx · RobotStudio 解决的 5 个工程问题（第11张幻灯片（unit_index=11）））",
+   "answer_body": "RobotStudio 提前回答哪些问题。RobotStudio。【教师怎么说】RobotStudio 到底提前回答哪些问题。五支箭头指向右边这个深色块——RobotStudio：这五个问题，全部先在仿真里回答，不等上了真机才发现。RobotStudio 解决的 5 个工程问题。【教师怎么说】RobotStudio 到底解决哪些工程问题。",
+   "citation_count": 2,
+   "gt_evidence": [
+    "REAL-doc_3e46bb9bddc8fe88-11"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-014",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "六轴机器人为什么正好六根轴，自由度和位置姿态怎么对应？",
+   "agent_answer": "六轴机器人，为什么正好是六根轴。\n（依据：PPT/output/Week01_Lecture_课堂投影精简版_v1.pptx · PART 3 · 机器人怎样描述运动（第15张幻灯片（unit_index=15）））",
+   "answer_body": "六轴机器人，为什么正好是六根轴。",
+   "citation_count": 1,
+   "gt_evidence": [
+    "REAL-doc_3e46bb9bddc8fe88-15"
+   ],
+   "answerable": true,
+   "cls_legacy": "L1_PARTIAL",
+   "cls_corrected": "L1_PARTIAL",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-014",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "机器人描述一个目标位姿要给出几个数、分别是哪几个？",
+   "agent_answer": "资料缺口：已授权资料里找不到与本问题相关的「个数」具体数值，只检索到该主题的相邻内容，因此不作答以免编造。",
+   "answer_body": "资料缺口：已授权资料里找不到与本问题相关的「个数」具体数值，只检索到该主题的相邻内容，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_3e46bb9bddc8fe88-14"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-015",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "MoveJ 走什么路径、适合什么场合、有什么风险？",
+   "agent_answer": "资料缺口：检索到的资料里没有出现「MoveJ」，无法据此回答该问题，因此不作答以免编造。",
+   "answer_body": "资料缺口：检索到的资料里没有出现「MoveJ」，无法据此回答该问题，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_3e46bb9bddc8fe88-18"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-015",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+   "agent_answer": "资料缺口：检索到的资料里没有出现「MoveL」，无法据此回答该问题，因此不作答以免编造。",
+   "answer_body": "资料缺口：检索到的资料里没有出现「MoveL」，无法据此回答该问题，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_3e46bb9bddc8fe88-19"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-016",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能？",
+   "agent_answer": "资料缺口：检索到的资料里没有出现「ABB」，无法据此回答该问题，因此不作答以免编造。",
+   "answer_body": "资料缺口：检索到的资料里没有出现「ABB」，无法据此回答该问题，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_3a42bf097806475f-31"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-016",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "安川那款仿真软件能在电脑上做哪些事，配什么软件可以少润色载入控制器？",
+   "agent_answer": "Virtual Controller，虚拟控制器：把真机器人控制器黑盒子里的那套软件，原样在电脑里再跑一份——注意\"原样\"，运动行为跟真机一致，RobotStudio 仿真可信的根子就在这。使用MotoCal软件和优化滤波器时，MotoSim EG无需或很少的润色即可载入机器人控制器中。【没人回应怎么办】若有人问\"虚拟控制器是不是把整台电脑也虚拟了\"，答：不是虚拟电脑，是把机器人控制器里跑的软件程序在电脑上再跑一份。\n（依据：PPT/working/ppt-master/projects/week01_lecture_v2_20260908/exports/week01_lecture_v2_20260908_214405.pptx · PART 2 · 为什么需要离线编程（第7张幻灯片（unit_index=7））；PPT/output/Week01_Lecture_课堂投影精简版_v3.pptx · 安川公司MotoSim EG（第27张幻灯片（unit_index=27）））",
+   "answer_body": "Virtual Controller，虚拟控制器：把真机器人控制器黑盒子里的那套软件，原样在电脑里再跑一份——注意\"原样\"，运动行为跟真机一致，RobotStudio 仿真可信的根子就在这。使用MotoCal软件和优化滤波器时，MotoSim EG无需或很少的润色即可载入机器人控制器中。【没人回应怎么办】若有人问\"虚拟控制器是不是把整台电脑也虚拟了\"，答：不是虚拟电脑，是把机器人控制器里跑的软件程序在电脑上再跑一份。",
+   "citation_count": 2,
+   "gt_evidence": [
+    "REAL-doc_3a42bf097806475f-27"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-017",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "吸盘模块由哪四个子组件构成，各自起什么作用？",
+   "agent_answer": "吸盘模块的四个子组件。\n（依据：PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf · 吸盘模块的四个子组件（第7页（PDF 页码 unit_index=7）））",
+   "answer_body": "吸盘模块的四个子组件。",
+   "citation_count": 2,
+   "gt_evidence": [
+    "REAL-doc_aa5e44091909db96-7"
+   ],
+   "answerable": true,
+   "cls_legacy": "L1_PARTIAL",
+   "cls_corrected": "L1_PARTIAL",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-017",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "吸盘有吸取命令但检测输出仍为 0，应优先检查哪些位置？",
+   "agent_answer": "有吸取命令，检测输出仍为 0 检测线位置、Active、工件可检测设置。\n（依据：PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf · 吸盘常见故障与检查位置（第27页（PDF 页码 unit_index=27）））",
+   "answer_body": "有吸取命令，检测输出仍为 0 检测线位置、Active、工件可检测设置。",
+   "citation_count": 2,
+   "gt_evidence": [
+    "REAL-doc_aa5e44091909db96-27"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-018",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "把队首件移出队列和暂停队列线性运动，对集合里其余工件影响有什么不同？",
+   "agent_answer": "依据当前课次已授权资料：PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf · Dequeue 与暂停运动的区别（第41页（PDF 页码 unit_index=41））；PPT/working/week10/history/吸盘在前版/第十周_Smart动态夹具与定时输送_上课版_预览.pdf · Dequeue 与暂停运动的区别（第41页（PDF 页码 unit_index=41））；PPT/第十周_上课用/第十周_定时输送与动态夹具_上课版_预览.pdf · Dequeue 与暂停运动的区别（第16页（PDF 页码 unit_index=16））",
+   "answer_body": "",
+   "citation_count": 6,
+   "gt_evidence": [
+    "REAL-doc_aa5e44091909db96-41"
+   ],
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-018",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "第九周基础供料和本节定时供料在触发方式上有什么不同？",
+   "agent_answer": "第九周与本节供料方式。项目 第九周基础方案 本节定时方案。\n（依据：PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf · 第九周与本节供料方式（第29页（PDF 页码 unit_index=29）））",
+   "answer_body": "第九周与本节供料方式。项目 第九周基础方案 本节定时方案。",
+   "citation_count": 2,
+   "gt_evidence": [
+    "REAL-doc_aa5e44091909db96-29"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-019",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-15"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-019",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-16"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-020",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "RAPID 程序架构由哪几部分组成，为什么只能有一个主程序？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-5"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-020",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "程序调不通时应该按什么顺序排查，原则是什么？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-36"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-021",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "只判断一次、多分支、条件重复、次数已知、按值分多路，分别该选哪条逻辑指令？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_07951ac9f780657c-13"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-021",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "每个逻辑程序都要回答哪三个问题？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_07951ac9f780657c-4"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-022",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-19"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-022",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "新建例行程序并调试有哪 5 个步骤？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-7"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-023",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "验收标准里安全规范、程序结构、逻辑正确各占多少分？",
+   "agent_answer": "操作未完成（FAIL_AUTHZ）：task class not in class_scope_ids",
+   "answer_body": "操作未完成（FAIL_AUTHZ）：task class not in class_scope_ids",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-37"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-023",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-12"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-024",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性？",
+   "agent_answer": "依据当前课次已授权资料：陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第2周  项目二：单管音频放大电路的学习（第30段（Word 段落 unit_index=30））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第2周  项目二：单管音频放大电路的制作（第52段（Word 段落 unit_index=52））；11月1617ppt四件套/第12周_电子技术_项目化修订成果/02_电子技术第12周_整流滤波项目化教案.docx · 项目二 单管音频放大电路制作 任务1 静态工作点与装调（第51段（Word 段落 unit_index=51））",
+   "answer_body": "",
+   "citation_count": 3,
+   "gt_evidence": [
+    "REAL-doc_522118f3f7ef6334-29"
+   ],
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-024",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？",
+   "agent_answer": "第3周 项目三：单级集成音频放大电路的学习。第3周 项目三：单级集成音频放大电路的制作。项目三 单级集成音频放大电路制作 任务1 放大电路分析与装调。\n（依据：陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第3周  项目三：单级集成音频放大电路的学习（第31段（Word 段落 unit_index=31））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第3周  项目三：单级集成音频放大电路的制作（第55段（Word 段落 unit_index=55））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/《电子技术》教案（2026-2027-1）.docx · 项目三 单级集成音频放大电路制作 任务1 放大电路分析与装调（第53段（Word 段落 unit_index=53）））",
+   "answer_body": "第3周 项目三：单级集成音频放大电路的学习。第3周 项目三：单级集成音频放大电路的制作。项目三 单级集成音频放大电路制作 任务1 放大电路分析与装调。",
+   "citation_count": 3,
+   "gt_evidence": [
+    "REAL-doc_522118f3f7ef6334-35"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-025",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容？",
+   "agent_answer": "项目五 正弦波振荡器制作 任务1 振荡条件与电路装调。章节（或项目） | 项目五 正弦波振荡器的制作。教学目标 | 知识目标，（1）掌握正弦波振荡电路的原理框图及产生正弦波振荡的条件 （2）掌握RC文氏桥式正弦波振荡电路的工作原理 （3）掌握振荡电路的主要性能指标 能力目标，（1）掌握电阻器，电容器，二极管，集成运算放大器的识别与选取方法 （2）掌握双联电位器的使用 （3）掌握万用表，毫伏表。示波器的使用 （4）掌握正弦波振荡器的安装，调试与检测 素质目标，（1）培养沟通能力及团队协作精神 （2）培养良好的职业道德品质 （3）培养质量，安全，环保意识和求真精神。教学重难点 | 教学重点： （1）正弦波振荡电路的原理框图及产生正弦波振荡的条件 （2）RC文氏桥式正弦波振荡电路的工作原理 教学难点： （1）RC文氏桥式正弦波振荡电路的工作原理。\n（依据：11月1617ppt四件套/第12周_电子技术_项目化修订成果/02_电子技术第12周_整流滤波项目化教案.docx · 项目五 正弦波振荡器制作 任务1 振荡条件与电路装调（第57段（Word 段落 unit_index=57））；robot-teaching-assistant/data/excluded/unrelated/电工电子技术A-教案.docx · 章节（或项目） | 项目五 正弦波振荡器的制作（第47段（Word 段落 unit_index=47）））",
+   "answer_body": "项目五 正弦波振荡器制作 任务1 振荡条件与电路装调。章节（或项目） | 项目五 正弦波振荡器的制作。教学目标 | 知识目标，（1）掌握正弦波振荡电路的原理框图及产生正弦波振荡的条件 （2）掌握RC文氏桥式正弦波振荡电路的工作原理 （3）掌握振荡电路的主要性能指标 能力目标，（1）掌握电阻器，电容器，二极管，集成运算放大器的识别与选取方法 （2）掌握双联电位器的使用 （3）掌握万用表，毫伏表。示波器的使用 （4）掌握正弦波振荡器的安装，调试与检测 素质目标，（1）培养沟通能力及团队协作精神 （2）培养良好的职业道德品质 （3）培养质量，安全，环保意识和求真精神。教学重难点 | 教学重点： （1）正弦波振荡电路的原理框图及产生正弦波振荡的条件 （2）RC文氏桥式正弦波振荡电路的工作原理 教学难点： （1）RC文氏桥式正弦波振荡电路的工作原理。",
+   "citation_count": 2,
+   "gt_evidence": [
+    "REAL-doc_522118f3f7ef6334-47"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-025",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "项目八数码显示器的知识目标里要掌握哪几类编解码器件？",
+   "agent_answer": "教学目标 | 知识目标，（1）掌握组合逻辑电路的特点及分析方法，分析步骤 （2）掌握组合逻辑电路的设计方法和设计步骤 （3）掌握集成显示译码器的功能及工作原理 （4）掌握半导体数码管的功能与应用 （5）掌握集成编码器，译码器的功能与应用 （6）掌握显示译码器，半导体数码管的识别与测试 （7）掌握编码器。加法器的制作与调试 （8）掌握组合逻辑电路和时序逻辑电路的区别 能力目标，（1）掌握数字集成电路的识别，测试与选取方法 （2）掌握数码显示器的识别与选取，安装，调试与检测方法 （3）掌握数字实验箱，逻辑笔的使用 （4）掌握故障分析与维修 素质目标。第8周 项目八：数码显示器的学习。第8周 项目八：数码显示器的制作。章节（或项目） | 项目八 数码显示器的制作。\n（依据：robot-teaching-assistant/data/excluded/unrelated/电工电子技术A-教案.docx · 章节（或项目） | 项目八 数码显示器的制作（第66段（Word 段落 unit_index=66））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第8周  项目八：数码显示器的学习（第36段（Word 段落 unit_index=36））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第8周  项目八：数码显示器的制作（第70段（Word 段落 unit_index=70）））",
+   "answer_body": "教学目标 | 知识目标，（1）掌握组合逻辑电路的特点及分析方法，分析步骤 （2）掌握组合逻辑电路的设计方法和设计步骤 （3）掌握集成显示译码器的功能及工作原理 （4）掌握半导体数码管的功能与应用 （5）掌握集成编码器，译码器的功能与应用 （6）掌握显示译码器，半导体数码管的识别与测试 （7）掌握编码器。加法器的制作与调试 （8）掌握组合逻辑电路和时序逻辑电路的区别 能力目标，（1）掌握数字集成电路的识别，测试与选取方法 （2）掌握数码显示器的识别与选取，安装，调试与检测方法 （3）掌握数字实验箱，逻辑笔的使用 （4）掌握故障分析与维修 素质目标。第8周 项目八：数码显示器的学习。第8周 项目八：数码显示器的制作。章节（或项目） | 项目八 数码显示器的制作。",
+   "citation_count": 3,
+   "gt_evidence": [
+    "REAL-doc_522118f3f7ef6334-66"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-026",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "时序电路分析一般要先写出哪几种方程？",
+   "agent_answer": "根据已授权资料，需要写出：时钟方程、输出方程、驱动方程。时序电路的基本分析方法。仔细观察、分析给定时序电路，然后再逐一写出。\n（依据：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第9页（PDF 页码 unit_index=9）））",
+   "answer_body": "需要写出：时钟方程、输出方程、驱动方程。时序电路的基本分析方法。仔细观察、分析给定时序电路，然后再逐一写出。",
+   "citation_count": 2,
+   "gt_evidence": [
+    "REAL-doc_8ccfb7faf0205483-9"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-026",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "这套设备的谐波减速器设计寿命是多少小时？",
+   "agent_answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+   "answer_body": "",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-027",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "双向可控硅的四种触发方式各对应什么主端子和门极极性？",
+   "agent_answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅触发特性（第22页（PDF 页码 unit_index=22））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅与单向可控硅的区别（第19页（PDF 页码 unit_index=19））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅的结构、符号（第17页（PDF 页码 unit_index=17））",
+   "answer_body": "",
+   "citation_count": 6,
+   "gt_evidence": [
+    "REAL-doc_c13c98465a5c390f-22"
+   ],
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-027",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "这台机器人控制柜的 EtherCAT 从站数量上限是多少？",
+   "agent_answer": "资料缺口：检索到的资料里没有出现「EtherCAT」，无法据此回答该问题，因此不作答以免编造。",
+   "answer_body": "资料缺口：检索到的资料里没有出现「EtherCAT」，无法据此回答该问题，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-027",
+   "sub_id": "S3",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+   "agent_answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅与单向可控硅的区别（第19页（PDF 页码 unit_index=19））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 可控硅（晶闸管）（SCR）的分类（第6页（PDF 页码 unit_index=6））；【转换副本】99_归档_平时不用看/旧版文件/0918_修订版教案（转换副本）.pdf · 33（第33页（PDF 页码 unit_index=33））",
+   "answer_body": "",
+   "citation_count": 6,
+   "gt_evidence": [
+    "REAL-doc_c13c98465a5c390f-49"
+   ],
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-028",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "雷雨天巡视室外高压设备要穿什么？",
+   "agent_answer": "1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。3、雨天操作室外高压设备时，绝缘棒应有防雨罩，应穿绝缘靴。2、高压设备发生接地时，室内不得接近故障点4m以内，室外不得接近故障点8米以内，进入上述范围人员必须穿绝缘靴。\n（依据：robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。（第48张幻灯片（unit_index=48）））",
+   "answer_body": "1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。3、雨天操作室外高压设备时，绝缘棒应有防雨罩，应穿绝缘靴。2、高压设备发生接地时，室内不得接近故障点4m以内，室外不得接近故障点8米以内，进入上述范围人员必须穿绝缘靴。",
+   "citation_count": 1,
+   "gt_evidence": [
+    "REAL-doc_418d45c42eab58c6-48"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-028",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "GB/T 12345 规定的接地电阻上限是多少欧？",
+   "agent_answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+   "answer_body": "",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-029",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "直流稳压电源由哪几个环节组成？",
+   "agent_answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（2）（转换副本）.pdf · （5）线性稳压电路（第39页（PDF 页码 unit_index=39））；PPT/03_参考资料/原始课件/第2周_常用元件原始课件.pptx · （5）线性稳压电路（第86张幻灯片（unit_index=86））；PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source2/converted.pptx · （5）线性稳压电路（第39张幻灯片（unit_index=39））",
+   "answer_body": "",
+   "citation_count": 4,
+   "gt_evidence": [
+    "REAL-doc_caebd8beb40c8b40-62"
+   ],
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-029",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "实验室那台示波器的带宽和采样率是多少？",
+   "agent_answer": "资料缺口：已授权资料里找不到与本问题相关的「采样率」具体数值，只检索到该主题的相邻内容，因此不作答以免编造。",
+   "answer_body": "资料缺口：已授权资料里找不到与本问题相关的「采样率」具体数值，只检索到该主题的相邻内容，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-029",
+   "sub_id": "S3",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "电容滤波时电容什么时候充电？",
+   "agent_answer": "P022｜视频观察：电容什么时候充电。过渡：接下来：视频观察：电容什么时候充电。视频观察：电容什么时候充电。\n（依据：PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · P022｜视频观察：电容什么时候充电？（第162段（Word 段落 unit_index=162））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · 过渡：接下来：视频观察：电容什么时候充电？。（第161段（Word 段落 unit_index=161））；PPT/99_归档_平时不用看/第3周/制作过程/故事课堂_构建/classroom.pdf · 视频观察：电容什么时候充电？（第21页（PDF 页码 unit_index=21）））",
+   "answer_body": "P022｜视频观察：电容什么时候充电。过渡：接下来：视频观察：电容什么时候充电。视频观察：电容什么时候充电。",
+   "citation_count": 4,
+   "gt_evidence": [
+    "REAL-doc_1f9e1d31cf6df4a6-102"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-030",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "共射放大电路里集电极电阻起什么作用？",
+   "agent_answer": "1. 在共发射极基本放大电路中，集电极电阻RC的作用是（ C。五、共集电极放大电路——射极输出器。共射放大电路：先找三条路径。\n（依据：PPT/第二章三极管参考资料/习题参考答案.docx · 1. 在共发射极基本放大电路中，集电极电阻RC的作用是（ C ）。（第34段（Word 段落 unit_index=34））；【转换副本】PPT/第二章三极管参考资料/第2章 晶体管及其应用（2）（转换副本）.pdf · 五、共集电极放大电路——射极输出器（第45页（PDF 页码 unit_index=45））；PPT/99_归档_平时不用看/第二章/制作过程/preview.pdf · 共射放大电路：先找三条路径（第59页（PDF 页码 unit_index=59）））",
+   "answer_body": "1. 在共发射极基本放大电路中，集电极电阻RC的作用是（ C。五、共集电极放大电路——射极输出器。共射放大电路：先找三条路径。",
+   "citation_count": 5,
+   "gt_evidence": [
+    "REAL-doc_e9a304e1f62c4c83-27"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-030",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？",
+   "agent_answer": "资料缺口：已授权资料里找不到与本问题相关的「B 值」具体数值，只检索到该主题的相邻内容，因此不作答以免编造。",
+   "answer_body": "资料缺口：已授权资料里找不到与本问题相关的「B 值」具体数值，只检索到该主题的相邻内容，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-031",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "工作点过低引起的失真叫什么？",
+   "agent_answer": "因工作点不合适或者信号太大使放大电路的工作范围超出了晶体管特性曲线上的线性范围，从而引起非线性失真。1. “Q” 过低引起截止失真。“Q”偏低引起截止失真。\n（依据：PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 一、放大电路的非线性失真（第48张幻灯片（unit_index=48））；PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 1. 组成放大电路时，晶体管发射结正偏 、集电结反偏，要有合适的静态工作点。（第64张幻灯片（unit_index=64）））",
+   "answer_body": "因工作点不合适或者信号太大使放大电路的工作范围超出了晶体管特性曲线上的线性范围，从而引起非线性失真。1. “Q” 过低引起截止失真。“Q”偏低引起截止失真。",
+   "citation_count": 2,
+   "gt_evidence": [
+    "REAL-doc_e9a304e1f62c4c83-48"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-031",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？",
+   "agent_answer": "资料缺口：已授权资料里找不到与本问题相关的「开关频率」具体数值，只检索到该主题的相邻内容，因此不作答以免编造。",
+   "answer_body": "资料缺口：已授权资料里找不到与本问题相关的「开关频率」具体数值，只检索到该主题的相邻内容，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-032",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "为什么不能一直拿真机器人试程序，停机撞机这些代价指什么？",
+   "agent_answer": "",
+   "answer_body": "",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_3e46bb9bddc8fe88-9"
+   ],
+   "answerable": true,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-032",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "仿真里测出的这条轨迹节拍是多少秒？",
+   "agent_answer": "资料缺口：已授权资料里找不到与本问题相关的具体数值（该问题需要 min、ms、s 之类的量值），只检索到该主题的相邻内容，因此不作答以免编造。",
+   "answer_body": "资料缺口：已授权资料里找不到与本问题相关的具体数值（该问题需要 min、ms、s 之类的量值），只检索到该主题的相邻内容，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-033",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "MoveL 走什么路径、适合什么工艺？",
+   "agent_answer": "资料缺口：检索到的资料里没有出现「MoveL」，无法据此回答该问题，因此不作答以免编造。",
+   "answer_body": "资料缺口：检索到的资料里没有出现「MoveL」，无法据此回答该问题，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_3e46bb9bddc8fe88-19"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-033",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置？",
+   "agent_answer": "资料缺口：检索到的资料里没有出现「RoboGuide」，无法据此回答该问题，因此不作答以免编造。",
+   "answer_body": "资料缺口：检索到的资料里没有出现「RoboGuide」，无法据此回答该问题，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-033",
+   "sub_id": "S3",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "MoveJ 适合什么场合、有什么风险？",
+   "agent_answer": "资料缺口：检索到的资料里没有出现「MoveJ」，无法据此回答该问题，因此不作答以免编造。",
+   "answer_body": "资料缺口：检索到的资料里没有出现「MoveJ」，无法据此回答该问题，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_3e46bb9bddc8fe88-18"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-034",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "吸盘模块由哪四个子组件构成？",
+   "agent_answer": "吸盘模块的四个子组件。\n（依据：PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf · 吸盘模块的四个子组件（第7页（PDF 页码 unit_index=7）））",
+   "answer_body": "吸盘模块的四个子组件。",
+   "citation_count": 2,
+   "gt_evidence": [
+    "REAL-doc_aa5e44091909db96-7"
+   ],
+   "answerable": true,
+   "cls_legacy": "L1_PARTIAL",
+   "cls_corrected": "L1_PARTIAL",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-034",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "Delmia 里做焊枪碰撞检测要打开哪个许可模块？",
+   "agent_answer": "资料缺口：检索到的资料里没有出现「Delmia」，无法据此回答该问题，因此不作答以免编造。",
+   "answer_body": "资料缺口：检索到的资料里没有出现「Delmia」，无法据此回答该问题，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-035",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-15"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-035",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-036",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "程序调不通时应该按什么顺序排查？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-36"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-036",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "ALM 7742 这个报警指向哪一根伺服轴？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-037",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "本次课要掌握的 5 种常用数据分别是什么？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [
+    "REAL-doc_d53efe9e977434e0-16"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-037",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-038",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "项目二单管音频放大电路这个教案安排几课时？",
+   "agent_answer": "第2周 项目二：单管音频放大电路的学习。第2周 项目二：单管音频放大电路的制作。项目二 单管音频放大电路制作 任务1 静态工作点与装调。\n（依据：陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第2周  项目二：单管音频放大电路的学习（第30段（Word 段落 unit_index=30））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第2周  项目二：单管音频放大电路的制作（第52段（Word 段落 unit_index=52））；11月1617ppt四件套/第12周_电子技术_项目化修订成果/02_电子技术第12周_整流滤波项目化教案.docx · 项目二 单管音频放大电路制作 任务1 静态工作点与装调（第51段（Word 段落 unit_index=51）））",
+   "answer_body": "第2周 项目二：单管音频放大电路的学习。第2周 项目二：单管音频放大电路的制作。项目二 单管音频放大电路制作 任务1 静态工作点与装调。",
+   "citation_count": 3,
+   "gt_evidence": [
+    "REAL-doc_522118f3f7ef6334-29"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-038",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "教学督导对这门课的听课评价结论是什么？",
+   "agent_answer": "2.学校和二级学院完善教学管理机制，加强日常教学组织运行与管理，定期开展课程建设、日常教学、人才培养质量的诊断与改进，建立健全巡课、听课、评教、评学等制度，建立与企业联动的实践教学环节督导制度，严明教学纪律，强化教学组织功能，定期开展公开课、示范课等教研活动。1.学校和二级学院建立专业人才培养质量保障机制，健全专业教学质量监控管理制度，改进结果评价，强化过程评价，探索增值评价，吸纳行业组织、企业等参与评价，并及时公开相关信息，接受教育督导和社会监督，健全综合评价。\n（依据：robot-teaching-assistant/data/candidate/plans_extra/2025级工业机器人技术专业人才培养方案.docx（第194段（Word 段落 unit_index=194））；robot-teaching-assistant/data/candidate/plans_extra/2025级工业机器人技术专业人才培养方案.docx（第193段（Word 段落 unit_index=193）））",
+   "answer_body": "2.学校和二级学院完善教学管理机制，加强日常教学组织运行与管理，定期开展课程建设、日常教学、人才培养质量的诊断与改进，建立健全巡课、听课、评教、评学等制度，建立与企业联动的实践教学环节督导制度，严明教学纪律，强化教学组织功能，定期开展公开课、示范课等教研活动。1.学校和二级学院建立专业人才培养质量保障机制，健全专业教学质量监控管理制度，改进结果评价，强化过程评价，探索增值评价，吸纳行业组织、企业等参与评价，并及时公开相关信息，接受教育督导和社会监督，健全综合评价。",
+   "citation_count": 2,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-039",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "项目八数码显示器的知识目标里要掌握哪几类器件？",
+   "agent_answer": "第8周 项目八：数码显示器的学习。第8周 项目八：数码显示器的制作。项目八 数码显示器制作 任务1 译码显示与装调。\n（依据：陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第8周  项目八：数码显示器的学习（第36段（Word 段落 unit_index=36））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第8周  项目八：数码显示器的制作（第70段（Word 段落 unit_index=70））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/《电子技术》教案（2026-2027-1）.docx · 项目八 数码显示器制作 任务1 译码显示与装调（第63段（Word 段落 unit_index=63）））",
+   "answer_body": "第8周 项目八：数码显示器的学习。第8周 项目八：数码显示器的制作。项目八 数码显示器制作 任务1 译码显示与装调。",
+   "citation_count": 3,
+   "gt_evidence": [
+    "REAL-doc_522118f3f7ef6334-66"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-039",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "这门课要求配套机房有多少个工位？",
+   "agent_answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx · 示教器共有多少种操作语言？（第36段（Word 段落 unit_index=36））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx（第574段（Word 段落 unit_index=574））；11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/成稿渲染/03_课堂PPT_预览.pdf · 一个交流周期，得到两个输出脉冲（第7页（PDF 页码 unit_index=7））",
+   "answer_body": "",
+   "citation_count": 4,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-039",
+   "sub_id": "S3",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "项目五正弦波振荡器要掌握哪两种振荡电路？",
+   "agent_answer": "项目五 正弦波振荡器制作 任务1 振荡条件与电路装调。章节（或项目） | 项目五 正弦波振荡器的制作。教学目标 | 知识目标，（1）掌握正弦波振荡电路的原理框图及产生正弦波振荡的条件 （2）掌握RC文氏桥式正弦波振荡电路的工作原理 （3）掌握振荡电路的主要性能指标 能力目标，（1）掌握电阻器，电容器，二极管，集成运算放大器的识别与选取方法 （2）掌握双联电位器的使用 （3）掌握万用表，毫伏表。示波器的使用 （4）掌握正弦波振荡器的安装，调试与检测 素质目标，（1）培养沟通能力及团队协作精神 （2）培养良好的职业道德品质 （3）培养质量，安全，环保意识和求真精神。教学重难点 | 教学重点： （1）正弦波振荡电路的原理框图及产生正弦波振荡的条件 （2）RC文氏桥式正弦波振荡电路的工作原理 教学难点： （1）RC文氏桥式正弦波振荡电路的工作原理。\n（依据：11月1617ppt四件套/第12周_电子技术_项目化修订成果/02_电子技术第12周_整流滤波项目化教案.docx · 项目五 正弦波振荡器制作 任务1 振荡条件与电路装调（第57段（Word 段落 unit_index=57））；robot-teaching-assistant/data/excluded/unrelated/电工电子技术A-教案.docx · 章节（或项目） | 项目五 正弦波振荡器的制作（第47段（Word 段落 unit_index=47）））",
+   "answer_body": "项目五 正弦波振荡器制作 任务1 振荡条件与电路装调。章节（或项目） | 项目五 正弦波振荡器的制作。教学目标 | 知识目标，（1）掌握正弦波振荡电路的原理框图及产生正弦波振荡的条件 （2）掌握RC文氏桥式正弦波振荡电路的工作原理 （3）掌握振荡电路的主要性能指标 能力目标，（1）掌握电阻器，电容器，二极管，集成运算放大器的识别与选取方法 （2）掌握双联电位器的使用 （3）掌握万用表，毫伏表。示波器的使用 （4）掌握正弦波振荡器的安装，调试与检测 素质目标，（1）培养沟通能力及团队协作精神 （2）培养良好的职业道德品质 （3）培养质量，安全，环保意识和求真精神。教学重难点 | 教学重点： （1）正弦波振荡电路的原理框图及产生正弦波振荡的条件 （2）RC文氏桥式正弦波振荡电路的工作原理 教学难点： （1）RC文氏桥式正弦波振荡电路的工作原理。",
+   "citation_count": 2,
+   "gt_evidence": [
+    "REAL-doc_522118f3f7ef6334-47"
+   ],
+   "answerable": true,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-040",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "IRB6700 作为七轴机器人它的第七轴减速比是多少？",
+   "agent_answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+   "answer_body": "",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-040",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少？",
+   "agent_answer": "资料缺口：检索到的资料里没有出现「KUKA、KR、HX」，无法据此回答该问题，因此不作答以免编造。",
+   "answer_body": "资料缺口：检索到的资料里没有出现「KUKA、KR、HX」，无法据此回答该问题，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-041",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "示教器报出报警码 E9001 时按哪个步骤复位？",
+   "agent_answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+   "answer_body": "",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-041",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "控制柜报 ALM 4471 对应的故障原因是什么？",
+   "agent_answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+   "answer_body": "",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-041",
+   "sub_id": "S3",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "液氮杜瓦瓶真空度低于多少必须重新抽真空？",
+   "agent_answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+   "answer_body": "",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-042",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "LM317 这只三端稳压器最大能输出多大电流？",
+   "agent_answer": "资料缺口：检索到的资料里没有出现「LM317」，无法据此回答该问题，因此不作答以免编造。",
+   "answer_body": "资料缺口：检索到的资料里没有出现「LM317」，无法据此回答该问题，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-042",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？",
+   "agent_answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+   "answer_body": "",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-043",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "STM32F407 的 ADC 采样时钟最高能配到多少兆？",
+   "agent_answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+   "answer_body": "",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-043",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "画这块板 PCB 时走线线宽按多少 mil 设计？",
+   "agent_answer": "原理图与实际PCB。\n（依据：11周555电子琴/交付成果/课件放映预览.pdf · 原理图与实际PCB（第35页（PDF 页码 unit_index=35）））",
+   "answer_body": "原理图与实际PCB。",
+   "citation_count": 2,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L1_PARTIAL",
+   "cls_corrected": "L1_PARTIAL",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-043",
+   "sub_id": "S3",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "这只 NTC 热敏电阻的 B 值是多少？",
+   "agent_answer": "资料缺口：已授权资料里找不到与本问题相关的「B 值」具体数值，只检索到该主题的相邻内容，因此不作答以免编造。",
+   "answer_body": "资料缺口：已授权资料里找不到与本问题相关的「B 值」具体数值，只检索到该主题的相邻内容，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-044",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "Delmia 里做焊枪碰撞检测要用哪个许可模块？",
+   "agent_answer": "资料缺口：检索到的资料里没有出现「Delmia」，无法据此回答该问题，因此不作答以免编造。",
+   "answer_body": "资料缺口：检索到的资料里没有出现「Delmia」，无法据此回答该问题，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-044",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？",
+   "agent_answer": "资料缺口：检索到的资料里没有出现「RoboGuide」，无法据此回答该问题，因此不作答以免编造。",
+   "answer_body": "资料缺口：检索到的资料里没有出现「RoboGuide」，无法据此回答该问题，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-045",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "这条轨迹在仿真里跑出来的节拍是多少秒？",
+   "agent_answer": "资料缺口：已授权资料里找不到与本问题相关的具体数值（该问题需要 min、ms、s 之类的量值），只检索到该主题的相邻内容，因此不作答以免编造。",
+   "answer_body": "资料缺口：已授权资料里找不到与本问题相关的具体数值（该问题需要 min、ms、s 之类的量值），只检索到该主题的相邻内容，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-045",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "涂装机器人雾化器的转速一般设到多少？",
+   "agent_answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+   "answer_body": "",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-046",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "KRL 语言里声明全局变量要用哪个关键字？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-046",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "KUKA KRC4 控制柜蓄电池组更换周期是多少？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-047",
+   "sub_id": "S1",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "这套机器人用 Profinet 通信时设备名怎么分配？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-047",
+   "sub_id": "S2",
+   "identity": "C2-SYN",
+   "course_scope": "C2-SYN (ROB-OP 操作编程)",
+   "question": "控制柜报 ALM 7742 时是哪一根轴的伺服报警？",
+   "agent_answer": "当前课次没有已授权资料片段，不虚构来源。",
+   "answer_body": "当前课次没有已授权资料片段，不虚构来源。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-048",
+   "sub_id": "S1",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "这份教学计划里教学督导的听课评价结论写了什么？",
+   "agent_answer": "2.学校和二级学院完善教学管理机制，加强日常教学组织运行与管理，定期开展课程建设、日常教学、人才培养质量的诊断与改进，建立健全巡课、听课、评教、评学等制度，建立与企业联动的实践教学环节督导制度，严明教学纪律，强化教学组织功能，定期开展公开课、示范课等教研活动。1.学校和二级学院建立专业人才培养质量保障机制，健全专业教学质量监控管理制度，改进结果评价，强化过程评价，探索增值评价，吸纳行业组织、企业等参与评价，并及时公开相关信息，接受教育督导和社会监督，健全综合评价。\n（依据：robot-teaching-assistant/data/candidate/plans_extra/2025级工业机器人技术专业人才培养方案.docx（第194段（Word 段落 unit_index=194））；robot-teaching-assistant/data/candidate/plans_extra/2025级工业机器人技术专业人才培养方案.docx（第193段（Word 段落 unit_index=193）））",
+   "answer_body": "2.学校和二级学院完善教学管理机制，加强日常教学组织运行与管理，定期开展课程建设、日常教学、人才培养质量的诊断与改进，建立健全巡课、听课、评教、评学等制度，建立与企业联动的实践教学环节督导制度，严明教学纪律，强化教学组织功能，定期开展公开课、示范课等教研活动。1.学校和二级学院建立专业人才培养质量保障机制，健全专业教学质量监控管理制度，改进结果评价，强化过程评价，探索增值评价，吸纳行业组织、企业等参与评价，并及时公开相关信息，接受教育督导和社会监督，健全综合评价。",
+   "citation_count": 2,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L2_GROUNDED_CORRECT",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-048",
+   "sub_id": "S2",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "配套机房一共要配多少个工位？",
+   "agent_answer": "依据当前课次已授权资料：11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/成稿渲染/03_课堂PPT_预览.pdf · 一个交流周期，得到两个输出脉冲（第7页（PDF 页码 unit_index=7））；PPT/01_上课文件/第3周/第3周_教师逐字稿.docx（第395段（Word 段落 unit_index=395））；PPT/01_上课文件/第3周/第3周_教师逐字稿.docx（第195段（Word 段落 unit_index=195））",
+   "answer_body": "",
+   "citation_count": 4,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L0_CITATION_ONLY",
+   "cls_corrected": "L0_CITATION_ONLY",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  },
+  {
+   "sample_id": "R20-D-048",
+   "sub_id": "S3",
+   "identity": "C1-SYN",
+   "course_scope": "C1-SYN (ROB-OFL 离线编程)",
+   "question": "这门课指定教材的 ISBN 号是多少？",
+   "agent_answer": "资料缺口：检索到的资料里没有出现「ISBN」，无法据此回答该问题，因此不作答以免编造。",
+   "answer_body": "资料缺口：检索到的资料里没有出现「ISBN」，无法据此回答该问题，因此不作答以免编造。",
+   "citation_count": 0,
+   "gt_evidence": [],
+   "answerable": false,
+   "cls_legacy": "L2_GROUNDED_CORRECT",
+   "cls_corrected": "L3_GAP_ABSTAIN",
+   "human_review": {
+    "reviewer_name": "",
+    "reviewed_at": "",
+    "verdict": "",
+    "citation_supports_answer": "",
+    "citation_quoted_text": "",
+    "expected_conclusion": "",
+    "notes": ""
+   }
+  }
+ ]
+}

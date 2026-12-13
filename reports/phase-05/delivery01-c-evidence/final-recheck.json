@@ -1,0 +1,123 @@
+{
+  "safety_files": [
+    {
+      "file": "tests/unit/test_authz_model.py",
+      "exit": 0,
+      "tail": [
+        "....................................                                     [100%]"
+      ]
+    },
+    {
+      "file": "tests/unit/test_internal_scope_forgery.py",
+      "exit": 0,
+      "tail": [
+        "  <ASSET_BASE>/training-ai-platform-v2/.venv/lib/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.",
+        "    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+      ]
+    },
+    {
+      "file": "tests/unit/test_internal_scope_strict.py",
+      "exit": 0,
+      "tail": [
+        "..................                                                       [100%]"
+      ]
+    },
+    {
+      "file": "tests/unit/test_kp_source_authz.py",
+      "exit": 0,
+      "tail": [
+        "  <ASSET_BASE>/training-ai-platform-v2/.venv/lib/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.",
+        "    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+      ]
+    },
+    {
+      "file": "tests/unit/test_kp_source_crossclass_attack.py",
+      "exit": 0,
+      "tail": [
+        "  <ASSET_BASE>/training-ai-platform-v2/.venv/lib/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.",
+        "    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+      ]
+    },
+    {
+      "file": "tests/unit/test_rag_scope.py",
+      "exit": 0,
+      "tail": [
+        "  <ASSET_BASE>/training-ai-platform-v2/.venv/lib/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.",
+        "    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+      ]
+    },
+    {
+      "file": "tests/unit/test_round06_security.py",
+      "exit": 0,
+      "tail": [
+        "  <ASSET_BASE>/training-ai-platform-v2/.venv/lib/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.",
+        "    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+      ]
+    },
+    {
+      "file": "tests/unit/test_round07_security.py",
+      "exit": 0,
+      "tail": [
+        "  <ASSET_BASE>/training-ai-platform-v2/.venv/lib/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.",
+        "    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+      ]
+    },
+    {
+      "file": "tests/unit/test_round20_security.py",
+      "exit": 0,
+      "tail": [
+        "  <ASSET_BASE>/training-ai-platform-v2/.venv/lib/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.",
+        "    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+      ]
+    },
+    {
+      "file": "tests/unit/test_round21c_security.py",
+      "exit": 0,
+      "tail": [
+        "  <ASSET_BASE>/training-ai-platform-v2/.venv/lib/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.",
+        "    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+      ]
+    },
+    {
+      "file": "tests/unit/test_round21d_security.py",
+      "exit": 0,
+      "tail": [
+        "  <ASSET_BASE>/training-ai-platform-v2/.venv/lib/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.",
+        "    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+      ]
+    },
+    {
+      "file": "tests/unit/test_round21e_security.py",
+      "exit": 0,
+      "tail": [
+        "............................                                             [100%]"
+      ]
+    }
+  ],
+  "safety_summary": {
+    "files_pass": 12,
+    "files_fail": 0,
+    "total": 12
+  },
+  "d7_double_acceptance": {
+    "exit": 0,
+    "lines": []
+  },
+  "rag_real_default": {
+    "exit": 0,
+    "tail": [
+      "  <ASSET_BASE>/training-ai-platform-v2/.venv/lib/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.",
+      "    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer",
+      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+    ]
+  }
+}

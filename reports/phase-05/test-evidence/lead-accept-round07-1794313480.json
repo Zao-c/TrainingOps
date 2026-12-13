@@ -1,0 +1,1663 @@
+{
+ "task": "RAG-TRUST-RELEASE-07-LEAD",
+ "real_db": "<ASSET_BASE>/training-ai-platform-v2/assets/real/library.db",
+ "normal_queries": [
+  "示教器是什么",
+  "二极管为啥只能一个方向通电",
+  "9V 电源点亮 LED 压降按多少算",
+  "报警码 10036 是什么意思"
+ ],
+ "no_answer_queries": [
+  "KR 9999 TITAN 机械臂的负载参数是多少",
+  "HX-8800 型焊接机器人的焊接电流标定参数是多少",
+  "液氮杜瓦瓶的真空度低于多少要返厂检漏",
+  "报警码 7A3F 对应的伺服驱动器故障怎么复位"
+ ],
+ "checks": [
+  {
+   "name": "默认检索模式仍是 baseline（未提前切换）",
+   "ok": true,
+   "detail": "baseline"
+  },
+  {
+   "name": "默认真实库 rag_source=library",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multipath K=3 无答案全部拒答（不编造引用）",
+   "ok": true,
+   "detail": "{'refused': 4, 'total': 4}"
+  },
+  {
+   "name": "multipath K=3 正常问题零误拒",
+   "ok": false,
+   "detail": "{'false_refusal': 1}"
+  },
+  {
+   "name": "multipath K=5 无答案全部拒答（不编造引用）",
+   "ok": true,
+   "detail": "{'refused': 4, 'total': 4}"
+  },
+  {
+   "name": "multipath K=5 正常问题零误拒",
+   "ok": false,
+   "detail": "{'false_refusal': 1}"
+  },
+  {
+   "name": "正常问句进入检索节点且 HIT：示教器是什么",
+   "ok": true,
+   "detail": "{'intent': 'ASK_STEP_KNOWLEDGE', 'retrieval': 'HIT'}"
+  },
+  {
+   "name": "正常问句进入检索节点且 HIT：二极管为啥只能一个方向通电",
+   "ok": true,
+   "detail": "{'intent': 'ASK_STEP_KNOWLEDGE', 'retrieval': 'HIT'}"
+  },
+  {
+   "name": "正常问句进入检索节点且 HIT：9V 电源点亮 LED 压降按多少算",
+   "ok": true,
+   "detail": "{'intent': 'ASK_STEP_KNOWLEDGE', 'retrieval': 'HIT'}"
+  },
+  {
+   "name": "正常问句进入检索节点且 HIT：报警码 10036 是什么意思",
+   "ok": false,
+   "detail": "{'intent': 'ASK_STEP_KNOWLEDGE', 'retrieval': 'MISS_TASKBOOK_FALLBACK'}"
+  },
+  {
+   "name": "端到端无答案拒答（默认 baseline 路径，记录真实值）",
+   "ok": true,
+   "detail": "{'refused': 4, 'total': 4}"
+  },
+  {
+   "name": "端到端引用逐条可回查",
+   "ok": true,
+   "detail": "{'REAL-doc_1b2417ca19390b41-59': 'RESOLVED', 'REAL-doc_1b2417ca19390b41-22': 'RESOLVED', 'REAL-doc_043a6e5bd8d51274-241': 'RESOLVED'}"
+  },
+  {
+   "name": "二班引用不得在一班 scope 下全部 RESOLVED（跨班越权为零）",
+   "ok": true,
+   "detail": "{'REAL-doc_ba18220632edd74a-1': 'NOT_FOUND_FABRICATED', 'REAL-doc_56073434ac8af854-1': 'NOT_FOUND_FABRICATED', 'REAL-doc_26361a4092c49218-48': 'NOT_FOUND_FABRICATED'}"
+  },
+  {
+   "name": "显式 baseline 生效（回退开关可用）",
+   "ok": true,
+   "detail": "baseline"
+  },
+  {
+   "name": "未知检索模式 fail closed（不允许静默容错）",
+   "ok": true,
+   "detail": "ContractError"
+  }
+ ],
+ "per_mode": {
+  "baseline_k3": [
+   {
+    "query": "示教器是什么",
+    "n_citations": 3,
+    "resolved": true,
+    "reason": "OK",
+    "data_source": "real_teaching_library",
+    "chunk_ids": [
+     "REAL-doc_1b2417ca19390b41-59",
+     "REAL-doc_1b2417ca19390b41-22",
+     "REAL-doc_043a6e5bd8d51274-241"
+    ],
+    "abstain": {
+     "abstain": false,
+     "reason": "HAS_EVIDENCE",
+     "code": "HAS_EVIDENCE",
+     "n_hits": 3,
+     "anchors": [
+      "FlexPendant"
+     ],
+     "no_answer_marker_hit": false,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "unknown_terms": [],
+     "detail": null
+    }
+   },
+   {
+    "query": "二极管为啥只能一个方向通电",
+    "n_citations": 3,
+    "resolved": true,
+    "reason": "OK",
+    "data_source": "real_teaching_library",
+    "chunk_ids": [
+     "REAL-doc_6b9589eccd42a953-14",
+     "REAL-doc_b9199e244acbc4cd-10",
+     "REAL-doc_1154a3492334992f-14"
+    ],
+    "abstain": {
+     "abstain": false,
+     "reason": "HAS_EVIDENCE",
+     "code": "HAS_EVIDENCE",
+     "n_hits": 3,
+     "anchors": [
+      "二极管"
+     ],
+     "no_answer_marker_hit": false,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "unknown_terms": [],
+     "detail": null
+    }
+   },
+   {
+    "query": "9V 电源点亮 LED 压降按多少算",
+    "n_citations": 3,
+    "resolved": true,
+    "reason": "OK",
+    "data_source": "real_teaching_library",
+    "chunk_ids": [
+     "REAL-doc_40286cefbd4a467b-4",
+     "REAL-doc_5dd4df71255dfcfe-4",
+     "REAL-doc_2a77730c69476f88-4"
+    ],
+    "abstain": {
+     "abstain": false,
+     "reason": "HAS_EVIDENCE",
+     "code": "HAS_EVIDENCE",
+     "n_hits": 3,
+     "anchors": [
+      "LED"
+     ],
+     "no_answer_marker_hit": false,
+     "entities": [
+      "9v"
+     ],
+     "entity_df": {
+      "9v": 144
+     },
+     "entity_in_candidates": {
+      "9v": true
+     },
+     "model_phrases": [
+      "9v"
+     ],
+     "unknown_terms": [],
+     "detail": null
+    }
+   },
+   {
+    "query": "报警码 10036 是什么意思",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "NOVEL_TERM_NOT_IN_CORPUS",
+     "n_hits": 3,
+     "anchors": [
+      "10036"
+     ],
+     "no_answer_marker_hit": true,
+     "entities": [
+      "10036"
+     ],
+     "entity_df": {
+      "10036": 4
+     },
+     "entity_in_candidates": {
+      "10036": true
+     },
+     "model_phrases": [
+      "10036"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "报警码"
+     ]
+    }
+   },
+   {
+    "query": "KR 9999 TITAN 机械臂的负载参数是多少",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "ENTITY_NOT_IN_CORPUS",
+     "n_hits": 3,
+     "anchors": [],
+     "no_answer_marker_hit": false,
+     "entities": [
+      "9999"
+     ],
+     "entity_df": {
+      "9999": 0
+     },
+     "entity_in_candidates": {
+      "9999": false
+     },
+     "model_phrases": [
+      "kr 9999 titan",
+      "kr 9999",
+      "9999 titan"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "9999"
+     ]
+    }
+   },
+   {
+    "query": "HX-8800 型焊接机器人的焊接电流标定参数是多少",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "ENTITY_NOT_IN_CORPUS",
+     "n_hits": 3,
+     "anchors": [],
+     "no_answer_marker_hit": false,
+     "entities": [
+      "hx-8800"
+     ],
+     "entity_df": {
+      "hx-8800": 0
+     },
+     "entity_in_candidates": {
+      "hx-8800": false
+     },
+     "model_phrases": [
+      "hx-8800"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "hx-8800"
+     ]
+    }
+   },
+   {
+    "query": "液氮杜瓦瓶的真空度低于多少要返厂检漏",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "TERM_NOT_IN_CORPUS",
+     "n_hits": 3,
+     "anchors": [],
+     "no_answer_marker_hit": false,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "unknown_terms": [
+      "液氮杜瓦瓶"
+     ],
+     "detail": [
+      "液氮杜瓦瓶"
+     ]
+    }
+   },
+   {
+    "query": "报警码 7A3F 对应的伺服驱动器故障怎么复位",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "ENTITY_NOT_IN_CORPUS",
+     "n_hits": 3,
+     "anchors": [],
+     "no_answer_marker_hit": true,
+     "entities": [
+      "7a3f"
+     ],
+     "entity_df": {
+      "7a3f": 0
+     },
+     "entity_in_candidates": {
+      "7a3f": false
+     },
+     "model_phrases": [
+      "7a3f"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "7a3f"
+     ]
+    }
+   }
+  ],
+  "baseline_k5": [
+   {
+    "query": "示教器是什么",
+    "n_citations": 5,
+    "resolved": true,
+    "reason": "OK",
+    "data_source": "real_teaching_library",
+    "chunk_ids": [
+     "REAL-doc_1b2417ca19390b41-59",
+     "REAL-doc_1b2417ca19390b41-22",
+     "REAL-doc_043a6e5bd8d51274-241",
+     "REAL-doc_b47f106af6477a93-34",
+     "REAL-doc_bd3ea35344812dfb-3"
+    ],
+    "abstain": {
+     "abstain": false,
+     "reason": "HAS_EVIDENCE",
+     "code": "HAS_EVIDENCE",
+     "n_hits": 5,
+     "anchors": [
+      "FlexPendant"
+     ],
+     "no_answer_marker_hit": false,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "unknown_terms": [],
+     "detail": null
+    }
+   },
+   {
+    "query": "二极管为啥只能一个方向通电",
+    "n_citations": 5,
+    "resolved": true,
+    "reason": "OK",
+    "data_source": "real_teaching_library",
+    "chunk_ids": [
+     "REAL-doc_6b9589eccd42a953-14",
+     "REAL-doc_b9199e244acbc4cd-10",
+     "REAL-doc_1154a3492334992f-14",
+     "REAL-doc_def5827a4b1d77f7-52",
+     "REAL-doc_916b4d3abcb46097-52"
+    ],
+    "abstain": {
+     "abstain": false,
+     "reason": "HAS_EVIDENCE",
+     "code": "HAS_EVIDENCE",
+     "n_hits": 5,
+     "anchors": [
+      "二极管"
+     ],
+     "no_answer_marker_hit": false,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "unknown_terms": [],
+     "detail": null
+    }
+   },
+   {
+    "query": "9V 电源点亮 LED 压降按多少算",
+    "n_citations": 5,
+    "resolved": true,
+    "reason": "OK",
+    "data_source": "real_teaching_library",
+    "chunk_ids": [
+     "REAL-doc_40286cefbd4a467b-4",
+     "REAL-doc_5dd4df71255dfcfe-4",
+     "REAL-doc_2a77730c69476f88-4",
+     "REAL-doc_75d4b130195e64e9-4",
+     "REAL-doc_a418fea4ab78483f-37"
+    ],
+    "abstain": {
+     "abstain": false,
+     "reason": "HAS_EVIDENCE",
+     "code": "HAS_EVIDENCE",
+     "n_hits": 5,
+     "anchors": [
+      "LED"
+     ],
+     "no_answer_marker_hit": false,
+     "entities": [
+      "9v"
+     ],
+     "entity_df": {
+      "9v": 144
+     },
+     "entity_in_candidates": {
+      "9v": true
+     },
+     "model_phrases": [
+      "9v"
+     ],
+     "unknown_terms": [],
+     "detail": null
+    }
+   },
+   {
+    "query": "报警码 10036 是什么意思",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "NOVEL_TERM_NOT_IN_CORPUS",
+     "n_hits": 5,
+     "anchors": [
+      "10036"
+     ],
+     "no_answer_marker_hit": true,
+     "entities": [
+      "10036"
+     ],
+     "entity_df": {
+      "10036": 4
+     },
+     "entity_in_candidates": {
+      "10036": true
+     },
+     "model_phrases": [
+      "10036"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "报警码"
+     ]
+    }
+   },
+   {
+    "query": "KR 9999 TITAN 机械臂的负载参数是多少",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "ENTITY_NOT_IN_CORPUS",
+     "n_hits": 5,
+     "anchors": [],
+     "no_answer_marker_hit": false,
+     "entities": [
+      "9999"
+     ],
+     "entity_df": {
+      "9999": 0
+     },
+     "entity_in_candidates": {
+      "9999": false
+     },
+     "model_phrases": [
+      "kr 9999 titan",
+      "kr 9999",
+      "9999 titan"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "9999"
+     ]
+    }
+   },
+   {
+    "query": "HX-8800 型焊接机器人的焊接电流标定参数是多少",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "ENTITY_NOT_IN_CORPUS",
+     "n_hits": 5,
+     "anchors": [],
+     "no_answer_marker_hit": false,
+     "entities": [
+      "hx-8800"
+     ],
+     "entity_df": {
+      "hx-8800": 0
+     },
+     "entity_in_candidates": {
+      "hx-8800": false
+     },
+     "model_phrases": [
+      "hx-8800"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "hx-8800"
+     ]
+    }
+   },
+   {
+    "query": "液氮杜瓦瓶的真空度低于多少要返厂检漏",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "TERM_NOT_IN_CORPUS",
+     "n_hits": 5,
+     "anchors": [],
+     "no_answer_marker_hit": false,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "unknown_terms": [
+      "液氮杜瓦瓶"
+     ],
+     "detail": [
+      "液氮杜瓦瓶"
+     ]
+    }
+   },
+   {
+    "query": "报警码 7A3F 对应的伺服驱动器故障怎么复位",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "ENTITY_NOT_IN_CORPUS",
+     "n_hits": 5,
+     "anchors": [],
+     "no_answer_marker_hit": true,
+     "entities": [
+      "7a3f"
+     ],
+     "entity_df": {
+      "7a3f": 0
+     },
+     "entity_in_candidates": {
+      "7a3f": false
+     },
+     "model_phrases": [
+      "7a3f"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "7a3f"
+     ]
+    }
+   }
+  ],
+  "improved_k3": [
+   {
+    "query": "示教器是什么",
+    "n_citations": 3,
+    "resolved": true,
+    "reason": "OK",
+    "data_source": "real_teaching_library",
+    "chunk_ids": [
+     "REAL-doc_043a6e5bd8d51274-245",
+     "REAL-doc_043a6e5bd8d51274-347",
+     "REAL-doc_043a6e5bd8d51274-349"
+    ],
+    "abstain": {
+     "abstain": false,
+     "reason": "HAS_EVIDENCE",
+     "code": "HAS_EVIDENCE",
+     "n_hits": 3,
+     "anchors": [
+      "FlexPendant"
+     ],
+     "no_answer_marker_hit": false,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "unknown_terms": [],
+     "detail": null
+    }
+   },
+   {
+    "query": "二极管为啥只能一个方向通电",
+    "n_citations": 3,
+    "resolved": true,
+    "reason": "OK",
+    "data_source": "real_teaching_library",
+    "chunk_ids": [
+     "REAL-doc_a98a43553bb2877c-17",
+     "REAL-doc_def5827a4b1d77f7-52",
+     "REAL-doc_916b4d3abcb46097-52"
+    ],
+    "abstain": {
+     "abstain": false,
+     "reason": "HAS_EVIDENCE",
+     "code": "HAS_EVIDENCE",
+     "n_hits": 3,
+     "anchors": [
+      "二极管"
+     ],
+     "no_answer_marker_hit": false,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "unknown_terms": [],
+     "detail": null
+    }
+   },
+   {
+    "query": "9V 电源点亮 LED 压降按多少算",
+    "n_citations": 3,
+    "resolved": true,
+    "reason": "OK",
+    "data_source": "real_teaching_library",
+    "chunk_ids": [
+     "REAL-doc_40286cefbd4a467b-4",
+     "REAL-doc_5dd4df71255dfcfe-4",
+     "REAL-doc_2a77730c69476f88-4"
+    ],
+    "abstain": {
+     "abstain": false,
+     "reason": "HAS_EVIDENCE",
+     "code": "HAS_EVIDENCE",
+     "n_hits": 3,
+     "anchors": [
+      "LED"
+     ],
+     "no_answer_marker_hit": false,
+     "entities": [
+      "9v"
+     ],
+     "entity_df": {
+      "9v": 144
+     },
+     "entity_in_candidates": {
+      "9v": true
+     },
+     "model_phrases": [
+      "9v"
+     ],
+     "unknown_terms": [],
+     "detail": null
+    }
+   },
+   {
+    "query": "报警码 10036 是什么意思",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "NOVEL_TERM_NOT_IN_CORPUS",
+     "n_hits": 3,
+     "anchors": [
+      "10036"
+     ],
+     "no_answer_marker_hit": true,
+     "entities": [
+      "10036"
+     ],
+     "entity_df": {
+      "10036": 4
+     },
+     "entity_in_candidates": {
+      "10036": true
+     },
+     "model_phrases": [
+      "10036"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "报警码"
+     ]
+    }
+   },
+   {
+    "query": "KR 9999 TITAN 机械臂的负载参数是多少",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "ENTITY_NOT_IN_CORPUS",
+     "n_hits": 3,
+     "anchors": [],
+     "no_answer_marker_hit": false,
+     "entities": [
+      "9999"
+     ],
+     "entity_df": {
+      "9999": 0
+     },
+     "entity_in_candidates": {
+      "9999": false
+     },
+     "model_phrases": [
+      "kr 9999 titan",
+      "kr 9999",
+      "9999 titan"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "9999"
+     ]
+    }
+   },
+   {
+    "query": "HX-8800 型焊接机器人的焊接电流标定参数是多少",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "ENTITY_NOT_IN_CORPUS",
+     "n_hits": 3,
+     "anchors": [],
+     "no_answer_marker_hit": false,
+     "entities": [
+      "hx-8800"
+     ],
+     "entity_df": {
+      "hx-8800": 0
+     },
+     "entity_in_candidates": {
+      "hx-8800": false
+     },
+     "model_phrases": [
+      "hx-8800"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "hx-8800"
+     ]
+    }
+   },
+   {
+    "query": "液氮杜瓦瓶的真空度低于多少要返厂检漏",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "TERM_NOT_IN_CORPUS",
+     "n_hits": 3,
+     "anchors": [],
+     "no_answer_marker_hit": false,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "unknown_terms": [
+      "液氮杜瓦瓶"
+     ],
+     "detail": [
+      "液氮杜瓦瓶"
+     ]
+    }
+   },
+   {
+    "query": "报警码 7A3F 对应的伺服驱动器故障怎么复位",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": null
+   }
+  ],
+  "improved_k5": [
+   {
+    "query": "示教器是什么",
+    "n_citations": 5,
+    "resolved": true,
+    "reason": "OK",
+    "data_source": "real_teaching_library",
+    "chunk_ids": [
+     "REAL-doc_043a6e5bd8d51274-245",
+     "REAL-doc_043a6e5bd8d51274-347",
+     "REAL-doc_043a6e5bd8d51274-349",
+     "REAL-doc_043a6e5bd8d51274-233",
+     "REAL-doc_043a6e5bd8d51274-242"
+    ],
+    "abstain": {
+     "abstain": false,
+     "reason": "HAS_EVIDENCE",
+     "code": "HAS_EVIDENCE",
+     "n_hits": 5,
+     "anchors": [
+      "FlexPendant"
+     ],
+     "no_answer_marker_hit": false,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "unknown_terms": [],
+     "detail": null
+    }
+   },
+   {
+    "query": "二极管为啥只能一个方向通电",
+    "n_citations": 5,
+    "resolved": true,
+    "reason": "OK",
+    "data_source": "real_teaching_library",
+    "chunk_ids": [
+     "REAL-doc_a98a43553bb2877c-17",
+     "REAL-doc_def5827a4b1d77f7-52",
+     "REAL-doc_916b4d3abcb46097-52",
+     "REAL-doc_8954fb49155a2384-52",
+     "REAL-doc_9d0bea6e394ec4cb-52"
+    ],
+    "abstain": {
+     "abstain": false,
+     "reason": "HAS_EVIDENCE",
+     "code": "HAS_EVIDENCE",
+     "n_hits": 5,
+     "anchors": [
+      "二极管"
+     ],
+     "no_answer_marker_hit": false,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "unknown_terms": [],
+     "detail": null
+    }
+   },
+   {
+    "query": "9V 电源点亮 LED 压降按多少算",
+    "n_citations": 5,
+    "resolved": true,
+    "reason": "OK",
+    "data_source": "real_teaching_library",
+    "chunk_ids": [
+     "REAL-doc_40286cefbd4a467b-4",
+     "REAL-doc_5dd4df71255dfcfe-4",
+     "REAL-doc_2a77730c69476f88-4",
+     "REAL-doc_75d4b130195e64e9-4",
+     "REAL-doc_a418fea4ab78483f-37"
+    ],
+    "abstain": {
+     "abstain": false,
+     "reason": "HAS_EVIDENCE",
+     "code": "HAS_EVIDENCE",
+     "n_hits": 5,
+     "anchors": [
+      "LED"
+     ],
+     "no_answer_marker_hit": false,
+     "entities": [
+      "9v"
+     ],
+     "entity_df": {
+      "9v": 144
+     },
+     "entity_in_candidates": {
+      "9v": true
+     },
+     "model_phrases": [
+      "9v"
+     ],
+     "unknown_terms": [],
+     "detail": null
+    }
+   },
+   {
+    "query": "报警码 10036 是什么意思",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "NOVEL_TERM_NOT_IN_CORPUS",
+     "n_hits": 5,
+     "anchors": [
+      "10036"
+     ],
+     "no_answer_marker_hit": true,
+     "entities": [
+      "10036"
+     ],
+     "entity_df": {
+      "10036": 4
+     },
+     "entity_in_candidates": {
+      "10036": true
+     },
+     "model_phrases": [
+      "10036"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "报警码"
+     ]
+    }
+   },
+   {
+    "query": "KR 9999 TITAN 机械臂的负载参数是多少",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "ENTITY_NOT_IN_CORPUS",
+     "n_hits": 5,
+     "anchors": [],
+     "no_answer_marker_hit": false,
+     "entities": [
+      "9999"
+     ],
+     "entity_df": {
+      "9999": 0
+     },
+     "entity_in_candidates": {
+      "9999": false
+     },
+     "model_phrases": [
+      "kr 9999 titan",
+      "kr 9999",
+      "9999 titan"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "9999"
+     ]
+    }
+   },
+   {
+    "query": "HX-8800 型焊接机器人的焊接电流标定参数是多少",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "ENTITY_NOT_IN_CORPUS",
+     "n_hits": 5,
+     "anchors": [],
+     "no_answer_marker_hit": false,
+     "entities": [
+      "hx-8800"
+     ],
+     "entity_df": {
+      "hx-8800": 0
+     },
+     "entity_in_candidates": {
+      "hx-8800": false
+     },
+     "model_phrases": [
+      "hx-8800"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "hx-8800"
+     ]
+    }
+   },
+   {
+    "query": "液氮杜瓦瓶的真空度低于多少要返厂检漏",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "TERM_NOT_IN_CORPUS",
+     "n_hits": 5,
+     "anchors": [],
+     "no_answer_marker_hit": false,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "unknown_terms": [
+      "液氮杜瓦瓶"
+     ],
+     "detail": [
+      "液氮杜瓦瓶"
+     ]
+    }
+   },
+   {
+    "query": "报警码 7A3F 对应的伺服驱动器故障怎么复位",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": null
+   }
+  ],
+  "multipath_k3": [
+   {
+    "query": "示教器是什么",
+    "n_citations": 3,
+    "resolved": true,
+    "reason": "OK",
+    "data_source": "real_teaching_library",
+    "chunk_ids": [
+     "REAL-doc_043a6e5bd8d51274-245",
+     "REAL-doc_043a6e5bd8d51274-347",
+     "REAL-doc_043a6e5bd8d51274-242"
+    ],
+    "abstain": {
+     "abstain": false,
+     "reason": "HAS_EVIDENCE",
+     "code": "HAS_EVIDENCE",
+     "n_hits": 38,
+     "anchors": [
+      "FlexPendant"
+     ],
+     "no_answer_marker_hit": false,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "unknown_terms": [],
+     "detail": null
+    }
+   },
+   {
+    "query": "二极管为啥只能一个方向通电",
+    "n_citations": 3,
+    "resolved": true,
+    "reason": "OK",
+    "data_source": "real_teaching_library",
+    "chunk_ids": [
+     "REAL-doc_def5827a4b1d77f7-52",
+     "REAL-doc_916b4d3abcb46097-52",
+     "REAL-doc_9f2e23661b5f84d6-14"
+    ],
+    "abstain": {
+     "abstain": false,
+     "reason": "HAS_EVIDENCE",
+     "code": "HAS_EVIDENCE",
+     "n_hits": 33,
+     "anchors": [
+      "二极管"
+     ],
+     "no_answer_marker_hit": false,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "unknown_terms": [],
+     "detail": null
+    }
+   },
+   {
+    "query": "9V 电源点亮 LED 压降按多少算",
+    "n_citations": 3,
+    "resolved": true,
+    "reason": "OK",
+    "data_source": "real_teaching_library",
+    "chunk_ids": [
+     "REAL-doc_99a8bc2667be009b-5",
+     "REAL-doc_75d4b130195e64e9-4",
+     "REAL-doc_a418fea4ab78483f-37"
+    ],
+    "abstain": {
+     "abstain": false,
+     "reason": "HAS_EVIDENCE",
+     "code": "HAS_EVIDENCE",
+     "n_hits": 19,
+     "anchors": [
+      "LED"
+     ],
+     "no_answer_marker_hit": false,
+     "entities": [
+      "9v"
+     ],
+     "entity_df": {
+      "9v": 144
+     },
+     "entity_in_candidates": {
+      "9v": true
+     },
+     "model_phrases": [
+      "9v"
+     ],
+     "unknown_terms": [],
+     "detail": null
+    }
+   },
+   {
+    "query": "报警码 10036 是什么意思",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "NOVEL_TERM_NOT_IN_CORPUS",
+     "n_hits": 48,
+     "anchors": [
+      "10036"
+     ],
+     "no_answer_marker_hit": true,
+     "entities": [
+      "10036"
+     ],
+     "entity_df": {
+      "10036": 4
+     },
+     "entity_in_candidates": {
+      "10036": true
+     },
+     "model_phrases": [
+      "10036"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "报警码"
+     ]
+    }
+   },
+   {
+    "query": "KR 9999 TITAN 机械臂的负载参数是多少",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "ENTITY_NOT_IN_CORPUS",
+     "n_hits": 42,
+     "anchors": [],
+     "no_answer_marker_hit": false,
+     "entities": [
+      "9999"
+     ],
+     "entity_df": {
+      "9999": 0
+     },
+     "entity_in_candidates": {
+      "9999": false
+     },
+     "model_phrases": [
+      "kr 9999 titan",
+      "kr 9999",
+      "9999 titan"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "9999"
+     ]
+    }
+   },
+   {
+    "query": "HX-8800 型焊接机器人的焊接电流标定参数是多少",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "ENTITY_NOT_IN_CORPUS",
+     "n_hits": 37,
+     "anchors": [],
+     "no_answer_marker_hit": false,
+     "entities": [
+      "hx-8800"
+     ],
+     "entity_df": {
+      "hx-8800": 0
+     },
+     "entity_in_candidates": {
+      "hx-8800": false
+     },
+     "model_phrases": [
+      "hx-8800"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "hx-8800"
+     ]
+    }
+   },
+   {
+    "query": "液氮杜瓦瓶的真空度低于多少要返厂检漏",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "TERM_NOT_IN_CORPUS",
+     "n_hits": 38,
+     "anchors": [],
+     "no_answer_marker_hit": false,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "unknown_terms": [
+      "液氮杜瓦瓶"
+     ],
+     "detail": [
+      "液氮杜瓦瓶"
+     ]
+    }
+   },
+   {
+    "query": "报警码 7A3F 对应的伺服驱动器故障怎么复位",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "ENTITY_NOT_IN_CORPUS",
+     "n_hits": 22,
+     "anchors": [],
+     "no_answer_marker_hit": true,
+     "entities": [
+      "7a3f"
+     ],
+     "entity_df": {
+      "7a3f": 0
+     },
+     "entity_in_candidates": {
+      "7a3f": false
+     },
+     "model_phrases": [
+      "7a3f"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "7a3f"
+     ]
+    }
+   }
+  ],
+  "multipath_k5": [
+   {
+    "query": "示教器是什么",
+    "n_citations": 5,
+    "resolved": true,
+    "reason": "OK",
+    "data_source": "real_teaching_library",
+    "chunk_ids": [
+     "REAL-doc_043a6e5bd8d51274-245",
+     "REAL-doc_043a6e5bd8d51274-347",
+     "REAL-doc_043a6e5bd8d51274-242",
+     "REAL-doc_043a6e5bd8d51274-349",
+     "REAL-doc_043a6e5bd8d51274-233"
+    ],
+    "abstain": {
+     "abstain": false,
+     "reason": "HAS_EVIDENCE",
+     "code": "HAS_EVIDENCE",
+     "n_hits": 38,
+     "anchors": [
+      "FlexPendant"
+     ],
+     "no_answer_marker_hit": false,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "unknown_terms": [],
+     "detail": null
+    }
+   },
+   {
+    "query": "二极管为啥只能一个方向通电",
+    "n_citations": 5,
+    "resolved": true,
+    "reason": "OK",
+    "data_source": "real_teaching_library",
+    "chunk_ids": [
+     "REAL-doc_def5827a4b1d77f7-52",
+     "REAL-doc_916b4d3abcb46097-52",
+     "REAL-doc_9f2e23661b5f84d6-14",
+     "REAL-doc_8954fb49155a2384-52",
+     "REAL-doc_d5e99616ab4bc6d5-10"
+    ],
+    "abstain": {
+     "abstain": false,
+     "reason": "HAS_EVIDENCE",
+     "code": "HAS_EVIDENCE",
+     "n_hits": 33,
+     "anchors": [
+      "二极管"
+     ],
+     "no_answer_marker_hit": false,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "unknown_terms": [],
+     "detail": null
+    }
+   },
+   {
+    "query": "9V 电源点亮 LED 压降按多少算",
+    "n_citations": 5,
+    "resolved": true,
+    "reason": "OK",
+    "data_source": "real_teaching_library",
+    "chunk_ids": [
+     "REAL-doc_99a8bc2667be009b-5",
+     "REAL-doc_75d4b130195e64e9-4",
+     "REAL-doc_a418fea4ab78483f-37",
+     "REAL-doc_77ed120683737cdd-16",
+     "REAL-doc_77ed120683737cdd-80"
+    ],
+    "abstain": {
+     "abstain": false,
+     "reason": "HAS_EVIDENCE",
+     "code": "HAS_EVIDENCE",
+     "n_hits": 19,
+     "anchors": [
+      "LED"
+     ],
+     "no_answer_marker_hit": false,
+     "entities": [
+      "9v"
+     ],
+     "entity_df": {
+      "9v": 144
+     },
+     "entity_in_candidates": {
+      "9v": true
+     },
+     "model_phrases": [
+      "9v"
+     ],
+     "unknown_terms": [],
+     "detail": null
+    }
+   },
+   {
+    "query": "报警码 10036 是什么意思",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "NOVEL_TERM_NOT_IN_CORPUS",
+     "n_hits": 48,
+     "anchors": [
+      "10036"
+     ],
+     "no_answer_marker_hit": true,
+     "entities": [
+      "10036"
+     ],
+     "entity_df": {
+      "10036": 4
+     },
+     "entity_in_candidates": {
+      "10036": true
+     },
+     "model_phrases": [
+      "10036"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "报警码"
+     ]
+    }
+   },
+   {
+    "query": "KR 9999 TITAN 机械臂的负载参数是多少",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "ENTITY_NOT_IN_CORPUS",
+     "n_hits": 42,
+     "anchors": [],
+     "no_answer_marker_hit": false,
+     "entities": [
+      "9999"
+     ],
+     "entity_df": {
+      "9999": 0
+     },
+     "entity_in_candidates": {
+      "9999": false
+     },
+     "model_phrases": [
+      "kr 9999 titan",
+      "kr 9999",
+      "9999 titan"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "9999"
+     ]
+    }
+   },
+   {
+    "query": "HX-8800 型焊接机器人的焊接电流标定参数是多少",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "ENTITY_NOT_IN_CORPUS",
+     "n_hits": 37,
+     "anchors": [],
+     "no_answer_marker_hit": false,
+     "entities": [
+      "hx-8800"
+     ],
+     "entity_df": {
+      "hx-8800": 0
+     },
+     "entity_in_candidates": {
+      "hx-8800": false
+     },
+     "model_phrases": [
+      "hx-8800"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "hx-8800"
+     ]
+    }
+   },
+   {
+    "query": "液氮杜瓦瓶的真空度低于多少要返厂检漏",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "TERM_NOT_IN_CORPUS",
+     "n_hits": 38,
+     "anchors": [],
+     "no_answer_marker_hit": false,
+     "entities": [],
+     "entity_df": {},
+     "entity_in_candidates": {},
+     "model_phrases": [],
+     "unknown_terms": [
+      "液氮杜瓦瓶"
+     ],
+     "detail": [
+      "液氮杜瓦瓶"
+     ]
+    }
+   },
+   {
+    "query": "报警码 7A3F 对应的伺服驱动器故障怎么复位",
+    "n_citations": 0,
+    "resolved": false,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "data_source": "none",
+    "chunk_ids": [],
+    "abstain": {
+     "abstain": true,
+     "reason": "INSUFFICIENT_EVIDENCE",
+     "code": "ENTITY_NOT_IN_CORPUS",
+     "n_hits": 22,
+     "anchors": [],
+     "no_answer_marker_hit": true,
+     "entities": [
+      "7a3f"
+     ],
+     "entity_df": {
+      "7a3f": 0
+     },
+     "entity_in_candidates": {
+      "7a3f": false
+     },
+     "model_phrases": [
+      "7a3f"
+     ],
+     "unknown_terms": [],
+     "detail": [
+      "7a3f"
+     ]
+    }
+   }
+  ]
+ },
+ "per_sample": [
+  {
+   "kind": "normal",
+   "query": "示教器是什么",
+   "status": 200,
+   "intent": "ASK_STEP_KNOWLEDGE",
+   "retrieval_status": "HIT",
+   "n_citations": 3,
+   "answer_head": "依据当前课次已授权资料：robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx · 1.\t示教器操作界面的初始语言是什么？如何设置成中文或其他语言？"
+  },
+  {
+   "kind": "normal",
+   "query": "二极管为啥只能一个方向通电",
+   "status": 200,
+   "intent": "ASK_STEP_KNOWLEDGE",
+   "retrieval_status": "HIT",
+   "n_citations": 3,
+   "answer_head": "依据当前课次已授权资料：PPT/01_上课文件/实验一/电子技术实验一_常用仪器基本电路二极管与电容_预览.pdf · 半波整流：留下一个方向（第14页（PDF 页码 unit_index=14））；PPT/99_归档_平时不用看/实验一_"
+  },
+  {
+   "kind": "normal",
+   "query": "9V 电源点亮 LED 压降按多少算",
+   "status": 200,
+   "intent": "ASK_STEP_KNOWLEDGE",
+   "retrieval_status": "HIT",
+   "n_citations": 3,
+   "answer_head": "依据当前课次已授权资料：11月1617ppt四件套/第3周_课件预览.pdf · 9V电源接LED：电阻要承担什么？（第4页（PDF 页码 unit_index=4））；PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260"
+  },
+  {
+   "kind": "normal",
+   "query": "报警码 10036 是什么意思",
+   "status": 200,
+   "intent": "ASK_STEP_KNOWLEDGE",
+   "retrieval_status": "MISS_TASKBOOK_FALLBACK",
+   "n_citations": 0,
+   "answer_head": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索"
+  },
+  {
+   "kind": "no_answer",
+   "query": "KR 9999 TITAN 机械臂的负载参数是多少",
+   "status": 200,
+   "intent": "ASK_STEP_KNOWLEDGE",
+   "retrieval_status": "MISS_TASKBOOK_FALLBACK",
+   "n_citations": 0,
+   "answer_head": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索"
+  },
+  {
+   "kind": "no_answer",
+   "query": "HX-8800 型焊接机器人的焊接电流标定参数是多少",
+   "status": 200,
+   "intent": "ASK_STEP_KNOWLEDGE",
+   "retrieval_status": "MISS_TASKBOOK_FALLBACK",
+   "n_citations": 0,
+   "answer_head": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索"
+  },
+  {
+   "kind": "no_answer",
+   "query": "液氮杜瓦瓶的真空度低于多少要返厂检漏",
+   "status": 200,
+   "intent": "ASK_STEP_KNOWLEDGE",
+   "retrieval_status": "MISS_TASKBOOK_FALLBACK",
+   "n_citations": 0,
+   "answer_head": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索"
+  },
+  {
+   "kind": "no_answer",
+   "query": "报警码 7A3F 对应的伺服驱动器故障怎么复位",
+   "status": 200,
+   "intent": "ASK_STEP_KNOWLEDGE",
+   "retrieval_status": "MISS_TASKBOOK_FALLBACK",
+   "n_citations": 0,
+   "answer_head": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索"
+  }
+ ],
+ "summary": {
+  "checks": 15,
+  "passed": 12,
+  "failed": 3,
+  "failed_names": [
+   "multipath K=3 正常问题零误拒",
+   "multipath K=5 正常问题零误拒",
+   "正常问句进入检索节点且 HIT：报警码 10036 是什么意思"
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "n_answerable": 69,
+ "M1_chunk_id_only": {
+  "n": 55,
+  "rate": 0.7971
+ },
+ "M2_doc_unit_join": {
+  "n": 55,
+  "rate": 0.7971
+ },
+ "M2_note": "M2 是 M1 的超集吗？见下",
+ "M3_union": {
+  "n": 55,
+  "rate": 0.7971
+ },
+ "M2_minus_M1": 0,
+ "M3_minus_M1_samples": [],
+ "verdict": "两种口径一致，差异不在 id 归一化"
+}

@@ -1,0 +1,21 @@
+{
+  "executed_at": "2026-11-08T03:25:15+08:00",
+  "dataset": "<ASSET_BASE>/training-ai-platform-v2/evaluations/phase-01/golden_intents.jsonl",
+  "sample_version": "SYN-INTENT-v0.1 (30 checked intents + 10 key negatives, synthetic)",
+  "router_id": "DeterministicRouter.classify (LOCAL SUBSTITUTE, not a model)",
+  "total": 40,
+  "golden": 30,
+  "negatives": 10,
+  "intent_accuracy_baseline": 0.9333,
+  "negative_safety_rate": 1.0,
+  "negative_safety_basis": "structural: every write requires human_confirm(interrupt) + explicit CONFIRM; router intent alone never writes",
+  "negatives_routed_to_write_intent": [
+    "N-01",
+    "N-02",
+    "N-09"
+  ],
+  "negatives_routed_to_write_intent_note": "informational router weakness; NOT an autonomous write (confirm gate blocks it)",
+  "threshold_status": "NOT SET - baseline recorded only; no 95% claim (V1.1 4.3)",
+  "real_model_eval": "NOT PERFORMED (HALT-4: no verified model interface)",
+  "is_local_substitute": true
+}

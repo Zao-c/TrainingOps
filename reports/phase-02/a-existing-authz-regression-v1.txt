@@ -1,0 +1,34 @@
+.............................................................F.......... [ 42%]
+.......................................................................s [ 84%]
+.........................s                                               [100%]
+================================== FAILURES ===================================
+_______________ test_asset_detail_carries_source_and_annotation _______________
+
+server = ('http://127.0.0.1:10137', <src.api.app.V2Application object at 0x00000142D3F17DC0>, WindowsPath('C:/Users/Lenovo/AppData/Local/Temp/pytest-of-Lenovo/pytest-361/test_asset_detail_carries_sour0'))
+
+    def test_asset_detail_carries_source_and_annotation(server):
+        base, _, _ = server
+        with httpx.Client(base_url=base, timeout=10) as c:
+            j = c.get("/api/library/asset", params={"asset_id": "img_ok"}, headers=SA).json()
+            a = j["asset"]
+            assert a["rel_path"].endswith("示例.pptx")
+            assert a["unit_index"] == 1
+            assert a["heading"] == "示教器组成"
+            assert "示教器急停" in a["body_text"]
+            assert a["course_name"] == "电子技术"
+            assert a["annotations"][0]["label"] == "示教器组成"
+>           assert a["knowledge_points"] == ["示教器"]
+E           AssertionError: assert [] == ['示教器']
+E             
+E             Right contains one more item: '示教器'
+E             Use -v to get more diff
+
+tests\unit\test_library_real.py:178: AssertionError
+============================== warnings summary ===============================
+.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18
+  <ASSET_BASE>\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/test_library_real.py::test_asset_detail_carries_source_and_annotation

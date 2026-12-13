@@ -1,0 +1,40 @@
+[
+  {
+    "file": "round21e-lead-answers-v2-grounded.json",
+    "n_rows": 104,
+    "eg12_rows": 24,
+    "eg12_instances": 55,
+    "eg12_l2": 20,
+    "eg12_l2_with_body": 20,
+    "distinct_bad_docs": 9,
+    "grounded_rate": {
+      "value": 0.7536,
+      "numerator": 52,
+      "denominator": 69
+    },
+    "avg_cit": {
+      "over_answerable": 6.3478,
+      "over_all": 4.2115,
+      "total": 438
+    }
+  },
+  {
+    "file": "round21e-lead-answers-answer.json",
+    "n_rows": 104,
+    "eg12_rows": 0,
+    "eg12_instances": 0,
+    "eg12_l2": 0,
+    "eg12_l2_with_body": 0,
+    "distinct_bad_docs": 0,
+    "grounded_rate": {
+      "value": 0.2754,
+      "numerator": 19,
+      "denominator": 69
+    },
+    "avg_cit": {
+      "over_answerable": 3.9565,
+      "over_all": 2.625,
+      "total": 273
+    }
+  }
+]

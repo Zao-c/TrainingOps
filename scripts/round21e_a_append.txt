@@ -1,0 +1,196 @@
+
+
+# ===================================================================== #
+# 9) 节点层：make_verify_citations 的模式分派（E-G18 端到端护栏）
+# ===================================================================== #
+class _FakeRAG:
+    """最小假服务：精确控制检索与回查结果，不碰数据库。"""
+
+    def __init__(self, mapping):
+        self.mapping = mapping
+        self.candidate_k = 3
+
+    def search(self, query, task_version_id, top_k=3):
+        entry = self.mapping.get(query)
+        if entry is None:
+            return {"task_version_id": task_version_id, "query": query,
+                    "citations": [], "resolved": False,
+                    "reason": "NO_AUTHORIZED_EVIDENCE", "data_source": "none"}
+        return dict(entry)
+
+    def verify_citations(self, ids):
+        known = {e["chunk_id"] for v in self.mapping.values()
+                 for e in (v.get("citations") or [])}
+        per = {str(i): ("RESOLVED" if i in known else "NOT_FOUND_FABRICATED")
+               for i in ids}
+        all_ok = bool(ids) and all(v == "RESOLVED" for v in per.values())
+        return {"all_resolved": all_ok, "per_id": per, "checked": len(ids)}
+
+
+def _hit(query, cites, tv="TV-1"):
+    return {"task_version_id": tv, "query": query, "citations": cites,
+            "resolved": bool(cites), "reason": "OK",
+            "data_source": "real_teaching_library"}
+
+
+BODY = ("时序电路的基本分析方法 仔细观察、分析给定时序电路，然后再逐一写出： "
+        "① 时钟方程：列出各个触发器时钟信号的逻辑表达式； "
+        "② 输出方程：列出时序电路各个输出信号的逻辑表达式； "
+        "③ 驱动方程：列出各个触发器同步输入端信号的逻辑表达式。")
+
+
+def _single_question_state(question, cites):
+    """构造单问句路径的 state（检索已完成、待核验）。"""
+    from src.agent import nodes as N
+    ev = [N._evidence_from_citation(c) for c in cites]
+    return {"task_version_id": "TV-1",
+            "node_exec_info": {"user_message": question,
+                               "rag_search_output": {
+                                   "task_version_id": "TV-1",
+                                   "query": question,
+                                   "user_query": question,
+                                   "resolved": True,
+                                   "reason": "OK",
+                                   "evidences": ev,
+                                   "citations": cites}}}
+
+
+def test_evidence_keeps_context_text_and_heading():
+    """P4 修复点：evidences 必须带正文，否则答案只能拼出处清单。"""
+    from src.agent import nodes as N
+    ev = N._evidence_from_citation(_cite("REAL-d-1", BODY, heading="时序电路"))
+    assert ev["context_text"] == BODY
+    assert ev["heading"] == "时序电路"
+    assert ev["summary"] == "课件（第1页）"
+    for k in ("evidence_id", "title", "locator", "reason", "summary"):
+        assert k in ev
+
+
+def test_citation_only_mode_matches_legacy_answer_exactly(monkeypatch):
+    """E-G18：默认 citation_only 与改造前完全一致（逐字节）。"""
+    from src.agent import nodes as N
+    cites = [_cite("REAL-d-1", BODY, title="课件A", locator="第1页"),
+             _cite("REAL-d-2", "另一段正文", title="课件B", locator="第2页")]
+    monkeypatch.setenv("V2_RAG_ANSWER_MODE", "citation_only")
+    q = "时序电路分析要写出哪几种方程"
+    state = _single_question_state(q, cites)
+    patch = N.make_verify_citations(None, rag_service=_FakeRAG(
+        {q: _hit(q, cites)}))(state)
+    legacy = "依据当前课次已授权资料：课件A（第1页）；课件B（第2页）"
+    assert patch["answer"] == legacy
+    assert patch["node_exec_info"]["answer_level"] == A.LEVEL_CITATION_ONLY
+
+
+def test_grounded_mode_outputs_real_answer_body(monkeypatch):
+    """grounded：答案必须含真实正文，而不是只有出处。"""
+    from src.agent import nodes as N
+    cites = [_cite("REAL-d-1", BODY)]
+    monkeypatch.setenv("V2_RAG_ANSWER_MODE", "grounded")
+    q = "时序电路分析要写出哪几种方程"
+    state = _single_question_state(q, cites)
+    patch = N.make_verify_citations(None, rag_service=_FakeRAG(
+        {q: _hit(q, cites)}))(state)
+    ans = patch["answer"]
+    assert "时钟方程" in ans and "输出方程" in ans and "驱动方程" in ans
+    assert patch["node_exec_info"]["answer_level"] == A.LEVEL_GROUNDED
+    claims = patch["node_exec_info"]["answer_claims"]
+    assert claims and all(c["chunk_id"] for c in claims)
+
+
+def test_grounded_mode_degrades_to_gap_when_evidence_irrelevant(monkeypatch):
+    """grounded + 无关证据 -> L3 缺口说明，绝不给出像模像样的无关答案。"""
+    from src.agent import nodes as N
+    cites = [_cite("REAL-d-1", "【口算】0.35A是多少mA？350mA。"),
+             _cite("REAL-d-2", "杂质半导体中多数载流子的数量取决于掺杂浓度。")]
+    monkeypatch.setenv("V2_RAG_ANSWER_MODE", "grounded")
+    q = "EtherCAT 从站数量上限是多少"
+    state = _single_question_state(q, cites)
+    patch = N.make_verify_citations(None, rag_service=_FakeRAG(
+        {q: _hit(q, cites)}))(state)
+    assert patch["node_exec_info"]["answer_level"] == A.LEVEL_GAP_ABSTAIN
+    assert "0.35A" not in patch["answer"]
+    assert patch["node_exec_info"].get("answer_gap")
+
+
+def test_unknown_mode_raises_and_does_not_silently_fallback(monkeypatch):
+    """未知开关值必须暴露错误（fail closed）。"""
+    from src.agent import nodes as N
+    from src.contracts import ContractError
+    monkeypatch.setenv("V2_RAG_ANSWER_MODE", "groudned")
+    with pytest.raises(ContractError):
+        N._answer_mode()
+
+
+# ===================================================================== #
+# 10) 真实库层：7 类重点对照（有库才跑）
+# ===================================================================== #
+def _real_service(classes):
+    from src.rag.eval import runner
+    from src.rag.library_service import RealLibraryRAGService
+    from src.contracts import Role, TrustedContext
+    from src.rag import CourseRAGService, build_syn_index
+
+    grants = runner.read_grants(REAL_DB)
+    ctx = TrustedContext.from_session("t", Role.STUDENT, "T-SYN", classes,
+                                      "trace", "req")
+    tv = sorted(CourseRAGService(build_syn_index(), ctx)
+                .derive_allowed_task_versions())[0]
+    svc = RealLibraryRAGService(ctx, db_path=REAL_DB,
+                                material_scope=runner.build_scope(grants, classes),
+                                query_mode="baseline",
+                                candidate_k=10, answer_citation_k=5)
+    return svc, tv
+
+
+def test_real_enum_question_gets_three_equations():
+    """重点对照 1：时序电路 -> 三个方程都在答案里。"""
+    _skip_if_no_db()
+    svc, tv = _real_service(["C1-SYN"])
+    q = "时序电路分析要写出哪几种方程"
+    cites = (svc.search(q, tv).get("citations") or [])
+    if not cites:
+        pytest.skip("real library returned no citation for this query")
+    res = A.generate_grounded_answer(q, cites)
+    assert res["level"] == A.LEVEL_GROUNDED
+    for want in ("时钟方程", "输出方程", "驱动方程"):
+        assert want in res["answer"], "答案缺少 %s" % want
+
+
+def test_real_ethercat_question_abstains_with_gap():
+    """重点对照 3：EtherCAT 从站数量上限 -> 库内无此数值，必须明说缺口。"""
+    _skip_if_no_db()
+    svc, tv = _real_service(["C1-SYN"])
+    q = "EtherCAT 从站数量上限是多少"
+    cites = (svc.search(q, tv).get("citations") or [])
+    if not cites:
+        pytest.skip("no citations")
+    res = A.generate_grounded_answer(q, cites)
+    assert res["level"] == A.LEVEL_GAP_ABSTAIN, "库外参数不得被当成可回答"
+    assert res["gap"]
+
+
+def test_real_lm317_question_abstains_with_gap():
+    """重点对照 4：LM317 最大输出电流 -> 明确说缺口，不得编造数值。"""
+    _skip_if_no_db()
+    svc, tv = _real_service(["C1-SYN"])
+    q = "LM317 最大输出电流是多少"
+    cites = (svc.search(q, tv).get("citations") or [])
+    if not cites:
+        pytest.skip("no citations")
+    res = A.generate_grounded_answer(q, cites)
+    assert res["level"] == A.LEVEL_GAP_ABSTAIN
+    assert res["gap"]
+
+
+def test_real_answer_never_contains_numbers_absent_from_evidence():
+    """E-G10：答案里每个数值都必须能在其来源 chunk 正文里找到。"""
+    _skip_if_no_db()
+    svc, tv = _real_service(["C1-SYN"])
+    q = "时序电路分析要写出哪几种方程"
+    cites = (svc.search(q, tv).get("citations") or [])
+    if not cites:
+        pytest.skip("no citations")
+    ctx = {c["chunk_id"]: str(c.get("context_text") or "") for c in cites}
+    res = A.generate_grounded_answer(q, cites)
+    for claim in res.get("claims") or []:
+        assert A.numeric_check(claim["text"], ctx[claim["chunk_id"]])

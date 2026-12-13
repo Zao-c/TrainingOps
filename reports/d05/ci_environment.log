@@ -1,0 +1,19 @@
+# V2-D05 / Agent B — environment probe (REAL, this workstation)
+# Time: 2026-11-13T02:31:00+08:00 (Asia/Shanghai)
+# Repo: D:/work/2026第一学期/training-ai-platform-v2  HEAD 7124de3  master  clean
+command -v docker            -> NOT_FOUND   (exit 0 because echo fallback used)
+command -v 'docker compose'  -> NOT_FOUND
+command -v docker-compose    -> NOT_FOUND
+wsl -l -q                    -> no distribution installed (per task brief)
+python --version             -> Python 3.9.13
+.venv/Scripts/python.exe     -> Python 3.9.13  pip 22.0.4  pyyaml 6.0.3
+git rev-parse --short HEAD   -> 7124de3
+git status --porcelain       -> (empty, clean at task start)
+git branch --show-current    -> master
+psycopg.connect(5433/postgres) -> PostgreSQL 16.2 (Lead's detached embedded instance)
+
+CONCLUSION: docker / compose binary and daemon are ABSENT.
+=> "docker compose up", "docker build", "docker compose config" are NOT PERFORMED here.
+=> Prerequisite: a Linux/Windows host WITH Docker Engine + Compose v2.
+=> All container configs are still STATICALLY VALIDATED (see ci_static.log).
+=> CI uses standard "services: postgres:16", independent of this 5433 instance.

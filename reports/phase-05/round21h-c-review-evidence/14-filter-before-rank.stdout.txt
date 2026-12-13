@@ -1,0 +1,135 @@
+{
+  "compare": [
+    {
+      "label": "scope=None(fail closed)",
+      "n": 0,
+      "doc_ids": [],
+      "course_codes": []
+    },
+    {
+      "label": "scope=C2",
+      "n": 5,
+      "doc_ids": [
+        "doc_26361a4092c49218",
+        "doc_e79b5dc85e7e6571",
+        "doc_e79b5dc85e7e6571",
+        "doc_3054f297af9dfa4f",
+        "doc_3054f297af9dfa4f"
+      ],
+      "course_codes": [
+        "ROB-OP",
+        "ROB-OP",
+        "ROB-OP",
+        "ROB-OP",
+        "ROB-OP"
+      ]
+    },
+    {
+      "label": "no scope filter (baseline)",
+      "n": 5,
+      "doc_ids": [
+        "doc_043a6e5bd8d51274",
+        "doc_bd3ea35344812dfb",
+        "doc_043a6e5bd8d51274",
+        "doc_ae59923e38eb1671",
+        "doc_26361a4092c49218"
+      ],
+      "course_codes": [
+        "RAG-V1",
+        "RAG-V1",
+        "RAG-V1",
+        "RAG-V1",
+        "ROB-OP"
+      ]
+    }
+  ],
+  "citation_backcheck_C1": [
+    {
+      "chunk_id": "REAL-doc_ae59923e38eb1671-3",
+      "doc_id": "doc_ae59923e38eb1671",
+      "doc_found": true,
+      "course_code": "RAG-V1",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed"
+    },
+    {
+      "chunk_id": "REAL-doc_ae59923e38eb1671-4",
+      "doc_id": "doc_ae59923e38eb1671",
+      "doc_found": true,
+      "course_code": "RAG-V1",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed"
+    },
+    {
+      "chunk_id": "REAL-doc_bd3ea35344812dfb-3",
+      "doc_id": "doc_bd3ea35344812dfb",
+      "doc_found": true,
+      "course_code": "RAG-V1",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed"
+    },
+    {
+      "chunk_id": "REAL-doc_bd3ea35344812dfb-4",
+      "doc_id": "doc_bd3ea35344812dfb",
+      "doc_found": true,
+      "course_code": "RAG-V1",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed"
+    },
+    {
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-233",
+      "doc_id": "doc_043a6e5bd8d51274",
+      "doc_found": true,
+      "course_code": "RAG-V1",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed"
+    }
+  ],
+  "citation_backcheck_C2": [
+    {
+      "chunk_id": "REAL-doc_b547e37f061dfb56-61",
+      "doc_id": "doc_b547e37f061dfb56",
+      "doc_found": true,
+      "course_code": "ROB-OP",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed"
+    },
+    {
+      "chunk_id": "REAL-doc_bc1fd4fc4eecdd2e-61",
+      "doc_id": "doc_bc1fd4fc4eecdd2e",
+      "doc_found": true,
+      "course_code": "ROB-OP",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed"
+    },
+    {
+      "chunk_id": "REAL-doc_0a0718ccd751099f-8",
+      "doc_id": "doc_0a0718ccd751099f",
+      "doc_found": true,
+      "course_code": "ROB-OP",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed"
+    },
+    {
+      "chunk_id": "REAL-doc_2cc50bbf696af9be-30",
+      "doc_id": "doc_2cc50bbf696af9be",
+      "doc_found": true,
+      "course_code": "ROB-OP",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed"
+    },
+    {
+      "chunk_id": "REAL-doc_3054f297af9dfa4f-40",
+      "doc_id": "doc_3054f297af9dfa4f",
+      "doc_found": true,
+      "course_code": "ROB-OP",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed"
+    }
+  ]
+}
+C1 frag: and (d.course_code in (?,?,?,?) or d.doc_id in (?,?)) 
+C2 frag: and (d.course_code in (?) or d.doc_id in (?,?,?)) 
+C1 filter_before_rank: True | C2: True
+
+WROTE <ASSET_BASE>\training-ai-platform-v2\reports\phase-05\round21h-c-review-evidence\14-filter-before-rank.json

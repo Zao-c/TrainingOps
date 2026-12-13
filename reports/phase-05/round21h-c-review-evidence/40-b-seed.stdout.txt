@@ -1,0 +1,110 @@
+{
+  "isolated_db": "<ASSET_BASE>/training-ai-platform-v2/reports/phase-05/round21h-b-isolated/creview-seed-1794400838067.db",
+  "library_db": "<ASSET_BASE>/training-ai-platform-v2/assets/real/library.db",
+  "publish": {
+    "class_id": "C2-SYN",
+    "version": 1,
+    "created": [
+      "published_tasks:TV-SYN-OTHER-CLASS",
+      "material_refs:EV-SYN-C2-001",
+      "material_refs:EV-SYN-C2-002"
+    ],
+    "skipped": [],
+    "dry_run": false
+  },
+  "identity": {
+    "C1-SYN": {
+      "token": "demo-student-a",
+      "user_id": "U-SYN-A",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "training_run_id": "TR-SYN-A"
+    },
+    "C2-SYN": {
+      "token": "demo-student-b",
+      "user_id": "U-SYN-B",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "training_run_id": "TR-SYN-B"
+    }
+  },
+  "verify": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "c2_get_lesson_task_by_published_task_id",
+        "ok": true,
+        "published_task_id": "PT-SYN-OTHER",
+        "task_version_id": "TV-SYN-OTHER-CLASS",
+        "goal": "完成工业机器人操作与编程的示教器基础操作练习",
+        "n_steps": 3,
+        "material_refs": [
+          "EV-SYN-C2-001",
+          "EV-SYN-C2-002"
+        ]
+      },
+      {
+        "name": "c1_cross_class_403",
+        "ok": true,
+        "fail_code": "FAIL_AUTHZ",
+        "http_status": 403
+      },
+      {
+        "name": "c1_default_lesson_not_disrupted",
+        "ok": true,
+        "http_status": 200,
+        "task_version_id": "TV-SYN-001",
+        "note": "version tie (1) must not let the C2 row win the global sort"
+      },
+      {
+        "name": "c2_rag_retrieves",
+        "ok": true,
+        "task_version_id": "TV-SYN-OTHER-CLASS",
+        "n_citations": 3
+      }
+    ],
+    "material_scope": {
+      "C1-SYN": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      },
+      "C2-SYN": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    }
+  }
+}

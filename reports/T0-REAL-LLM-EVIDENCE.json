@@ -1,0 +1,89 @@
+{
+  "model": "deepseek-flash",
+  "local": {
+    "response_headers_ms": 524.7,
+    "total_ms": 525.1,
+    "question": "请解释上机前安全检查",
+    "answer": "按本校实训规程完成检查，由指导教师确认工位状态。\n确认安全区内无人、无障碍物。",
+    "cited_page": "第 2 页",
+    "acceptance_checks": "3/3",
+    "router_usage": null,
+    "router_ms": null,
+    "model_calls": []
+  },
+  "real": {
+    "response_headers_ms": 1807.1,
+    "total_ms": 1808.4,
+    "question": "请解释上机前安全检查",
+    "answer": "按本校实训规程完成检查，由指导教师确认工位状态。\n确认安全区内无人、无障碍物。\n核对设备和工具的完好状态，说明异常时的上报路径。",
+    "cited_page": "第 2 页",
+    "acceptance_checks": "3/3",
+    "router_usage": {
+      "prompt_tokens": 937,
+      "completion_tokens": 94,
+      "total_tokens": 1031
+    },
+    "router_ms": 899,
+    "model_calls": [
+      {
+        "model_id": "deepseek-flash",
+        "http_status": 200,
+        "latency_ms": 496,
+        "usage": {
+          "prompt_tokens": 165,
+          "completion_tokens": 9,
+          "total_tokens": 174
+        },
+        "reason": null
+      }
+    ]
+  },
+  "write": {
+    "proposal": {
+      "response_headers_ms": 1270.0,
+      "total_ms": 1270.8
+    },
+    "confirm": {
+      "response_headers_ms": 264.2,
+      "total_ms": 265.2
+    },
+    "router_usage": {
+      "prompt_tokens": 938,
+      "completion_tokens": 63,
+      "total_tokens": 1001
+    },
+    "operation_id": "OP-SYN-51249f905288",
+    "record_id": "DR-9ef54cb0f371",
+    "task_version_id": "TV-6512576b7c3b",
+    "summary": "第二步还不会，帮我记录一下",
+    "before_and_proposed": {
+      "difficulty_records": 0,
+      "audit_records": 36,
+      "anomaly_reports": 0,
+      "bookings": 0,
+      "audit_bookings": 0
+    },
+    "after_confirm": {
+      "difficulty_records": 1,
+      "audit_records": 37,
+      "anomaly_reports": 0,
+      "bookings": 0,
+      "audit_bookings": 0
+    }
+  },
+  "fault": {
+    "response_headers_ms": 395.3,
+    "total_ms": 396.5,
+    "input": "第二步还不会，帮我记录一下",
+    "model_status": "DEGRADED",
+    "http_status": 401,
+    "answer": "DEGRADED · 真实模型这一轮没有成功返回，系统已降级为本地规则，并且没有猜测你的意图。这句话没有被当作任何已授权操作，也没有写入任何数据。你可以重试一次，或改用页面上的固定按钮（不依赖模型）。",
+    "counts_before_and_after": {
+      "difficulty_records": 0,
+      "audit_records": 36,
+      "anomaly_reports": 0,
+      "bookings": 0,
+      "audit_bookings": 0
+    }
+  }
+}

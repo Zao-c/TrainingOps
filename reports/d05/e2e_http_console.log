@@ -1,0 +1,25 @@
+D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+[2026-11-12T18:32:14.587612+00:00] TEMP=C:\Users\Lenovo\AppData\Local\Temp\v2_d05_c_0uyk6imy
+[2026-11-12T18:32:14.587612+00:00] PASSWORD (synthetic, per-run random) = Syn-D05-Http-9fca58f2e29e
+[2026-11-12T18:32:15.638665+00:00] SERVER listening 127.0.0.1:1235 auth_mode=real
+[2026-11-12T18:32:15.857682+00:00] STEP A0_health_real_mode                    OK | health auth.mode=real
+[2026-11-12T18:32:16.283750+00:00] STEP A1_single_source_attack_rate_limited   OK | 6th correct-password attempt blocked with uniform 401
+[2026-11-12T18:32:16.355390+00:00] STEP A2_legit_user_recovers_other_source    OK | legit user logs in from a different source without waiting 300s
+[2026-11-12T18:32:16.494266+00:00] STEP B1_login_sets_httponly_secure_cookies  OK | session=HttpOnly/Secure/SameSite=Strict; csrf=readable by JS
+[2026-11-12T18:32:16.497785+00:00] STEP B2_browser_post_without_csrf_denied    OK | cookie-authenticated POST without CSRF -> 403
+[2026-11-12T18:32:16.501786+00:00] STEP B3_header_cannot_bypass_csrf           OK | cookie path ignores header token; CSRF still required
+[2026-11-12T18:32:16.735037+00:00] STEP B4_browser_post_with_csrf_passes       OK | cookie-authenticated POST with valid CSRF -> not 403 (status=200)
+[2026-11-12T18:32:16.745060+00:00] STEP B5_browser_get_no_csrf_needed          OK | safe method GET works with cookie only
+[2026-11-12T18:32:16.754336+00:00] STEP B6_header_token_client_compatible      OK | X-Session-Token client needs no CSRF
+[2026-11-12T18:32:16.759331+00:00] STEP B7_security_headers_on_wire            OK | CSP+nosniff+DENY+no-store present in real HTTP
+[2026-11-12T18:32:16.762330+00:00] STEP B8_html_csp_nonce_on_wire              OK | inline scripts carry per-response CSP nonce
+[2026-11-12T18:32:16.774123+00:00] STEP C1_cross_class_isolation               OK | teacher A(C1) reading C2 -> 403 (not 404/empty)
+[2026-11-12T18:32:16.796401+00:00] STEP C2_session_revoked_after_logout        OK | logout revokes session; subsequent /me -> 401
+[2026-11-12T18:32:16.837775+00:00] STEP C3_disabled_account_sessions_dead      OK | disabled user's previously valid token no longer validates
+[2026-11-12T18:32:17.259626+00:00] STEP C4_restart_data_persists               OK | fresh V2Application on same db: synthetic account still logs in
+[2026-11-12T18:32:17.700011+00:00] STEP D1_production_demo_startup_refused     OK | V2_ENV=production + V2_AUTH_MODE=demo -> AuthConfigError (fail fast)
+[2026-11-12T18:32:17.702011+00:00] STEP D2_default_mode_is_real                OK | no env -> real (default deny)
+[2026-11-12T18:32:17.721533+00:00] STEP E1_audit_rows_present                  OK | attempts=10 sessions=4 audits=12 failed_audits=6
+[2026-11-12T18:32:17.724632+00:00] SUMMARY {"total": 18, "passed": 18, "failed": 0, "failed_steps": [], "temp_dir": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\v2_d05_c_0uyk6imy", "ts": "2026-11-12T18:32:17.722636+00:00"}
+EXIT=0

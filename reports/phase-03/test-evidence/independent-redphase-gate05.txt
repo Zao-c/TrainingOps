@@ -1,0 +1,5 @@
+..............F                                                          [100%]
+================================== FAILURES ===================================
+<ASSET_BASE>\training-ai-platform-v2\tests\unit\test_gate05_security.py:694: AssertionError: 领域词典把评测问句口语硬编码为别名（等于背答案），共 23 条：[{'term': 'IRB2600', 'alias': '六轴工作站', 'sample': 'Q01'}, {'term': 'IRB2600', 'alias': 'ABB 六轴', 'sample': 'Q01'}, {'term': 'KUKA', 'alias': '德国那家机器人厂', 'sample': 'Q02'}, {'term': 'KRL', 'alias': '三个字母缩写', 'sample': 'Q02'}, {'term': 'KRL', 'alias': '像不像 C', 'sample': 'Q14'}, {'term': 'IRC5', 'alias': '紧凑型那个柜子', 'sample': 'Q03'}, {'term': 'IRC5', 'alias': 'ABB 控制柜', 'sample': 'Q03'}, {'term': '10036', 'alias': '转数计数器更新', 'sample': 'Q04'}, {'term': '10036', 'alias': '转数计数器', 'sample': 'Q04'}, {'term': '基尔霍夫电流定律', 'alias': '基尔霍夫电流', 'sample': 'Q12'}, {'term': '基尔霍夫电流定律', 'alias': '节点上流入流出', 'sample': 'Q07'}, {'term': '基尔霍夫电流定律', 'alias': '流入流出那档子事', 'sample': 'Q07'}]
+=========================== short test summary info ===========================
+FAILED tests/unit/test_gate05_security.py::test_g05_static_domain_terms_have_no_evaluation_question_aliases

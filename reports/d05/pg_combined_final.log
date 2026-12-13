@@ -1,0 +1,9 @@
+............                                                             [100%]
+============================== warnings summary ===============================
+tests/integration/test_d05_pg_checkpoint.py::test_D05_C1_interrupt_checkpoint_resume_same_process_new_connection
+  D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+12 passed, 1 warning in 21.44s
+EXIT_CODE=0

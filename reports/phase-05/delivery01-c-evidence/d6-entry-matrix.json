@@ -1,0 +1,100 @@
+{
+  "task_version_entry_matrix": {
+    "C1|TV-SYN-001": {
+      "rag_search": 200,
+      "rag_answer": 200,
+      "generate_pack": 200,
+      "generate_pack_fail": null
+    },
+    "C1|TV-SYN-OTHER-CLASS": {
+      "rag_search": 403,
+      "rag_answer": 200,
+      "generate_pack": 403,
+      "generate_pack_fail": "FAIL_AUTHZ"
+    },
+    "C1|TV-NOT-EXIST": {
+      "rag_search": 403,
+      "rag_answer": 200,
+      "generate_pack": 403,
+      "generate_pack_fail": "FAIL_AUTHZ"
+    },
+    "C2|TV-SYN-001": {
+      "rag_search": 403,
+      "rag_answer": 200,
+      "generate_pack": 403,
+      "generate_pack_fail": "FAIL_AUTHZ"
+    },
+    "C2|TV-SYN-OTHER-CLASS": {
+      "rag_search": 200,
+      "rag_answer": 200,
+      "generate_pack": 200,
+      "generate_pack_fail": null
+    },
+    "C2|TV-NOT-EXIST": {
+      "rag_search": 403,
+      "rag_answer": 200,
+      "generate_pack": 403,
+      "generate_pack_fail": "FAIL_AUTHZ"
+    }
+  },
+  "materials": {
+    "C1": {
+      "status": 200
+    },
+    "C2": {
+      "status": 404
+    }
+  },
+  "lesson": {
+    "C1": {
+      "status": 200
+    },
+    "C2": {
+      "status": 403
+    }
+  },
+  "shared_doc_hits": {
+    "C1|电子技术": {
+      "status": 200,
+      "n": 0,
+      "shared_hit": false,
+      "doc_ids": []
+    },
+    "C2|电子技术": {
+      "status": 200,
+      "n": 0,
+      "shared_hit": false,
+      "doc_ids": []
+    },
+    "C1|讲稿": {
+      "status": 200,
+      "n": 0,
+      "shared_hit": false,
+      "doc_ids": []
+    },
+    "C2|讲稿": {
+      "status": 200,
+      "n": 0,
+      "shared_hit": false,
+      "doc_ids": []
+    }
+  },
+  "shared_doc_id": "doc_df530d4ea4f229c3",
+  "cross_class_probe": {
+    "C2|918制教学计划": {
+      "status": 200,
+      "n": 0,
+      "course_codes": []
+    },
+    "C2|电子技术 教案": {
+      "status": 200,
+      "n": 0,
+      "course_codes": []
+    },
+    "C1|工业机器人操作与编程": {
+      "status": 200,
+      "n": 0,
+      "course_codes": []
+    }
+  }
+}

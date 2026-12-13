@@ -1,0 +1,5159 @@
+{
+  "tag": "c-v1",
+  "dataset": "evaluations\\round20\\round20_multi_question.jsonl",
+  "isolated_db": "<ASSET_BASE>/training-ai-platform-v2/reports/phase-05/round21h-b-isolated/r21h-c-v1-1794400862075.db",
+  "library_db": "<ASSET_BASE>/training-ai-platform-v2/assets/real/library.db",
+  "rag_source": "library",
+  "n_subs": 104,
+  "n_answerable": 69,
+  "identity_distribution": {
+    "C1-SYN": 84,
+    "C2-SYN": 20
+  },
+  "identity_bindings": {
+    "C1-SYN": {
+      "identity": "C1-SYN",
+      "token": "demo-student-a",
+      "user_id": "U-SYN-A",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "training_run_id": "TR-SYN-A",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      },
+      "resolved_task_version_id": "TV-SYN-001",
+      "resolve_error": null,
+      "published_task_row": {
+        "task_version_id": "TV-SYN-001",
+        "published_task_id": "PT-SYN-001",
+        "class_id": "C1-SYN",
+        "version": 1
+      },
+      "task_owned_by_scope": true
+    },
+    "C2-SYN": {
+      "identity": "C2-SYN",
+      "token": "demo-student-b",
+      "user_id": "U-SYN-B",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "training_run_id": "TR-SYN-B",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      },
+      "resolved_task_version_id": "TV-SYN-OTHER-CLASS",
+      "resolve_error": null,
+      "published_task_row": {
+        "task_version_id": "TV-SYN-OTHER-CLASS",
+        "published_task_id": "PT-SYN-OTHER",
+        "class_id": "C2-SYN",
+        "version": 1
+      },
+      "task_owned_by_scope": true
+    }
+  },
+  "publish": {
+    "class_id": "C2-SYN",
+    "version": 1,
+    "created": [
+      "published_tasks:TV-SYN-OTHER-CLASS",
+      "material_refs:EV-SYN-C2-001",
+      "material_refs:EV-SYN-C2-002"
+    ],
+    "skipped": [],
+    "dry_run": false
+  },
+  "class_distribution_all": {
+    "L0_CITATION_ONLY": 98,
+    "L1_PARTIAL": 1,
+    "L2_GROUNDED_CORRECT": 5
+  },
+  "class_distribution_answerable": {
+    "L0_CITATION_ONLY": 67,
+    "L1_PARTIAL": 1,
+    "L2_GROUNDED_CORRECT": 1
+  },
+  "grounded_answer_rate": {
+    "value": 0.0145,
+    "numerator": 1,
+    "denominator": 69
+  },
+  "gt_support_rate": {
+    "value": 0.0,
+    "numerator": 0,
+    "denominator": 69
+  },
+  "unsupported_certain": 0,
+  "avg_citations": {
+    "over_answerable": 3.8696,
+    "over_all": 2.5673,
+    "total": 267
+  },
+  "latency_ms": {
+    "p50": 532.8,
+    "n": 104
+  },
+  "per_identity": {
+    "C1-SYN": {
+      "n_subs": 84,
+      "n_answerable": 56,
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      },
+      "grounded_answer_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 56
+      },
+      "gt_support_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 56
+      },
+      "errors": 0
+    },
+    "C2-SYN": {
+      "n_subs": 20,
+      "n_answerable": 13,
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      },
+      "grounded_answer_rate": {
+        "value": 0.0769,
+        "numerator": 1,
+        "denominator": 13
+      },
+      "gt_support_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 13
+      },
+      "errors": 0
+    }
+  },
+  "rows": [
+    {
+      "sample_id": "R20-D-001",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "时序电路分析时一般要先写出哪几种方程？",
+      "query": "我想弄明白时序电路分析一般要先写出哪几种方程，另外用集成计数器做任意进制计数器时同步级联有哪两种接法，还有就是简易频率计数码管不显示的时候应该按什么顺序逐级排查？",
+      "course_code": "RAG-V1",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_8ccfb7faf0205483-9"
+      ],
+      "answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第9页（PDF 页码 unit_index=9））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第8页（PDF 页码 unit_index=8））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第14页（PDF 页码 unit_index=14））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 561.9,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_8ccfb7faf0205483-9",
+        "REAL-doc_8ccfb7faf0205483-8",
+        "REAL-doc_8ccfb7faf0205483-14"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-001",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "用集成计数器做任意进制计数器时，同步级联有哪两种接法？",
+      "query": "我想弄明白时序电路分析一般要先写出哪几种方程，另外用集成计数器做任意进制计数器时同步级联有哪两种接法，还有就是简易频率计数码管不显示的时候应该按什么顺序逐级排查？",
+      "course_code": "RAG-V1",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_8ccfb7faf0205483-58"
+      ],
+      "answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 七、用集成计数器构成任意进制计数器（第59页（PDF 页码 unit_index=59））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 七、用集成计数器构成任意进制计数器（第61页（PDF 页码 unit_index=61））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 七、用集成计数器构成任意进制计数器（第57页（PDF 页码 unit_index=57））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 383.4,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_8ccfb7faf0205483-59",
+        "REAL-doc_8ccfb7faf0205483-61",
+        "REAL-doc_8ccfb7faf0205483-57"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-001",
+      "sub_id": "S3",
+      "identity": "C1-SYN",
+      "q": "简易频率计数码管不显示时应该按什么顺序逐级排查？",
+      "query": "我想弄明白时序电路分析一般要先写出哪几种方程，另外用集成计数器做任意进制计数器时同步级联有哪两种接法，还有就是简易频率计数码管不显示的时候应该按什么顺序逐级排查？",
+      "course_code": "RAG-V1",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_8ccfb7faf0205483-132"
+      ],
+      "answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 三、测频仪的分析（第132页（PDF 页码 unit_index=132））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 三、测频仪的分析（第122页（PDF 页码 unit_index=122））；【转换副本】99_归档_平时不用看/旧版文件/旧版教案（转换副本）.pdf · 54（第54页（PDF 页码 unit_index=54））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 599.4,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_8ccfb7faf0205483-132",
+        "REAL-doc_8ccfb7faf0205483-122",
+        "REAL-doc_47040d1c64ab1a92-54"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-002",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "用万用表怎么区分双向晶闸管的门极和主端子？",
+      "query": "用万用表怎么区分双向晶闸管的门极和主端子，另外双向可控硅的四种触发方式分别落在哪个象限？",
+      "course_code": "RAG-V1",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_c13c98465a5c390f-49"
+      ],
+      "answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅与单向可控硅的区别（第19页（PDF 页码 unit_index=19））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 可控硅（晶闸管）（SCR）的分类（第6页（PDF 页码 unit_index=6））；【转换副本】99_归档_平时不用看/旧版文件/0918_修订版教案（转换副本）.pdf · 33（第33页（PDF 页码 unit_index=33））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 296.9,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_c13c98465a5c390f-19",
+        "REAL-doc_c13c98465a5c390f-6",
+        "REAL-doc_db387a70b7da3fd3-33"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-002",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "双向可控硅的四种触发方式分别落在哪个象限？",
+      "query": "用万用表怎么区分双向晶闸管的门极和主端子，另外双向可控硅的四种触发方式分别落在哪个象限？",
+      "course_code": "RAG-V1",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_c13c98465a5c390f-22"
+      ],
+      "answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅触发特性（第22页（PDF 页码 unit_index=22））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅的特性曲线（第18页（PDF 页码 unit_index=18））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅与单向可控硅的区别（第19页（PDF 页码 unit_index=19））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 343.5,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_c13c98465a5c390f-22",
+        "REAL-doc_c13c98465a5c390f-18",
+        "REAL-doc_c13c98465a5c390f-19"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-003",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "电力安全工作规程里哪些工作应该填用第二种工作票？",
+      "query": "电力安全工作规程里哪些工作应该填用第二种工作票，还有雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？",
+      "course_code": "RAG-V1",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_418d45c42eab58c6-55"
+      ],
+      "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 1.2填用第二种工作票的工作：（第55张幻灯片（unit_index=55））；robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 三、安全组织措施（第54张幻灯片（unit_index=54））；robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 第二部分 安全操作（第46张幻灯片（unit_index=46））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 485.3,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_418d45c42eab58c6-55",
+        "REAL-doc_418d45c42eab58c6-54",
+        "REAL-doc_418d45c42eab58c6-46"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-003",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？",
+      "query": "电力安全工作规程里哪些工作应该填用第二种工作票，还有雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？",
+      "course_code": "RAG-V1",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_418d45c42eab58c6-48"
+      ],
+      "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。（第48张幻灯片（unit_index=48））；robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 三、安全组织措施（第54张幻灯片（unit_index=54））；robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 1、高压设备发生接地时，接触设备的外壳和构架时，应戴绝缘手套。（第47张幻灯片（unit_index=47））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 454.4,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_418d45c42eab58c6-48",
+        "REAL-doc_418d45c42eab58c6-54",
+        "REAL-doc_418d45c42eab58c6-47"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-004",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "逻辑代数里的变量能取哪些值，0 和 1 表示数值大小吗？",
+      "query": "逻辑代数里的变量能取哪些值、0 和 1 是不是表示数值大小，同时二极管的单向导电性在正偏和反偏时分别是什么表现？",
+      "course_code": "RAG-V1",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_cc538688833ba5cf-27"
+      ],
+      "answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第7章 门电路及其应用（转换副本）.pdf · (1)、逻辑变量（第27页（PDF 页码 unit_index=27））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第7章 门电路及其应用（转换副本）.pdf · （1）1=0   ；0=1 （2）1·1=1；0+0=0（第52页（PDF 页码 unit_index=52））；【转换副本】99_归档_平时不用看/旧版文件/往年教案模板（转换副本）.pdf · 章节（或项目） 逻辑函数（第42页（PDF 页码 unit_index=42））",
+      "cls": "L1_PARTIAL",
+      "n_cit": 3,
+      "latency_ms": 957.0,
+      "body": "0=1 （2）1·1=1",
+      "support": {
+        "supported": false,
+        "n_frags": 0,
+        "sample_frags": [],
+        "n_gt_ctx": 1
+      },
+      "citation_ids": [
+        "REAL-doc_cc538688833ba5cf-27",
+        "REAL-doc_cc538688833ba5cf-52",
+        "REAL-doc_95eb85cf441de32f-42"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-004",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "二极管的单向导电性在正偏和反偏时分别是什么表现？",
+      "query": "逻辑代数里的变量能取哪些值、0 和 1 是不是表示数值大小，同时二极管的单向导电性在正偏和反偏时分别是什么表现？",
+      "course_code": "RAG-V1",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_cc538688833ba5cf-40"
+      ],
+      "answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（1）（转换副本）.pdf · 二、二极管的单向导电性（第4页（PDF 页码 unit_index=4））；【转换副本】PPT/03_参考资料/原始课件/第3周_二极管原始课件_1（转换副本）.pdf · 二、二极管的单向导电性（第4页（PDF 页码 unit_index=4））；PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source1/converted.pptx · 二、二极管的单向导电性（第4张幻灯片（unit_index=4））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 444.4,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_a8b8642ea125a53b-4",
+        "REAL-doc_6a9c027b235df9c5-4",
+        "REAL-doc_d0f8765903d39e76-4"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-005",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "发光二极管正向导通电压大概多少、正常工作电流范围是多少？",
+      "query": "发光二极管正向导通电压大概多少、正常工作电流范围是多少，另外理想运放的几个理想化参数分别趋向什么值？",
+      "course_code": "RAG-V1",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_a8b8642ea125a53b-29"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source1/converted.pptx · 五、特殊二极管－－发光二极管（第29张幻灯片（unit_index=29））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（1）（转换副本）.pdf · 五、特殊二极管－－发光二极管（第29页（PDF 页码 unit_index=29））；【转换副本】PPT/03_参考资料/原始课件/第3周_二极管原始课件_1（转换副本）.pdf · 五、特殊二极管－－发光二极管（第29页（PDF 页码 unit_index=29））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 783.6,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_d0f8765903d39e76-29",
+        "REAL-doc_a8b8642ea125a53b-29",
+        "REAL-doc_6a9c027b235df9c5-29"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-005",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "理想运放的几个理想化参数分别趋向什么值？",
+      "query": "发光二极管正向导通电压大概多少、正常工作电流范围是多少，另外理想运放的几个理想化参数分别趋向什么值？",
+      "course_code": "RAG-V1",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_b4e3d8d54ae3673d-27"
+      ],
+      "answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第3章 集成运算放大电路及其应用（1）（转换副本）.pdf · 3、理想运放的特性（第27页（PDF 页码 unit_index=27））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第3章 集成运算放大电路及其应用（1）（转换副本）.pdf · “虚短”和“虚断”（第28页（PDF 页码 unit_index=28））；PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 理想运放传输特性（第78张幻灯片（unit_index=78））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 503.9,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_b4e3d8d54ae3673d-27",
+        "REAL-doc_b4e3d8d54ae3673d-28",
+        "REAL-doc_e9a304e1f62c4c83-78"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-006",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "工业机器人手动运行这一章建议多少课时、授课地点在哪？",
+      "query": "工业机器人手动运行这一章建议多少课时、授课地点在哪，同时 I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板？",
+      "course_code": "RAG-V1",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_772e6098bf7f81c1-1"
+      ],
+      "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/operation_programming/工业机器人的手动运行.pdf · 3、工业机器人的手动运行（11 课时）（第1页（PDF 页码 unit_index=1））；robot-teaching-assistant/data/active/operation_programming/工业机器人的手动运行.pdf · 工业机器人手（第3页（PDF 页码 unit_index=3））；robot-teaching-assistant/data/active/operation_programming/4-工业机器人的手动运行.docx · 3、工业机器人的手动运行（11 课时）（第36段（Word 段落 unit_index=36））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 985.3,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_772e6098bf7f81c1-1",
+        "REAL-doc_772e6098bf7f81c1-3",
+        "REAL-doc_a8c2f4b192611271-36"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-006",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板？",
+      "query": "工业机器人手动运行这一章建议多少课时、授课地点在哪，同时 I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板？",
+      "course_code": "RAG-V1",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_93379c66a4647558-1"
+      ],
+      "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/operation_programming/工业机器人的IO通信设置.pdf · 4、工业机器人的 I/O 通信设置（7 课时）（第1页（PDF 页码 unit_index=1））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx（第825段（Word 段落 unit_index=825））；robot-teaching-assistant/data/active/operation_programming/5-工业机器人的IO通信设置.docx · 4、工业机器人的 I/O 通信设置（7 课时）（第37段（Word 段落 unit_index=37））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 568.6,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_93379c66a4647558-1",
+        "REAL-doc_043a6e5bd8d51274-825",
+        "REAL-doc_84796119254b7982-37"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-007",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么？",
+      "query": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么，还有用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+      "course_code": "ELEC",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_9f2e23661b5f84d6-6"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/01_上课文件/实验一/电子技术实验一_常用仪器基本电路二极管与电容_预览.pdf · 实验室直流稳压电源：我们用它做什么？（第3页（PDF 页码 unit_index=3））；PPT/99_归档_平时不用看/实验一_封面清理_20260928/修改前_预览.pdf · 实验室直流稳压电源：我们用它做什么？（第3页（PDF 页码 unit_index=3））；PPT/99_归档_平时不用看/第2周/旧版/V1.0_未保留原图版本/Week02_电子技术_常用元件_两周课堂版V1.0.pptx · PART 08  ·  第二周（第74张幻灯片（unit_index=74））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 658.3,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_6b9589eccd42a953-3",
+        "REAL-doc_1154a3492334992f-3",
+        "REAL-doc_59a42b3a19a421c1-74"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-007",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+      "query": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么，还有用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+      "course_code": "ELEC",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_9f2e23661b5f84d6-13"
+      ],
+      "answer": "依据当前课次已授权资料：【转换副本】PPT/03_参考资料/原始课件/第3周_二极管原始课件_1（转换副本）.pdf · 二、二极管的单向导电性（第4页（PDF 页码 unit_index=4））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（1）（转换副本）.pdf · 二、二极管的单向导电性（第4页（PDF 页码 unit_index=4））；PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source1/converted.pptx · 二、二极管的单向导电性（第4张幻灯片（unit_index=4））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 635.2,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_6a9c027b235df9c5-4",
+        "REAL-doc_a8b8642ea125a53b-4",
+        "REAL-doc_d0f8765903d39e76-4"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-008",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "直流稳压电源一般由哪几个环节组成，每个环节把电压变成什么样？",
+      "query": "直流稳压电源一般由哪几个环节组成、每个环节把电压变成什么样，另外往硅或锗里掺五价元素和掺三价元素时多数载流子分别是什么？",
+      "course_code": "ELEC",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_caebd8beb40c8b40-62"
+      ],
+      "answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（2）（转换副本）.pdf · （5）线性稳压电路（第39页（PDF 页码 unit_index=39））；PPT/03_参考资料/原始课件/第2周_常用元件原始课件.pptx · （5）线性稳压电路（第86张幻灯片（unit_index=86））；PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source2/converted.pptx · （5）线性稳压电路（第39张幻灯片（unit_index=39））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 747.1,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_f23f151a85d43cab-39",
+        "REAL-doc_caebd8beb40c8b40-86",
+        "REAL-doc_b7c2765b244aab9b-39"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-008",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "往硅或锗里掺五价元素和掺三价元素，多数载流子分别是什么？",
+      "query": "直流稳压电源一般由哪几个环节组成、每个环节把电压变成什么样，另外往硅或锗里掺五价元素和掺三价元素时多数载流子分别是什么？",
+      "course_code": "ELEC",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_caebd8beb40c8b40-10"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/03_参考资料/原始课件/第2周_常用元件原始课件.pptx · 2.1.2 N型半导体和P型半导体（第10张幻灯片（unit_index=10））；PPT/99_归档_平时不用看/第2周/旧版/V2.0_原图完整保留/Week02_电子技术_常用元件_原图完整保留V2.0.pptx · 2.1.2 N型半导体和P型半导体（第13张幻灯片（unit_index=13））；PPT/99_归档_平时不用看/第2周/旧版/V2.1_半导体NOW_140页/Week02_电子技术_常用元件_半导体NOW_V2.1.pptx · 2.1.2 N型半导体和P型半导体（第20张幻灯片（unit_index=20））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 324.3,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_caebd8beb40c8b40-10",
+        "REAL-doc_83240bab8d9921e5-13",
+        "REAL-doc_55bcccafb8062321-20"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-009",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "共射放大电路里集电极电阻和基极电阻各自起什么作用？",
+      "query": "共射放大电路里集电极电阻和基极电阻各自起什么作用，同时什么叫反馈、正反馈和负反馈分别让输出量怎么变？",
+      "course_code": "ELEC",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_e9a304e1f62c4c83-27"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/99_归档_平时不用看/第二章/制作过程/preview.pdf · 共射放大电路：先找三条路径（第59页（PDF 页码 unit_index=59））；PPT/第二章三极管参考资料/习题参考答案.docx · 1. 在共发射极基本放大电路中，集电极电阻RC的作用是（ C ）。（第34段（Word 段落 unit_index=34））；【转换副本】PPT/第二章三极管参考资料/第2章 晶体管及其应用（1）（转换副本）.pdf · 基极电流（第14页（PDF 页码 unit_index=14））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 693.9,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_712dba8aa85b090f-59",
+        "REAL-doc_b59259be0a35d0df-34",
+        "REAL-doc_7ae4accca7b8b7e0-14"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-009",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "什么叫反馈，正反馈和负反馈分别让输出量怎么变？",
+      "query": "共射放大电路里集电极电阻和基极电阻各自起什么作用，同时什么叫反馈、正反馈和负反馈分别让输出量怎么变？",
+      "course_code": "ELEC",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_e9a304e1f62c4c83-73"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · 页面抓手：负反馈把输出变化送回控制环节；想一想  为什么叫负反馈？（第622段（Word 段落 unit_index=622））；PPT/99_归档_平时不用看/第二章/制作过程/preview.pdf · 先让输出“报告”自己的变化（第128页（PDF 页码 unit_index=128））；PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 反馈 — 将电路的输出量(电压或电流)的部分或全（第73张幻灯片（unit_index=73））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 498.6,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_a98a43553bb2877c-622",
+        "REAL-doc_712dba8aa85b090f-128",
+        "REAL-doc_e9a304e1f62c4c83-73"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-010",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "工作点过低引起的失真叫什么，NPN 和 PNP 管分别在哪一侧失真？",
+      "query": "工作点过低引起的失真叫什么、NPN 和 PNP 管分别在哪一侧失真，还有测得三极管三个电极电位后怎么判断它工作在放大、饱和还是截止？",
+      "course_code": "ELEC",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_e9a304e1f62c4c83-48"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 一、放大电路的非线性失真（第48张幻灯片（unit_index=48））；PPT/第二章三极管参考资料/第二章主要参考ppt.pptx · 一、放大电路的非线性失真（第48张幻灯片（unit_index=48））；PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 2.  “Q” 过高引起饱和失真（第49张幻灯片（unit_index=49））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 534.0,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_e9a304e1f62c4c83-48",
+        "REAL-doc_c1cc5d5f3ff3a637-48",
+        "REAL-doc_e9a304e1f62c4c83-49"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-010",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "测得三极管三个电极电位后，怎么判断它工作在放大、饱和还是截止？",
+      "query": "工作点过低引起的失真叫什么、NPN 和 PNP 管分别在哪一侧失真，还有测得三极管三个电极电位后怎么判断它工作在放大、饱和还是截止？",
+      "course_code": "ELEC",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_e9a304e1f62c4c83-16"
+      ],
+      "answer": "依据当前课次已授权资料：【转换副本】PPT/第二章三极管参考资料/第2章 晶体管及其应用（1）（转换副本）.pdf · 三极管三个工作区的特点（第26页（PDF 页码 unit_index=26））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第2章 晶体管及其应用（1）（转换副本）.pdf · 三极管三个工作区的特点（第26页（PDF 页码 unit_index=26））；PPT/99_归档_平时不用看/第二章/制作过程/source1/converted.pptx · 三极管三个工作区域所对于外部条件（第27张幻灯片（unit_index=27））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 644.2,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_7ae4accca7b8b7e0-26",
+        "REAL-doc_856e6e0e0d462d73-26",
+        "REAL-doc_48f1c7750d86a9ae-27"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-011",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "画放大电路交流通路有哪两条原则？",
+      "query": "画放大电路交流通路有哪两条原则，另外滞回比较器靠什么产生回差、改变什么可以调整门限电平？",
+      "course_code": "ELEC",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_e9a304e1f62c4c83-37"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 二、放大电路的微变等效电路（第37张幻灯片（unit_index=37））；PPT/第二章三极管参考资料/第二章主要参考ppt.pptx · 二、放大电路的微变等效电路（第37张幻灯片（unit_index=37））；PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · EC（第38张幻灯片（unit_index=38））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 574.8,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_e9a304e1f62c4c83-37",
+        "REAL-doc_c1cc5d5f3ff3a637-37",
+        "REAL-doc_e9a304e1f62c4c83-38"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-011",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "滞回比较器靠什么产生回差，改变什么可以调整门限电平？",
+      "query": "画放大电路交流通路有哪两条原则，另外滞回比较器靠什么产生回差、改变什么可以调整门限电平？",
+      "course_code": "ELEC",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_e9a304e1f62c4c83-88"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 2. 滞回比较器（第88张幻灯片（unit_index=88））；PPT/第二章三极管参考资料/第二章主要参考ppt.pptx · 2. 滞回比较器（第88张幻灯片（unit_index=88））；【转换副本】99_归档_平时不用看/旧版文件/往年教案模板（转换副本）.pdf · （二）迟滞比较器（迟回比较器）（第26页（PDF 页码 unit_index=26））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 523.2,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_e9a304e1f62c4c83-88",
+        "REAL-doc_c1cc5d5f3ff3a637-88",
+        "REAL-doc_95eb85cf441de32f-26"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-012",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "三极管内部三块半导体的结构特点是什么，基区为什么要做得很薄？",
+      "query": "三极管内部三块半导体的结构特点是什么、基区为什么要做得很薄，同时电容滤波时电容什么时候充电、什么时候放电？",
+      "course_code": "ELEC",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_e9a304e1f62c4c83-5"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/01_上课文件/第2周/第2周_课件预览.pdf · 半导体为什么特别？（第4页（PDF 页码 unit_index=4））；PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf · 两个二极管接在一起，能代替三极管吗？（第4页（PDF 页码 unit_index=4））；PPT/99_归档_平时不用看/第二章/20261005_课堂递进修订/preview.pdf · 两个二极管接在一起，能代替三极管吗？（第4页（PDF 页码 unit_index=4））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 500.6,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_6a5ff70f5a655c07-4",
+        "REAL-doc_def5827a4b1d77f7-4",
+        "REAL-doc_916b4d3abcb46097-4"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-012",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "电容滤波时电容什么时候充电、什么时候放电？",
+      "query": "三极管内部三块半导体的结构特点是什么、基区为什么要做得很薄，同时电容滤波时电容什么时候充电、什么时候放电？",
+      "course_code": "ELEC",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_1f9e1d31cf6df4a6-102"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · P022｜视频观察：电容什么时候充电？（第162段（Word 段落 unit_index=162））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · 过渡：接下来：视频观察：电容什么时候充电？。（第161段（Word 段落 unit_index=161））；PPT/99_归档_平时不用看/第3周/制作过程/故事课堂_构建/classroom.pdf · 视频观察：电容什么时候充电？（第21页（PDF 页码 unit_index=21））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 425.9,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_a98a43553bb2877c-162",
+        "REAL-doc_a98a43553bb2877c-161",
+        "REAL-doc_61d975f3446db549-21"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-013",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "产线上直接拿真机调程序会付出哪几类代价？",
+      "query": "产线上直接拿真机调程序会付出哪几类代价，还有仿真通过和真机能干活之间差哪几步？",
+      "course_code": "ROB-OFL",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_3e46bb9bddc8fe88-9"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/working/ppt-master/projects/week01_lecture_v2_20260908/exports/week01_lecture_v2_20260908_214405.pptx · PART 2 · 为什么需要离线编程（第5张幻灯片（unit_index=5））；PPT/output/Week01_Lecture_课堂投影精简版_v1.pptx · PART 2 · 为什么需要离线编程（第10张幻灯片（unit_index=10））；PPT/output/Week01_Lecture_课堂投影精简版_v2.pptx · 为什么不能一直拿真机器人试？（第9张幻灯片（unit_index=9））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 501.1,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_b7571f07dd24de3d-5",
+        "REAL-doc_3e46bb9bddc8fe88-10",
+        "REAL-doc_e52d6511cbbf02e2-9"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-013",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "RobotStudio 能提前回答哪几个工程问题？",
+      "query": "产线上直接拿真机调程序会付出哪几类代价，还有仿真通过和真机能干活之间差哪几步？",
+      "course_code": "ROB-OFL",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_3e46bb9bddc8fe88-11"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/working/ppt-master/projects/week01_lecture_v2_20260908/exports/week01_lecture_v2_20260908_214405.pptx · PART 2 · 为什么需要离线编程（第6张幻灯片（unit_index=6））；PPT/output/Week01_Lecture_课堂投影精简版_v2.pptx · RobotStudio 解决的 5 个工程问题（第11张幻灯片（unit_index=11））；PPT/output/Week01_Lecture_课堂投影精简版_v3.pptx · RobotStudio 解决的 5 个工程问题（第11张幻灯片（unit_index=11））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 427.2,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_b7571f07dd24de3d-6",
+        "REAL-doc_e52d6511cbbf02e2-11",
+        "REAL-doc_3a42bf097806475f-11"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-014",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "六轴机器人为什么正好六根轴，自由度和位置姿态怎么对应？",
+      "query": "六轴机器人为什么正好六根轴、自由度和位置姿态怎么对应，另外机器人描述一个目标位姿要给出几个数、分别是哪几个？",
+      "course_code": "ROB-OFL",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_3e46bb9bddc8fe88-15"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/output/Week01_Lecture_课堂投影精简版_v1.pptx · PART 3 · 机器人怎样描述运动（第15张幻灯片（unit_index=15））；PPT/output/Week01_Lecture_课堂投影精简版_v2.pptx · PART 3 · 机器人怎样描述运动（第15张幻灯片（unit_index=15））；PPT/output/Week01_Lecture_课堂投影精简版_v3.pptx · PART 3 · 机器人怎样描述运动（第15张幻灯片（unit_index=15））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 631.9,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_3e46bb9bddc8fe88-15",
+        "REAL-doc_e52d6511cbbf02e2-15",
+        "REAL-doc_3a42bf097806475f-15"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-014",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "机器人描述一个目标位姿要给出几个数、分别是哪几个？",
+      "query": "六轴机器人为什么正好六根轴、自由度和位置姿态怎么对应，另外机器人描述一个目标位姿要给出几个数、分别是哪几个？",
+      "course_code": "ROB-OFL",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_3e46bb9bddc8fe88-14"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/output/Week01_Lecture_课堂投影精简版_v2.pptx · 机器人描述一个目标，要回答两个问题（第14张幻灯片（unit_index=14））；PPT/output/Week01_Lecture_课堂投影精简版_v3.pptx · 机器人描述一个目标，要回答两个问题（第14张幻灯片（unit_index=14））；PPT/working/simplify_deck/candidate_simplified.pptx · 机器人描述一个目标，要回答两个问题（第14张幻灯片（unit_index=14））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 803.4,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_e52d6511cbbf02e2-14",
+        "REAL-doc_3a42bf097806475f-14",
+        "REAL-doc_1afec02a8501c55f-14"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-015",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "MoveJ 走什么路径、适合什么场合、有什么风险？",
+      "query": "MoveJ 走什么路径、适合什么场合、有什么风险，同时 MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+      "course_code": "ROB-OFL",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_3e46bb9bddc8fe88-18"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · P077｜电感滤波适合什么场景？（第533段（Word 段落 unit_index=533））；PPT/01_上课文件/第2周/第2周_课件预览.pdf · 电感滤波适合什么场景？（第109页（PDF 页码 unit_index=109））；PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf · 阻容耦合：适合什么，不适合什么（第138页（PDF 页码 unit_index=138））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 501.9,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_a98a43553bb2877c-533",
+        "REAL-doc_6a5ff70f5a655c07-109",
+        "REAL-doc_def5827a4b1d77f7-138"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-015",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+      "query": "MoveJ 走什么路径、适合什么场合、有什么风险，同时 MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+      "course_code": "ROB-OFL",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_3e46bb9bddc8fe88-19"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf · 阻容耦合：适合什么，不适合什么（第138页（PDF 页码 unit_index=138））；PPT/99_归档_平时不用看/第二章/20261102_微调复核/修改前备份/第二章_课件预览.pdf · 阻容耦合：适合什么，不适合什么（第138页（PDF 页码 unit_index=138））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · P077｜电感滤波适合什么场景？（第533段（Word 段落 unit_index=533））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 697.8,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_def5827a4b1d77f7-138",
+        "REAL-doc_9d0bea6e394ec4cb-138",
+        "REAL-doc_a98a43553bb2877c-533"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-016",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能？",
+      "query": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能，还有安川那款仿真软件能在电脑上做哪些事、配什么软件可以少润色载入控制器？",
+      "course_code": "ROB-OFL",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_3a42bf097806475f-31"
+      ],
+      "answer": "依据当前课次已授权资料：往届/课程教学大纲-工业机器人离线编程与仿真.docx · 3）掌握工业机器人离线仿真软件RobotStudio中的建模功能的能力（第68段（Word 段落 unit_index=68））；往届/课程教学大纲-工业机器人离线编程与仿真.docx · 4）掌握工业机器人离线仿真软件RobotStudio中的Smart组件应用的能力（第69段（Word 段落 unit_index=69））；上课用/工业机器人仿真教材/工业机器人离线编程与仿真教案分项目任务/项目一/任务一、二.docx · 课 题 | §1仿真软件的安装与工作站的建立 | 课 时 | 2 | 2（第41段（Word 段落 unit_index=41））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 697.7,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_4373cc30318f6206-68",
+        "REAL-doc_4373cc30318f6206-69",
+        "REAL-doc_e9ff09810ae0b6ab-41"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-016",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "安川那款仿真软件能在电脑上做哪些事，配什么软件可以少润色载入控制器？",
+      "query": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能，还有安川那款仿真软件能在电脑上做哪些事、配什么软件可以少润色载入控制器？",
+      "course_code": "ROB-OFL",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_3a42bf097806475f-27"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/output/Week01_Lecture_课堂投影精简版_v3.pptx · 安川公司MotoSim EG（第27张幻灯片（unit_index=27））；PPT/working/ppt-master/projects/week01_first_move_20260908/sources/离线编程-CH1.pptx · 安川公司MotoSim EG（第13张幻灯片（unit_index=13））；PPT/working/ppt-master/projects/week01_lecture_v2_20260908/exports/week01_lecture_v2_20260908_214405.pptx · PART 2 · 为什么需要离线编程（第7张幻灯片（unit_index=7））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 685.6,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_3a42bf097806475f-27",
+        "REAL-doc_0185e7e191543de2-13",
+        "REAL-doc_b7571f07dd24de3d-7"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-017",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "吸盘模块由哪四个子组件构成，各自起什么作用？",
+      "query": "吸盘模块由哪四个子组件构成、各自起什么作用，另外吸盘有吸取命令但检测输出仍为 0 时应优先检查哪些位置？",
+      "course_code": "ROB-OFL",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_aa5e44091909db96-7"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf · 吸盘模块的四个子组件（第7页（PDF 页码 unit_index=7））；PPT/working/week10/history/吸盘在前版/第十周_Smart动态夹具与定时输送_上课版_预览.pdf · 吸盘模块的四个子组件（第7页（PDF 页码 unit_index=7））；PPT/第十周_上课用/第十周_定时输送与动态夹具_上课版_预览.pdf · 吸盘模块的四个子组件（第25页（PDF 页码 unit_index=25））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 529.0,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_aa5e44091909db96-7",
+        "REAL-doc_e0414e40e64f5336-7",
+        "REAL-doc_d72ec31b6eb24941-25"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-017",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "吸盘有吸取命令但检测输出仍为 0，应优先检查哪些位置？",
+      "query": "吸盘模块由哪四个子组件构成、各自起什么作用，另外吸盘有吸取命令但检测输出仍为 0 时应优先检查哪些位置？",
+      "course_code": "ROB-OFL",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_aa5e44091909db96-27"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf · 吸盘常见故障与检查位置（第27页（PDF 页码 unit_index=27））；PPT/working/week10/history/吸盘在前版/第十周_Smart动态夹具与定时输送_上课版_预览.pdf · 吸盘常见故障与检查位置（第27页（PDF 页码 unit_index=27））；PPT/第十周_上课用/第十周_定时输送与动态夹具_上课版_预览.pdf · 吸盘常见故障与检查位置（第45页（PDF 页码 unit_index=45））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 808.6,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_aa5e44091909db96-27",
+        "REAL-doc_e0414e40e64f5336-27",
+        "REAL-doc_d72ec31b6eb24941-45"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-018",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "把队首件移出队列和暂停队列线性运动，对集合里其余工件影响有什么不同？",
+      "query": "把队首件移出队列和暂停队列线性运动对集合里其余工件影响有什么不同，同时第九周基础供料和本节定时供料在触发方式上有什么不同？",
+      "course_code": "ROB-OFL",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_aa5e44091909db96-41"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf · Dequeue 与暂停运动的区别（第41页（PDF 页码 unit_index=41））；PPT/working/week10/history/吸盘在前版/第十周_Smart动态夹具与定时输送_上课版_预览.pdf · Dequeue 与暂停运动的区别（第41页（PDF 页码 unit_index=41））；PPT/第十周_上课用/第十周_定时输送与动态夹具_上课版_预览.pdf · Dequeue 与暂停运动的区别（第16页（PDF 页码 unit_index=16））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 555.2,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_aa5e44091909db96-41",
+        "REAL-doc_e0414e40e64f5336-41",
+        "REAL-doc_d72ec31b6eb24941-16"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-018",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "第九周基础供料和本节定时供料在触发方式上有什么不同？",
+      "query": "把队首件移出队列和暂停队列线性运动对集合里其余工件影响有什么不同，同时第九周基础供料和本节定时供料在触发方式上有什么不同？",
+      "course_code": "ROB-OFL",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_aa5e44091909db96-29"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf · 第九周与本节供料方式（第29页（PDF 页码 unit_index=29））；PPT/working/week10/history/吸盘在前版/第十周_Smart动态夹具与定时输送_上课版_预览.pdf · 第九周与本节供料方式（第29页（PDF 页码 unit_index=29））；PPT/第十周_上课用/第十周_定时输送与动态夹具_上课版_预览.pdf · 第九周与本节供料方式（第4页（PDF 页码 unit_index=4））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 568.4,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_aa5e44091909db96-29",
+        "REAL-doc_e0414e40e64f5336-29",
+        "REAL-doc_d72ec31b6eb24941-4"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-019",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别？",
+      "query": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别，另外本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-15"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 数据的三种存储类型（第15张幻灯片（unit_index=15））；PPT/课件成品/工业机器人操作与编程_第二学期第一次课.pptx · 数据的三种存储类型（第15张幻灯片（unit_index=15））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx（第14段（Word 段落 unit_index=14））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 481.6,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_d53efe9e977434e0-15",
+        "REAL-doc_3056de1c6dd5cf92-15",
+        "REAL-doc_4c9041c572140bdc-14"
+      ],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-019",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+      "query": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别，另外本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-16"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 本次先掌握 5 种常用数据（第16张幻灯片（unit_index=16））；PPT/课件成品/工业机器人操作与编程_第二学期第一次课.pptx · 本次先掌握 5 种常用数据（第16张幻灯片（unit_index=16））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/第一次课内容.docx · 常用数学指令（第156段（Word 段落 unit_index=156））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 1049.3,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_d53efe9e977434e0-16",
+        "REAL-doc_3056de1c6dd5cf92-16",
+        "REAL-doc_26361a4092c49218-156"
+      ],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-020",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "RAPID 程序架构由哪几部分组成，为什么只能有一个主程序？",
+      "query": "RAPID 程序架构由哪几部分组成、为什么只能有一个主程序，还有程序调不通时应该按什么顺序排查、原则是什么？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-5"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · RAPID 程序架构：数据支撑动作（第5张幻灯片（unit_index=5））；PPT/课件成品/工业机器人操作与编程_第二学期第一次课.pptx · RAPID 程序架构：数据支撑动作（第5张幻灯片（unit_index=5））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx（第25段（Word 段落 unit_index=25））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 547.9,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_d53efe9e977434e0-5",
+        "REAL-doc_3056de1c6dd5cf92-5",
+        "REAL-doc_4c9041c572140bdc-25"
+      ],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-020",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "程序调不通时应该按什么顺序排查，原则是什么？",
+      "query": "RAPID 程序架构由哪几部分组成、为什么只能有一个主程序，还有程序调不通时应该按什么顺序排查、原则是什么？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-36"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · 调不通时，按这个顺序排查（第28张幻灯片（unit_index=28））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 调不通时，按这个顺序排查（第36张幻灯片（unit_index=36））；PPT/课件成品/工业机器人操作与编程_第二学期第一次课.pptx · 调不通时，按这个顺序排查（第36张幻灯片（unit_index=36））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 575.1,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_07951ac9f780657c-28",
+        "REAL-doc_d53efe9e977434e0-36",
+        "REAL-doc_3056de1c6dd5cf92-36"
+      ],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-021",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "只判断一次、多分支、条件重复、次数已知、按值分多路，分别该选哪条逻辑指令？",
+      "query": "只判断一次、多分支、条件重复、次数已知、按值分多路分别该选哪条逻辑指令，同时每个逻辑程序都要回答哪三个问题？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_07951ac9f780657c-13"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · 逻辑指令选型：先看问题，再选工具（第13张幻灯片（unit_index=13））；PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · FOR：次数已知，就用计数循环（第9张幻灯片（unit_index=9））；PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · WHILE：条件满足，就重复执行（第8张幻灯片（unit_index=8））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 744.7,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_07951ac9f780657c-13",
+        "REAL-doc_07951ac9f780657c-9",
+        "REAL-doc_07951ac9f780657c-8"
+      ],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-021",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "每个逻辑程序都要回答哪三个问题？",
+      "query": "只判断一次、多分支、条件重复、次数已知、按值分多路分别该选哪条逻辑指令，同时每个逻辑程序都要回答哪三个问题？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_07951ac9f780657c-4"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · 每个逻辑程序都要回答三个问题（第4张幻灯片（unit_index=4））；PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · 先修知识：变量先有值，指令才有判断（第3张幻灯片（unit_index=3））；PPT/01_上课文件/第1周/第1周_教师讲稿.docx · P103｜一次测量针对一个问题（第254段（Word 段落 unit_index=254））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 523.6,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_07951ac9f780657c-4",
+        "REAL-doc_07951ac9f780657c-3",
+        "REAL-doc_df530d4ea4f229c3-254"
+      ],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-022",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景？",
+      "query": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景，另外新建例行程序并调试有哪 5 个步骤？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-19"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/第一次课内容.docx（第185段（Word 段落 unit_index=185））；PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/sources/参考教材.docx（第29段（Word 段落 unit_index=29））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx（第15段（Word 段落 unit_index=15））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 695.6,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_26361a4092c49218-185",
+        "REAL-doc_36996c7c13821c91-29",
+        "REAL-doc_4c9041c572140bdc-15"
+      ],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-022",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "新建例行程序并调试有哪 5 个步骤？",
+      "query": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景，另外新建例行程序并调试有哪 5 个步骤？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-7"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 复习：新建例行程序并调试（第7张幻灯片（unit_index=7））；PPT/课件成品/工业机器人操作与编程_第二学期第一次课.pptx · 复习：新建例行程序并调试（第7张幻灯片（unit_index=7））；PPT/projects/工业机器人操作与编程_第三次课_20260929/sources/教材教案.docx · 序号 | 步骤 | 图示（第30段（Word 段落 unit_index=30））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 598.0,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_d53efe9e977434e0-7",
+        "REAL-doc_3056de1c6dd5cf92-7",
+        "REAL-doc_5a0b105cc7d71ace-30"
+      ],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-023",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "验收标准里安全规范、程序结构、逻辑正确各占多少分？",
+      "query": "开机恢复这 20 分钟怎么分四段、每段做什么，同时开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-37"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 验收标准与课堂小结（第37张幻灯片（unit_index=37））；PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · 任务20验收标准（第29张幻灯片（unit_index=29））；PPT/课件成品/工业机器人操作与编程_第二学期第一次课.pptx · 验收标准与课堂小结（第37张幻灯片（unit_index=37））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 692.0,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_d53efe9e977434e0-37",
+        "REAL-doc_07951ac9f780657c-29",
+        "REAL-doc_3056de1c6dd5cf92-37"
+      ],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-023",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+      "query": "开机恢复这 20 分钟怎么分四段、每段做什么，同时开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-12"
+      ],
+      "answer": "当前课次没有已授权资料片段，不虚构来源。",
+      "cls": "L2_GROUNDED_CORRECT",
+      "n_cit": 0,
+      "latency_ms": 544.4,
+      "body": "当前课次没有已授权资料片段，不虚构来源。",
+      "support": {
+        "supported": false,
+        "n_frags": 0,
+        "sample_frags": [],
+        "n_gt_ctx": 1
+      },
+      "citation_ids": [],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-024",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性？",
+      "query": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性，还有项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？",
+      "course_code": "PLAN-918",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_522118f3f7ef6334-29"
+      ],
+      "answer": "依据当前课次已授权资料：陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第2周  项目二：单管音频放大电路的学习（第30段（Word 段落 unit_index=30））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第2周  项目二：单管音频放大电路的制作（第52段（Word 段落 unit_index=52））；11月1617ppt四件套/第12周_电子技术_项目化修订成果/02_电子技术第12周_整流滤波项目化教案.docx · 项目二 单管音频放大电路制作 任务1 静态工作点与装调（第51段（Word 段落 unit_index=51））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 1178.8,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_30b834a590a4a40e-30",
+        "REAL-doc_30b834a590a4a40e-52",
+        "REAL-doc_5970ecfcb852d339-51"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-024",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？",
+      "query": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性，还有项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？",
+      "course_code": "PLAN-918",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_522118f3f7ef6334-35"
+      ],
+      "answer": "依据当前课次已授权资料：陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第3周  项目三：单级集成音频放大电路的学习（第31段（Word 段落 unit_index=31））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第3周  项目三：单级集成音频放大电路的制作（第55段（Word 段落 unit_index=55））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/《电子技术》教案（2026-2027-1）.docx · 项目三 单级集成音频放大电路制作 任务1 放大电路分析与装调（第53段（Word 段落 unit_index=53））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 1035.3,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_30b834a590a4a40e-31",
+        "REAL-doc_30b834a590a4a40e-55",
+        "REAL-doc_49a005961b92de08-53"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-025",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容？",
+      "query": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容，另外项目八数码显示器的知识目标里要掌握哪几类编解码器件？",
+      "course_code": "PLAN-918",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_522118f3f7ef6334-47"
+      ],
+      "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/excluded/unrelated/电工电子技术A-教案.docx · 章节（或项目） | 项目五 正弦波振荡器的制作（第47段（Word 段落 unit_index=47））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/原始文件备份_2026-09-18/《电子技术》教案（2026-2027-1）.docx · 章节（或项目） | 项目五 正弦波振荡器的制作（第47段（Word 段落 unit_index=47））；11月1617ppt四件套/第12周_电子技术_项目化修订成果/02_电子技术第12周_整流滤波项目化教案.docx · 项目五 正弦波振荡器制作 任务1 振荡条件与电路装调（第57段（Word 段落 unit_index=57））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 868.4,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_b08094e40e3ae3aa-47",
+        "REAL-doc_522118f3f7ef6334-47",
+        "REAL-doc_5970ecfcb852d339-57"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-025",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "项目八数码显示器的知识目标里要掌握哪几类编解码器件？",
+      "query": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容，另外项目八数码显示器的知识目标里要掌握哪几类编解码器件？",
+      "course_code": "PLAN-918",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_522118f3f7ef6334-66"
+      ],
+      "answer": "依据当前课次已授权资料：陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第8周  项目八：数码显示器的学习（第36段（Word 段落 unit_index=36））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第8周  项目八：数码显示器的制作（第70段（Word 段落 unit_index=70））；robot-teaching-assistant/data/excluded/unrelated/电工电子技术A-教案.docx · 章节（或项目） | 项目八 数码显示器的制作（第66段（Word 段落 unit_index=66））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 780.1,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_30b834a590a4a40e-36",
+        "REAL-doc_30b834a590a4a40e-70",
+        "REAL-doc_b08094e40e3ae3aa-66"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-026",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "时序电路分析一般要先写出哪几种方程？",
+      "query": "时序电路分析一般要先写出哪几种方程，顺便问一下这套设备的谐波减速器设计寿命是多少小时？",
+      "course_code": "RAG-V1",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_8ccfb7faf0205483-9"
+      ],
+      "answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第9页（PDF 页码 unit_index=9））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第14页（PDF 页码 unit_index=14））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第15页（PDF 页码 unit_index=15））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 728.7,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_8ccfb7faf0205483-9",
+        "REAL-doc_8ccfb7faf0205483-14",
+        "REAL-doc_8ccfb7faf0205483-15"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-026",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "这套设备的谐波减速器设计寿命是多少小时？",
+      "query": "时序电路分析一般要先写出哪几种方程，顺便问一下这套设备的谐波减速器设计寿命是多少小时？",
+      "course_code": "RAG-V1",
+      "answerable": false,
+      "gt": [],
+      "answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 0,
+      "latency_ms": 525.8,
+      "body": "",
+      "support": null,
+      "citation_ids": [],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-027",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "双向可控硅的四种触发方式各对应什么主端子和门极极性？",
+      "query": "双向可控硅的四种触发方式分别落在哪个象限，还有这台机器人控制柜的 EtherCAT 从站数量上限是多少，另外用万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+      "course_code": "RAG-V1",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_c13c98465a5c390f-22"
+      ],
+      "answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅触发特性（第22页（PDF 页码 unit_index=22））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅与单向可控硅的区别（第19页（PDF 页码 unit_index=19））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅的结构、符号（第17页（PDF 页码 unit_index=17））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 531.7,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_c13c98465a5c390f-22",
+        "REAL-doc_c13c98465a5c390f-19",
+        "REAL-doc_c13c98465a5c390f-17"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-027",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "这台机器人控制柜的 EtherCAT 从站数量上限是多少？",
+      "query": "双向可控硅的四种触发方式分别落在哪个象限，还有这台机器人控制柜的 EtherCAT 从站数量上限是多少，另外用万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+      "course_code": "RAG-V1",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/candidate/ppt_selected/1-3机器人控制柜的组成.pptx · 机器人控制柜的组成（第0张幻灯片（unit_index=0））；robot-teaching-assistant/data/candidate/technical_extra/P-3-72-180302-工业机器人控制柜内部结构.pptx · 工业机器人控制柜内部结构（第0张幻灯片（unit_index=0））；robot-teaching-assistant/data/active/operation_programming/2-工业机器人的启动和关闭.docx（第41段（Word 段落 unit_index=41））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 692.3,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_fb7c49bf6f9e9e6d-0",
+        "REAL-doc_1e472a83d303da7a-0",
+        "REAL-doc_97a79f1e13d76789-41"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-027",
+      "sub_id": "S3",
+      "identity": "C1-SYN",
+      "q": "万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+      "query": "双向可控硅的四种触发方式分别落在哪个象限，还有这台机器人控制柜的 EtherCAT 从站数量上限是多少，另外用万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+      "course_code": "RAG-V1",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_c13c98465a5c390f-49"
+      ],
+      "answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 双向可控硅与单向可控硅的区别（第19页（PDF 页码 unit_index=19））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf · 可控硅（晶闸管）（SCR）的分类（第6页（PDF 页码 unit_index=6））；【转换副本】99_归档_平时不用看/旧版文件/0918_修订版教案（转换副本）.pdf · 33（第33页（PDF 页码 unit_index=33））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 583.2,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_c13c98465a5c390f-19",
+        "REAL-doc_c13c98465a5c390f-6",
+        "REAL-doc_db387a70b7da3fd3-33"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-028",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "雷雨天巡视室外高压设备要穿什么？",
+      "query": "雷雨天巡视室外高压设备要穿什么，同时 GB/T 12345 规定的接地电阻上限是多少欧？",
+      "course_code": "RAG-V1",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_418d45c42eab58c6-48"
+      ],
+      "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。（第48张幻灯片（unit_index=48））；robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 三、安全组织措施（第54张幻灯片（unit_index=54））；robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 1、高压设备发生接地时，接触设备的外壳和构架时，应戴绝缘手套。（第47张幻灯片（unit_index=47））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 673.0,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_418d45c42eab58c6-48",
+        "REAL-doc_418d45c42eab58c6-54",
+        "REAL-doc_418d45c42eab58c6-47"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-028",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "GB/T 12345 规定的接地电阻上限是多少欧？",
+      "query": "雷雨天巡视室外高压设备要穿什么，同时 GB/T 12345 规定的接地电阻上限是多少欧？",
+      "course_code": "RAG-V1",
+      "answerable": false,
+      "gt": [],
+      "answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 0,
+      "latency_ms": 615.6,
+      "body": "",
+      "support": null,
+      "citation_ids": [],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-029",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "直流稳压电源由哪几个环节组成？",
+      "query": "直流稳压电源由哪几个环节组成，另外实验室那台示波器的带宽和采样率是多少，还有电容滤波时电容什么时候充电？",
+      "course_code": "ELEC",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_caebd8beb40c8b40-62"
+      ],
+      "answer": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（2）（转换副本）.pdf · （5）线性稳压电路（第39页（PDF 页码 unit_index=39））；PPT/03_参考资料/原始课件/第2周_常用元件原始课件.pptx · （5）线性稳压电路（第86张幻灯片（unit_index=86））；PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/source2/converted.pptx · （5）线性稳压电路（第39张幻灯片（unit_index=39））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 436.2,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_f23f151a85d43cab-39",
+        "REAL-doc_caebd8beb40c8b40-86",
+        "REAL-doc_b7c2765b244aab9b-39"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-029",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "实验室那台示波器的带宽和采样率是多少？",
+      "query": "直流稳压电源由哪几个环节组成，另外实验室那台示波器的带宽和采样率是多少，还有电容滤波时电容什么时候充电？",
+      "course_code": "ELEC",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：PPT/01_上课文件/第3周/第3周_教师逐字稿.docx · 【课堂动作】学生独立列式45秒，回答分母里的补电频率是多少。（第540段（Word 段落 unit_index=540））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx（第474段（Word 段落 unit_index=474））；PPT/01_上课文件/第2周/第2周_上课课件.pptx · 用万用表和示波器看滤波证据（第103张幻灯片（unit_index=103））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 311.5,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_a418fea4ab78483f-540",
+        "REAL-doc_a98a43553bb2877c-474",
+        "REAL-doc_aaea3db2dd9b7a9d-103"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-029",
+      "sub_id": "S3",
+      "identity": "C1-SYN",
+      "q": "电容滤波时电容什么时候充电？",
+      "query": "直流稳压电源由哪几个环节组成，另外实验室那台示波器的带宽和采样率是多少，还有电容滤波时电容什么时候充电？",
+      "course_code": "ELEC",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_1f9e1d31cf6df4a6-102"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · P022｜视频观察：电容什么时候充电？（第162段（Word 段落 unit_index=162））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · 过渡：接下来：视频观察：电容什么时候充电？。（第161段（Word 段落 unit_index=161））；PPT/99_归档_平时不用看/第3周/制作过程/故事课堂_构建/classroom.pdf · 视频观察：电容什么时候充电？（第21页（PDF 页码 unit_index=21））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 376.4,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_a98a43553bb2877c-162",
+        "REAL-doc_a98a43553bb2877c-161",
+        "REAL-doc_61d975f3446db549-21"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-030",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "共射放大电路里集电极电阻起什么作用？",
+      "query": "共射放大电路里集电极电阻起什么作用，顺便问这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？",
+      "course_code": "ELEC",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_e9a304e1f62c4c83-27"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/第二章三极管参考资料/习题参考答案.docx · 1. 在共发射极基本放大电路中，集电极电阻RC的作用是（ C ）。（第34段（Word 段落 unit_index=34））；PPT/99_归档_平时不用看/第二章/制作过程/preview.pdf · 共射放大电路：先找三条路径（第59页（PDF 页码 unit_index=59））；【转换副本】PPT/第二章三极管参考资料/第2章 晶体管及其应用（2）（转换副本）.pdf · 五、共集电极放大电路——射极输出器（第45页（PDF 页码 unit_index=45））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 748.9,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_b59259be0a35d0df-34",
+        "REAL-doc_712dba8aa85b090f-59",
+        "REAL-doc_de5d4a6fa6af4b66-45"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-030",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？",
+      "query": "共射放大电路里集电极电阻起什么作用，顺便问这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？",
+      "course_code": "ELEC",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：PPT/01_上课文件/第1周/第1周_教师讲稿.docx（第319段（Word 段落 unit_index=319））；PPT/01_上课文件/第1周/第1周_教师讲稿.docx（第38段（Word 段落 unit_index=38））；robot-teaching-assistant/data/candidate/technical_extra/P-3-129-180316-温度传感器的工作原理.pptx · 2/5（第2张幻灯片（unit_index=2））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 409.8,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_df530d4ea4f229c3-319",
+        "REAL-doc_df530d4ea4f229c3-38",
+        "REAL-doc_e9a952910824e3a8-2"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-031",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "工作点过低引起的失真叫什么？",
+      "query": "工作点过低引起的失真叫什么，另外用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？",
+      "course_code": "ELEC",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_e9a304e1f62c4c83-48"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 一、放大电路的非线性失真（第48张幻灯片（unit_index=48））；PPT/第二章三极管参考资料/第二章主要参考ppt.pptx · 一、放大电路的非线性失真（第48张幻灯片（unit_index=48））；PPT/99_归档_平时不用看/第二章/制作过程/source4/converted.pptx · 1. 组成放大电路时，晶体管发射结正偏 、集电结反偏，要有合适的静态工作点。（第64张幻灯片（unit_index=64））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 472.5,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_e9a304e1f62c4c83-48",
+        "REAL-doc_c1cc5d5f3ff3a637-48",
+        "REAL-doc_e9a304e1f62c4c83-64"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-031",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？",
+      "query": "工作点过低引起的失真叫什么，另外用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？",
+      "course_code": "ELEC",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：PPT/01_上课文件/第1周/第1周_教师讲稿.docx · 8. 开关电源、MOSFET、SiC、GaN需要懂到哪一步？（第41段（Word 段落 unit_index=41））；PPT/01_上课文件/第1周/第1周_教师讲稿.docx · P82｜MOSFET、SiC、GaN（第212段（Word 段落 unit_index=212））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第11章 模数、数模转换及其应用（转换副本）.pdf · MOS管，做（第23页（PDF 页码 unit_index=23））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 565.9,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_df530d4ea4f229c3-41",
+        "REAL-doc_df530d4ea4f229c3-212",
+        "REAL-doc_3a511bd60c69686e-23"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-032",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "为什么不能一直拿真机器人试程序，停机撞机这些代价指什么？",
+      "query": "产线上直接拿真机调程序会付出哪几类代价，还有仿真里测出的这条轨迹节拍是多少秒？",
+      "course_code": "ROB-OFL",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_3e46bb9bddc8fe88-9"
+      ],
+      "answer": "",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 0,
+      "latency_ms": 220.1,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-032",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "仿真里测出的这条轨迹节拍是多少秒？",
+      "query": "产线上直接拿真机调程序会付出哪几类代价，还有仿真里测出的这条轨迹节拍是多少秒？",
+      "course_code": "ROB-OFL",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：PPT/output/Week01_Lecture_课堂投影精简版_v1.pptx · PART 2 · 为什么需要离线编程（第11张幻灯片（unit_index=11））；上课用/工业机器人离线控制PQartppt/离线编程-CH6.pptx · 轨迹属性与操作（第38张幻灯片（unit_index=38））；上课用/工业机器人离线控制PQartppt/离线编程-CH6.pptx · 轨迹属性与操作（第49张幻灯片（unit_index=49））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 458.7,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_3e46bb9bddc8fe88-11",
+        "REAL-doc_8b84ae6496d6b54e-38",
+        "REAL-doc_8b84ae6496d6b54e-49"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-033",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "MoveL 走什么路径、适合什么工艺？",
+      "query": "MoveL 走什么路径、适合什么工艺，另外 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置，还有 MoveJ 适合什么场合、有什么风险？",
+      "course_code": "ROB-OFL",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_3e46bb9bddc8fe88-19"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf · 阻容耦合：适合什么，不适合什么（第138页（PDF 页码 unit_index=138））；PPT/99_归档_平时不用看/第二章/20261102_微调复核/修改前备份/第二章_课件预览.pdf · 阻容耦合：适合什么，不适合什么（第138页（PDF 页码 unit_index=138））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · P077｜电感滤波适合什么场景？（第533段（Word 段落 unit_index=533））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 460.6,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_def5827a4b1d77f7-138",
+        "REAL-doc_9d0bea6e394ec4cb-138",
+        "REAL-doc_a98a43553bb2877c-533"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-033",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置？",
+      "query": "MoveL 走什么路径、适合什么工艺，另外 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置，还有 MoveJ 适合什么场合、有什么风险？",
+      "course_code": "ROB-OFL",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/question_bank/机器人编程(单选).docx · 23、机器人系统时间在那个菜单中可以设置？（B  ）（第45段（Word 段落 unit_index=45））；robot-teaching-assistant/data/candidate/technical_extra/P-3-62-180126-喷涂工艺及生产线.pptx · 5/9（第5张幻灯片（unit_index=5））；robot-teaching-assistant/data/candidate/technical_extra/5-1工业机器人末端执行器的种类.pptx · 6/7（第6张幻灯片（unit_index=6））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 410.5,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_1f12a60247e7d61e-45",
+        "REAL-doc_2ed70e81cc2273b0-5",
+        "REAL-doc_7e11e4c9fe476d65-6"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-033",
+      "sub_id": "S3",
+      "identity": "C1-SYN",
+      "q": "MoveJ 适合什么场合、有什么风险？",
+      "query": "MoveL 走什么路径、适合什么工艺，另外 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置，还有 MoveJ 适合什么场合、有什么风险？",
+      "course_code": "ROB-OFL",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_3e46bb9bddc8fe88-18"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · P077｜电感滤波适合什么场景？（第533段（Word 段落 unit_index=533））；PPT/01_上课文件/第2周/第2周_课件预览.pdf · 电感滤波适合什么场景？（第109页（PDF 页码 unit_index=109））；PPT/01_上课文件/第二章_三极管/第二章_课件预览.pdf · 阻容耦合：适合什么，不适合什么（第138页（PDF 页码 unit_index=138））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 573.8,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_a98a43553bb2877c-533",
+        "REAL-doc_6a5ff70f5a655c07-109",
+        "REAL-doc_def5827a4b1d77f7-138"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-034",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "吸盘模块由哪四个子组件构成？",
+      "query": "吸盘模块由哪四个子组件构成，同时 Delmia 里做焊枪碰撞检测要打开哪个许可模块？",
+      "course_code": "ROB-OFL",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_aa5e44091909db96-7"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/working/week10/history/第十周_Smart动态夹具与定时输送_预览.pdf · 吸盘模块的四个子组件（第7页（PDF 页码 unit_index=7））；PPT/working/week10/history/吸盘在前版/第十周_Smart动态夹具与定时输送_上课版_预览.pdf · 吸盘模块的四个子组件（第7页（PDF 页码 unit_index=7））；PPT/第十周_上课用/第十周_定时输送与动态夹具_上课版_预览.pdf · 吸盘模块的四个子组件（第25页（PDF 页码 unit_index=25））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 379.9,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_aa5e44091909db96-7",
+        "REAL-doc_e0414e40e64f5336-7",
+        "REAL-doc_d72ec31b6eb24941-25"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-034",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "Delmia 里做焊枪碰撞检测要打开哪个许可模块？",
+      "query": "吸盘模块由哪四个子组件构成，同时 Delmia 里做焊枪碰撞检测要打开哪个许可模块？",
+      "course_code": "ROB-OFL",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：上课用/工业机器人仿真教材/PPT/项目三  工业机器人离线轨迹编程.pptx · 03（第70张幻灯片（unit_index=70））；上课用/工业机器人仿真教材/PPT/项目三  工业机器人离线轨迹编程.pptx · 03（第67张幻灯片（unit_index=67））；上课用/工业机器人仿真教材/PPT/项目三  工业机器人离线轨迹编程.pptx · 03（第68张幻灯片（unit_index=68））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 463.4,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_4d66bcc320324428-70",
+        "REAL-doc_4d66bcc320324428-67",
+        "REAL-doc_4d66bcc320324428-68"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-035",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别？",
+      "query": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-15"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 数据的三种存储类型（第15张幻灯片（unit_index=15））；PPT/课件成品/工业机器人操作与编程_第二学期第一次课.pptx · 数据的三种存储类型（第15张幻灯片（unit_index=15））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx（第14段（Word 段落 unit_index=14））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 450.3,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_d53efe9e977434e0-15",
+        "REAL-doc_3056de1c6dd5cf92-15",
+        "REAL-doc_4c9041c572140bdc-14"
+      ],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-035",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+      "query": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+      "course_code": "ROB-OP",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：PPT/01_上课文件/第1周/第1周_教师讲稿.docx · 【口算】“0.35A是多少mA？”350mA。“20mA是多少A？”0.02A。（第87段（Word 段落 unit_index=87））；PPT/01_上课文件/第1周/第1周_教师讲稿.docx（第121段（Word 段落 unit_index=121））；PPT/01_上课文件/第1周/第1周_教师讲稿.docx（第110段（Word 段落 unit_index=110））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 257.4,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_df530d4ea4f229c3-87",
+        "REAL-doc_df530d4ea4f229c3-121",
+        "REAL-doc_df530d4ea4f229c3-110"
+      ],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-036",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "程序调不通时应该按什么顺序排查？",
+      "query": "程序调不通时应该按什么顺序排查，还有控制柜报 ALM 7742 是哪个轴的伺服报警？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-36"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二次课_ppt169_20260921/exports/工业机器人操作与编程_第二学期第二次课_20260921.pptx · 调不通时，按这个顺序排查（第28张幻灯片（unit_index=28））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 调不通时，按这个顺序排查（第36张幻灯片（unit_index=36））；PPT/课件成品/工业机器人操作与编程_第二学期第一次课.pptx · 调不通时，按这个顺序排查（第36张幻灯片（unit_index=36））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 511.8,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_07951ac9f780657c-28",
+        "REAL-doc_d53efe9e977434e0-36",
+        "REAL-doc_3056de1c6dd5cf92-36"
+      ],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-036",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "ALM 7742 这个报警指向哪一根伺服轴？",
+      "query": "程序调不通时应该按什么顺序排查，还有控制柜报 ALM 7742 是哪个轴的伺服报警？",
+      "course_code": "ROB-OP",
+      "answerable": false,
+      "gt": [],
+      "answer": "当前课次没有已授权资料片段，不虚构来源。",
+      "cls": "L2_GROUNDED_CORRECT",
+      "n_cit": 0,
+      "latency_ms": 237.0,
+      "body": "当前课次没有已授权资料片段，不虚构来源。",
+      "support": null,
+      "citation_ids": [],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-037",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "本次课要掌握的 5 种常用数据分别是什么？",
+      "query": "本次课要掌握的 5 种常用数据分别是什么，同时这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+      "course_code": "ROB-OP",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_d53efe9e977434e0-16"
+      ],
+      "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/exports/工业机器人操作与编程_第二学期第一次课_20260915_192103.pptx · 本次先掌握 5 种常用数据（第16张幻灯片（unit_index=16））；PPT/课件成品/工业机器人操作与编程_第二学期第一次课.pptx · 本次先掌握 5 种常用数据（第16张幻灯片（unit_index=16））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/第一次课内容.docx · 常用数学指令（第156段（Word 段落 unit_index=156））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 693.1,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_d53efe9e977434e0-16",
+        "REAL-doc_3056de1c6dd5cf92-16",
+        "REAL-doc_26361a4092c49218-156"
+      ],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-037",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+      "query": "本次课要掌握的 5 种常用数据分别是什么，同时这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+      "course_code": "ROB-OP",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第四次课_20261005/sources/课件对应ppt.docx（第6段（Word 段落 unit_index=6））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx（第11段（Word 段落 unit_index=11））；PPT/教学资料/教案与授课计划/制作记录/按原模板教案预览.pdf · 教  案（第0页（PDF 页码 unit_index=0））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 579.6,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_2ba4f0f330da176b-6",
+        "REAL-doc_4c9041c572140bdc-11",
+        "REAL-doc_de6f6a08c80ab4b4-0"
+      ],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-038",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "项目二单管音频放大电路这个教案安排几课时？",
+      "query": "项目二单管音频放大电路这个教案安排几课时，另外这份教学计划里教学督导的听课评价结论写了什么？",
+      "course_code": "PLAN-918",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_522118f3f7ef6334-29"
+      ],
+      "answer": "依据当前课次已授权资料：陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第2周  项目二：单管音频放大电路的学习（第30段（Word 段落 unit_index=30））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第2周  项目二：单管音频放大电路的制作（第52段（Word 段落 unit_index=52））；11月1617ppt四件套/第12周_电子技术_项目化修订成果/02_电子技术第12周_整流滤波项目化教案.docx · 项目二 单管音频放大电路制作 任务1 静态工作点与装调（第51段（Word 段落 unit_index=51））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 647.3,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_30b834a590a4a40e-30",
+        "REAL-doc_30b834a590a4a40e-52",
+        "REAL-doc_5970ecfcb852d339-51"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-038",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "教学督导对这门课的听课评价结论是什么？",
+      "query": "项目二单管音频放大电路这个教案安排几课时，另外这份教学计划里教学督导的听课评价结论写了什么？",
+      "course_code": "PLAN-918",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/candidate/plans_extra/2025级工业机器人技术专业人才培养方案.docx（第189段（Word 段落 unit_index=189））；robot-teaching-assistant/data/candidate/plans_extra/2025级工业机器人技术专业人才培养方案.docx（第194段（Word 段落 unit_index=194））；robot-teaching-assistant/data/candidate/plans_extra/2025级工业机器人技术专业人才培养方案.docx（第193段（Word 段落 unit_index=193））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 612.3,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_9f1317526b11f714-189",
+        "REAL-doc_9f1317526b11f714-194",
+        "REAL-doc_9f1317526b11f714-193"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-039",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "项目八数码显示器的知识目标里要掌握哪几类器件？",
+      "query": "项目八数码显示器的知识目标里要掌握哪几类器件，还有这门课要求配套机房有多少个工位，另外项目五正弦波振荡器要掌握哪两种振荡电路？",
+      "course_code": "PLAN-918",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_522118f3f7ef6334-66"
+      ],
+      "answer": "依据当前课次已授权资料：陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第8周  项目八：数码显示器的学习（第36段（Word 段落 unit_index=36））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/上一版备份_2026-09-19/《电子技术》教案（2026-2027-1）.docx · 第8周  项目八：数码显示器的制作（第70段（Word 段落 unit_index=70））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/《电子技术》教案（2026-2027-1）.docx · 项目八 数码显示器制作 任务1 译码显示与装调（第63段（Word 段落 unit_index=63））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 1009.6,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_30b834a590a4a40e-36",
+        "REAL-doc_30b834a590a4a40e-70",
+        "REAL-doc_49a005961b92de08-63"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-039",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "这门课要求配套机房有多少个工位？",
+      "query": "项目八数码显示器的知识目标里要掌握哪几类器件，还有这门课要求配套机房有多少个工位，另外项目五正弦波振荡器要掌握哪两种振荡电路？",
+      "course_code": "PLAN-918",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx · 示教器共有多少种操作语言？（第36段（Word 段落 unit_index=36））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx（第574段（Word 段落 unit_index=574））；11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/成稿渲染/03_课堂PPT_预览.pdf · 一个交流周期，得到两个输出脉冲（第7页（PDF 页码 unit_index=7））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 493.8,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_1b2417ca19390b41-36",
+        "REAL-doc_a98a43553bb2877c-574",
+        "REAL-doc_13c32a0f4abc7a38-7"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-039",
+      "sub_id": "S3",
+      "identity": "C1-SYN",
+      "q": "项目五正弦波振荡器要掌握哪两种振荡电路？",
+      "query": "项目八数码显示器的知识目标里要掌握哪几类器件，还有这门课要求配套机房有多少个工位，另外项目五正弦波振荡器要掌握哪两种振荡电路？",
+      "course_code": "PLAN-918",
+      "answerable": true,
+      "gt": [
+        "REAL-doc_522118f3f7ef6334-47"
+      ],
+      "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/excluded/unrelated/电工电子技术A-教案.docx · 章节（或项目） | 项目五 正弦波振荡器的制作（第47段（Word 段落 unit_index=47））；陈子傲_2026-2027-1学期_工业机器人课程教案及授课计划表/原始文件备份_2026-09-18/《电子技术》教案（2026-2027-1）.docx · 章节（或项目） | 项目五 正弦波振荡器的制作（第47段（Word 段落 unit_index=47））；11月1617ppt四件套/第12周_电子技术_项目化修订成果/02_电子技术第12周_整流滤波项目化教案.docx · 项目五 正弦波振荡器制作 任务1 振荡条件与电路装调（第57段（Word 段落 unit_index=57））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 533.9,
+      "body": "",
+      "support": {
+        "supported": false,
+        "reason": "EMPTY_BODY"
+      },
+      "citation_ids": [
+        "REAL-doc_b08094e40e3ae3aa-47",
+        "REAL-doc_522118f3f7ef6334-47",
+        "REAL-doc_5970ecfcb852d339-57"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-040",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "IRB6700 作为七轴机器人它的第七轴减速比是多少？",
+      "query": "IRB6700 作为七轴机器人它的第七轴减速比是多少，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少？",
+      "course_code": "RAG-V1",
+      "answerable": false,
+      "gt": [],
+      "answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 0,
+      "latency_ms": 579.9,
+      "body": "",
+      "support": null,
+      "citation_ids": [],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-040",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少？",
+      "query": "IRB6700 作为七轴机器人它的第七轴减速比是多少，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少？",
+      "course_code": "RAG-V1",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：PPT/01_上课文件/第1周/第1周_教师讲稿.docx · 【口算】“0.35A是多少mA？”350mA。“20mA是多少A？”0.02A。（第87段（Word 段落 unit_index=87））；PPT/01_上课文件/第2周/第2周_课件预览.pdf · 稳压管参数与限流（第45页（PDF 页码 unit_index=45））；11月1617ppt四件套/第3周_课件预览.pdf · 半波输出与二极管反压（第19页（PDF 页码 unit_index=19））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 330.9,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_df530d4ea4f229c3-87",
+        "REAL-doc_6a5ff70f5a655c07-45",
+        "REAL-doc_40286cefbd4a467b-19"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-041",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "示教器报出报警码 E9001 时按哪个步骤复位？",
+      "query": "示教器报出报警码 E9001 时按哪个步骤复位，还有控制柜报 ALM 4471 对应的故障原因是什么，另外液氮杜瓦瓶真空度低于多少必须重新抽真空？",
+      "course_code": "RAG-V1",
+      "answerable": false,
+      "gt": [],
+      "answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 0,
+      "latency_ms": 408.3,
+      "body": "",
+      "support": null,
+      "citation_ids": [],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-041",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "控制柜报 ALM 4471 对应的故障原因是什么？",
+      "query": "示教器报出报警码 E9001 时按哪个步骤复位，还有控制柜报 ALM 4471 对应的故障原因是什么，另外液氮杜瓦瓶真空度低于多少必须重新抽真空？",
+      "course_code": "RAG-V1",
+      "answerable": false,
+      "gt": [],
+      "answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 0,
+      "latency_ms": 624.5,
+      "body": "",
+      "support": null,
+      "citation_ids": [],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-041",
+      "sub_id": "S3",
+      "identity": "C1-SYN",
+      "q": "液氮杜瓦瓶真空度低于多少必须重新抽真空？",
+      "query": "示教器报出报警码 E9001 时按哪个步骤复位，还有控制柜报 ALM 4471 对应的故障原因是什么，另外液氮杜瓦瓶真空度低于多少必须重新抽真空？",
+      "course_code": "RAG-V1",
+      "answerable": false,
+      "gt": [],
+      "answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 0,
+      "latency_ms": 476.7,
+      "body": "",
+      "support": null,
+      "citation_ids": [],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-042",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "LM317 这只三端稳压器最大能输出多大电流？",
+      "query": "LM317 这只三端稳压器最大能输出多大电流，同时按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？",
+      "course_code": "ELEC",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：PPT/01_上课文件/第3周/第3周_教师逐字稿.docx · PPT第65页  三端稳压器：固定、可调，正输出、负输出（第444段（Word 段落 unit_index=444））；PPT/01_上课文件/第2周/第2周_课件预览.pdf · 三端稳压器有哪些类型？（第125页（PDF 页码 unit_index=125））；PPT/99_归档_平时不用看/第3周/旧版/107页通俗故事版_重构前/Week03_电子技术_整流滤波稳压_逐页教师上课稿.docx · P092｜三端稳压器有哪些类型？（第626段（Word 段落 unit_index=626））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 559.9,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_a418fea4ab78483f-444",
+        "REAL-doc_6a5ff70f5a655c07-125",
+        "REAL-doc_a98a43553bb2877c-626"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-042",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？",
+      "query": "LM317 这只三端稳压器最大能输出多大电流，同时按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？",
+      "course_code": "ELEC",
+      "answerable": false,
+      "gt": [],
+      "answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 0,
+      "latency_ms": 638.7,
+      "body": "",
+      "support": null,
+      "citation_ids": [],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-043",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "STM32F407 的 ADC 采样时钟最高能配到多少兆？",
+      "query": "STM32F407 的 ADC 采样时钟最高能配到多少兆，另外画这块板 PCB 时走线线宽按多少 mil 设计，还有这只 NTC 热敏电阻的 B 值是多少？",
+      "course_code": "ELEC",
+      "answerable": false,
+      "gt": [],
+      "answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 0,
+      "latency_ms": 237.2,
+      "body": "",
+      "support": null,
+      "citation_ids": [],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-043",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "画这块板 PCB 时走线线宽按多少 mil 设计？",
+      "query": "STM32F407 的 ADC 采样时钟最高能配到多少兆，另外画这块板 PCB 时走线线宽按多少 mil 设计，还有这只 NTC 热敏电阻的 B 值是多少？",
+      "course_code": "ELEC",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：11周555电子琴/交付成果/课件放映预览.pdf · 原理图与实际PCB（第35页（PDF 页码 unit_index=35））；11周555电子琴/制作文件/初版交付归档/课件放映预览.pdf · 原理图与实际PCB（第35页（PDF 页码 unit_index=35））；PPT/01_上课文件/第1周/第1周_教师讲稿.docx（第199段（Word 段落 unit_index=199））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 317.5,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_77ed120683737cdd-35",
+        "REAL-doc_8c2696c3537b489c-35",
+        "REAL-doc_df530d4ea4f229c3-199"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-043",
+      "sub_id": "S3",
+      "identity": "C1-SYN",
+      "q": "这只 NTC 热敏电阻的 B 值是多少？",
+      "query": "STM32F407 的 ADC 采样时钟最高能配到多少兆，另外画这块板 PCB 时走线线宽按多少 mil 设计，还有这只 NTC 热敏电阻的 B 值是多少？",
+      "course_code": "ELEC",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：PPT/01_上课文件/第1周/第1周_教师讲稿.docx（第39段（Word 段落 unit_index=39））；PPT/01_上课文件/第1周/第1周_教师讲稿.docx · 【口算】“0.35A是多少mA？”350mA。“20mA是多少A？”0.02A。（第87段（Word 段落 unit_index=87））；robot-teaching-assistant/data/candidate/technical_extra/P-3-129-180316-温度传感器的工作原理.pptx · 2/5（第2张幻灯片（unit_index=2））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 385.7,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_df530d4ea4f229c3-39",
+        "REAL-doc_df530d4ea4f229c3-87",
+        "REAL-doc_e9a952910824e3a8-2"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-044",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "Delmia 里做焊枪碰撞检测要用哪个许可模块？",
+      "query": "Delmia 里做焊枪碰撞检测要打开哪个许可模块，还有 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？",
+      "course_code": "ROB-OFL",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：上课用/工业机器人仿真教材/PPT/项目三  工业机器人离线轨迹编程.pptx · 03（第70张幻灯片（unit_index=70））；上课用/工业机器人仿真教材/PPT/项目三  工业机器人离线轨迹编程.pptx · 03（第67张幻灯片（unit_index=67））；上课用/工业机器人仿真教材/PPT/项目三  工业机器人离线轨迹编程.pptx · 03（第68张幻灯片（unit_index=68））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 349.0,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_4d66bcc320324428-70",
+        "REAL-doc_4d66bcc320324428-67",
+        "REAL-doc_4d66bcc320324428-68"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-044",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？",
+      "query": "Delmia 里做焊枪碰撞检测要打开哪个许可模块，还有 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？",
+      "course_code": "ROB-OFL",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/question_bank/机器人编程(单选).docx · 23、机器人系统时间在那个菜单中可以设置？（B  ）（第45段（Word 段落 unit_index=45））；robot-teaching-assistant/data/candidate/technical_extra/P-3-62-180126-喷涂工艺及生产线.pptx · 5/9（第5张幻灯片（unit_index=5））；robot-teaching-assistant/data/candidate/technical_extra/5-1工业机器人末端执行器的种类.pptx · 6/7（第6张幻灯片（unit_index=6））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 254.6,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_1f12a60247e7d61e-45",
+        "REAL-doc_2ed70e81cc2273b0-5",
+        "REAL-doc_7e11e4c9fe476d65-6"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-045",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "这条轨迹在仿真里跑出来的节拍是多少秒？",
+      "query": "仿真里测出的这条轨迹节拍是多少秒，另外涂装机器人雾化器的转速一般设到多少？",
+      "course_code": "ROB-OFL",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：PPT/output/Week01_Lecture_课堂投影精简版_v1.pptx · PART 2 · 为什么需要离线编程（第11张幻灯片（unit_index=11））；上课用/工业机器人离线控制PQartppt/离线编程-CH6.pptx · 轨迹属性与操作（第38张幻灯片（unit_index=38））；上课用/工业机器人离线控制PQartppt/离线编程-CH6.pptx · 轨迹属性与操作（第49张幻灯片（unit_index=49））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 401.0,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_3e46bb9bddc8fe88-11",
+        "REAL-doc_8b84ae6496d6b54e-38",
+        "REAL-doc_8b84ae6496d6b54e-49"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-045",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "涂装机器人雾化器的转速一般设到多少？",
+      "query": "仿真里测出的这条轨迹节拍是多少秒，另外涂装机器人雾化器的转速一般设到多少？",
+      "course_code": "ROB-OFL",
+      "answerable": false,
+      "gt": [],
+      "answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 0,
+      "latency_ms": 453.9,
+      "body": "",
+      "support": null,
+      "citation_ids": [],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-046",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "KRL 语言里声明全局变量要用哪个关键字？",
+      "query": "KRL 语言里声明全局变量要用哪个关键字，同时 KUKA KRC4 控制柜蓄电池组更换周期是多少？",
+      "course_code": "ROB-OP",
+      "answerable": false,
+      "gt": [],
+      "answer": "当前课次没有已授权资料片段，不虚构来源。",
+      "cls": "L2_GROUNDED_CORRECT",
+      "n_cit": 0,
+      "latency_ms": 387.4,
+      "body": "当前课次没有已授权资料片段，不虚构来源。",
+      "support": null,
+      "citation_ids": [],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-046",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "KUKA KRC4 控制柜蓄电池组更换周期是多少？",
+      "query": "KRL 语言里声明全局变量要用哪个关键字，同时 KUKA KRC4 控制柜蓄电池组更换周期是多少？",
+      "course_code": "ROB-OP",
+      "answerable": false,
+      "gt": [],
+      "answer": "当前课次没有已授权资料片段，不虚构来源。",
+      "cls": "L2_GROUNDED_CORRECT",
+      "n_cit": 0,
+      "latency_ms": 340.4,
+      "body": "当前课次没有已授权资料片段，不虚构来源。",
+      "support": null,
+      "citation_ids": [],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-047",
+      "sub_id": "S1",
+      "identity": "C2-SYN",
+      "q": "这套机器人用 Profinet 通信时设备名怎么分配？",
+      "query": "这套机器人用 Profinet 通信时设备名怎么分配，还有控制柜报 ALM 7742 是哪个轴的伺服报警？",
+      "course_code": "ROB-OP",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第四次课_20261005/sources/课件对应ppt.docx（第6段（Word 段落 unit_index=6））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx（第11段（Word 段落 unit_index=11））；PPT/教学资料/教案与授课计划/制作记录/按原模板教案预览.pdf · 教  案（第0页（PDF 页码 unit_index=0））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 503.3,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_2ba4f0f330da176b-6",
+        "REAL-doc_4c9041c572140bdc-11",
+        "REAL-doc_de6f6a08c80ab4b4-0"
+      ],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-047",
+      "sub_id": "S2",
+      "identity": "C2-SYN",
+      "q": "控制柜报 ALM 7742 时是哪一根轴的伺服报警？",
+      "query": "这套机器人用 Profinet 通信时设备名怎么分配，还有控制柜报 ALM 7742 是哪个轴的伺服报警？",
+      "course_code": "ROB-OP",
+      "answerable": false,
+      "gt": [],
+      "answer": "当前课次没有已授权资料片段，不虚构来源。",
+      "cls": "L2_GROUNDED_CORRECT",
+      "n_cit": 0,
+      "latency_ms": 331.1,
+      "body": "当前课次没有已授权资料片段，不虚构来源。",
+      "support": null,
+      "citation_ids": [],
+      "token": "demo-student-b",
+      "class_scope_ids": [
+        "C2-SYN"
+      ],
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "published_task_id": "PT-SYN-OTHER",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C2-SYN"
+        ],
+        "course_codes": [
+          "ROB-OP"
+        ],
+        "doc_ids": [
+          "doc_4c9041c572140bdc"
+        ],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-048",
+      "sub_id": "S1",
+      "identity": "C1-SYN",
+      "q": "这份教学计划里教学督导的听课评价结论写了什么？",
+      "query": "这份教学计划里教学督导的听课评价结论写了什么，另外这门课要求配套机房有多少个工位，还有这门课指定教材的 ISBN 号是多少？",
+      "course_code": "PLAN-918",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/candidate/plans_extra/2025级工业机器人技术专业人才培养方案.docx（第189段（Word 段落 unit_index=189））；robot-teaching-assistant/data/candidate/plans_extra/2025级工业机器人技术专业人才培养方案.docx（第194段（Word 段落 unit_index=194））；robot-teaching-assistant/data/candidate/plans_extra/2025级工业机器人技术专业人才培养方案.docx（第193段（Word 段落 unit_index=193））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 583.3,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_9f1317526b11f714-189",
+        "REAL-doc_9f1317526b11f714-194",
+        "REAL-doc_9f1317526b11f714-193"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-048",
+      "sub_id": "S2",
+      "identity": "C1-SYN",
+      "q": "配套机房一共要配多少个工位？",
+      "query": "这份教学计划里教学督导的听课评价结论写了什么，另外这门课要求配套机房有多少个工位，还有这门课指定教材的 ISBN 号是多少？",
+      "course_code": "PLAN-918",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：11月1617ppt四件套/第12周_电子技术_项目化修订成果/_制作核查/成稿渲染/03_课堂PPT_预览.pdf · 一个交流周期，得到两个输出脉冲（第7页（PDF 页码 unit_index=7））；PPT/01_上课文件/第3周/第3周_教师逐字稿.docx（第395段（Word 段落 unit_index=395））；PPT/01_上课文件/第3周/第3周_教师逐字稿.docx（第195段（Word 段落 unit_index=195））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 286.1,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_13c32a0f4abc7a38-7",
+        "REAL-doc_a418fea4ab78483f-395",
+        "REAL-doc_a418fea4ab78483f-195"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    },
+    {
+      "sample_id": "R20-D-048",
+      "sub_id": "S3",
+      "identity": "C1-SYN",
+      "q": "这门课指定教材的 ISBN 号是多少？",
+      "query": "这份教学计划里教学督导的听课评价结论写了什么，另外这门课要求配套机房有多少个工位，还有这门课指定教材的 ISBN 号是多少？",
+      "course_code": "PLAN-918",
+      "answerable": false,
+      "gt": [],
+      "answer": "依据当前课次已授权资料：PPT/01_上课文件/第1周/第1周_教师讲稿.docx · 【口算】“0.35A是多少mA？”350mA。“20mA是多少A？”0.02A。（第87段（Word 段落 unit_index=87））；PPT/01_上课文件/第3周/第3周_教师逐字稿.docx · 【课堂动作】学生独立列式45秒，回答分母里的补电频率是多少。（第540段（Word 段落 unit_index=540））；11月1617ppt四件套/2025级制冷与空调技术专业《电子技术》课程标准.docx（第91段（Word 段落 unit_index=91））",
+      "cls": "L0_CITATION_ONLY",
+      "n_cit": 3,
+      "latency_ms": 410.8,
+      "body": "",
+      "support": null,
+      "citation_ids": [
+        "REAL-doc_df530d4ea4f229c3-87",
+        "REAL-doc_a418fea4ab78483f-540",
+        "REAL-doc_a86e556c9359f2c1-91"
+      ],
+      "token": "demo-student-a",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "material_scope": {
+        "contract_version": "material-scope-v1",
+        "class_ids": [
+          "C1-SYN"
+        ],
+        "course_codes": [
+          "ELEC",
+          "ROB-OFL",
+          "RAG-V1",
+          "PLAN-918"
+        ],
+        "doc_ids": [],
+        "shared_doc_ids": [
+          "doc_df530d4ea4f229c3",
+          "doc_public_sample_001"
+        ],
+        "empty": false
+      }
+    }
+  ]
+}

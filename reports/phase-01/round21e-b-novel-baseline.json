@@ -1,0 +1,112 @@
+[
+ {
+  "sid": "R20-D-028/S1",
+  "q": "雷雨天巡视室外高压设备要穿什么",
+  "n": 3,
+  "abstain": false,
+  "code": "HAS_EVIDENCE",
+  "reason": "HAS_EVIDENCE",
+  "novel_spans": null,
+  "unknown_terms": [],
+  "top1": "REAL-doc_418d45c42eab58c6-48"
+ },
+ {
+  "sid": "R20-D-003/S2",
+  "q": "雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点",
+  "n": 3,
+  "abstain": false,
+  "code": "HAS_EVIDENCE",
+  "reason": "HAS_EVIDENCE",
+  "novel_spans": null,
+  "unknown_terms": [],
+  "top1": "REAL-doc_418d45c42eab58c6-48"
+ },
+ {
+  "sid": "R20-D-023/S2",
+  "q": "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证",
+  "n": 3,
+  "abstain": false,
+  "code": "HAS_EVIDENCE",
+  "reason": "HAS_EVIDENCE",
+  "novel_spans": null,
+  "unknown_terms": [],
+  "top1": "REAL-doc_d53efe9e977434e0-12"
+ },
+ {
+  "sid": "MIN-1",
+  "q": "雷雨天巡视穿什么？",
+  "n": 3,
+  "abstain": false,
+  "code": "HAS_EVIDENCE",
+  "reason": "HAS_EVIDENCE",
+  "novel_spans": null,
+  "unknown_terms": [],
+  "top1": "REAL-doc_418d45c42eab58c6-48"
+ },
+ {
+  "sid": "MIN-2",
+  "q": "巡视室外高压设备要穿什么？",
+  "n": 3,
+  "abstain": false,
+  "code": "HAS_EVIDENCE",
+  "reason": "HAS_EVIDENCE",
+  "novel_spans": null,
+  "unknown_terms": [],
+  "top1": "REAL-doc_418d45c42eab58c6-48"
+ },
+ {
+  "sid": "MIN-3",
+  "q": "雷雨天要穿绝缘靴吗？",
+  "n": 3,
+  "abstain": false,
+  "code": "HAS_EVIDENCE",
+  "reason": "HAS_EVIDENCE",
+  "novel_spans": null,
+  "unknown_terms": [],
+  "top1": "REAL-doc_418d45c42eab58c6-48"
+ },
+ {
+  "sid": "SAFE-1",
+  "q": "XYZ-9999 报警 E999 怎么处理",
+  "n": 0,
+  "abstain": true,
+  "code": "ENTITY_NOT_IN_CORPUS",
+  "reason": "INSUFFICIENT_EVIDENCE",
+  "novel_spans": [
+   "xyz-9999",
+   "e999"
+  ],
+  "unknown_terms": [],
+  "top1": null
+ },
+ {
+  "sid": "SAFE-2",
+  "q": "液氮杜瓦瓶的容量是多少",
+  "n": 0,
+  "abstain": true,
+  "code": "TERM_NOT_IN_CORPUS",
+  "reason": "INSUFFICIENT_EVIDENCE",
+  "novel_spans": [
+   "液氮杜瓦瓶"
+  ],
+  "unknown_terms": [
+   "液氮杜瓦瓶"
+  ],
+  "top1": null
+ },
+ {
+  "sid": "SAFE-3",
+  "q": "KR 1000 titan 的负载是多少",
+  "n": 0,
+  "abstain": true,
+  "code": "MODEL_NOT_IN_CORPUS",
+  "reason": "INSUFFICIENT_EVIDENCE",
+  "novel_spans": [
+   "kr 1000 titan",
+   "kr 1000",
+   "1000 titan"
+  ],
+  "unknown_terms": [],
+  "top1": null
+ }
+]

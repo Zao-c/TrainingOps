@@ -1,0 +1,359 @@
+{
+  "meta": {},
+  "sql_evidence": {
+    "ddl": {
+      "published_tasks": "CREATE TABLE published_tasks (\n\tid INTEGER NOT NULL, \n\ttask_version_id VARCHAR(64) NOT NULL, \n\tpublished_task_id VARCHAR(64) NOT NULL, \n\tclass_id VARCHAR(64) NOT NULL, \n\tgoal TEXT NOT NULL, \n\tsteps_json TEXT NOT NULL, \n\tmaterial_refs_json TEXT NOT NULL, \n\tversion INTEGER NOT NULL, \n\tPRIMARY KEY (id), \n\tUNIQUE (task_version_id)\n)",
+      "enrollments": "CREATE TABLE enrollments (\n\tid INTEGER NOT NULL, \n\tuser_id VARCHAR(64) NOT NULL, \n\tclass_id VARCHAR(64) NOT NULL, \n\trole VARCHAR(32) NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tPRIMARY KEY (id), \n\tCONSTRAINT uq_enroll UNIQUE (user_id, class_id)\n)",
+      "course_grants": "CREATE TABLE course_grants (\n\tid INTEGER NOT NULL, \n\tclass_id VARCHAR(64) NOT NULL, \n\tcourse_code VARCHAR(64) NOT NULL, \n\tgrant_id VARCHAR(64) NOT NULL, \n\toperation_id VARCHAR(64) NOT NULL, \n\tgranted_by VARCHAR(64) NOT NULL, \n\tgranted_at VARCHAR(32) NOT NULL, \n\tnote TEXT DEFAULT '' NOT NULL, \n\tcreated_at VARCHAR(32) NOT NULL, \n\tPRIMARY KEY (id), \n\tCONSTRAINT uq_course_grant UNIQUE (class_id, course_code), \n\tUNIQUE (grant_id), \n\tUNIQUE (operation_id)\n)",
+      "material_grants": "CREATE TABLE material_grants (\n\tid INTEGER NOT NULL, \n\tclass_id VARCHAR(64) NOT NULL, \n\tdoc_id VARCHAR(64) NOT NULL, \n\tcourse_code VARCHAR(64) NOT NULL, \n\tgrant_id VARCHAR(64) NOT NULL, \n\toperation_id VARCHAR(64) NOT NULL, \n\tgranted_by VARCHAR(64) NOT NULL, \n\tgranted_at VARCHAR(32) NOT NULL, \n\tnote TEXT DEFAULT '' NOT NULL, \n\tcreated_at VARCHAR(32) NOT NULL, \n\tPRIMARY KEY (id), \n\tCONSTRAINT uq_material_grant UNIQUE (class_id, doc_id), \n\tUNIQUE (grant_id), \n\tUNIQUE (operation_id)\n)",
+      "material_shares": "CREATE TABLE material_shares (\n\tid INTEGER NOT NULL, \n\tdoc_id VARCHAR(64) NOT NULL, \n\tscope VARCHAR(32) DEFAULT 'all_classes' NOT NULL, \n\tshare_id VARCHAR(64) NOT NULL, \n\toperation_id VARCHAR(64) NOT NULL, \n\tgranted_by VARCHAR(64) NOT NULL, \n\tgranted_at VARCHAR(32) NOT NULL, \n\tnote TEXT DEFAULT '' NOT NULL, \n\tcreated_at VARCHAR(32) NOT NULL, \n\tPRIMARY KEY (id), \n\tCONSTRAINT uq_material_share UNIQUE (doc_id, scope), \n\tUNIQUE (share_id), \n\tUNIQUE (operation_id)\n)",
+      "material_refs": "CREATE TABLE material_refs (\n\tid INTEGER NOT NULL, \n\tevidence_id VARCHAR(64) NOT NULL, \n\ttask_version_id VARCHAR(64) NOT NULL, \n\tfile_version VARCHAR(32) NOT NULL, \n\tlocator VARCHAR(256) NOT NULL, \n\tsummary TEXT NOT NULL, \n\tauthorized INTEGER NOT NULL, \n\tPRIMARY KEY (id), \n\tUNIQUE (evidence_id)\n)",
+      "training_runs": "CREATE TABLE training_runs (\n\tid INTEGER NOT NULL, \n\ttraining_run_id VARCHAR(64) NOT NULL, \n\tuser_id VARCHAR(64) NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tclass_id VARCHAR(64) NOT NULL, \n\tpublished_task_id VARCHAR(64) NOT NULL, \n\ttask_version_id VARCHAR(64) NOT NULL, \n\tstatus VARCHAR(32) NOT NULL, \n\tPRIMARY KEY (id), \n\tUNIQUE (training_run_id)\n)",
+      "classes": null
+    },
+    "foreign_keys": {
+      "published_tasks": [],
+      "enrollments": [],
+      "course_grants": [],
+      "material_grants": [],
+      "material_shares": [],
+      "material_refs": [],
+      "training_runs": []
+    },
+    "published_tasks_indexes": [
+      {
+        "seq": 0,
+        "name": "sqlite_autoindex_published_tasks_1",
+        "unique": 1,
+        "origin": "u",
+        "partial": 0
+      }
+    ],
+    "unique_constraints": [
+      {
+        "index": "sqlite_autoindex_published_tasks_1",
+        "cols": [
+          "task_version_id"
+        ]
+      }
+    ],
+    "published_tasks_all": {
+      "sql": "select id, task_version_id, published_task_id, class_id, goal, steps_json, material_refs_json, version from published_tasks order by id",
+      "rows": [
+        {
+          "id": 1,
+          "task_version_id": "TV-SYN-001",
+          "published_task_id": "PT-SYN-001",
+          "class_id": "C1-SYN",
+          "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+          "steps_json": "[{\"step_no\": 1, \"title\": \"读取任务书\", \"detail\": \"确认工件坐标系\"}, {\"step_no\": 2, \"title\": \"轨迹规划\", \"detail\": \"在仿真软件中绘制路径\"}, {\"step_no\": 3, \"title\": \"提交结果\", \"detail\": \"导出程序并保存\"}]",
+          "material_refs_json": "[\"EV-SYN-001\", \"EV-SYN-002\"]",
+          "version": 1
+        }
+      ]
+    },
+    "task_version_class": {
+      "sql": "select task_version_id, published_task_id, class_id, version from published_tasks where task_version_id in ('TV-SYN-001','TV-SYN-OTHER-CLASS') order by id",
+      "rows": [
+        {
+          "task_version_id": "TV-SYN-001",
+          "published_task_id": "PT-SYN-001",
+          "class_id": "C1-SYN",
+          "version": 1
+        }
+      ]
+    },
+    "training_runs_integrity": {
+      "sql": "select tr.training_run_id, tr.user_id, tr.class_id,\n       tr.published_task_id, tr.task_version_id,\n       pt.published_task_id as resolved_published_task_id,\n       pt.task_version_id  as resolved_task_version_id,\n       pt.class_id         as resolved_class_id,\n       case when pt.id is null then 'DANGLING' else 'OK' end as integrity\nfrom training_runs tr\nleft join published_tasks pt on pt.published_task_id = tr.published_task_id\n                             and pt.task_version_id  = tr.task_version_id\norder by tr.id",
+      "rows": [
+        {
+          "training_run_id": "TR-SYN-A",
+          "user_id": "U-SYN-A",
+          "class_id": "C1-SYN",
+          "published_task_id": "PT-SYN-001",
+          "task_version_id": "TV-SYN-001",
+          "resolved_published_task_id": "PT-SYN-001",
+          "resolved_task_version_id": "TV-SYN-001",
+          "resolved_class_id": "C1-SYN",
+          "integrity": "OK"
+        },
+        {
+          "training_run_id": "TR-SYN-B",
+          "user_id": "U-SYN-B",
+          "class_id": "C2-SYN",
+          "published_task_id": "PT-SYN-OTHER",
+          "task_version_id": "TV-SYN-OTHER-CLASS",
+          "resolved_published_task_id": null,
+          "resolved_task_version_id": null,
+          "resolved_class_id": null,
+          "integrity": "DANGLING"
+        }
+      ]
+    },
+    "material_refs_orphan": {
+      "sql": "select mr.evidence_id, mr.task_version_id, mr.authorized,\n       case when pt.id is null then 'ORPHAN(task_version 未发布)' else 'OK' end as ref_status\nfrom material_refs mr\nleft join published_tasks pt on pt.task_version_id = mr.task_version_id\norder by mr.id",
+      "rows": [
+        {
+          "evidence_id": "EV-SYN-001",
+          "task_version_id": "TV-SYN-001",
+          "authorized": 1,
+          "ref_status": "OK"
+        },
+        {
+          "evidence_id": "EV-SYN-002",
+          "task_version_id": "TV-SYN-001",
+          "authorized": 1,
+          "ref_status": "OK"
+        },
+        {
+          "evidence_id": "EV-SYN-WRONG",
+          "task_version_id": "TV-SYN-OTHER-CLASS",
+          "authorized": 1,
+          "ref_status": "ORPHAN(task_version 未发布)"
+        }
+      ]
+    },
+    "enrollments": {
+      "sql": "select user_id, class_id, role, tenant_id from enrollments order by id",
+      "rows": [
+        {
+          "user_id": "U-SYN-A",
+          "class_id": "C1-SYN",
+          "role": "student",
+          "tenant_id": "TEN-SYN"
+        },
+        {
+          "user_id": "U-SYN-B",
+          "class_id": "C2-SYN",
+          "role": "student",
+          "tenant_id": "TEN-SYN"
+        },
+        {
+          "user_id": "U-SYN-T1",
+          "class_id": "C1-SYN",
+          "role": "teacher",
+          "tenant_id": "TEN-SYN"
+        }
+      ]
+    },
+    "course_grants": {
+      "sql": "select class_id, course_code, grant_id, operation_id, granted_by from course_grants order by id",
+      "rows": [
+        {
+          "class_id": "C1-SYN",
+          "course_code": "ELEC",
+          "grant_id": "GRC-5055a2daa407",
+          "operation_id": "OP-GRANT-C1-ELEC",
+          "granted_by": "SEED-SYSTEM"
+        },
+        {
+          "class_id": "C1-SYN",
+          "course_code": "ROB-OFL",
+          "grant_id": "GRC-184c12d28db1",
+          "operation_id": "OP-GRANT-C1-ROB-OFL",
+          "granted_by": "SEED-SYSTEM"
+        },
+        {
+          "class_id": "C1-SYN",
+          "course_code": "RAG-V1",
+          "grant_id": "GRC-c5410d9ab105",
+          "operation_id": "OP-GRANT-C1-RAG-V1",
+          "granted_by": "SEED-SYSTEM"
+        },
+        {
+          "class_id": "C1-SYN",
+          "course_code": "PLAN-918",
+          "grant_id": "GRC-1f68646a5f65",
+          "operation_id": "OP-GRANT-C1-PLAN-918",
+          "granted_by": "SEED-SYSTEM"
+        },
+        {
+          "class_id": "C2-SYN",
+          "course_code": "ROB-OP",
+          "grant_id": "GRC-8fbae2220e73",
+          "operation_id": "OP-GRANT-C2-ROB-OP",
+          "granted_by": "SEED-SYSTEM"
+        }
+      ]
+    },
+    "material_grants": {
+      "sql": "select class_id, doc_id, course_code, grant_id, operation_id from material_grants order by id",
+      "rows": [
+        {
+          "class_id": "C2-SYN",
+          "doc_id": "doc_4c9041c572140bdc",
+          "course_code": "ROB-OP",
+          "grant_id": "GRM-396d21ee739d",
+          "operation_id": "OP-GRANT-C2-DOC-ROBOP-1"
+        }
+      ]
+    },
+    "material_shares": {
+      "sql": "select doc_id, scope, share_id, operation_id from material_shares order by id",
+      "rows": [
+        {
+          "doc_id": "doc_df530d4ea4f229c3",
+          "scope": "all_classes",
+          "share_id": "SHR-f5f500feb8ed",
+          "operation_id": "OP-SHARE-PUBLIC-ELEC-001"
+        },
+        {
+          "doc_id": "doc_public_sample_001",
+          "scope": "all_classes",
+          "share_id": "SHR-952523ce4c1d",
+          "operation_id": "OP-SHARE-PUBLIC-GHOST-001"
+        }
+      ]
+    }
+  },
+  "scopes": {
+    "C1-SYN": {
+      "contract_version": "material-scope-v1",
+      "class_ids": [
+        "C1-SYN"
+      ],
+      "course_codes": [
+        "ELEC",
+        "ROB-OFL",
+        "RAG-V1",
+        "PLAN-918"
+      ],
+      "doc_ids": [],
+      "shared_doc_ids": [
+        "doc_df530d4ea4f229c3",
+        "doc_public_sample_001"
+      ],
+      "empty": false,
+      "_caller": {
+        "user_id": "U-SYN-T1",
+        "class_scope_ids": [
+          "C1-SYN"
+        ],
+        "role": "teacher",
+        "demo_token": "demo-teacher-1"
+      },
+      "_admitted_samples": {
+        "doc_4c9041c572140bdc": false,
+        "doc_df530d4ea4f229c3": true,
+        "doc_public_sample_001": true
+      }
+    },
+    "C2-SYN": {
+      "contract_version": "material-scope-v1",
+      "class_ids": [
+        "C2-SYN"
+      ],
+      "course_codes": [
+        "ROB-OP"
+      ],
+      "doc_ids": [
+        "doc_4c9041c572140bdc"
+      ],
+      "shared_doc_ids": [
+        "doc_df530d4ea4f229c3",
+        "doc_public_sample_001"
+      ],
+      "empty": false,
+      "_caller": {
+        "user_id": "U-SYN-B",
+        "class_scope_ids": [
+          "C2-SYN"
+        ],
+        "role": "student",
+        "demo_token": "demo-student-b"
+      },
+      "_admitted_samples": {
+        "doc_4c9041c572140bdc": true,
+        "doc_df530d4ea4f229c3": true,
+        "doc_public_sample_001": true
+      }
+    },
+    "__empty_class_scope__": {
+      "contract_version": "material-scope-v1",
+      "class_ids": [],
+      "course_codes": [],
+      "doc_ids": [],
+      "shared_doc_ids": [],
+      "empty": true
+    }
+  },
+  "identity_chain": {
+    "C1-SYN": {
+      "course_codes": [
+        "ELEC",
+        "ROB-OFL",
+        "RAG-V1",
+        "PLAN-918"
+      ],
+      "doc_ids": []
+    },
+    "C2-SYN": {
+      "course_codes": [
+        "ROB-OP"
+      ],
+      "doc_ids": [
+        "doc_4c9041c572140bdc"
+      ]
+    },
+    "shared_doc_ids_all_classes": [
+      "doc_df530d4ea4f229c3",
+      "doc_public_sample_001"
+    ]
+  },
+  "dangling": {
+    "TR-SYN-B": {
+      "training_run_id": "TR-SYN-B",
+      "user_id": "U-SYN-B",
+      "class_id": "C2-SYN",
+      "published_task_id": "PT-SYN-OTHER",
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "resolved_published_task_id": null,
+      "resolved_task_version_id": null,
+      "resolved_class_id": null,
+      "integrity": "DANGLING"
+    },
+    "PT-SYN-OTHER exists": false,
+    "TV-SYN-OTHER-CLASS exists": false
+  },
+  "publish_status": {
+    "total_rows": 1,
+    "by_class": {
+      "C1-SYN": [
+        "TV-SYN-001"
+      ]
+    },
+    "C1-SYN": [
+      "TV-SYN-001"
+    ],
+    "C2-SYN": [],
+    "C2_present": false
+  },
+  "conclusions": {
+    "published_tasks_total": 1,
+    "C1-SYN_published": [
+      "TV-SYN-001"
+    ],
+    "C2-SYN_published": [],
+    "C2_missing_task": true,
+    "C1_scope_empty": false,
+    "C2_scope_empty": false,
+    "C1_course_codes": [
+      "ELEC",
+      "ROB-OFL",
+      "RAG-V1",
+      "PLAN-918"
+    ],
+    "C2_course_codes": [
+      "ROB-OP"
+    ],
+    "C1_doc_ids": [],
+    "C2_doc_ids": [
+      "doc_4c9041c572140bdc"
+    ],
+    "shared_doc_ids": [
+      "doc_df530d4ea4f229c3",
+      "doc_public_sample_001"
+    ],
+    "TR_SYN_B_dangling": true
+  }
+}

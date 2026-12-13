@@ -1,0 +1,60 @@
+# V2-D05 / Agent B — keep the build context small and secret-free.
+# NEVER send credentials / local env / private key material to the daemon.
+.git
+.gitignore
+.venv
+venv
+env
+*.pyc
+*.pyo
+__pycache__
+.pytest_cache
+.mypy_cache
+*.egg-info
+
+# All local env / secret forms (compose reads .env on the HOST, image must not).
+.env
+.env.*
+!.env.example
+*credential*
+secrets.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local databases, traces, logs, reports, screenshots (runtime state, not code).
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.jsonl
+v2.db*
+reports/
+screenshots/
+var/
+log/
+logs/
+assets/real/
+assets/source/
+assets/generated/
+private/
+unconfirmed-rights/
+
+# Heavy / binary teaching assets are mounted read-only at deploy time, never COPYied.
+*.pdf *.doc *.docx *.ppt *.pptx *.xls *.xlsx
+*.png *.jpg *.jpeg *.gif *.bmp *.tif *.tiff *.webp
+*.mp3 *.mp4 *.wav *.mov *.avi *.zip *.rar *.7z *.tar *.gz *.bz2 *.xz
+
+# CI/dev-only artifacts
+.github/
+pytest.ini
+*.md
+!docs/**/*.md
+
+# Student web build context
+web/node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+!web/src/assets/robotics-lab.webp

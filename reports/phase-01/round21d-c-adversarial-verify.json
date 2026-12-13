@@ -1,0 +1,200 @@
+[
+ {
+  "sample": "R20-D-008",
+  "sub_id": "S2",
+  "query": "往硅或锗里掺五价元素和掺三价元素，多数载流子分别是什么？",
+  "k": 3,
+  "gt": [
+   "REAL-doc_caebd8beb40c8b40-10"
+  ],
+  "gt_pos_0based": {
+   "REAL-doc_caebd8beb40c8b40-10": 0
+  },
+  "gt_pos_1based": {
+   "REAL-doc_caebd8beb40c8b40-10": 1
+  },
+  "selected_ids": [
+   "REAL-doc_caebd8beb40c8b40-12",
+   "REAL-doc_83240bab8d9921e5-15",
+   "REAL-doc_55bcccafb8062321-22"
+  ],
+  "hit": false,
+  "nature": "RANKED_OUT",
+  "gate_reasons": {
+   "REAL-doc_caebd8beb40c8b40-10": "OK"
+  },
+  "gt_text": {
+   "REAL-doc_caebd8beb40c8b40-10": {
+    "heading": "2.1.2 N型半导体和P型半导体",
+    "body": "2.1.2 N型半导体和P型半导体\n本征半导体中由于载流子数量极少，导电能力很弱。如果有控制、有选择地掺入微量的有用杂质（某种元素），将使其导电能力大大增强，成为具有特定导电性能的杂质半导体。\n在硅或锗的晶体中掺入五价元 素磷，多数载流子则为电子。\n在硅或锗的晶体中掺入三价元 素硼，多数载流子则为空穴。",
+    "notes": "定义“杂质半导体”- 方法：有选择地掺入微量“有用”杂质。- 结果：导电能力极大增强，材料不纯了。- 新概念：这种半导体叫 杂质半导体。\nN型半导体（掺入五价元素）- 掺杂元素：磷 等五价元素（5个价电子）。- 机理：多出1个“多余”的电子"
+   }
+  }
+ },
+ {
+  "sample": "R20-D-008",
+  "sub_id": "S2",
+  "query": "往硅或锗里掺五价元素和掺三价元素，多数载流子分别是什么？",
+  "k": 5,
+  "gt": [
+   "REAL-doc_caebd8beb40c8b40-10"
+  ],
+  "gt_pos_0based": {
+   "REAL-doc_caebd8beb40c8b40-10": 0
+  },
+  "gt_pos_1based": {
+   "REAL-doc_caebd8beb40c8b40-10": 1
+  },
+  "selected_ids": [
+   "REAL-doc_caebd8beb40c8b40-10",
+   "REAL-doc_55bcccafb8062321-20",
+   "REAL-doc_caebd8beb40c8b40-12",
+   "REAL-doc_83240bab8d9921e5-15",
+   "REAL-doc_55bcccafb8062321-22"
+  ],
+  "hit": true,
+  "nature": "KEPT",
+  "gate_reasons": {
+   "REAL-doc_caebd8beb40c8b40-10": "OK"
+  },
+  "gt_text": {
+   "REAL-doc_caebd8beb40c8b40-10": {
+    "heading": "2.1.2 N型半导体和P型半导体",
+    "body": "2.1.2 N型半导体和P型半导体\n本征半导体中由于载流子数量极少，导电能力很弱。如果有控制、有选择地掺入微量的有用杂质（某种元素），将使其导电能力大大增强，成为具有特定导电性能的杂质半导体。\n在硅或锗的晶体中掺入五价元 素磷，多数载流子则为电子。\n在硅或锗的晶体中掺入三价元 素硼，多数载流子则为空穴。",
+    "notes": "定义“杂质半导体”- 方法：有选择地掺入微量“有用”杂质。- 结果：导电能力极大增强，材料不纯了。- 新概念：这种半导体叫 杂质半导体。\nN型半导体（掺入五价元素）- 掺杂元素：磷 等五价元素（5个价电子）。- 机理：多出1个“多余”的电子"
+   }
+  }
+ },
+ {
+  "sample": "R20-D-014",
+  "sub_id": "S1",
+  "query": "六轴机器人为什么正好六根轴，自由度和位置姿态怎么对应？",
+  "k": 3,
+  "gt": [
+   "REAL-doc_3e46bb9bddc8fe88-15"
+  ],
+  "gt_pos_0based": {
+   "REAL-doc_3e46bb9bddc8fe88-15": 0
+  },
+  "gt_pos_1based": {
+   "REAL-doc_3e46bb9bddc8fe88-15": 1
+  },
+  "selected_ids": [
+   "REAL-doc_1afec02a8501c55f-15",
+   "REAL-doc_8c7211ae3577caf7-20",
+   "REAL-doc_7f98e71a24550579-20"
+  ],
+  "hit": false,
+  "nature": "RANKED_OUT",
+  "gate_reasons": {
+   "REAL-doc_3e46bb9bddc8fe88-15": "OK"
+  },
+  "gt_text": {
+   "REAL-doc_3e46bb9bddc8fe88-15": {
+    "heading": "PART 3 · 机器人怎样描述运动",
+    "body": "PART 3 · 机器人怎样描述运动\n六轴机器人，为什么正好是六根轴？\nTCP\nJ1\nJ2\nJ3\nJ4\nJ5\nJ6\n示意简图，非 IRB2600 结构定位图\n自由度 ＝ 能独立改变的量\n位置 3 + 姿态 3 = 6\n六根轴，各贡献一个自由度\n六轴 ＝ 最常见的工业构型\n本课 IRB2600 就是六轴 · 待会儿认 J1~J6\n16",
+    "notes": "【建议时间】5分钟\n【教师怎么说】那机器人凭什么能凑出这六个数字？因为它有六根轴。看左边这张示意图：从底座往上，J1 到 J6，一根轴接一根轴，最上面那个红点是 TCP，工具中心点——机器人真正干活的末端。注意左下角小字：这是示意简图，不是"
+   }
+  }
+ },
+ {
+  "sample": "R20-D-014",
+  "sub_id": "S1",
+  "query": "六轴机器人为什么正好六根轴，自由度和位置姿态怎么对应？",
+  "k": 5,
+  "gt": [
+   "REAL-doc_3e46bb9bddc8fe88-15"
+  ],
+  "gt_pos_0based": {
+   "REAL-doc_3e46bb9bddc8fe88-15": 0
+  },
+  "gt_pos_1based": {
+   "REAL-doc_3e46bb9bddc8fe88-15": 1
+  },
+  "selected_ids": [
+   "REAL-doc_3e46bb9bddc8fe88-15",
+   "REAL-doc_e52d6511cbbf02e2-15",
+   "REAL-doc_1afec02a8501c55f-15",
+   "REAL-doc_8c7211ae3577caf7-20",
+   "REAL-doc_7f98e71a24550579-20"
+  ],
+  "hit": true,
+  "nature": "KEPT",
+  "gate_reasons": {
+   "REAL-doc_3e46bb9bddc8fe88-15": "OK"
+  },
+  "gt_text": {
+   "REAL-doc_3e46bb9bddc8fe88-15": {
+    "heading": "PART 3 · 机器人怎样描述运动",
+    "body": "PART 3 · 机器人怎样描述运动\n六轴机器人，为什么正好是六根轴？\nTCP\nJ1\nJ2\nJ3\nJ4\nJ5\nJ6\n示意简图，非 IRB2600 结构定位图\n自由度 ＝ 能独立改变的量\n位置 3 + 姿态 3 = 6\n六根轴，各贡献一个自由度\n六轴 ＝ 最常见的工业构型\n本课 IRB2600 就是六轴 · 待会儿认 J1~J6\n16",
+    "notes": "【建议时间】5分钟\n【教师怎么说】那机器人凭什么能凑出这六个数字？因为它有六根轴。看左边这张示意图：从底座往上，J1 到 J6，一根轴接一根轴，最上面那个红点是 TCP，工具中心点——机器人真正干活的末端。注意左下角小字：这是示意简图，不是"
+   }
+  }
+ },
+ {
+  "sample": "R20-D-025",
+  "sub_id": "S1",
+  "query": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容？",
+  "k": 3,
+  "gt": [
+   "REAL-doc_522118f3f7ef6334-47"
+  ],
+  "gt_pos_0based": {
+   "REAL-doc_522118f3f7ef6334-47": 1
+  },
+  "gt_pos_1based": {
+   "REAL-doc_522118f3f7ef6334-47": 2
+  },
+  "selected_ids": [
+   "REAL-doc_b08094e40e3ae3aa-47",
+   "REAL-doc_db387a70b7da3fd3-25",
+   "REAL-doc_47040d1c64ab1a92-25"
+  ],
+  "hit": false,
+  "nature": "RANKED_OUT",
+  "gate_reasons": {
+   "REAL-doc_522118f3f7ef6334-47": "OK"
+  },
+  "gt_text": {
+   "REAL-doc_522118f3f7ef6334-47": {
+    "heading": "章节（或项目） | 项目五 正弦波振荡器的制作",
+    "body": "章节（或项目） | 项目五 正弦波振荡器的制作\n课时 | 4课时\n教学目标 | 知识目标： （1）掌握正弦波振荡电路的原理框图及产生正弦波振荡的条件 （2）掌握RC文氏桥式正弦波振荡电路的工作原理 （3）掌握振荡电路的主要性能指标 能力目标： （1）掌握电阻器、电容器、二极管、集成运算放大器的识别与选取方法 （2）掌握双联电位器的使用 （3）掌握万用表、毫伏表、示波器的使用 （4）掌握正弦波振荡器的安装、调试与检测 素质目标： （1）培养沟通能力及团队协作精神 （2）培养良好的职业道德品质 （3）培养质量、安全、环保意识和求真精神\n教学重难点 | 教学重点： （1）正弦波振荡电路的原理框图及产",
+    "notes": ""
+   }
+  }
+ },
+ {
+  "sample": "R20-D-025",
+  "sub_id": "S1",
+  "query": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容？",
+  "k": 5,
+  "gt": [
+   "REAL-doc_522118f3f7ef6334-47"
+  ],
+  "gt_pos_0based": {
+   "REAL-doc_522118f3f7ef6334-47": 1
+  },
+  "gt_pos_1based": {
+   "REAL-doc_522118f3f7ef6334-47": 2
+  },
+  "selected_ids": [
+   "REAL-doc_b08094e40e3ae3aa-47",
+   "REAL-doc_522118f3f7ef6334-47",
+   "REAL-doc_5970ecfcb852d339-33",
+   "REAL-doc_db387a70b7da3fd3-25",
+   "REAL-doc_47040d1c64ab1a92-25"
+  ],
+  "hit": true,
+  "nature": "KEPT",
+  "gate_reasons": {
+   "REAL-doc_522118f3f7ef6334-47": "OK"
+  },
+  "gt_text": {
+   "REAL-doc_522118f3f7ef6334-47": {
+    "heading": "章节（或项目） | 项目五 正弦波振荡器的制作",
+    "body": "章节（或项目） | 项目五 正弦波振荡器的制作\n课时 | 4课时\n教学目标 | 知识目标： （1）掌握正弦波振荡电路的原理框图及产生正弦波振荡的条件 （2）掌握RC文氏桥式正弦波振荡电路的工作原理 （3）掌握振荡电路的主要性能指标 能力目标： （1）掌握电阻器、电容器、二极管、集成运算放大器的识别与选取方法 （2）掌握双联电位器的使用 （3）掌握万用表、毫伏表、示波器的使用 （4）掌握正弦波振荡器的安装、调试与检测 素质目标： （1）培养沟通能力及团队协作精神 （2）培养良好的职业道德品质 （3）培养质量、安全、环保意识和求真精神\n教学重难点 | 教学重点： （1）正弦波振荡电路的原理框图及产",
+    "notes": ""
+   }
+  }
+ }
+]

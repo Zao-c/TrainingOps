@@ -1,0 +1,85 @@
+......................F...F..                                            [100%]
+================================== FAILURES ===================================
+_____________ test_table_missing_returns_empty_list_not_exception _____________
+
+tmp_path = WindowsPath('C:/Users/Lenovo/AppData/Local/Temp/pytest-of-Lenovo/pytest-362/test_table_missing_returns_emp0')
+
+    def test_table_missing_returns_empty_list_not_exception(tmp_path):
+        db = str(tmp_path / "no_kps.db")
+        con = sqlite3.connect(db)
+        con.executescript(
+            "CREATE TABLE knowledge_points(asset_id TEXT, point TEXT, source TEXT);"
+            "CREATE TABLE documents(doc_id TEXT PRIMARY KEY, course_code TEXT);")
+        con.execute("INSERT INTO knowledge_points VALUES('a','p','context')")
+        con.commit()
+        con.close()
+        lib = Library(db)
+        try:
+            assert lib.top_knowledge_points(50, material_scope=_scope_a()) == []
+            # asset() 在表缺失时也不能抛异常（fail closed 回显空知识点）
+            con = lib.con
+            con.execute("CREATE TABLE assets(asset_id TEXT PRIMARY KEY)")
+            con.execute("INSERT INTO assets VALUES('a')")
+            con.commit()
+>           d = lib.asset("a", material_scope=_scope_a())
+
+tests\unit\test_kp_source_authz.py:182: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.library.search.Library object at 0x00000146918F56D0>, asset_id = 'a'
+
+    def asset(self, asset_id: str, *, material_scope: "Optional[MaterialScope]"
+              ) -> Optional[Dict[str, object]]:
+        """素材详情（RAG-REAL-AUTHZ-03）。
+    
+        material_scope **必填关键字，无默认值**。None / empty -> 返回 None
+        （与「不存在」同形，fail closed 且不泄漏存在性）；非空 -> 授权条件下推
+        WHERE；只有显式 internal 凭据（离线维护工具）才不过滤。
+    
+        越权素材与不存在素材都返回 None：调用方给出同形 404，不泄漏存在性。
+        注意 occurrences/documents 是 left join，授权条件必须写成「不存在越权
+        关联」，否则 left join 会把没有文档归属的素材也放进来。
+        """
+        if scope_conditions(material_scope, "d")[0] == "and 0 ":
+            return None
+        scope_sql, scope_params = scope_conditions(material_scope, "d")
+>       r = self.con.execute(
+            "select a.*, o.doc_id, o.slide_index, o.page_index, o.paragraph_index,"
+            " " + _UNIT_KEY + " as unit_index, o.size_kind, d.rel_path, d.source_root,"
+            " d.course_code, d.course_name, c.heading, c.section,"
+            " c.prev_heading, c.next_heading, c.body_text"
+            " from assets a left join occurrences o using(asset_id)"
+            " left join documents d on d.doc_id=o.doc_id"
+            " left join contexts c on c.doc_id=o.doc_id and c.unit_index=" + _UNIT_KEY +
+            " where a.asset_id=?" + scope_sql + " limit 1", (asset_id, *scope_params)).fetchone()
+E       sqlite3.OperationalError: no such table: occurrences
+
+src\library\search.py:598: OperationalError
+________________ test_api_stats_kp_count_uses_verified_sources ________________
+
+kp_db = <src.library.search.Library object at 0x00000146907B1970>
+
+    def test_api_stats_kp_count_uses_verified_sources(kp_db):
+        from src.api.library_api import LibraryHandlers
+        # 直接调 dispatch 的 _stats 分支需要完整 ctx；这里用最小可信 ctx 走真实路径。
+        from src.contracts import Role, TrustedContext
+        from src.persistence import Base, init_db as init_biz_db, make_engine, make_session_factory, seed_synthetic_p01
+        from src.persistence.seed import SYN
+        engine = make_engine("sqlite:///:memory:")
+        init_biz_db(engine, seed_synthetic_p01)
+        session = make_session_factory(engine)()
+        try:
+>           ctx = TrustedContext.from_session(SYN["teacher_1"], Role.TEACHER, SYN["tenant"],
+                                              [SYN["class_1"]], "TRC", "REQ")
+E                                             KeyError: 'teacher_1'
+
+tests\unit\test_kp_source_authz.py:226: KeyError
+============================== warnings summary ===============================
+tests/unit/test_kp_source_authz.py::test_api_stats_kp_count_uses_verified_sources
+  <ASSET_BASE>\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/test_kp_source_authz.py::test_table_missing_returns_empty_list_not_exception
+FAILED tests/unit/test_kp_source_authz.py::test_api_stats_kp_count_uses_verified_sources

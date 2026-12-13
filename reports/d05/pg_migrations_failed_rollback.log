@@ -1,0 +1,18 @@
+============================= test session starts =============================
+platform win32 -- Python 3.9.13, pytest-8.4.2, pluggy-1.6.0 -- D:\work\2026第一学期\training-ai-platform-v2\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\work\2026第一学期\training-ai-platform-v2
+configfile: pytest.ini
+plugins: anyio-4.12.1, langsmith-0.4.37
+collecting ... collected 1 item
+
+tests/integration/test_d05_pg_migrations.py::test_D05_M4_failed_migration_rolls_back_and_keeps_good_revision 
+[EVIDENCE] failed_migration_exception = RuntimeError: simulated DDL failure
+
+[EVIDENCE] revision_after_failed_migration = c9d1e5f2a3b4
+
+[EVIDENCE] d05_should_never_exist_present = False
+PASSED
+
+============================== 1 passed in 2.47s ==============================
+EXIT_CODE=0

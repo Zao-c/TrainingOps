@@ -1,0 +1,34 @@
+{
+  "shipped_demo_student_b": {
+    "user_id": "U-SYN-B",
+    "role": "student",
+    "class_scope_ids": [
+      "C2-SYN"
+    ],
+    "training_run_id": "TR-SYN-B",
+    "task_version_id": "TV-SYN-OTHER-CLASS",
+    "label": "学生乙（C2-SYN，跨班）"
+  },
+  "resolved_ctx": {
+    "user_id": "U-SYN-B",
+    "role": "student",
+    "class_scope_ids": [
+      "C2-SYN"
+    ]
+  },
+  "ctx_is_c2": true,
+  "ctx_is_not_c1": true,
+  "c2_allowed_task_versions": [
+    "TV-SYN-OTHER-CLASS"
+  ],
+  "c1_allowed_task_versions": [
+    "TV-SYN-001"
+  ],
+  "demo_sessions_keys": [
+    "demo-admin-1",
+    "demo-student-a",
+    "demo-student-b",
+    "demo-teacher-1"
+  ],
+  "unmodified": true
+}

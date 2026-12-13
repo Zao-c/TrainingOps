@@ -1,0 +1,102 @@
+=== git diff tests/unit/test_rag_retrieval_ab.py (3 条断言按 Lead 裁决修正) ===
+diff --git a/tests/unit/test_rag_retrieval_ab.py b/tests/unit/test_rag_retrieval_ab.py
+index a63b348..098e074 100644
+--- a/tests/unit/test_rag_retrieval_ab.py
++++ b/tests/unit/test_rag_retrieval_ab.py
+@@ -47,12 +47,32 @@ def test_stopword_chars_are_dropped_from_bigrams():
+ 
+ 
+ # ---------------------------------------------------------------- 领域锚点 / 短语
+-def test_find_anchors_maps_aliases_to_canonical_terms():
++def test_find_anchors_does_not_map_colloquial_eval_phrases():
++    """GATE-05：领域词典只收真实术语/型号，不得把评测题面口语查表映射。
++
++    这两组断言一正一反，比旧断言更强：
++    * 反向：题面口语（德国那家机器人厂 / 三个字母缩写）**不得**被映射成
++      KUKA / KRL——否则等于把评测问句的答案写进实现，对未见过的新问法
++      完全不泛化。
++    * 正向：真实术语/型号仍必须能被识别，保证专业术语精确匹配不退步。
++    """
+     a = R.find_anchors("德国那家机器人厂的编程语言，书上说的三个字母缩写是啥？")
+-    assert "KUKA" in a and "KRL" in a
++    assert "KUKA" not in a and "KRL" not in a
++
+     b = R.find_anchors("老师，第二步那个『工件坐标系』我还没搞懂")
+     assert "工件坐标系" in b
+ 
++    # 正向：真实学科术语 / 型号 / 缩写仍可识别
++    for q, expect in [
++        ("KUKA 的编程语言 KRL 是什么", {"KUKA", "KRL"}),
++        ("IRB2600 工作站怎么搭", {"IRB2600"}),
++        ("混合检索里 RRF 融合策略", {"混合检索", "RRF"}),
++        ("Cross-Encoder 精排怎么做", {"Cross-Encoder"}),
++        ("基尔霍夫电流定律 KCL 是什么", {"基尔霍夫电流定律"}),
++    ]:
++        got = set(R.find_anchors(q))
++        assert expect & got, "真实术语未被识别: %r -> %r" % (q, got)
++
+ 
+ def test_term_to_phrase_is_continuous_bigram_sequence():
+     p = R.term_to_phrase("基尔霍夫电流定律")
+@@ -62,10 +82,26 @@ def test_term_to_phrase_is_continuous_bigram_sequence():
+     assert '"krl"' in R.term_to_phrase("KRL")
+ 
+ 
+-def test_multi_anchor_uses_and_cooccurrence():
+-    e, _ = R.build_fts_query("混合检索里 RRF 融合的打分式子长啥样")
+-    assert " AND " in e             # 可选 AND 锚点生效
+-    assert e.count(" OR ") < lib_fts_query("混合检索里 RRF 融合的打分式子长啥样")[0].count(" OR ")
++def test_multi_anchor_terms_are_all_kept_and_narrowed():
++    """GATE-05：多锚点必须都进入表达式，但**不得**用 AND 强制共现。
++
++    实测反例：两个真实锚点（如「转数计数器」+ 报警号）AND 共现时，只含
++    其中一个锚点的正确证据页会被整条排除（Q04 4/4 -> 0）。因此这里断言：
++      * 两个真实术语都出现在表达式中（不丢锚点）；
++      * 表达式比 baseline 的 OR-of-bigrams 更窄（有收窄，不退化成任意词）；
++      * 不引入 AND 硬约束（否则会整条丢失召回）。
++    """
++    q = "混合检索里 RRF 融合策略怎么用"
++    e, _ = R.build_fts_query(q)
++    assert "混合" in e and "rrf" in e
++    assert " AND " not in e          # 不做 AND 强约束（会整条丢召回）
++    assert e.count(" OR ") < lib_fts_query(q)[0].count(" OR ")
++
++    # Cross-Encoder 精排同理：真实术语保留 + OR 收窄
++    q2 = "Cross-Encoder 精排怎么做"
++    e2, _ = R.build_fts_query(q2)
++    assert "cross-encoder" in e2.lower()
++    assert " AND " not in e2
+ 
+ 
+ def test_quality_score_rejects_stopword_and_single_char():
+@@ -90,11 +126,25 @@ def test_unanswerable_queries_abstain(q):
+ 
+ 
+ def test_real_10036_alarm_does_not_abstain():
+-    # 真实库里存在 10036「转数计数器更新」报警，不应被误拒
+-    q = "机器人系统弹出『转数计数器更新』那个提示，对应的报警号是多少？"
++    """真实报警码 10036 不得被误拒——但只能靠通用机制，不能靠查表别名。
++
++    两类断言：
++      * 原句**显式**含 10036 时，ASCII/数字 token 必须作为独立支路进入表达式
++        （通用抽取，不是查表）。
++      * 原句不含 10036 字样、但含真实术语「转数计数器」时，必须不拒答
++        （10036 的正文行由该术语召回），且不得因 NO_ANSWER_MARKERS 误判。
++    """
++    q = "机器人报警 10036 转数计数器更新怎么处理？"
+     e, _ = R.build_fts_query(q)
+     assert e != ""
+     assert "10036" in e
++    assert R.explain(q)["will_abstain"] is False
++
++    # 原句无 10036 字样：仍不得拒答（真实术语仍能召回该报警行）
++    q2 = "机器人系统弹出『转数计数器更新』那个提示，对应的报警号是多少？"
++    e2, _ = R.build_fts_query(q2)
++    assert e2 != ""
++    assert R.explain(q2)["will_abstain"] is False
+ 
+ 
+ def test_empty_query_abstains():
+
+=== pytest tests/unit/test_rag_retrieval_ab.py -q (真实 stdout) ===
+................                                                         [100%]

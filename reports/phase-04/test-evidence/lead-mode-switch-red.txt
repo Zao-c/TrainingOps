@@ -1,0 +1,136 @@
+.FF........F                                                             [100%]
+================================== FAILURES ===================================
+_____________________ test_all_three_modes_are_recognised _____________________
+
+    def test_all_three_modes_are_recognised():
+        """三模式必须都被接受（multipath 为本轮新增候选）。"""
+        for mode in ("baseline", "improved", "multipath"):
+>           assert resolve_query_mode(mode, env={}) == mode
+
+tests\unit\test_round06_mode_switch.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+query_mode = 'multipath', env = {}
+
+    def resolve_query_mode(query_mode: Optional[str] = None,
+                           env: Optional[Dict[str, str]] = None) -> str:
+        """解析查询处理模式；未知取值 ContractError(FAIL_SCHEMA) 失败关闭。
+    
+        优先级：显式构造参数 > 环境变量 V2_RAG_QUERY_MODE > 默认 baseline。
+        """
+        candidate = query_mode
+        if candidate is None:
+            environ = os.environ if env is None else env
+            # 环境变量未设置 -> None（真正的"未配置"）；设置为空串则视为配置错误。
+            candidate = environ.get(ENV_QUERY_MODE)
+        if candidate is None:
+            # 只有"完全没配置"才回落默认 baseline。显式传空串/拼错都 fail closed，
+            # 避免部署时配置写错却被静默当成默认值。
+            return DEFAULT_QUERY_MODE
+        # 不做 strip/lower 容错："improved "（带空格）属于配置错误，必须暴露，
+        # 否则运维以为启用了候选，实际跑的是 baseline。
+        value = str(candidate)
+        if value not in VALID_QUERY_MODES:
+>           raise ContractError(
+                FailCode.FAIL_SCHEMA,
+                "V2_RAG_QUERY_MODE / query_mode must be one of %s, got: %s"
+                % (", ".join(VALID_QUERY_MODES), str(candidate)),
+                detail={"query_mode": str(candidate),
+                        "valid": list(VALID_QUERY_MODES),
+                        "note": "fail closed; default is baseline"},
+            )
+E           src.contracts.errors.ContractError: [FAIL_SCHEMA] V2_RAG_QUERY_MODE / query_mode must be one of baseline, improved, got: multipath
+
+src\rag\library_service.py:86: ContractError
+_________________________ test_explicit_wins_over_env _________________________
+
+    def test_explicit_wins_over_env():
+>       assert resolve_query_mode("multipath", env={ENV_QUERY_MODE: "baseline"}) == "multipath"
+
+tests\unit\test_round06_mode_switch.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+query_mode = 'multipath', env = {'V2_RAG_QUERY_MODE': 'baseline'}
+
+    def resolve_query_mode(query_mode: Optional[str] = None,
+                           env: Optional[Dict[str, str]] = None) -> str:
+        """解析查询处理模式；未知取值 ContractError(FAIL_SCHEMA) 失败关闭。
+    
+        优先级：显式构造参数 > 环境变量 V2_RAG_QUERY_MODE > 默认 baseline。
+        """
+        candidate = query_mode
+        if candidate is None:
+            environ = os.environ if env is None else env
+            # 环境变量未设置 -> None（真正的"未配置"）；设置为空串则视为配置错误。
+            candidate = environ.get(ENV_QUERY_MODE)
+        if candidate is None:
+            # 只有"完全没配置"才回落默认 baseline。显式传空串/拼错都 fail closed，
+            # 避免部署时配置写错却被静默当成默认值。
+            return DEFAULT_QUERY_MODE
+        # 不做 strip/lower 容错："improved "（带空格）属于配置错误，必须暴露，
+        # 否则运维以为启用了候选，实际跑的是 baseline。
+        value = str(candidate)
+        if value not in VALID_QUERY_MODES:
+>           raise ContractError(
+                FailCode.FAIL_SCHEMA,
+                "V2_RAG_QUERY_MODE / query_mode must be one of %s, got: %s"
+                % (", ".join(VALID_QUERY_MODES), str(candidate)),
+                detail={"query_mode": str(candidate),
+                        "valid": list(VALID_QUERY_MODES),
+                        "note": "fail closed; default is baseline"},
+            )
+E           src.contracts.errors.ContractError: [FAIL_SCHEMA] V2_RAG_QUERY_MODE / query_mode must be one of baseline, improved, got: multipath
+
+src\rag\library_service.py:86: ContractError
+_________________ test_rollback_to_baseline_restores_default __________________
+
+    def test_rollback_to_baseline_restores_default():
+>       assert resolve_query_mode("multipath", env={}) == "multipath"
+
+tests\unit\test_round06_mode_switch.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+query_mode = 'multipath', env = {}
+
+    def resolve_query_mode(query_mode: Optional[str] = None,
+                           env: Optional[Dict[str, str]] = None) -> str:
+        """解析查询处理模式；未知取值 ContractError(FAIL_SCHEMA) 失败关闭。
+    
+        优先级：显式构造参数 > 环境变量 V2_RAG_QUERY_MODE > 默认 baseline。
+        """
+        candidate = query_mode
+        if candidate is None:
+            environ = os.environ if env is None else env
+            # 环境变量未设置 -> None（真正的"未配置"）；设置为空串则视为配置错误。
+            candidate = environ.get(ENV_QUERY_MODE)
+        if candidate is None:
+            # 只有"完全没配置"才回落默认 baseline。显式传空串/拼错都 fail closed，
+            # 避免部署时配置写错却被静默当成默认值。
+            return DEFAULT_QUERY_MODE
+        # 不做 strip/lower 容错："improved "（带空格）属于配置错误，必须暴露，
+        # 否则运维以为启用了候选，实际跑的是 baseline。
+        value = str(candidate)
+        if value not in VALID_QUERY_MODES:
+>           raise ContractError(
+                FailCode.FAIL_SCHEMA,
+                "V2_RAG_QUERY_MODE / query_mode must be one of %s, got: %s"
+                % (", ".join(VALID_QUERY_MODES), str(candidate)),
+                detail={"query_mode": str(candidate),
+                        "valid": list(VALID_QUERY_MODES),
+                        "note": "fail closed; default is baseline"},
+            )
+E           src.contracts.errors.ContractError: [FAIL_SCHEMA] V2_RAG_QUERY_MODE / query_mode must be one of baseline, improved, got: multipath
+
+src\rag\library_service.py:86: ContractError
+============================== warnings summary ===============================
+tests/unit/test_round06_mode_switch.py::test_request_body_cannot_switch_mode
+  <ASSET_BASE>\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/test_round06_mode_switch.py::test_all_three_modes_are_recognised
+FAILED tests/unit/test_round06_mode_switch.py::test_explicit_wins_over_env - ...
+FAILED tests/unit/test_round06_mode_switch.py::test_rollback_to_baseline_restores_default
+3 failed, 9 passed, 1 warning in 4.22s
+EXIT=1

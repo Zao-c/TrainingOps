@@ -1,0 +1,423 @@
+{
+ "fingerprint": {
+  "src/rag/retrieval.py": "79519f885cad4d56708b948d5d55172b",
+  "src/rag/library_service.py": "ff17dce7afb95b628b6e01e94419fcf6",
+  "src/agent/nodes.py": "82f149bf750ff8fc6f2ea024d46a7544",
+  "src/agent/multi_question.py": "b015ce614f555e26c41cc92e4b229d2c",
+  "HEAD": "01f0a49",
+  "git_dirty": true
+ },
+ "results": {
+  "1_topk10": {
+   "verdict": "PASS",
+   "base_rate": 0.5362,
+   "new_rate": 0.8116,
+   "delta": 0.2754,
+   "base_recall_miss": 29,
+   "new_recall_miss": 10,
+   "base_rejected": 3,
+   "new_rejected": 3,
+   "base_correct": 37,
+   "new_correct": 56,
+   "n_recall_improved_but_rejected": 0,
+   "recall_improved_but_rejected": []
+  },
+  "2_param_catches": {
+   "verdict": "PASS",
+   "n_original_false_answer": 35,
+   "n_caught": 15,
+   "n_missed": 20,
+   "caught_rate": 0.4286,
+   "missed_samples": [
+    {
+     "sample": [
+      "R20-D-026",
+      "S2"
+     ],
+     "code": "HAS_EVIDENCE"
+    },
+    {
+     "sample": [
+      "R20-D-029",
+      "S2"
+     ],
+     "code": "HAS_EVIDENCE"
+    },
+    {
+     "sample": [
+      "R20-D-030",
+      "S2"
+     ],
+     "code": "HAS_EVIDENCE"
+    },
+    {
+     "sample": [
+      "R20-D-031",
+      "S2"
+     ],
+     "code": "HAS_EVIDENCE"
+    },
+    {
+     "sample": [
+      "R20-D-032",
+      "S2"
+     ],
+     "code": "HAS_EVIDENCE"
+    },
+    {
+     "sample": [
+      "R20-D-033",
+      "S2"
+     ],
+     "code": "HAS_EVIDENCE"
+    },
+    {
+     "sample": [
+      "R20-D-034",
+      "S2"
+     ],
+     "code": "HAS_EVIDENCE"
+    },
+    {
+     "sample": [
+      "R20-D-037",
+      "S2"
+     ],
+     "code": "HAS_EVIDENCE"
+    },
+    {
+     "sample": [
+      "R20-D-038",
+      "S2"
+     ],
+     "code": "HAS_EVIDENCE"
+    },
+    {
+     "sample": [
+      "R20-D-039",
+      "S2"
+     ],
+     "code": "HAS_EVIDENCE"
+    },
+    {
+     "sample": [
+      "R20-D-043",
+      "S2"
+     ],
+     "code": "HAS_EVIDENCE"
+    },
+    {
+     "sample": [
+      "R20-D-043",
+      "S3"
+     ],
+     "code": "HAS_EVIDENCE"
+    },
+    {
+     "sample": [
+      "R20-D-044",
+      "S1"
+     ],
+     "code": "HAS_EVIDENCE"
+    },
+    {
+     "sample": [
+      "R20-D-044",
+      "S2"
+     ],
+     "code": "HAS_EVIDENCE"
+    },
+    {
+     "sample": [
+      "R20-D-045",
+      "S1"
+     ],
+     "code": "HAS_EVIDENCE"
+    }
+   ]
+  },
+  "3_no_new_reject": {
+   "verdict": "PASS",
+   "base_false_reject": 0.0435,
+   "new_false_reject": 0.0435,
+   "delta": 0.0,
+   "base_n": 3,
+   "new_n": 3
+  },
+  "4_novel_reversals": {
+   "verdict": "PASS",
+   "n_rescued": 3,
+   "n_total": 3,
+   "detail": [
+    {
+     "sample": [
+      "R20-D-028",
+      "S1"
+     ],
+     "n_cit": 10,
+     "evidence_hit": true,
+     "status": "RESCUED"
+    },
+    {
+     "sample": [
+      "R20-D-003",
+      "S2"
+     ],
+     "n_cit": 10,
+     "evidence_hit": true,
+     "status": "RESCUED"
+    },
+    {
+     "sample": [
+      "R20-D-023",
+      "S2"
+     ],
+     "n_cit": 10,
+     "evidence_hit": true,
+     "status": "RESCUED"
+    }
+   ],
+   "side_effect_check_f": {
+    "verdict": "PASS",
+    "b_false_reject": 0.0435,
+    "c_false_reject": 0.0145,
+    "delta": -0.029,
+    "note": "C 组误拒不得比 B 组更高（Lead 标准 f）"
+   }
+  },
+  "5_single_variable": {
+   "verdict": "NEED_B_ARTIFACT",
+   "note": "需要 experiments/ 下的 diff 或 patch 记录",
+   "n_patch_files": 0,
+   "patch_files": []
+  },
+  "6a_cross_validate": {
+   "verdict": "FAIL",
+   "comparisons": {
+    "BASE": {
+     "got": {
+      "gt_hit": 40,
+      "final_correct": 37,
+      "false_reject": 3,
+      "false_answer": 24
+     },
+     "expected": {
+      "gt_hit": 37,
+      "final_correct": 37,
+      "false_reject": 3,
+      "false_answer": 22
+     },
+     "match": false
+    },
+    "A5": {
+     "got": {
+      "gt_hit": 44,
+      "final_correct": 41,
+      "false_reject": 3,
+      "false_answer": 24
+     },
+     "expected": {
+      "gt_hit": 41,
+      "final_correct": 41,
+      "false_reject": 3,
+      "false_answer": 22
+     },
+     "match": false
+    },
+    "A": {
+     "got": {
+      "gt_hit": 59,
+      "final_correct": 56,
+      "false_reject": 3,
+      "false_answer": 24
+     },
+     "expected": {
+      "gt_hit": 56,
+      "final_correct": 56,
+      "false_reject": 3,
+      "false_answer": 22
+     },
+     "match": false
+    },
+    "B": {
+     "got": {
+      "gt_hit": 59,
+      "final_correct": 56,
+      "false_reject": 3,
+      "false_answer": 20
+     },
+     "expected": {
+      "gt_hit": 56,
+      "final_correct": 56,
+      "false_reject": 3,
+      "false_answer": 18
+     },
+     "match": false
+    },
+    "C": {
+     "got": {
+      "gt_hit": 59,
+      "final_correct": 58,
+      "false_reject": 1,
+      "false_answer": 20
+     },
+     "expected": {
+      "gt_hit": 59,
+      "final_correct": 59,
+      "false_reject": 0,
+      "false_answer": 20
+     },
+     "match": false
+    }
+   },
+   "mismatched_groups": [
+    "BASE",
+    "A5",
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  "6b_reproducibility": {
+   "verdict": "INFO",
+   "n_sampled": 15,
+   "sample": [
+    {
+     "sample": [
+      "R20-D-001",
+      "S1"
+     ],
+     "answerable": true,
+     "n_cit": 10,
+     "evidence_hit": true
+    },
+    {
+     "sample": [
+      "R20-D-001",
+      "S2"
+     ],
+     "answerable": true,
+     "n_cit": 10,
+     "evidence_hit": true
+    },
+    {
+     "sample": [
+      "R20-D-001",
+      "S3"
+     ],
+     "answerable": true,
+     "n_cit": 10,
+     "evidence_hit": true
+    },
+    {
+     "sample": [
+      "R20-D-002",
+      "S1"
+     ],
+     "answerable": true,
+     "n_cit": 10,
+     "evidence_hit": true
+    },
+    {
+     "sample": [
+      "R20-D-002",
+      "S2"
+     ],
+     "answerable": true,
+     "n_cit": 10,
+     "evidence_hit": true
+    },
+    {
+     "sample": [
+      "R20-D-003",
+      "S1"
+     ],
+     "answerable": true,
+     "n_cit": 10,
+     "evidence_hit": true
+    },
+    {
+     "sample": [
+      "R20-D-003",
+      "S2"
+     ],
+     "answerable": true,
+     "n_cit": 10,
+     "evidence_hit": true
+    },
+    {
+     "sample": [
+      "R20-D-004",
+      "S1"
+     ],
+     "answerable": true,
+     "n_cit": 10,
+     "evidence_hit": true
+    },
+    {
+     "sample": [
+      "R20-D-004",
+      "S2"
+     ],
+     "answerable": true,
+     "n_cit": 10,
+     "evidence_hit": false
+    },
+    {
+     "sample": [
+      "R20-D-005",
+      "S1"
+     ],
+     "answerable": true,
+     "n_cit": 10,
+     "evidence_hit": true
+    },
+    {
+     "sample": [
+      "R20-D-005",
+      "S2"
+     ],
+     "answerable": true,
+     "n_cit": 10,
+     "evidence_hit": true
+    },
+    {
+     "sample": [
+      "R20-D-006",
+      "S1"
+     ],
+     "answerable": true,
+     "n_cit": 10,
+     "evidence_hit": true
+    },
+    {
+     "sample": [
+      "R20-D-006",
+      "S2"
+     ],
+     "answerable": true,
+     "n_cit": 10,
+     "evidence_hit": true
+    },
+    {
+     "sample": [
+      "R20-D-007",
+      "S1"
+     ],
+     "answerable": true,
+     "n_cit": 10,
+     "evidence_hit": false
+    },
+    {
+     "sample": [
+      "R20-D-007",
+      "S2"
+     ],
+     "answerable": true,
+     "n_cit": 10,
+     "evidence_hit": false
+    }
+   ]
+  }
+ }
+}

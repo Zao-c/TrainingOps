@@ -1,0 +1,70 @@
+{
+ "n_answerable": 69,
+ "n_all": 104,
+ "gates": {
+  "D-G5": ">=0.75",
+  "D-G7": "avg_cit(69) <= 4.0"
+ },
+ "rows": {
+  "k=3": {
+   "selected_evidence_recall": 0.6957,
+   "recall_num_den": "48/69",
+   "avg_cit_over_answerable": 2.8116,
+   "avg_cit_over_all": 2.4615,
+   "total_citations_answerable": 194,
+   "distribution": {
+    "0": 16,
+    "1": 4,
+    "3": 84
+   },
+   "D-G5": "FAIL",
+   "D-G7": "PASS"
+  },
+  "k=4": {
+   "selected_evidence_recall": 0.7681,
+   "recall_num_den": "53/69",
+   "avg_cit_over_answerable": 3.7391,
+   "avg_cit_over_all": 3.2692,
+   "total_citations_answerable": 258,
+   "distribution": {
+    "0": 16,
+    "1": 4,
+    "4": 84
+   },
+   "D-G5": "PASS",
+   "D-G7": "PASS"
+  },
+  "k=5": {
+   "selected_evidence_recall": 0.7826,
+   "recall_num_den": "54/69",
+   "avg_cit_over_answerable": 4.6522,
+   "avg_cit_over_all": 4.0673,
+   "total_citations_answerable": 321,
+   "distribution": {
+    "0": 16,
+    "1": 4,
+    "4": 1,
+    "5": 83
+   },
+   "D-G5": "PASS",
+   "D-G7": "FAIL"
+  },
+  "k=10": {
+   "selected_evidence_recall": 0.8116,
+   "recall_num_den": "56/69",
+   "avg_cit_over_answerable": 9.0,
+   "avg_cit_over_all": 7.7788,
+   "total_citations_answerable": 621,
+   "distribution": {
+    "0": 16,
+    "1": 4,
+    "4": 1,
+    "6": 5,
+    "7": 3,
+    "10": 75
+   },
+   "D-G5": "PASS",
+   "D-G7": "FAIL"
+  }
+ }
+}

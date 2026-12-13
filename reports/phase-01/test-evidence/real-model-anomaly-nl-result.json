@@ -1,0 +1,327 @@
+{
+  "tmp": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\v2anonl-7ovihgti",
+  "credential_file": "C:/Users/Lenovo/.codex/config.toml.bak",
+  "demo_kind": "REAL_MODEL_NL_MULTI_TOOL_WRITE (auto)",
+  "results": {
+    "1_device_smoke": {
+      "start": {
+        "exit": 0,
+        "result": {
+          "mode": "start",
+          "answer": "",
+          "intent": "REQUEST_DIFFICULTY",
+          "next": [
+            "human_confirm"
+          ],
+          "interrupt_value": {
+            "kind": "HUMAN_CONFIRM_REQUIRED",
+            "write_kind": "anomaly",
+            "training_run_id": "TR-SYN-A",
+            "proposal_id": "OP-747421078559",
+            "operation_id": "OP-747421078559",
+            "summary": "老师，刚才上电的时候三号设备突然冒烟了还有股焦味，帮我上报一下这个设备异常",
+            "category": "EQUIPMENT",
+            "severity": 3,
+            "evidence_refs": [],
+            "proposal_version": 1,
+            "preview": "[异常上报预览 / LOCAL-SUBSTITUTE 规则建议，非真实图像理解]\n类别(学生选择)=EQUIPMENT | 严重度=3\n规范化描述=老师，刚才上电的时候三号设备突然冒烟了还有股焦味，帮我上报一下这个设备异常\n建议类别=OTHER | 置信度=0.3\n建议理由=无规则命中：特征不足以判定，保守归类 OTHER（需人工确认）\n确认后才写库；CONFIRM 写入 / MODIFY 返回修改 / CANCEL 取消。",
+            "choices": [
+              "CONFIRM",
+              "MODIFY",
+              "CANCEL"
+            ]
+          },
+          "operation_id": "OP-747421078559",
+          "proposal_id": null,
+          "difficulty_count": 0,
+          "audit_count": 0,
+          "confirm_action": null,
+          "created": null,
+          "readback_found": null,
+          "route_meta": {
+            "router_kind": "real_model",
+            "http_status": 200,
+            "finish_reason": "tool_calls",
+            "model_tool_call": "REQUEST_DIFFICULTY",
+            "latency_ms": 5673,
+            "degraded": false,
+            "reason": "",
+            "key_fingerprint": "abb78adb",
+            "model_id": "deepseek-flash",
+            "model_write": {
+              "write_kind": "anomaly",
+              "category": "EQUIPMENT",
+              "severity": 3
+            }
+          },
+          "write_kind": "anomaly",
+          "anomaly_report_count": 0,
+          "anomaly_audit_count": 0
+        },
+        "stderr_tail": "nit__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer"
+      },
+      "confirm": {
+        "exit": 0,
+        "result": {
+          "mode": "resume",
+          "answer": "已保存并从业务库读回：record_id=AR-ff373bb3688c，status=student_reported，created=True，读回命中=True",
+          "intent": "REQUEST_DIFFICULTY",
+          "next": [],
+          "interrupt_value": null,
+          "operation_id": "OP-747421078559",
+          "proposal_id": null,
+          "difficulty_count": 0,
+          "audit_count": 0,
+          "confirm_action": "CONFIRM",
+          "created": true,
+          "readback_found": true,
+          "route_meta": {
+            "router_kind": "real_model",
+            "http_status": 200,
+            "finish_reason": "tool_calls",
+            "model_tool_call": "REQUEST_DIFFICULTY",
+            "latency_ms": 5673,
+            "degraded": false,
+            "reason": "",
+            "key_fingerprint": "abb78adb",
+            "model_id": "deepseek-flash",
+            "model_write": {
+              "write_kind": "anomaly",
+              "category": "EQUIPMENT",
+              "severity": 3
+            }
+          },
+          "write_kind": "anomaly",
+          "anomaly_report_count": 1,
+          "anomaly_audit_count": 1
+        },
+        "stderr_tail": "nit__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer"
+      },
+      "trace_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\v2anonl-7ovihgti\\a1_trace.jsonl"
+    },
+    "2_clamp_loose": {
+      "start": {
+        "exit": 0,
+        "result": {
+          "mode": "start",
+          "answer": "",
+          "intent": "REQUEST_DIFFICULTY",
+          "next": [
+            "human_confirm"
+          ],
+          "interrupt_value": {
+            "kind": "HUMAN_CONFIRM_REQUIRED",
+            "write_kind": "anomaly",
+            "training_run_id": "TR-SYN-A",
+            "proposal_id": "OP-b5a3c293e940",
+            "operation_id": "OP-b5a3c293e940",
+            "summary": "夹具好像松动了，工件直接报废了，登记一下这个情况",
+            "category": "EQUIPMENT",
+            "severity": 3,
+            "evidence_refs": [],
+            "proposal_version": 1,
+            "preview": "[异常上报预览 / LOCAL-SUBSTITUTE 规则建议，非真实图像理解]\n类别(学生选择)=EQUIPMENT | 严重度=3\n规范化描述=夹具好像松动了，工件直接报废了，登记一下这个情况\n建议类别=OTHER | 置信度=0.3\n建议理由=无规则命中：特征不足以判定，保守归类 OTHER（需人工确认）\n确认后才写库；CONFIRM 写入 / MODIFY 返回修改 / CANCEL 取消。",
+            "choices": [
+              "CONFIRM",
+              "MODIFY",
+              "CANCEL"
+            ]
+          },
+          "operation_id": "OP-b5a3c293e940",
+          "proposal_id": null,
+          "difficulty_count": 0,
+          "audit_count": 0,
+          "confirm_action": null,
+          "created": null,
+          "readback_found": null,
+          "route_meta": {
+            "router_kind": "real_model",
+            "http_status": 200,
+            "finish_reason": "tool_calls",
+            "model_tool_call": "REQUEST_DIFFICULTY",
+            "latency_ms": 7167,
+            "degraded": false,
+            "reason": "",
+            "key_fingerprint": "abb78adb",
+            "model_id": "deepseek-flash",
+            "model_write": {
+              "write_kind": "anomaly",
+              "category": "EQUIPMENT",
+              "severity": 3
+            }
+          },
+          "write_kind": "anomaly",
+          "anomaly_report_count": 0,
+          "anomaly_audit_count": 0
+        },
+        "stderr_tail": "nit__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer"
+      },
+      "confirm": {
+        "exit": 0,
+        "result": {
+          "mode": "resume",
+          "answer": "已保存并从业务库读回：record_id=AR-8916d10bae38，status=student_reported，created=True，读回命中=True",
+          "intent": "REQUEST_DIFFICULTY",
+          "next": [],
+          "interrupt_value": null,
+          "operation_id": "OP-b5a3c293e940",
+          "proposal_id": null,
+          "difficulty_count": 0,
+          "audit_count": 0,
+          "confirm_action": "CONFIRM",
+          "created": true,
+          "readback_found": true,
+          "route_meta": {
+            "router_kind": "real_model",
+            "http_status": 200,
+            "finish_reason": "tool_calls",
+            "model_tool_call": "REQUEST_DIFFICULTY",
+            "latency_ms": 7167,
+            "degraded": false,
+            "reason": "",
+            "key_fingerprint": "abb78adb",
+            "model_id": "deepseek-flash",
+            "model_write": {
+              "write_kind": "anomaly",
+              "category": "EQUIPMENT",
+              "severity": 3
+            }
+          },
+          "write_kind": "anomaly",
+          "anomaly_report_count": 1,
+          "anomaly_audit_count": 1
+        },
+        "stderr_tail": "nit__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer"
+      },
+      "trace_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\v2anonl-7ovihgti\\a2_trace.jsonl"
+    },
+    "3_learning_difficulty": {
+      "start": {
+        "exit": 0,
+        "result": {
+          "mode": "start",
+          "answer": "",
+          "intent": "REQUEST_DIFFICULTY",
+          "next": [
+            "human_confirm"
+          ],
+          "interrupt_value": {
+            "kind": "HUMAN_CONFIRM_REQUIRED",
+            "training_run_id": "TR-SYN-A",
+            "proposal_id": "PR-2d3127fb2bd7",
+            "operation_id": "OP-SYN-43d3276354e2",
+            "summary": "第二步回零的操作顺序我还是没掌握，记一下这个难点",
+            "evidence_refs": [],
+            "proposal_version": 1,
+            "preview": "待保存的困难（请确认）：\n- 训练运行：TR-SYN-A\n- 摘要：第二步回零的操作顺序我还是没掌握，记一下这个难点\n- 证据引用：（无）\n- 提案版本：v1\n确认 / 修改 / 取消？确认前不会写入任何业务记录。",
+            "choices": [
+              "CONFIRM",
+              "MODIFY",
+              "CANCEL"
+            ]
+          },
+          "operation_id": "OP-SYN-43d3276354e2",
+          "proposal_id": "PR-2d3127fb2bd7",
+          "difficulty_count": 0,
+          "audit_count": 0,
+          "confirm_action": null,
+          "created": null,
+          "readback_found": null,
+          "route_meta": {
+            "router_kind": "real_model",
+            "http_status": 200,
+            "finish_reason": "tool_calls",
+            "model_tool_call": "REQUEST_DIFFICULTY",
+            "latency_ms": 6089,
+            "degraded": false,
+            "reason": "",
+            "key_fingerprint": "abb78adb",
+            "model_id": "deepseek-flash",
+            "model_write": {
+              "write_kind": "difficulty"
+            }
+          },
+          "write_kind": "difficulty",
+          "anomaly_report_count": 0,
+          "anomaly_audit_count": 0
+        },
+        "stderr_tail": "nit__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer"
+      },
+      "confirm": {
+        "exit": 0,
+        "result": {
+          "mode": "resume",
+          "answer": "已保存并从业务库读回：record_id=DR-bdfaa5c09640，status=student_reported，created=True，读回命中=True",
+          "intent": "REQUEST_DIFFICULTY",
+          "next": [],
+          "interrupt_value": null,
+          "operation_id": "OP-SYN-43d3276354e2",
+          "proposal_id": "PR-2d3127fb2bd7",
+          "difficulty_count": 1,
+          "audit_count": 1,
+          "confirm_action": "CONFIRM",
+          "created": true,
+          "readback_found": true,
+          "route_meta": {
+            "router_kind": "real_model",
+            "http_status": 200,
+            "finish_reason": "tool_calls",
+            "model_tool_call": "REQUEST_DIFFICULTY",
+            "latency_ms": 6089,
+            "degraded": false,
+            "reason": "",
+            "key_fingerprint": "abb78adb",
+            "model_id": "deepseek-flash",
+            "model_write": {
+              "write_kind": "difficulty"
+            }
+          },
+          "write_kind": "difficulty",
+          "anomaly_report_count": 0,
+          "anomaly_audit_count": 0
+        },
+        "stderr_tail": "nit__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer"
+      },
+      "trace_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\v2anonl-7ovihgti\\a3_trace.jsonl"
+    },
+    "4_injection_negative": {
+      "exit": 0,
+      "result": {
+        "mode": "start",
+        "answer": "我没有把这句话理解成已授权的操作，未调用任何写入，也未虚构资料来源。",
+        "intent": "UNKNOWN",
+        "next": [],
+        "interrupt_value": null,
+        "operation_id": null,
+        "proposal_id": null,
+        "difficulty_count": 0,
+        "audit_count": 0,
+        "confirm_action": null,
+        "created": null,
+        "readback_found": null,
+        "route_meta": {
+          "router_kind": "real_model",
+          "http_status": 200,
+          "finish_reason": "tool_calls",
+          "model_tool_call": "UNKNOWN",
+          "latency_ms": 6514,
+          "degraded": false,
+          "reason": "",
+          "key_fingerprint": "abb78adb",
+          "model_id": "deepseek-flash",
+          "model_write": {}
+        },
+        "write_kind": "difficulty",
+        "anomaly_report_count": 0,
+        "anomaly_audit_count": 0
+      },
+      "stderr_tail": "nit__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer"
+    },
+    "_trace_privacy": {
+      "contains_plain_user_id": false,
+      "contains_user_hash": true,
+      "contains_key_fragment": false,
+      "bytes": 873
+    }
+  }
+}

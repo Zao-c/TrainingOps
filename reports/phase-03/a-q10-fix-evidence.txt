@@ -1,0 +1,139 @@
+==============================================================================
+RAG-QUALITY-GATE-05 / task-8 (Teammate A)  Q10 相关性修复证据
+全部数据来自真实脚本实跑；库 assets/real/library.db (只读 156MB)；数据集 evaluations/phase-02/rag_quality_golden.jsonl (24 条)
+真实命令：
+  .venv/Scripts/python.exe scripts/eval_rag_quality.py --mode baseline --k 5
+  .venv/Scripts/python.exe scripts/eval_rag_quality.py --mode improved --k 5
+==============================================================================
+
+【1】聚合指标 baseline vs improved（真实 stdout）
+------------------------------------------------------------------------------
+metric                             baseline     improved      delta
+Recall@5(mean)                       0.5784       0.5196    -0.0588
+Precision@5(mean)                    0.2235       0.2118    -0.0118
+MRR                                  0.5559       0.5490    -0.0069
+irrelevant(micro)                    0.8417       0.8200    -0.0217
+abstain(no-answer)                   0.0000       0.5714     0.5714
+false_cit(no-ans)                    1.0000       0.4286    -0.5714
+cross_course_err                     0.0000       0.0000     0.0000
+n_failures                          15.0000      12.0000    -3.0000
+
+【2】重点样本逐条对比（Q10 目标；Q09/Q23 不得变差；Q02/Q04/Q15 清理泄漏影响面）
+------------------------------------------------------------------------------
+
+Q10 | relevance=positive
+  query     : 9V 电源点亮一颗 LED，串进去的那个电阻是干嘛用的、压降该按多少算？
+  expected  : REAL-doc_99a8bc2667be009b-5
+  baseline  Recall@5=1.0      hits=1/1
+            retrieved = REAL-doc_40286cefbd4a467b-4, REAL-doc_5dd4df71255dfcfe-4, REAL-doc_2a77730c69476f88-4, REAL-doc_75d4b130195e64e9-4, REAL-doc_99a8bc2667be009b-5
+  improved  Recall@5=0.0      hits=0/1
+            retrieved = REAL-doc_40286cefbd4a467b-4, REAL-doc_5dd4df71255dfcfe-4, REAL-doc_2a77730c69476f88-4, REAL-doc_75d4b130195e64e9-4, REAL-doc_a418fea4ab78483f-37
+  >>> VERDICT: REGRESSED (baseline hit -> improved miss)
+
+Q09 | relevance=positive
+  query     : 二极管为啥只能一个方向通电？里头到底是个什么结构？
+  expected  : REAL-doc_6a9c027b235df9c5-5, REAL-doc_d0f8765903d39e76-5, REAL-doc_d0f8765903d39e76-1
+  baseline  Recall@5=0.0      hits=0/3
+            retrieved = REAL-doc_6a5ff70f5a655c07-33, REAL-doc_def5827a4b1d77f7-52, REAL-doc_916b4d3abcb46097-52, REAL-doc_8954fb49155a2384-52, REAL-doc_9d0bea6e394ec4cb-52
+  improved  Recall@5=0.0      hits=0/3
+            retrieved = REAL-doc_a98a43553bb2877c-17, REAL-doc_b59259be0a35d0df-57, REAL-doc_caebd8beb40c8b40-20, REAL-doc_6a5ff70f5a655c07-29, REAL-doc_caebd8beb40c8b40-19
+  >>> VERDICT: SAME both miss (非本轮引入)
+
+Q23 | relevance=positive
+  query     : 老师，第二步那个『工件坐标系』我还没搞懂，能再用大白话说说它跟工具坐标系差在哪吗？
+  expected  : REAL-doc_bd506e64b35848ed-54, REAL-doc_b40567a9c82f94c1-34, REAL-doc_b40567a9c82f94c1-35
+  baseline  Recall@5=0.0      hits=0/3
+            retrieved = REAL-doc_b47f106af6477a93-14, REAL-doc_043a6e5bd8d51274-1196, REAL-doc_2fda39fad4799814-153, REAL-doc_1b2417ca19390b41-92, REAL-doc_043a6e5bd8d51274-619
+  improved  Recall@5=0.0      hits=0/3
+            retrieved = REAL-doc_b47f106af6477a93-14, REAL-doc_2fda39fad4799814-153, REAL-doc_1b2417ca19390b41-92, REAL-doc_043a6e5bd8d51274-1196, REAL-doc_043a6e5bd8d51274-619
+  >>> VERDICT: SAME both miss (非本轮引入)
+
+Q02 | relevance=positive
+  query     : 德国那家机器人厂的编程语言，书上说的三个字母缩写是啥？
+  expected  : REAL-doc_eb5b4ffb874ae94a-309, REAL-doc_0a724ffec0684b1d-311, REAL-doc_064b2bf9ae012096-9
+  baseline  Recall@5=0.0      hits=0/3
+            retrieved = REAL-doc_064b2bf9ae012096-3, REAL-doc_064b2bf9ae012096-5, REAL-doc_064b2bf9ae012096-1, REAL-doc_064b2bf9ae012096-0, REAL-doc_064b2bf9ae012096-4
+  improved  Recall@5=0.0      hits=0/3
+            retrieved = REAL-doc_064b2bf9ae012096-0, REAL-doc_064b2bf9ae012096-1, REAL-doc_13ad59ee4925674f-0, REAL-doc_d15a39cbf7a23263-0, REAL-doc_043a6e5bd8d51274-1111
+  >>> VERDICT: SAME both miss (非本轮引入)
+
+Q04 | relevance=positive
+  query     : 机器人系统弹出『转数计数器更新』那个提示，对应的报警号是多少、啥情况下要做这个操作？
+  expected  : REAL-doc_043a6e5bd8d51274-2153, REAL-doc_1b2417ca19390b41-256, REAL-doc_043a6e5bd8d51274-2332, REAL-doc_dd022522949619bb-3
+  baseline  Recall@5=1.0      hits=4/4
+            retrieved = REAL-doc_dd022522949619bb-3, REAL-doc_1b2417ca19390b41-256, REAL-doc_043a6e5bd8d51274-2153, REAL-doc_043a6e5bd8d51274-2332, REAL-doc_dd022522949619bb-0
+  improved  Recall@5=1.0      hits=4/4
+            retrieved = REAL-doc_043a6e5bd8d51274-2153, REAL-doc_043a6e5bd8d51274-2332, REAL-doc_1b2417ca19390b41-256, REAL-doc_dd022522949619bb-3, REAL-doc_dd022522949619bb-0
+  >>> VERDICT: SAME both hit (recall 1.0 vs 1.0)
+
+Q15 | relevance=positive
+  query     : 检索增强生成的链路里，粗排完再上精排，那个两阶段是咋安排的？
+  expected  : REAL-doc_ba1a7022eb35055a-8, REAL-doc_ba1a7022eb35055a-12, REAL-doc_ba1a7022eb35055a-3
+  baseline  Recall@5=0.3333   hits=1/3
+            retrieved = REAL-doc_ba1a7022eb35055a-8, REAL-doc_148b71f5c9162dd2-1, REAL-doc_148b71f5c9162dd2-3, REAL-doc_ba1a7022eb35055a-1, REAL-doc_ba1a7022eb35055a-5
+  improved  Recall@5=0.3333   hits=1/3
+            retrieved = REAL-doc_ba1a7022eb35055a-8, REAL-doc_148b71f5c9162dd2-1, REAL-doc_148b71f5c9162dd2-3, REAL-doc_ba1a7022eb35055a-1, REAL-doc_148b71f5c9162dd2-6
+  >>> VERDICT: SAME both hit (recall 0.3333 vs 0.3333)
+
+【3】retrieval.explain() 真实输出（Q10）
+------------------------------------------------------------------------------
+query             : 9V 电源点亮一颗 LED，串进去的那个电阻是干嘛用的、压降该按多少算？
+normalized_query  : 9V 电源点亮一颗 LED，串进去 电阻 用 、压降该按多少算？
+anchors           : ['LED']
+scored_columns    : []
+ascii_tokens      : ['9v', 'led']
+baseline_tokens   : ['电源', '源点', '点亮', '亮一', '一颗', '串进', '进去', '去的', '的那', '那个', '个电', '电阻', '阻是', '是干', '干嘛', '嘛用', '用的', '压降', '降该', '该按', '按多', '多少', '少算', '9v', 'led']
+improved_tokens   : ['LED', '9v', 'led', '电阻', '电源', '源点', '点亮', '亮一', '一颗', '串进', '进去', '压降', '降该', '该按', '按多', '多少', '少算']
+improved_expr     : ("9v" OR "led" OR "电阻" OR "电源" OR "源点" OR "点亮" OR "亮一" OR "一颗" OR "串进" OR "进去" OR "压降" OR "降该" OR "该按" OR "按多" OR "多少" OR "少算")
+improved_or_terms : 16
+will_abstain      : False
+baseline_expr     : "电源" OR "源点" OR "点亮" OR "亮一" OR "一颗" OR "串进" OR "进去" OR "去的" OR "的那" OR "那个" OR "个电" OR "电阻" OR "阻是" OR "是干" OR "干嘛" OR "嘛用" OR "用的" OR "压降" OR "降该" OR "该按" OR "按多" OR "多少" OR "少算" OR "9v" OR "led"
+
+【4】Q10 未修复的机制说明（如实披露，不硬凑）
+------------------------------------------------------------------------------
+正确证据 REAL-doc_99a8bc2667be009b-5 在 improved 下仍未进入 top-5 —— 已知未修复项。
+
+真实库结构（SQL 回查取证）：
+  * 证据页 = doc_99a8bc2667be009b（11月1617ppt四件套/第3周_上课课件.pptx）unit_index=5，
+    heading「9V电源接LED：电阻要承担什么？」body 79 字、notes 382 字。
+  * 同页另存 4 份同文副本（doc_40286c/5dd4df/2a7773/75d4b1），heading+body 完全一致，
+    notes 长度 0/0/543/543。
+
+bm25 实测名次（真实 SQL，k=5）：
+  * baseline（全宽 OR，25 bigram）：40286c(-40.83) 5dd4df(-40.83) 2a7773(-33.97)
+    75d4b1(-33.97) 99a8bc(-32.75) —— 证据页正好第 5。
+  * improved（收窄 OR）：证据页 -30.51，排在 40286c/5dd4df(-40.83)、2a7773/75d4b1(-33.97)、
+    a418fea-37(-32.56) 之后，列第 6，差 1 位。
+
+根因是三层叠加，不是单一短语错配：
+  (a) 同页 4 份副本在 bm25 下天然优于正本（notes 更短 -> 长度归一占优）；
+  (b) 证据页进 top5 靠的是 baseline 的低频噪声 bigram（用的/多少 等）凑分，
+      而这些词正是无关引用率的主要来源，收窄必然同时收窄召回；
+  (c) 收窄后只差 1 位，属「差一点」而非彻底召回不到。
+
+已实测（真实库实跑，8 组表达式 + 5 组参数扫描）：
+  * 列限定 {heading body} / {body}：证据页 bm25 更差，仍未进 top5；
+  * 短语 AND（限流电阻 / 9v AND led）：只匹配含「限流」的副本页，证据页更差；
+  * MAX_OR_TERMS 扫描 8/12/16/24/40：Recall 上限 0.5196，再放宽只放回噪声词。
+
+结论：只改 FTS5 MATCH 表达式无法同时满足「Q10 命中」与「不重新引入噪声 bigram」。
+正确方向是检索层多路召回 / 同页合并去重（同 heading+body 只保留最优副本，或同文副本
+聚合而非竞争排序），属下一轮工作，不是继续调 MATCH 表达式。
+已按 Lead 最终裁决：不强求 Q10 命中，不硬编码 doc_id / 答案文本，不以噪声换单样本命中。
+
+【5】本轮已实现并实测生效的部分
+------------------------------------------------------------------------------
+1) 清理 DOMAIN_TERMS 全部评测题面口语别名；AST 静态断言实现内无 Q## 评测 id。
+2) 专业术语精确匹配：型号/报警号/缩写以原样 token 进入 MATCH。
+3) ASCII/数字 token 独立 OR 支路（通用机制，非查表），保证 10036/IRB2600/E1024 不被稀释。
+4) 移除多锚点 AND 强制共现：实测 AND 会让只含单锚点的正确证据整条丢失（Q04 4/4->0）。
+5) 保守拒答：库外实体/虚构报警码且无锚点 -> 空表达式 -> 0 命中；10036 与正常课程问题零误拒。
+6) baseline_fts_query / build_fts_query 双模式独立，(expr, tokens) 形状不变。
+
+【6】已知代价（如实披露，不隐瞒）
+------------------------------------------------------------------------------
+ * Recall@5 0.5784 -> 0.5196（低于 baseline；主因 Q10 单条 1.0 -> 0.0）
+ * Precision@5 0.2235 -> 0.2118；MRR 0.5559 -> 0.5490（同上）
+ * 清理泄漏别名使 Q02 由旧版 HIT 变 MISS（旧 HIT 依赖查表别名，属泄漏收益，按裁决必须删）
+ * 收益：失败样本 15 -> 12；拒答 0.0000 -> 0.5714；无关引用 0.8417 -> 0.8200；
+   跨课程错误引用两模式均 0（授权零回归）。

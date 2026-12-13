@@ -1,0 +1,23 @@
+PHASE-02 R2 backfill 幂等缺陷修复证据（Teammate A）
+
+缺陷（Lead 复核 P1）：初版脚本用 INSERT OR IGNORE，但占位行 doc_id/unit_index 为 NULL，
+SQLite 对含 NULL 的主键不做冲突判定，第二次真实执行又插入 4069 行 -> 8138（翻倍）。
+见 a-backfill-kp-sources.txt 中 RUN 1 / RUN 2 的 stdout。
+
+修复：
+1) 脚本改为「先按 (kp_id, asset_id, point, doc_id IS NULL, unit_index IS NULL) 查存在性，
+   存在则跳过，不存在才 INSERT」；绝不覆盖已有 VERIFIED 行。
+2) evidence 明确写明「历史数据无法确定来源，待审核」。
+3) 清理脚本（_a_dedup.py，一次性、已删除）对真实库做去重：
+   DELETE ... WHERE rowid NOT IN (SELECT MIN(rowid) ... GROUP BY kp_id,asset_id,point)
+   且只作用于 kp_hist_% / doc_id IS NULL / unit_index IS NULL / NEEDS_REVIEW 占位行。
+
+真实清理 stdout：
+  dedup before=8138 after=4069 removed=4069
+  verified rows = 0
+
+收敛后连续两次执行修复版脚本的 stdout 分别见：
+  a-backfill-idempotent-run1.txt
+  a-backfill-idempotent-run2.txt
+
+PG：本会话无 V2_PG_* DSN，未读取任何 .env/凭据文件，PG 集成如实 NOT PERFORMED。

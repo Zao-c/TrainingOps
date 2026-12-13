@@ -1,0 +1,30 @@
+{
+ "before": {
+  "label": "before",
+  "db": "biz.db",
+  "counts": {
+   "published_tasks": 1,
+   "task_claims": 0,
+   "training_progress_events": 0,
+   "training_runs": 2,
+   "audit_records": 0,
+   "enrollments": 6,
+   "difficulty_records": 0,
+   "task_review_records": 0
+  }
+ },
+ "after": {
+  "label": "after",
+  "db": "biz.db",
+  "counts": {
+   "published_tasks": 3,
+   "task_claims": 3,
+   "training_progress_events": 6,
+   "training_runs": 5,
+   "audit_records": 18,
+   "enrollments": 6,
+   "difficulty_records": 0,
+   "task_review_records": 2
+  }
+ }
+}

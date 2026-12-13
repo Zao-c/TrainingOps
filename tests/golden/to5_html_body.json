@@ -1,0 +1,29 @@
+{
+  "commit": "b59804c",
+  "body_overrides": {
+    "page:/": {
+      "_bytes_len": 25576,
+      "_head": "<!doctype html>\n<html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewp"
+    },
+    "page:/index.html": {
+      "_bytes_len": 25576,
+      "_head": "<!doctype html>\n<html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewp"
+    },
+    "page:/student": {
+      "_bytes_len": 25576,
+      "_head": "<!doctype html>\n<html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewp"
+    },
+    "page:/teacher": {
+      "_bytes_len": 40030,
+      "_head": "<!doctype html>\n<html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewp"
+    },
+    "page:/main": {
+      "_bytes_len": 27855,
+      "_head": "<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewpo"
+    },
+    "order:/index.html": {
+      "_bytes_len": 25576,
+      "_head": "<!doctype html>\n<html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewp"
+    }
+  }
+}

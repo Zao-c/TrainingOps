@@ -1,0 +1,694 @@
+{
+ "n_no_answer": 35,
+ "n_verified_ok": 18,
+ "n_suspicious": 17,
+ "verified": [
+  {
+   "id": "R20-D-027",
+   "sub_id": "S2",
+   "course": "RAG-V1",
+   "sub_query": "这台机器人控制柜的 EtherCAT 从站数量上限是多少？",
+   "anchors": [
+    "EtherCAT",
+    "从站"
+   ],
+   "dfs": {
+    "EtherCAT": 11,
+    "从站": 1,
+    "这台机器人控": 0,
+    "制柜的": 0,
+    "从站数量上限": 0,
+    "是多少": 0
+   },
+   "and_all": 0,
+   "status": "OK_NO_ANSWER"
+  },
+  {
+   "id": "R20-D-030",
+   "sub_id": "S2",
+   "course": "ELEC",
+   "sub_query": "这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？",
+   "anchors": [
+    "热敏电阻",
+    "B值"
+   ],
+   "dfs": {
+    "热敏电阻": 0,
+    "B值": 0,
+    "这只": 54,
+    "NTC": 122,
+    "热敏电阻的": 0,
+    "值是多少": 0,
+    "怎么代入公式": 0,
+    "算温度": 0
+   },
+   "and_all": 0,
+   "status": "OK_NO_ANSWER"
+  },
+  {
+   "id": "R20-D-031",
+   "sub_id": "S2",
+   "course": "ELEC",
+   "sub_query": "用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？",
+   "anchors": [
+    "SiC MOSFET",
+    "开关频率"
+   ],
+   "dfs": {
+    "SiC MOSFET": 5,
+    "开关频率": 0,
+    "SiC": 70,
+    "MOSFET": 89,
+    "Buck": 1,
+    "电路时开关频": 0,
+    "率一般取多少": 0
+   },
+   "and_all": 0,
+   "status": "OK_NO_ANSWER"
+  },
+  {
+   "id": "R20-D-032",
+   "sub_id": "S2",
+   "course": "ROB-OFL",
+   "sub_query": "仿真里测出的这条轨迹节拍是多少秒？",
+   "anchors": [
+    "节拍",
+    "仿真",
+    "秒"
+   ],
+   "dfs": {
+    "节拍": 127,
+    "仿真": 1887,
+    "秒": 1042,
+    "仿真里测出的": 0,
+    "这条轨迹节拍": 0,
+    "是多少秒": 0
+   },
+   "and_all": 0,
+   "status": "OK_NO_ANSWER"
+  },
+  {
+   "id": "R20-D-033",
+   "sub_id": "S2",
+   "course": "ROB-OFL",
+   "sub_query": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置？",
+   "anchors": [
+    "RoboGuide",
+    "喷涂"
+   ],
+   "dfs": {
+    "RoboGuide": 23,
+    "喷涂": 59,
+    "喷涂模块里喷": 0,
+    "枪扇形宽度在": 0,
+    "哪个菜单设置": 0
+   },
+   "and_all": 0,
+   "status": "OK_NO_ANSWER"
+  },
+  {
+   "id": "R20-D-034",
+   "sub_id": "S2",
+   "course": "ROB-OFL",
+   "sub_query": "Delmia 里做焊枪碰撞检测要打开哪个许可模块？",
+   "anchors": [
+    "Delmia",
+    "焊枪"
+   ],
+   "dfs": {
+    "Delmia": 1,
+    "焊枪": 170,
+    "里做焊枪碰撞": 0,
+    "检测要打开哪": 0,
+    "个许可模块": 0
+   },
+   "and_all": 0,
+   "status": "OK_NO_ANSWER"
+  },
+  {
+   "id": "R20-D-038",
+   "sub_id": "S2",
+   "course": "PLAN-918",
+   "sub_query": "教学督导对这门课的听课评价结论是什么？",
+   "anchors": [
+    "教学督导",
+    "听课评价"
+   ],
+   "dfs": {
+    "教学督导": 0,
+    "听课评价": 0,
+    "教学督导对这": 0,
+    "门课的听课评": 0,
+    "价结论是什么": 0
+   },
+   "and_all": 0,
+   "status": "OK_NO_ANSWER"
+  },
+  {
+   "id": "R20-D-039",
+   "sub_id": "S2",
+   "course": "PLAN-918",
+   "sub_query": "这门课要求配套机房有多少个工位？",
+   "anchors": [
+    "机房",
+    "工位",
+    "数量"
+   ],
+   "dfs": {
+    "机房": 181,
+    "工位": 271,
+    "数量": 336,
+    "这门课要求配": 0,
+    "套机房有多少": 0,
+    "个工位": 0
+   },
+   "and_all": 0,
+   "status": "OK_NO_ANSWER"
+  },
+  {
+   "id": "R20-D-040",
+   "sub_id": "S1",
+   "course": "RAG-V1",
+   "sub_query": "IRB6700 作为七轴机器人它的第七轴减速比是多少？",
+   "anchors": [
+    "IRB6700",
+    "第七轴"
+   ],
+   "dfs": {
+    "IRB6700": 0,
+    "第七轴": 0,
+    "作为七轴机器": 0,
+    "人它的第七轴": 0,
+    "减速比是多少": 0
+   },
+   "and_all": 0,
+   "status": "OK_NO_ANSWER"
+  },
+  {
+   "id": "R20-D-041",
+   "sub_id": "S3",
+   "course": "RAG-V1",
+   "sub_query": "液氮杜瓦瓶真空度低于多少必须重新抽真空？",
+   "anchors": [
+    "液氮",
+    "真空度"
+   ],
+   "dfs": {
+    "液氮": 0,
+    "真空度": 0,
+    "液氮杜瓦瓶真": 0,
+    "空度低于多少": 0,
+    "必须重新抽真": 0
+   },
+   "and_all": 0,
+   "status": "OK_NO_ANSWER"
+  },
+  {
+   "id": "R20-D-043",
+   "sub_id": "S2",
+   "course": "ELEC",
+   "sub_query": "画这块板 PCB 时走线线宽按多少 mil 设计？",
+   "anchors": [
+    "PCB",
+    "线宽"
+   ],
+   "dfs": {
+    "PCB": 93,
+    "线宽": 4,
+    "画这块板": 0,
+    "时走线线宽按": 0,
+    "mil": 3,
+    "设计": 1296
+   },
+   "and_all": 0,
+   "status": "OK_NO_ANSWER"
+  },
+  {
+   "id": "R20-D-043",
+   "sub_id": "S3",
+   "course": "ELEC",
+   "sub_query": "这只 NTC 热敏电阻的 B 值是多少？",
+   "anchors": [
+    "热敏电阻",
+    "B值"
+   ],
+   "dfs": {
+    "热敏电阻": 0,
+    "B值": 0,
+    "这只": 54,
+    "NTC": 122,
+    "热敏电阻的": 0,
+    "值是多少": 0
+   },
+   "and_all": 0,
+   "status": "OK_NO_ANSWER"
+  },
+  {
+   "id": "R20-D-044",
+   "sub_id": "S1",
+   "course": "ROB-OFL",
+   "sub_query": "Delmia 里做焊枪碰撞检测要用哪个许可模块？",
+   "anchors": [
+    "Delmia",
+    "焊枪"
+   ],
+   "dfs": {
+    "Delmia": 1,
+    "焊枪": 170,
+    "里做焊枪碰撞": 0,
+    "检测要用哪个": 0,
+    "许可模块": 0
+   },
+   "and_all": 0,
+   "status": "OK_NO_ANSWER"
+  },
+  {
+   "id": "R20-D-044",
+   "sub_id": "S2",
+   "course": "ROB-OFL",
+   "sub_query": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？",
+   "anchors": [
+    "RoboGuide",
+    "喷涂"
+   ],
+   "dfs": {
+    "RoboGuide": 23,
+    "喷涂": 59,
+    "喷涂模块里喷": 0,
+    "枪扇形宽度在": 0,
+    "哪个菜单": 0
+   },
+   "and_all": 0,
+   "status": "OK_NO_ANSWER"
+  },
+  {
+   "id": "R20-D-045",
+   "sub_id": "S1",
+   "course": "ROB-OFL",
+   "sub_query": "这条轨迹在仿真里跑出来的节拍是多少秒？",
+   "anchors": [
+    "节拍",
+    "仿真",
+    "秒"
+   ],
+   "dfs": {
+    "节拍": 127,
+    "仿真": 1887,
+    "秒": 1042,
+    "这条轨迹在仿": 0,
+    "真里跑出来的": 0,
+    "节拍是多少秒": 0
+   },
+   "and_all": 0,
+   "status": "OK_NO_ANSWER"
+  },
+  {
+   "id": "R20-D-045",
+   "sub_id": "S2",
+   "course": "ROB-OFL",
+   "sub_query": "涂装机器人雾化器的转速一般设到多少？",
+   "anchors": [
+    "涂装",
+    "雾化"
+   ],
+   "dfs": {
+    "涂装": 15,
+    "雾化": 4,
+    "涂装机器人雾": 0,
+    "化器的转速一": 0,
+    "般设到多少": 0
+   },
+   "and_all": 0,
+   "status": "OK_NO_ANSWER"
+  },
+  {
+   "id": "R20-D-048",
+   "sub_id": "S1",
+   "course": "PLAN-918",
+   "sub_query": "这份教学计划里教学督导的听课评价结论写了什么？",
+   "anchors": [
+    "教学督导",
+    "听课评价"
+   ],
+   "dfs": {
+    "教学督导": 0,
+    "听课评价": 0,
+    "这份教学计划": 0,
+    "里教学督导的": 0,
+    "听课评价结论": 0,
+    "写了什么": 0
+   },
+   "and_all": 0,
+   "status": "OK_NO_ANSWER"
+  },
+  {
+   "id": "R20-D-048",
+   "sub_id": "S2",
+   "course": "PLAN-918",
+   "sub_query": "配套机房一共要配多少个工位？",
+   "anchors": [
+    "机房",
+    "工位",
+    "数量"
+   ],
+   "dfs": {
+    "机房": 181,
+    "工位": 271,
+    "数量": 336,
+    "配套机房一共": 0,
+    "要配多少个工": 0
+   },
+   "and_all": 0,
+   "status": "OK_NO_ANSWER"
+  }
+ ],
+ "suspicious": [
+  {
+   "id": "R20-D-026",
+   "sub_id": "S2",
+   "course": "RAG-V1",
+   "sub_query": "这套设备的谐波减速器设计寿命是多少小时？",
+   "anchors": [
+    "谐波减速器",
+    "设计寿命"
+   ],
+   "dfs": {
+    "谐波减速器": 2,
+    "设计寿命": 0,
+    "这套设备的谐": 0,
+    "波减速器设计": 0,
+    "寿命是多少小": 0
+   },
+   "and_all": 2,
+   "status": "SUSPECT"
+  },
+  {
+   "id": "R20-D-028",
+   "sub_id": "S2",
+   "course": "RAG-V1",
+   "sub_query": "GB/T 12345 规定的接地电阻上限是多少欧？",
+   "anchors": [
+    "GB/T 12345",
+    "接地电阻"
+   ],
+   "dfs": {
+    "GB/T 12345": 0,
+    "接地电阻": 0,
+    "GB": 14,
+    "规定的接地电": 0,
+    "阻上限是多少": 0
+   },
+   "and_all": 14,
+   "status": "SUSPECT"
+  },
+  {
+   "id": "R20-D-029",
+   "sub_id": "S2",
+   "course": "ELEC",
+   "sub_query": "实验室那台示波器的带宽和采样率是多少？",
+   "anchors": [
+    "示波器",
+    "带宽",
+    "200MHz"
+   ],
+   "dfs": {
+    "示波器": 0,
+    "带宽": 63,
+    "200MHz": 0,
+    "实验室那台示": 0,
+    "波器的带宽和": 0,
+    "采样率是多少": 0
+   },
+   "and_all": 63,
+   "status": "SUSPECT"
+  },
+  {
+   "id": "R20-D-035",
+   "sub_id": "S2",
+   "course": "ROB-OP",
+   "sub_query": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+   "anchors": [
+    "KR",
+    "HX"
+   ],
+   "dfs": {
+    "KR": 3,
+    "HX": 0,
+    "KUKA": 46,
+    "系列手腕允许": 0,
+    "最大扭矩是多": 0,
+    "少牛米": 0
+   },
+   "and_all": 1,
+   "status": "SUSPECT"
+  },
+  {
+   "id": "R20-D-036",
+   "sub_id": "S2",
+   "course": "ROB-OP",
+   "sub_query": "ALM 7742 这个报警指向哪一根伺服轴？",
+   "anchors": [
+    "ALM",
+    "7742"
+   ],
+   "dfs": {
+    "ALM": 0,
+    "7742": 1,
+    "这个报警指向": 0,
+    "哪一根伺服轴": 0
+   },
+   "and_all": 1,
+   "status": "SUSPECT"
+  },
+  {
+   "id": "R20-D-037",
+   "sub_id": "S2",
+   "course": "ROB-OP",
+   "sub_query": "这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+   "anchors": [
+    "Profinet",
+    "地址"
+   ],
+   "dfs": {
+    "Profinet": 27,
+    "地址": 222,
+    "这套机器人用": 0,
+    "通信时设备名": 0,
+    "IP": 176,
+    "怎么分配": 0
+   },
+   "and_all": 1,
+   "status": "SUSPECT"
+  },
+  {
+   "id": "R20-D-040",
+   "sub_id": "S2",
+   "course": "RAG-V1",
+   "sub_query": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少？",
+   "anchors": [
+    "KR",
+    "HX"
+   ],
+   "dfs": {
+    "KR": 3,
+    "HX": 0,
+    "KUKA": 46,
+    "系列手腕允许": 0,
+    "最大扭矩是多": 0
+   },
+   "and_all": 1,
+   "status": "SUSPECT"
+  },
+  {
+   "id": "R20-D-041",
+   "sub_id": "S1",
+   "course": "RAG-V1",
+   "sub_query": "示教器报出报警码 E9001 时按哪个步骤复位？",
+   "anchors": [
+    "报警码",
+    "E9001"
+   ],
+   "dfs": {
+    "报警码": 0,
+    "E9001": 0,
+    "示教器报出报": 0,
+    "警码": 0,
+    "时按哪个步骤": 0,
+    "复位": 350
+   },
+   "and_all": 350,
+   "status": "SUSPECT"
+  },
+  {
+   "id": "R20-D-041",
+   "sub_id": "S2",
+   "course": "RAG-V1",
+   "sub_query": "控制柜报 ALM 4471 对应的故障原因是什么？",
+   "anchors": [
+    "ALM",
+    "4471"
+   ],
+   "dfs": {
+    "ALM": 0,
+    "4471": 1,
+    "控制柜报": 0,
+    "对应的故障原": 0,
+    "因是什么": 0
+   },
+   "and_all": 1,
+   "status": "SUSPECT"
+  },
+  {
+   "id": "R20-D-042",
+   "sub_id": "S1",
+   "course": "ELEC",
+   "sub_query": "LM317 这只三端稳压器最大能输出多大电流？",
+   "anchors": [
+    "LM317",
+    "输出电流"
+   ],
+   "dfs": {
+    "LM317": 18,
+    "输出电流": 0,
+    "这只三端稳压": 0,
+    "器最大能输出": 0,
+    "多大电流": 0
+   },
+   "and_all": 18,
+   "status": "SUSPECT"
+  },
+  {
+   "id": "R20-D-042",
+   "sub_id": "S2",
+   "course": "ELEC",
+   "sub_query": "按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？",
+   "anchors": [
+    "GB/T 12345",
+    "接地电阻"
+   ],
+   "dfs": {
+    "GB/T 12345": 0,
+    "接地电阻": 0,
+    "GB": 14,
+    "要求这套实训": 0,
+    "台接地电阻不": 0,
+    "能超过多少欧": 0
+   },
+   "and_all": 14,
+   "status": "SUSPECT"
+  },
+  {
+   "id": "R20-D-043",
+   "sub_id": "S1",
+   "course": "ELEC",
+   "sub_query": "STM32F407 的 ADC 采样时钟最高能配到多少兆？",
+   "anchors": [
+    "STM32F407",
+    "ADC"
+   ],
+   "dfs": {
+    "STM32F407": 0,
+    "ADC": 40,
+    "采样时钟最高": 0,
+    "能配到多少兆": 0
+   },
+   "and_all": 40,
+   "status": "SUSPECT"
+  },
+  {
+   "id": "R20-D-046",
+   "sub_id": "S1",
+   "course": "ROB-OP",
+   "sub_query": "KRL 语言里声明全局变量要用哪个关键字？",
+   "anchors": [
+    "KRL",
+    "全局变量"
+   ],
+   "dfs": {
+    "KRL": 6,
+    "全局变量": 0,
+    "语言里声明全": 0,
+    "局变量要用哪": 0,
+    "个关键字": 0
+   },
+   "and_all": 6,
+   "status": "SUSPECT"
+  },
+  {
+   "id": "R20-D-046",
+   "sub_id": "S2",
+   "course": "ROB-OP",
+   "sub_query": "KUKA KRC4 控制柜蓄电池组更换周期是多少？",
+   "anchors": [
+    "KRC4",
+    "蓄电池"
+   ],
+   "dfs": {
+    "KRC4": 0,
+    "蓄电池": 0,
+    "KUKA": 46,
+    "控制柜蓄电池": 0,
+    "组更换周期是": 0
+   },
+   "and_all": 46,
+   "status": "SUSPECT"
+  },
+  {
+   "id": "R20-D-047",
+   "sub_id": "S1",
+   "course": "ROB-OP",
+   "sub_query": "这套机器人用 Profinet 通信时设备名怎么分配？",
+   "anchors": [
+    "Profinet",
+    "地址"
+   ],
+   "dfs": {
+    "Profinet": 27,
+    "地址": 222,
+    "这套机器人用": 0,
+    "通信时设备名": 0,
+    "怎么分配": 0
+   },
+   "and_all": 1,
+   "status": "SUSPECT"
+  },
+  {
+   "id": "R20-D-047",
+   "sub_id": "S2",
+   "course": "ROB-OP",
+   "sub_query": "控制柜报 ALM 7742 时是哪一根轴的伺服报警？",
+   "anchors": [
+    "ALM",
+    "7742"
+   ],
+   "dfs": {
+    "ALM": 0,
+    "7742": 1,
+    "控制柜报": 0,
+    "时是哪一根轴": 0,
+    "的伺服报警": 0
+   },
+   "and_all": 1,
+   "status": "SUSPECT"
+  },
+  {
+   "id": "R20-D-048",
+   "sub_id": "S3",
+   "course": "PLAN-918",
+   "sub_query": "这门课指定教材的 ISBN 号是多少？",
+   "anchors": [
+    "教材",
+    "ISBN"
+   ],
+   "dfs": {
+    "教材": 1453,
+    "ISBN": 0,
+    "这门课指定教": 0,
+    "材的": 35,
+    "号是多少": 0
+   },
+   "and_all": 34,
+   "status": "SUSPECT"
+  }
+ ]
+}

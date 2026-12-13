@@ -1,0 +1,36 @@
+# V2-D05 / Agent B — REAL PostgreSQL 16.2 migration evidence (127.0.0.1:5433)
+# Time: 2026-11-13T02:31:00+08:00
+# Disposable databases: v2_d05_b_smoke / v2_d05_b_smoke_biz (isolated, NOT Lead's data)
+# DSNs use synthetic local credentials postgres/postgres for the embedded instance ONLY.
+#
+# FIRST ATTEMPT (REAL FAILURE, kept honestly):
+#   python -c one-liner with '+n+' string concatenation -> SQL "DROP DATABASE IF EXISTS +n+"
+#   -> psycopg SyntaxError; disposable DBs were NOT created; migrate.py upgrade core/business
+#   both exited 1 with "database ... does not exist". This is a command quoting mistake,
+#   NOT a config defect. Fix: use a real .py setup script instead of a shell one-liner.
+#
+# SECOND ATTEMPT (REAL FAILURE, kept, root cause found):
+#   migrate.py upgrade --kind core -> exit 1
+#   TypeError: cannot use a string pattern on a bytes-like object
+#     at sqlalchemy/dialects/postgresql/base.py _get_server_version_info -> re.match
+#   Diagnosis (scripts/_d05_pg_diag.py, removed afterwards):
+#     this embedded PG has server_encoding=SQL_ASCII, client_encoding=SQL_ASCII,
+#     so psycopg 3.2.13 returns bytes for SELECT version(). Official postgres:16-alpine
+#     is UTF8 and does NOT have this problem.
+#   Fix for SQL_ASCII hosts: append ?client_encoding=utf8 to +psycopg DSNs.
+#
+# THIRD ATTEMPT (REAL SUCCESS, with ?client_encoding=utf8):
+#   python scripts/d05_deploy_migrate.py -> MIG_EXIT=0
+#     db_exists/skip v2biz, v2ckpt (idempotent CREATE DATABASE)
+#     cli_start upgrade --kind core      -> core -> c9d1e5f2a3b4
+#     cli_start upgrade --kind business  -> business -> 92c3f41da314
+#     cli_start status -> core.at_head=true, business.at_head=true, url=REDACTED
+#     migrate_done status=success
+#   python scripts/migrate.py status -> STATUS_EXIT=0 (same revisions, at_head true)
+#   python -c "M.current_revision('core', sa_url)" -> c9d1e5f2a3b4 (REV_EXIT=0)
+#   python -c "M.current_revision('business', sa_url)" -> 92c3f41da314
+#
+# Lead's integration note honoured: to read a migration revision on PostgreSQL use
+# M.current_revision(kind, sa_url) or TGT.describe() (reads V2_PG_*_DSN, redacted),
+# NEVER M.describe(DSN) (its db_path arg is a SQLite file path, not a DSN).
+# The container HEALTHCHECK only does GET /api/health; it does NOT call M.describe(DSN).

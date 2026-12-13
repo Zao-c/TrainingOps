@@ -1,0 +1,27 @@
+D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+[2026-11-12T18:43:52.706354+00:00] TEMP=C:\Users\Lenovo\AppData\Local\Temp\v2_d05_c_biz_y9bpocoi PASSWORD=Syn-D05-Biz-a7c5335a7076
+[2026-11-12T18:43:53.829642+00:00] SERVER 127.0.0.1:4151
+[2026-11-12T18:43:53.887874+00:00] STEP S01_login_admin_a                            OK | status=200 user_id=U-D05-ADM
+[2026-11-12T18:43:53.930088+00:00] STEP S01_login_teacher_a                          OK | status=200 user_id=U-D05-TA
+[2026-11-12T18:43:53.972992+00:00] STEP S01_login_teacher_b                          OK | status=200 user_id=U-D05-TB
+[2026-11-12T18:43:54.014254+00:00] STEP S01_login_student_a                          OK | status=200 user_id=U-D05-SA
+[2026-11-12T18:43:54.056769+00:00] STEP S01_login_student_b                          OK | status=200 user_id=U-D05-SB
+[2026-11-12T18:43:54.076384+00:00] STEP S02_teacherA_cross_class_denied              OK | A(C1)->C2 = 403
+[2026-11-12T18:43:54.092461+00:00] STEP S02b_teacherB_cross_class_denied             OK | B(C2)->C1 = 403
+[2026-11-12T18:43:54.112858+00:00] STEP S03_teacherA_create_task                     OK | status=201 task=T-9dd0f8b7494e tv=TV-DRAFT-T-9dd0f8b7494e
+[2026-11-12T18:43:54.138522+00:00] STEP S04_teacherA_publish                         OK | status=201
+[2026-11-12T18:43:54.138522+00:00] published task_version_id=TV-cfa2fe4f2e8b
+[2026-11-12T18:43:54.172970+00:00] STEP S05_studentA_claim                           OK | status=201
+[2026-11-12T18:43:54.192180+00:00] STEP S05b_studentB_cross_class_claim_denied       OK | C2 student claiming C1 task = 403
+[2026-11-12T18:43:54.338011+00:00] STEP S06_ai_retrieval                             OK | status=200 data_source=None
+[2026-11-12T18:43:54.359051+00:00] STEP S07_studentA_progress                        OK | status=201
+[2026-11-12T18:43:54.368058+00:00] STEP S08_studentA_read_progress                   OK | status=200
+[2026-11-12T18:43:54.388010+00:00] STEP S09_studentA_submit                          OK | status=201
+[2026-11-12T18:43:54.420053+00:00] STEP S10_teacherA_bulk_review                     OK | status=200 total=1 success=1
+[2026-11-12T18:43:54.434644+00:00] STEP S11_studentA_own_records                     OK | status=200 count=0
+[2026-11-12T18:43:54.469908+00:00] STEP S12_disabled_account_session_revoked         OK | disabled student_b /api/auth/me = 401
+[2026-11-12T18:43:55.170821+00:00] STEP S13_restart_data_persists                    OK | fresh process on same db, teacher_a login = 200
+[2026-11-12T18:43:55.191342+00:00] STEP S14_restart_isolation_intact                 OK | cross-class after restart = 403
+[2026-11-12T18:43:55.619137+00:00] SUMMARY {"total": 20, "passed": 20, "failed": 0, "failed_steps": [], "backend": "SQLite file + real loopback HTTP (real auth mode)", "ts": "2026-11-12T18:43:55.617827+00:00"}
+EXIT=0

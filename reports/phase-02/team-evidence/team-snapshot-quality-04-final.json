@@ -1,0 +1,189 @@
+{
+  "captured_at": "2026-11-10T00:13:13.450Z",
+  "phase": "final",
+  "commits": {
+    "main": "3b0a631f477651f2669b5f4429f1ea4949e76766",
+    "head": "eaa80bd58a79d85b3be4e088d75727c66d7cb4e1"
+  },
+  "agents": [
+    {
+      "target": "lead",
+      "role": "lead",
+      "status": "running",
+      "model": "hy4free",
+      "diagnostics": []
+    },
+    {
+      "target": "teammate-a",
+      "role": "teammate",
+      "status": "inactive",
+      "description": "权限边界收口：知识点来源 + 内部特权严格类型",
+      "provider": "spawn",
+      "context": "fresh",
+      "model": "hy4free",
+      "diagnostics": []
+    },
+    {
+      "target": "teammate-b",
+      "role": "teammate",
+      "status": "inactive",
+      "description": "真实 RAG 检索评测与优化",
+      "provider": "spawn",
+      "context": "fresh",
+      "model": "hy4free",
+      "diagnostics": []
+    },
+    {
+      "target": "teammate-c",
+      "role": "teammate",
+      "status": "inactive",
+      "description": "独立测试与质量审查",
+      "provider": "spawn",
+      "context": "fresh",
+      "model": "hy4free",
+      "diagnostics": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-1",
+      "revision": 3,
+      "subject": "task-1 A：知识点可信来源关系 + 内部特权严格类型校验 + 权限收口",
+      "description": "Teammate A 负责：(1) 新建共享受控类型模块 src/contracts/internal_scope.py，把 InternalSystemScope 定义为唯一可校验类型，is_internal_scope() 改为严格 isinstance（拒绝任何仅伪造 internal=True 的对象）；src/authz/internal.py re-export 保持兼容；src/library/search.py 与 src/rag/library_service.py 所有 getattr(scope,'internal') 鸭子类型分支改为调用严格校验（library 层不依赖 authz 包，改依赖 contracts 层）。(2) 知识点来源：src/library/db.py 新增 knowledge_point_sources 表（asset_id, point, doc_id, unit_index, source_kind, review_status, evidence, created_at；主键含 doc_id+unit_index）；src/library/ingest.py 写入时用「当前正在解析的 c.doc_id/c.unit_index」记录真实来源（review_status=VERIFIED），不得把某图片关联过的全部文档当作每条知识点来源；新建 scripts/library/backfill_kp_sources.py 把真实库 4069 行历史数据无法确定来源的全部标记 NEEDS_REVIEW（doc_id/unit_index 为空、evidence 写明原因），幂等可重跑；表不存在或历史 NEEDS_REVIEW 行一律 fail closed，不回退到旧的 occurrences 宽松绕法。(3) src/library/search.py 的 top_knowledge_points / asset() 知识点回显 / src/api 统计改为按 knowledge_point_sources 中 VERIFIED 且 doc_id 在 scope 内的来源行过滤；同一图片跨课程复用时按知识点真实来源 doc_id 授权，NEEDS_REVIEW 不向学生公开。(4) 全库维护调用（scripts/library/stats.py、annotate_all.py 等）保留 internal_scope() 可用性，但 HTTP 路径不可构造该类型；补 AST/类型双保险测试。(5) 写 A 自己的单元测试。禁止修改：src/rag/retrieval.py、src/rag/eval/、evaluations/phase-02/、reports/phase-02/、docs/HANDOFF.md、learning/、scripts/accept_*、src/api/app.py（除非必须且先消息请示 Lead）。保持 AgentState/FailCode/主图/人工确认/Checkpoint/旧 RAG 显式回退不回归；不改原始教学资料与 V1 仓库。完成后用 send_message 报 lead 并附真实命令与 stdout。",
+      "status": "completed",
+      "blockedBy": [],
+      "writeScopes": [
+        "src/contracts/internal_scope.py",
+        "src/authz",
+        "src/library",
+        "src/rag/library_service.py",
+        "src/rag/source.py",
+        "scripts/library",
+        "tests/unit/test_kp_source_authz.py",
+        "tests/unit/test_internal_scope_strict.py"
+      ],
+      "ownerName": "teammate-a",
+      "ready": false,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-2",
+      "revision": 3,
+      "subject": "task-2 B：可复现真实教学检索评测集 + FTS5 基线报告",
+      "description": "Teammate B 负责：以真实库 assets/real/library.db（530 文档 / 98,466 上下文）为基础，新建 evaluations/phase-02/rag_quality_golden.jsonl（正反例评测集），覆盖：设备型号、报警码、电子技术术语、口语化提问（如「怎么理解」）、课程专有问题、无答案问题；每条样本含 query、course_code/授权身份（class_scope_ids）、expected_evidence（真实 doc_id+unit_index，可回查）、relevance 标签（正例/负例/无答案）、来源出处说明。样本必须基于真实库逐条回查取证，禁止答案泄漏（query 不得直接抄预期证据正文）、错误标注、过度依赖简单问句。新建 src/rag/eval/（评测框架：加载数据集、执行检索、计算 Recall@K / Precision@K / MRR / 无关引用率 / 跨课程错误引用 / 响应延迟），新建 scripts/eval_rag_quality.py（可重复执行，输出 JSON 指标 + 失败案例），新建 reports/phase-02/rag_quality_baseline.md + .json（当前 FTS5 OR-of-bigrams 基线的真实输出，不得先宣布优化有效）。分析 OR-of-bigrams 噪声来源（通用疑问词 bigram、跨词 bigram、OR 放宽）。禁止修改 src/library/、src/authz/、src/contracts/、src/api/、src/agent/、docs/HANDOFF.md、learning/。只读引用 src/library/search.py 的 _fts_query/bigrams。完成后 send_message 报 lead 并附真实命令与 stdout。",
+      "status": "completed",
+      "blockedBy": [],
+      "writeScopes": [
+        "src/rag/eval",
+        "evaluations/phase-02",
+        "scripts/eval_rag_quality.py",
+        "reports/phase-02/rag_quality_baseline.md",
+        "reports/phase-02/rag_quality_baseline.json",
+        "tests/unit/test_rag_eval_metrics.py"
+      ],
+      "ownerName": "teammate-b",
+      "ready": false,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-3",
+      "revision": 3,
+      "subject": "task-3 B：可解释查询处理/词法召回优化 + 同评测集前后对比 + BGE-M3 可插拔方案",
+      "description": "Teammate B 负责（依赖 task-2）：新建 src/rag/retrieval.py 独立可插拔检索模块，实现可解释的查询处理（停用疑问词/口语化模板归一、领域词典、bigram 质量加权、OR-of-bigrams 噪声抑制、可选 AND 锚点/短语优先），保留原始 FTS5 baseline 函数为对照；不改动 Agent 主图、不引入 Embedding/重排模型/付费服务/大模型下载。用 task-2 同一评测集、同一指标脚本跑 baseline 与 improved 的 A/B 对比，输出 reports/phase-02/rag_quality_comparison.md + .json（每项优化的前后指标与失败案例，逐条列出变差样本；不得用单纯提高召回数量代替相关性提升）。新建 docs/specs/rag-retrieval-roadmap.md 设计 BGE-M3 + BM25 + RRF + Cross-Encoder 的可插拔接口方案（本轮不强制实现）。检查是否牺牲课程授权、来源准确性或无答案拒答能力。禁止修改 src/library/、src/authz/、src/contracts/、src/api/、src/agent/、docs/HANDOFF.md、learning/、scripts/accept_*。完成后 send_message 报 lead 并附真实命令与 stdout。",
+      "status": "completed",
+      "blockedBy": [
+        "task-2"
+      ],
+      "writeScopes": [
+        "src/rag/retrieval.py",
+        "reports/phase-02/rag_quality_comparison.md",
+        "reports/phase-02/rag_quality_comparison.json",
+        "docs/specs/rag-retrieval-roadmap.md",
+        "tests/unit/test_rag_retrieval_ab.py"
+      ],
+      "ownerName": "teammate-b",
+      "ready": false,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-4",
+      "revision": 3,
+      "subject": "task-4 C：两项权限修复的反向攻击测试（红→绿）",
+      "description": "Teammate C 负责（依赖 task-1）：独立建立反向攻击测试并先证明会失败（红阶段 stdout 入库，非 xfail）：(1) 伪造 internal=True 对象（普通类、dataclass、SimpleNamespace、MaterialScope 子类、mock）传入 scope_conditions/scope_admits/RealLibraryRAGService，断言全部 fail closed 0 命中，不得获得全库；(2) 共享图片跨课程复用：构造同一 asset 出现在两班文档、知识点真实来源只属别班的场景，断言本班知识点不可见；(3) 跨班知识点/历史 NEEDS_REVIEW 数据不得默认向学生公开（表缺失、backfill 前、空来源行均 fail closed）；(4) 全库维护调用仍可用 internal_scope() 但 HTTP 请求路径不可构造该对象（AST 穷举，非 grep）；(5) 确认 A 的修复不回归既有授权矩阵。写 C 自己的测试文件 + reports/phase-02/attack-tests.md。禁止修改 A 拥有的实现文件；发现缺陷用 send_message 报 lead + 直接发 A 复现步骤，由 A 修（不越权改文件）。完成后 send_message 报 lead 并附红/绿两阶段真实 stdout。",
+      "status": "completed",
+      "blockedBy": [
+        "task-1"
+      ],
+      "writeScopes": [
+        "tests/unit/test_internal_scope_forgery.py",
+        "tests/unit/test_kp_source_crossclass_attack.py",
+        "reports/phase-02/attack-tests.md"
+      ],
+      "ownerName": "teammate-c",
+      "ready": false,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-5",
+      "revision": 3,
+      "subject": "task-5 C：评测数据独立审查 + 全量测试/真实 HTTP 独立复跑",
+      "description": "Teammate C 负责（依赖 task-2, task-3）：(1) 审核 B 的评测集是否存在答案泄漏（query 与 expected_evidence 正文重合度）、错误标注（逐条回查真实 doc_id+unit_index 是否真讲该知识点）、过度依赖简单问句（口语化/无答案/课程专有覆盖比例）；(2) 检查 B 是否为了提升召回率牺牲课程授权、来源准确性或无答案拒答能力（负例必须仍拒答，跨课程错误引用不得上升）；(3) 独立复跑全量 pytest（记录 stdout/skip 原因/退出码）与真实 HTTP 验收（沿用现有 scripts/accept_rag_authz_03.py，不改脚本），输出 reports/phase-02/independent-review.md + test-evidence 文件；(4) PostgreSQL：仅观测端口/DSN 存在性，不得读取被安全系统阻断的密钥文件、不得改 pg_hba.conf、不得设假 DSN；无 DSN 明确写 NOT PERFORMED。禁止修改 A/B/Lead 拥有的文件。完成后 send_message 报 lead 并附真实 stdout。",
+      "status": "completed",
+      "blockedBy": [
+        "task-2",
+        "task-3"
+      ],
+      "writeScopes": [
+        "reports/phase-02/independent-review.md",
+        "reports/phase-02/test-evidence",
+        "tests/unit/test_rag_eval_audit.py"
+      ],
+      "ownerName": "teammate-c",
+      "ready": false,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-6",
+      "revision": 3,
+      "subject": "task-6 Lead：架构集成复核 + 真实 HTTP 验收 + 团队证据快照",
+      "description": "Lead 负责（依赖 task-1..5）：(1) 复核 Agent 主图接线：确认 AgentState 7 字段、FailCode 10 值、图节点、人工确认 interrupt、Checkpoint、旧 RAG 显式回退（synthetic/none）零回归；本轮主图检索链路保持 FTS5 基线不擅自上线未评测模型，B 的改进模块仅在评测框架内做 A/B 对比；如需接线先评估回归风险。(2) 新建 scripts/accept_rag_quality_04.py：真实 ThreadingHTTPServer + httpx + 真实 156MB 库，覆盖知识点来源授权、伪造 internal 特权、Agent 检索与真实引用回查（chunk_id→provenance 一致）、跨课程错误引用、无答案拒答；输出 JSON 检查数。(3) 采集 3 份真实 tools.list_agents() + tools.team_task_list() 快照存 reports/phase-02/team-evidence/。(4) 性能对比（baseline vs improved 延迟）。(5) 最终全量 pytest + HTTP 验收 stdout 归档。",
+      "status": "completed",
+      "blockedBy": [
+        "task-1",
+        "task-2",
+        "task-3",
+        "task-4",
+        "task-5"
+      ],
+      "writeScopes": [
+        "src/api/app.py",
+        "src/agent/runner.py",
+        "scripts/accept_rag_quality_04.py",
+        "reports/phase-02/team-evidence",
+        "reports/phase-02/lead-acceptance.md",
+        "reports/phase-02/test-evidence"
+      ],
+      "ownerName": "lead",
+      "ready": false,
+      "writeScopeWarnings": []
+    },
+    {
+      "id": "task-7",
+      "revision": 3,
+      "subject": "task-7 Lead：HANDOFF / 中文学习文档 / 剩余风险清单 / Git Commit 收口",
+      "description": "Lead 负责（依赖 task-6）：(1) 更新 docs/HANDOFF.md 新增 §9.21 本轮完整交付（权限修复证据、评测集与基线、前后对比、HTTP 验收、全量测试与 skip 口径、PG NOT PERFORMED、团队证据、风险清单）；(2) 新建 learning/ 中文学习文档（检索质量评测体系 + 知识点来源授权 + 内部特权校验，面向后续维护者）；(3) 剩余风险清单；(4) Git 全量 diff 复核（确认写作用域不重叠、无测试被删/断言被弱化）、commit 并给出 SHA；(5) 最终验收 8 项逐项对照，完成后 STOP，不自动进入下一轮。",
+      "status": "completed",
+      "blockedBy": [
+        "task-6"
+      ],
+      "writeScopes": [
+        "docs/HANDOFF.md",
+        "learning",
+        "reports/phase-02/final-risk-register.md"
+      ],
+      "ownerName": "lead",
+      "ready": false,
+      "writeScopeWarnings": []
+    }
+  ]
+}

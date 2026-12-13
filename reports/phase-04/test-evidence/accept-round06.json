@@ -1,0 +1,401 @@
+{
+  "task": "RAG-RETRIEVAL-ROUTING-06",
+  "real_db": "<ASSET_BASE>/training-ai-platform-v2/assets/real/library.db",
+  "checks": [
+    {
+      "name": "默认模式是 baseline",
+      "ok": true,
+      "detail": "baseline"
+    },
+    {
+      "name": "multipath 模式 health 如实报告",
+      "ok": true,
+      "detail": "multipath"
+    },
+    {
+      "name": "默认与显式 baseline 路由结果一致",
+      "ok": true,
+      "detail": "diff"
+    },
+    {
+      "name": "[baseline] 知识问题能进入检索节点",
+      "ok": true,
+      "detail": "{'整流滤波稳压如何理解': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, '示教器是什么': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, '二极管为啥只能一个方向通电': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, '9V 电源点亮 LED 压降按多少算': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, '工件坐标系怎么理解': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, 'know_routed': 5, 'know_total': 5, '我今天训练遇到困难帮我记录': {'intent': 'REQUEST_D"
+    },
+    {
+      "name": "[baseline] 写意图不被误路由",
+      "ok": true,
+      "detail": "{'整流滤波稳压如何理解': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, '示教器是什么': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, '二极管为啥只能一个方向通电': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, '9V 电源点亮 LED 压降按多少算': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, '工件坐标系怎么理解': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, 'know_routed': 5, 'know_total': 5, '我今天训练遇到困难帮我记录': {'intent': 'REQUEST_D"
+    },
+    {
+      "name": "[baseline] 引用可逐条回查",
+      "ok": true,
+      "detail": "{'citations': 3, 'lookup_ok': 3, 'all_lookup': True}"
+    },
+    {
+      "name": "[baseline] 二班引用逐条通过授权校验（共享文档合法、跨班私课非法）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "[multipath] 知识问题能进入检索节点",
+      "ok": true,
+      "detail": "{'整流滤波稳压如何理解': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, '示教器是什么': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, '二极管为啥只能一个方向通电': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, '9V 电源点亮 LED 压降按多少算': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, '工件坐标系怎么理解': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, 'know_routed': 5, 'know_total': 5, '我今天训练遇到困难帮我记录': {'intent': 'REQUEST_D"
+    },
+    {
+      "name": "[multipath] 写意图不被误路由",
+      "ok": true,
+      "detail": "{'整流滤波稳压如何理解': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, '示教器是什么': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, '二极管为啥只能一个方向通电': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, '9V 电源点亮 LED 压降按多少算': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, '工件坐标系怎么理解': {'intent': 'ASK_STEP_KNOWLEDGE', 'routed': True}, 'know_routed': 5, 'know_total': 5, '我今天训练遇到困难帮我记录': {'intent': 'REQUEST_D"
+    },
+    {
+      "name": "[multipath] 引用可逐条回查",
+      "ok": true,
+      "detail": "{'citations': 3, 'lookup_ok': 3, 'all_lookup': True}"
+    },
+    {
+      "name": "[multipath] 二班引用逐条通过授权校验（共享文档合法、跨班私课非法）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "[multipath] 结果按 (doc_id, unit_index) 去重",
+      "ok": true,
+      "detail": "['doc_99a8bc2667be009b', 'doc_75d4b130195e64e9', 'doc_a418fea4ab78483f']"
+    },
+    {
+      "name": "[baseline] 结果同样按 (doc_id, unit_index) 去重（既有行为）",
+      "ok": true,
+      "detail": "['doc_40286cefbd4a467b', 'doc_5dd4df71255dfcfe', 'doc_2a77730c69476f88']"
+    },
+    {
+      "name": "[multipath] Q10 正确证据进入 top-5（本轮核心验收）",
+      "ok": true,
+      "detail": "['REAL-doc_99a8bc2667be009b-5', 'REAL-doc_75d4b130195e64e9-4', 'REAL-doc_a418fea4ab78483f-37']"
+    },
+    {
+      "name": "[multipath] 虚构/库外问题全部拒答（0 引用）",
+      "ok": true,
+      "detail": "{'KR 1000 titan 这款重载机器人的第七轴怎么配置': {'n_citations': 0}, 'ALM-9999 这个故障号的处理步骤': {'n_citations': 0}, '量子纠缠的贝尔不等式实验在本课程哪一页讲的': {'n_citations': 0}, 'abstained': 3, 'total': 3}"
+    },
+    {
+      "name": "[baseline] 记录基线拒答情况（不要求改善，仅作对照）",
+      "ok": true,
+      "detail": "2"
+    }
+  ],
+  "baseline": {
+    "mode": "baseline",
+    "routing": {
+      "整流滤波稳压如何理解": {
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "routed": true
+      },
+      "示教器是什么": {
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "routed": true
+      },
+      "二极管为啥只能一个方向通电": {
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "routed": true
+      },
+      "9V 电源点亮 LED 压降按多少算": {
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "routed": true
+      },
+      "工件坐标系怎么理解": {
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "routed": true
+      },
+      "know_routed": 5,
+      "know_total": 5,
+      "我今天训练遇到困难帮我记录": {
+        "intent": "REQUEST_DIFFICULTY",
+        "expect": "REQUEST_DIFFICULTY",
+        "ok": true
+      },
+      "今天要做什么": {
+        "intent": "ASK_TODAY_TASK",
+        "expect": "ASK_TODAY_TASK",
+        "ok": true
+      },
+      "我的进度如何": {
+        "intent": "ASK_PROGRESS",
+        "expect": "ASK_PROGRESS",
+        "ok": true
+      },
+      "non_know_ok": 3,
+      "non_know_total": 3
+    },
+    "retrieval": {
+      "整流滤波稳压如何理解": {
+        "n_citations": 3,
+        "retrieval_status": "HIT"
+      },
+      "示教器是什么": {
+        "n_citations": 3,
+        "retrieval_status": "HIT"
+      },
+      "二极管为啥只能一个方向通电": {
+        "n_citations": 3,
+        "retrieval_status": "HIT"
+      },
+      "9V 电源点亮 LED 压降按多少算": {
+        "n_citations": 3,
+        "retrieval_status": "HIT"
+      },
+      "工件坐标系怎么理解": {
+        "n_citations": 3,
+        "retrieval_status": "HIT"
+      },
+      "with_evidence": 5,
+      "total": 5
+    },
+    "abstain": {
+      "KR 1000 titan 这款重载机器人的第七轴怎么配置": {
+        "n_citations": 3
+      },
+      "ALM-9999 这个故障号的处理步骤": {
+        "n_citations": 0
+      },
+      "量子纠缠的贝尔不等式实验在本课程哪一页讲的": {
+        "n_citations": 0
+      },
+      "abstained": 2,
+      "total": 3
+    },
+    "e2e": {
+      "citations": 3,
+      "lookup_ok": 3,
+      "all_lookup": true
+    },
+    "chunks_sample": {
+      "dedup_doc_ids": [
+        "doc_40286cefbd4a467b",
+        "doc_5dd4df71255dfcfe",
+        "doc_2a77730c69476f88"
+      ],
+      "dedup_unique": true,
+      "q10_hit": false,
+      "q10_chunks": [
+        "REAL-doc_40286cefbd4a467b-4",
+        "REAL-doc_5dd4df71255dfcfe-4",
+        "REAL-doc_2a77730c69476f88-4"
+      ]
+    },
+    "health_mode": "baseline",
+    "cross_class_violations": [],
+    "cross_class_ok": true
+  },
+  "multipath": {
+    "mode": "multipath",
+    "routing": {
+      "整流滤波稳压如何理解": {
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "routed": true
+      },
+      "示教器是什么": {
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "routed": true
+      },
+      "二极管为啥只能一个方向通电": {
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "routed": true
+      },
+      "9V 电源点亮 LED 压降按多少算": {
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "routed": true
+      },
+      "工件坐标系怎么理解": {
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "routed": true
+      },
+      "know_routed": 5,
+      "know_total": 5,
+      "我今天训练遇到困难帮我记录": {
+        "intent": "REQUEST_DIFFICULTY",
+        "expect": "REQUEST_DIFFICULTY",
+        "ok": true
+      },
+      "今天要做什么": {
+        "intent": "ASK_TODAY_TASK",
+        "expect": "ASK_TODAY_TASK",
+        "ok": true
+      },
+      "我的进度如何": {
+        "intent": "ASK_PROGRESS",
+        "expect": "ASK_PROGRESS",
+        "ok": true
+      },
+      "non_know_ok": 3,
+      "non_know_total": 3
+    },
+    "retrieval": {
+      "整流滤波稳压如何理解": {
+        "n_citations": 3,
+        "retrieval_status": "HIT"
+      },
+      "示教器是什么": {
+        "n_citations": 3,
+        "retrieval_status": "HIT"
+      },
+      "二极管为啥只能一个方向通电": {
+        "n_citations": 3,
+        "retrieval_status": "HIT"
+      },
+      "9V 电源点亮 LED 压降按多少算": {
+        "n_citations": 3,
+        "retrieval_status": "HIT"
+      },
+      "工件坐标系怎么理解": {
+        "n_citations": 3,
+        "retrieval_status": "HIT"
+      },
+      "with_evidence": 5,
+      "total": 5
+    },
+    "abstain": {
+      "KR 1000 titan 这款重载机器人的第七轴怎么配置": {
+        "n_citations": 0
+      },
+      "ALM-9999 这个故障号的处理步骤": {
+        "n_citations": 0
+      },
+      "量子纠缠的贝尔不等式实验在本课程哪一页讲的": {
+        "n_citations": 0
+      },
+      "abstained": 3,
+      "total": 3
+    },
+    "e2e": {
+      "citations": 3,
+      "lookup_ok": 3,
+      "all_lookup": true
+    },
+    "chunks_sample": {
+      "dedup_doc_ids": [
+        "doc_99a8bc2667be009b",
+        "doc_75d4b130195e64e9",
+        "doc_a418fea4ab78483f"
+      ],
+      "dedup_unique": true,
+      "q10_hit": true,
+      "q10_chunks": [
+        "REAL-doc_99a8bc2667be009b-5",
+        "REAL-doc_75d4b130195e64e9-4",
+        "REAL-doc_a418fea4ab78483f-37"
+      ]
+    },
+    "health_mode": "multipath",
+    "cross_class_violations": [],
+    "cross_class_ok": true
+  },
+  "default": {
+    "mode": null,
+    "routing": {
+      "整流滤波稳压如何理解": {
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "routed": true
+      },
+      "示教器是什么": {
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "routed": true
+      },
+      "二极管为啥只能一个方向通电": {
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "routed": true
+      },
+      "9V 电源点亮 LED 压降按多少算": {
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "routed": true
+      },
+      "工件坐标系怎么理解": {
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "routed": true
+      },
+      "know_routed": 5,
+      "know_total": 5,
+      "我今天训练遇到困难帮我记录": {
+        "intent": "REQUEST_DIFFICULTY",
+        "expect": "REQUEST_DIFFICULTY",
+        "ok": true
+      },
+      "今天要做什么": {
+        "intent": "ASK_TODAY_TASK",
+        "expect": "ASK_TODAY_TASK",
+        "ok": true
+      },
+      "我的进度如何": {
+        "intent": "ASK_PROGRESS",
+        "expect": "ASK_PROGRESS",
+        "ok": true
+      },
+      "non_know_ok": 3,
+      "non_know_total": 3
+    },
+    "retrieval": {
+      "整流滤波稳压如何理解": {
+        "n_citations": 3,
+        "retrieval_status": "HIT"
+      },
+      "示教器是什么": {
+        "n_citations": 3,
+        "retrieval_status": "HIT"
+      },
+      "二极管为啥只能一个方向通电": {
+        "n_citations": 3,
+        "retrieval_status": "HIT"
+      },
+      "9V 电源点亮 LED 压降按多少算": {
+        "n_citations": 3,
+        "retrieval_status": "HIT"
+      },
+      "工件坐标系怎么理解": {
+        "n_citations": 3,
+        "retrieval_status": "HIT"
+      },
+      "with_evidence": 5,
+      "total": 5
+    },
+    "abstain": {
+      "KR 1000 titan 这款重载机器人的第七轴怎么配置": {
+        "n_citations": 3
+      },
+      "ALM-9999 这个故障号的处理步骤": {
+        "n_citations": 0
+      },
+      "量子纠缠的贝尔不等式实验在本课程哪一页讲的": {
+        "n_citations": 0
+      },
+      "abstained": 2,
+      "total": 3
+    },
+    "e2e": {
+      "citations": 3,
+      "lookup_ok": 3,
+      "all_lookup": true
+    },
+    "chunks_sample": {
+      "dedup_doc_ids": [
+        "doc_40286cefbd4a467b",
+        "doc_5dd4df71255dfcfe",
+        "doc_2a77730c69476f88"
+      ],
+      "dedup_unique": true,
+      "q10_hit": false,
+      "q10_chunks": [
+        "REAL-doc_40286cefbd4a467b-4",
+        "REAL-doc_5dd4df71255dfcfe-4",
+        "REAL-doc_2a77730c69476f88-4"
+      ]
+    },
+    "health_mode": "baseline",
+    "cross_class_violations": [],
+    "cross_class_ok": true
+  },
+  "summary": {
+    "checks": 16,
+    "passed": 16,
+    "failed": 0,
+    "failed_names": []
+  }
+}

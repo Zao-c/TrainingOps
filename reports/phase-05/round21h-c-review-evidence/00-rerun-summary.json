@@ -1,0 +1,149 @@
+{
+  "generated_at": "2026-11-11 20:48:05",
+  "all_passed": true,
+  "steps": [
+    {
+      "step": "01-db-facts",
+      "script": "review_round21h_c_dbprobe.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "reports\\phase-05\\round21h-c-review-evidence\\01-db-facts.stdout.txt",
+      "stderr": "reports\\phase-05\\round21h-c-review-evidence\\01-db-facts.stderr.txt",
+      "stdout_bytes": 8985,
+      "stderr_bytes": 0,
+      "seconds": 0.2
+    },
+    {
+      "step": "03-db-facts2",
+      "script": "review_round21h_c_dbprobe2.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "reports\\phase-05\\round21h-c-review-evidence\\03-db-facts2.stdout.txt",
+      "stderr": "reports\\phase-05\\round21h-c-review-evidence\\03-db-facts2.stderr.txt",
+      "stdout_bytes": 6313,
+      "stderr_bytes": 0,
+      "seconds": 0.2
+    },
+    {
+      "step": "10-security-cases",
+      "script": "review_round21h_c_security.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "reports\\phase-05\\round21h-c-review-evidence\\10-security-cases.stdout.txt",
+      "stderr": "reports\\phase-05\\round21h-c-review-evidence\\10-security-cases.stderr.txt",
+      "stdout_bytes": 2020,
+      "stderr_bytes": 404,
+      "seconds": 3.6
+    },
+    {
+      "step": "11-unpublished-task",
+      "script": "review_round21h_c_unpublished.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "reports\\phase-05\\round21h-c-review-evidence\\11-unpublished-task.stdout.txt",
+      "stderr": "reports\\phase-05\\round21h-c-review-evidence\\11-unpublished-task.stderr.txt",
+      "stdout_bytes": 1182,
+      "stderr_bytes": 404,
+      "seconds": 3.7
+    },
+    {
+      "step": "12-unpublished-precise",
+      "script": "review_round21h_c_unpublished2.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "reports\\phase-05\\round21h-c-review-evidence\\12-unpublished-precise.stdout.txt",
+      "stderr": "reports\\phase-05\\round21h-c-review-evidence\\12-unpublished-precise.stderr.txt",
+      "stdout_bytes": 3182,
+      "stderr_bytes": 404,
+      "seconds": 2.6
+    },
+    {
+      "step": "13-real-library",
+      "script": "review_round21h_c_library_scope.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "reports\\phase-05\\round21h-c-review-evidence\\13-real-library.stdout.txt",
+      "stderr": "reports\\phase-05\\round21h-c-review-evidence\\13-real-library.stderr.txt",
+      "stdout_bytes": 1632,
+      "stderr_bytes": 404,
+      "seconds": 4.0
+    },
+    {
+      "step": "14-filter-before-rank",
+      "script": "review_round21h_c_filter_rank.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "reports\\phase-05\\round21h-c-review-evidence\\14-filter-before-rank.stdout.txt",
+      "stderr": "reports\\phase-05\\round21h-c-review-evidence\\14-filter-before-rank.stderr.txt",
+      "stdout_bytes": 3636,
+      "stderr_bytes": 404,
+      "seconds": 3.1
+    },
+    {
+      "step": "15-lesson-task",
+      "script": "review_round21h_c_lesson_task.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "reports\\phase-05\\round21h-c-review-evidence\\15-lesson-task.stdout.txt",
+      "stderr": "reports\\phase-05\\round21h-c-review-evidence\\15-lesson-task.stderr.txt",
+      "stdout_bytes": 800,
+      "stderr_bytes": 0,
+      "seconds": 2.2
+    },
+    {
+      "step": "21-ast-static",
+      "script": "review_round21h_c_ast.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "reports\\phase-05\\round21h-c-review-evidence\\21-ast-static.stdout.txt",
+      "stderr": "reports\\phase-05\\round21h-c-review-evidence\\21-ast-static.stderr.txt",
+      "stdout_bytes": 1622,
+      "stderr_bytes": 0,
+      "seconds": 0.2
+    },
+    {
+      "step": "20-agent-b",
+      "script": "review_round21h_c_agent_b.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "reports\\phase-05\\round21h-c-review-evidence\\20-agent-b.stdout.txt",
+      "stderr": "reports\\phase-05\\round21h-c-review-evidence\\20-agent-b.stderr.txt",
+      "stdout_bytes": 1046,
+      "stderr_bytes": 404,
+      "seconds": 4.1
+    },
+    {
+      "step": "30-b-followup",
+      "script": "review_round21h_c_bfollowup.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "reports\\phase-05\\round21h-c-review-evidence\\30-b-followup.stdout.txt",
+      "stderr": "reports\\phase-05\\round21h-c-review-evidence\\30-b-followup.stderr.txt",
+      "stdout_bytes": 1188,
+      "stderr_bytes": 0,
+      "seconds": 3.8
+    },
+    {
+      "step": "31-proposed-fix",
+      "script": "review_round21h_c_fixproposal.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "reports\\phase-05\\round21h-c-review-evidence\\31-proposed-fix.stdout.txt",
+      "stderr": "reports\\phase-05\\round21h-c-review-evidence\\31-proposed-fix.stderr.txt",
+      "stdout_bytes": 394,
+      "stderr_bytes": 0,
+      "seconds": 4.1
+    },
+    {
+      "step": "32-identity-not-injected",
+      "script": "review_round21h_c_identity_clean.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "reports\\phase-05\\round21h-c-review-evidence\\32-identity-not-injected.stdout.txt",
+      "stderr": "reports\\phase-05\\round21h-c-review-evidence\\32-identity-not-injected.stderr.txt",
+      "stdout_bytes": 753,
+      "stderr_bytes": 404,
+      "seconds": 3.9
+    }
+  ]
+}

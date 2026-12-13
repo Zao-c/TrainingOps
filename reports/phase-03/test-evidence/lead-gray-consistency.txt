@@ -1,0 +1,9 @@
+LEAD GRAY SWITCH CONSISTENCY (real HTTP + real 156MB library)
+Query: 整流滤波稳压如何理解  |  identity demo-student-a (C1-SYN)
+
+default (no config)      rag_query_mode=baseline chunks=[REAL-doc_a418fea4ab78483f-1, REAL-doc_a98a43553bb2877c-2, REAL-doc_df530d4ea4f229c3-222]
+explicit rag_query_mode=baseline  rag_query_mode=baseline chunks=[same 3]
+rag_query_mode=improved   rag_query_mode=improved chunks=[REAL-doc_a418fea4ab78483f-1, REAL-doc_a98a43553bb2877c-2, REAL-doc_bb68873e0301ceab-30]
+
+DEFAULT_EQUALS_EXPLICIT_BASELINE = True   -> rollback is byte-identical (chunk sequence)
+IMPROVED_DIFFERS                  = True   -> the switch really changes retrieval

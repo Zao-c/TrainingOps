@@ -1,0 +1,5783 @@
+{
+ "n_subs": 104,
+ "rows": [
+  {
+   "sample_id": "R20-D-001",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "时序电路分析时一般要先写出哪几种方程？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_8ccfb7faf0205483-9"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_8ccfb7faf0205483-9",
+     "heading": "时序电路的基本分析方法",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8ccfb7faf0205483-8",
+     "heading": "时序电路的基本分析方法",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8ccfb7faf0205483-14",
+     "heading": "时序电路的基本分析方法",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8ccfb7faf0205483-15",
+     "heading": "时序电路的基本分析方法",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8ccfb7faf0205483-16",
+     "heading": "时序电路的基本分析方法",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-001",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "用集成计数器做任意进制计数器时，同步级联有哪两种接法？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_8ccfb7faf0205483-58"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_8ccfb7faf0205483-59",
+     "heading": "七、用集成计数器构成任意进制计数器",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8ccfb7faf0205483-61",
+     "heading": "七、用集成计数器构成任意进制计数器",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8ccfb7faf0205483-57",
+     "heading": "七、用集成计数器构成任意进制计数器",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8ccfb7faf0205483-60",
+     "heading": "七、用集成计数器构成任意进制计数器",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8ccfb7faf0205483-58",
+     "heading": "七、用集成计数器构成任意进制计数器",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-001",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S3",
+   "sub_query": "简易频率计数码管不显示时应该按什么顺序逐级排查？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_8ccfb7faf0205483-132"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_8ccfb7faf0205483-132",
+     "heading": "三、测频仪的分析",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8ccfb7faf0205483-122",
+     "heading": "三、测频仪的分析",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_47040d1c64ab1a92-54",
+     "heading": "54",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_49a005961b92de08-69",
+     "heading": "项目十 数字频率计制作 任务1 计数器与门控原理",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_f4000956e749bee7-69",
+     "heading": "项目七 数字频率计制作 任务1 计数器与门控原理",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-002",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "用万用表怎么区分双向晶闸管的门极和主端子？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_c13c98465a5c390f-49"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_c13c98465a5c390f-19",
+     "heading": "双向可控硅与单向可控硅的区别",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c13c98465a5c390f-6",
+     "heading": "可控硅（晶闸管）（SCR）的分类",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_db387a70b7da3fd3-33",
+     "heading": "33",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_47040d1c64ab1a92-33",
+     "heading": "33",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c13c98465a5c390f-22",
+     "heading": "双向可控硅触发特性",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-002",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "双向可控硅的四种触发方式分别落在哪个象限？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_c13c98465a5c390f-22"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_c13c98465a5c390f-22",
+     "heading": "双向可控硅触发特性",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c13c98465a5c390f-18",
+     "heading": "双向可控硅的特性曲线",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c13c98465a5c390f-19",
+     "heading": "双向可控硅与单向可控硅的区别",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c13c98465a5c390f-17",
+     "heading": "双向可控硅的结构、符号",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c13c98465a5c390f-11",
+     "heading": "单向可控硅的触发特性",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-003",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "电力安全工作规程里哪些工作应该填用第二种工作票？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_418d45c42eab58c6-55"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_418d45c42eab58c6-55",
+     "heading": "1.2填用第二种工作票的工作：",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_418d45c42eab58c6-54",
+     "heading": "三、安全组织措施",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_418d45c42eab58c6-46",
+     "heading": "第二部分 安全操作",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_418d45c42eab58c6-56",
+     "heading": "2、填写与签发：",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_418d45c42eab58c6-2",
+     "heading": "安全用电",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-003",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_418d45c42eab58c6-48"
+   ],
+   "n_cit": 0,
+   "citations": [],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": true,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "code": "NO_CANDIDATES",
+    "n_hits": 0,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": false,
+   "reason": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "sample_id": "R20-D-004",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "逻辑代数里的变量能取哪些值，0 和 1 表示数值大小吗？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_cc538688833ba5cf-27"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_cc538688833ba5cf-27",
+     "heading": "(1)、逻辑变量",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_cc538688833ba5cf-52",
+     "heading": "（1）1=0   ；0=1 （2）1·1=1；0+0=0",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_95eb85cf441de32f-42",
+     "heading": "章节（或项目） 逻辑函数",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_cc538688833ba5cf-54",
+     "heading": "（1）代入规则",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_95eb85cf441de32f-43",
+     "heading": "二、逻辑代数法则与逻辑函数的化简",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [
+     "0",
+     "1"
+    ],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-004",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "二极管的单向导电性在正偏和反偏时分别是什么表现？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_cc538688833ba5cf-40"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_a8b8642ea125a53b-4",
+     "heading": "二、二极管的单向导电性",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_6a9c027b235df9c5-4",
+     "heading": "二、二极管的单向导电性",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_d0f8765903d39e76-4",
+     "heading": "二、二极管的单向导电性",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a8b8642ea125a53b-1",
+     "heading": "本章主要学习内容",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_f23f151a85d43cab-1",
+     "heading": "本章主要学习内容",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [
+     "单向导电性",
+     "二极管"
+    ],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-005",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "发光二极管正向导通电压大概多少、正常工作电流范围是多少？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_a8b8642ea125a53b-29"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_d0f8765903d39e76-29",
+     "heading": "五、特殊二极管－－发光二极管",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a8b8642ea125a53b-29",
+     "heading": "五、特殊二极管－－发光二极管",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_6a9c027b235df9c5-29",
+     "heading": "五、特殊二极管－－发光二极管",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_d0f8765903d39e76-30",
+     "heading": "五、特殊二极管－－发光二极管",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_caebd8beb40c8b40-25",
+     "heading": "26",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [
+     "LED",
+     "二极管"
+    ],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-005",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "理想运放的几个理想化参数分别趋向什么值？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_b4e3d8d54ae3673d-27"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_b4e3d8d54ae3673d-27",
+     "heading": "3、理想运放的特性",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_b4e3d8d54ae3673d-28",
+     "heading": "“虚短”和“虚断”",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e9a304e1f62c4c83-78",
+     "heading": "理想运放传输特性",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c1cc5d5f3ff3a637-78",
+     "heading": "理想运放传输特性",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_b4e3d8d54ae3673d-30",
+     "heading": "理想运放传输特性",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-006",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "工业机器人手动运行这一章建议多少课时、授课地点在哪？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_772e6098bf7f81c1-1"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_772e6098bf7f81c1-1",
+     "heading": "3、工业机器人的手动运行（11 课时）",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_772e6098bf7f81c1-3",
+     "heading": "工业机器人手",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a8c2f4b192611271-36",
+     "heading": "3、工业机器人的手动运行（11 课时）",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1b2417ca19390b41-79",
+     "heading": "1.\t工业机器人手动运行的快捷设置菜单按钮有什么作用？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a8c2f4b192611271-44",
+     "heading": "|  |  |  |  | 利用教材《工业机 |",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-006",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_93379c66a4647558-1"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_93379c66a4647558-1",
+     "heading": "4、工业机器人的 I/O 通信设置（7 课时）",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_043a6e5bd8d51274-825",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_84796119254b7982-37",
+     "heading": "4、工业机器人的 I/O 通信设置（7 课时）",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_043a6e5bd8d51274-750",
+     "heading": "项目 3 I/O 通信设置",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1b2417ca19390b41-110",
+     "heading": "项目四 工业机器人的 I/O 通信设置",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-007",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_9f2e23661b5f84d6-6"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_6b9589eccd42a953-3",
+     "heading": "实验室直流稳压电源：我们用它做什么？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1154a3492334992f-3",
+     "heading": "实验室直流稳压电源：我们用它做什么？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_59a42b3a19a421c1-74",
+     "heading": "PART 08  ·  第二周",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_6b9589eccd42a953-2",
+     "heading": "实验安全与分组规则",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1154a3492334992f-2",
+     "heading": "实验安全与分组规则",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-007",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_9f2e23661b5f84d6-13"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_6a9c027b235df9c5-4",
+     "heading": "二、二极管的单向导电性",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a8b8642ea125a53b-4",
+     "heading": "二、二极管的单向导电性",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_d0f8765903d39e76-4",
+     "heading": "二、二极管的单向导电性",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8c2696c3537b489c-52",
+     "heading": "万用表确认5V直流电压",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_db387a70b7da3fd3-6",
+     "heading": "",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [
+     "二极管",
+     "整流"
+    ],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-008",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "直流稳压电源一般由哪几个环节组成，每个环节把电压变成什么样？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_caebd8beb40c8b40-62"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_f23f151a85d43cab-39",
+     "heading": "（5）线性稳压电路",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_caebd8beb40c8b40-86",
+     "heading": "（5）线性稳压电路",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_b7c2765b244aab9b-39",
+     "heading": "（5）线性稳压电路",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_bb68873e0301ceab-39",
+     "heading": "（5）线性稳压电路",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1f9e1d31cf6df4a6-121",
+     "heading": "WEEK 03   /   线性与开关稳压",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [
+     "稳压"
+    ],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-008",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "往硅或锗里掺五价元素和掺三价元素，多数载流子分别是什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_caebd8beb40c8b40-10"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_caebd8beb40c8b40-10",
+     "heading": "2.1.2 N型半导体和P型半导体",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_83240bab8d9921e5-13",
+     "heading": "2.1.2 N型半导体和P型半导体",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_55bcccafb8062321-20",
+     "heading": "2.1.2 N型半导体和P型半导体",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1f9e1d31cf6df4a6-20",
+     "heading": "WEEK 02   /   N 型 / P 型",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_caebd8beb40c8b40-12",
+     "heading": "P 型",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-009",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "共射放大电路里集电极电阻和基极电阻各自起什么作用？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-27"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_712dba8aa85b090f-59",
+     "heading": "共射放大电路：先找三条路径",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_b59259be0a35d0df-34",
+     "heading": "1. 在共发射极基本放大电路中，集电极电阻RC的作用是（ C ）。",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_7ae4accca7b8b7e0-14",
+     "heading": "基极电流",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_856e6e0e0d462d73-14",
+     "heading": "基极电流",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_7ae4accca7b8b7e0-16",
+     "heading": "",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-009",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "什么叫反馈，正反馈和负反馈分别让输出量怎么变？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-73"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_a98a43553bb2877c-622",
+     "heading": "页面抓手：负反馈把输出变化送回控制环节；想一想  为什么叫负反馈？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_712dba8aa85b090f-128",
+     "heading": "先让输出“报告”自己的变化",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e9a304e1f62c4c83-73",
+     "heading": "反馈 — 将电路的输出量(电压或电流)的部分或全",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c1cc5d5f3ff3a637-73",
+     "heading": "反馈 — 将电路的输出量(电压或电流)的部分或全",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_6a5ff70f5a655c07-124",
+     "heading": "取样、比较、调整怎样配合？",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-010",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "工作点过低引起的失真叫什么，NPN 和 PNP 管分别在哪一侧失真？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-48"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_e9a304e1f62c4c83-48",
+     "heading": "一、放大电路的非线性失真",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c1cc5d5f3ff3a637-48",
+     "heading": "一、放大电路的非线性失真",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e9a304e1f62c4c83-49",
+     "heading": "2.  “Q” 过高引起饱和失真",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c1cc5d5f3ff3a637-49",
+     "heading": "2.  “Q” 过高引起饱和失真",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e9a304e1f62c4c83-64",
+     "heading": "1. 组成放大电路时，晶体管发射结正偏 、集电结反偏，要有合适的静态工作点。",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-010",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "测得三极管三个电极电位后，怎么判断它工作在放大、饱和还是截止？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-16"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_7ae4accca7b8b7e0-26",
+     "heading": "三极管三个工作区的特点",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_856e6e0e0d462d73-26",
+     "heading": "三极管三个工作区的特点",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_48f1c7750d86a9ae-27",
+     "heading": "三极管三个工作区域所对于外部条件",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_48f1c7750d86a9ae-26",
+     "heading": "三极管三个工作区的特点",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_7ae4accca7b8b7e0-27",
+     "heading": "三极管三个工作区域所对于外部条件",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-011",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "画放大电路交流通路有哪两条原则？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-37"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_e9a304e1f62c4c83-37",
+     "heading": "二、放大电路的微变等效电路",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c1cc5d5f3ff3a637-37",
+     "heading": "二、放大电路的微变等效电路",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e9a304e1f62c4c83-38",
+     "heading": "EC",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c1cc5d5f3ff3a637-38",
+     "heading": "EC",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e9a304e1f62c4c83-28",
+     "heading": "3.3 放大电路的静态分析",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-011",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "滞回比较器靠什么产生回差，改变什么可以调整门限电平？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-88"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_e9a304e1f62c4c83-88",
+     "heading": "2. 滞回比较器",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c1cc5d5f3ff3a637-88",
+     "heading": "2. 滞回比较器",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_95eb85cf441de32f-26",
+     "heading": "（二）迟滞比较器（迟回比较器）",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_40286cefbd4a467b-59",
+     "heading": "判断稳压效果，要说明改变了哪个条件",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_5dd4df71255dfcfe-59",
+     "heading": "判断稳压效果，要说明改变了哪个条件",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-012",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "三极管内部三块半导体的结构特点是什么，基区为什么要做得很薄？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-5"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_6a5ff70f5a655c07-4",
+     "heading": "半导体为什么特别？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_def5827a4b1d77f7-4",
+     "heading": "两个二极管接在一起，能代替三极管吗？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_916b4d3abcb46097-4",
+     "heading": "两个二极管接在一起，能代替三极管吗？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8954fb49155a2384-4",
+     "heading": "两个二极管接在一起，能代替三极管吗？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_9d0bea6e394ec4cb-4",
+     "heading": "两个二极管接在一起，能代替三极管吗？",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-012",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "电容滤波时电容什么时候充电、什么时候放电？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_1f9e1d31cf6df4a6-102"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_a98a43553bb2877c-162",
+     "heading": "P022｜视频观察：电容什么时候充电？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a98a43553bb2877c-161",
+     "heading": "过渡：接下来：视频观察：电容什么时候充电？。",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_61d975f3446db549-21",
+     "heading": "视频观察：电容什么时候充电？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_6a5ff70f5a655c07-80",
+     "heading": "视频观察：整流与滤波",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1b2417ca19390b41-240",
+     "heading": "1.\t什么时候需要更换电池？",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [
+     "滤波"
+    ],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-013",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "产线上直接拿真机调程序会付出哪几类代价？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-9"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_b7571f07dd24de3d-5",
+     "heading": "PART 2 · 为什么需要离线编程",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3e46bb9bddc8fe88-10",
+     "heading": "PART 2 · 为什么需要离线编程",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e52d6511cbbf02e2-9",
+     "heading": "为什么不能一直拿真机器人试？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3a42bf097806475f-9",
+     "heading": "为什么不能一直拿真机器人试？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1afec02a8501c55f-9",
+     "heading": "为什么不能一直拿真机器人试？",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-013",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "RobotStudio 能提前回答哪几个工程问题？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-11"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_b7571f07dd24de3d-6",
+     "heading": "PART 2 · 为什么需要离线编程",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e52d6511cbbf02e2-11",
+     "heading": "RobotStudio 解决的 5 个工程问题",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3a42bf097806475f-11",
+     "heading": "RobotStudio 解决的 5 个工程问题",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1afec02a8501c55f-11",
+     "heading": "RobotStudio 解决的 5 个工程问题",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8c7211ae3577caf7-11",
+     "heading": "RobotStudio 解决的 5 个工程问题",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [
+     "RobotStudio"
+    ],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-014",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "六轴机器人为什么正好六根轴，自由度和位置姿态怎么对应？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-15"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_3e46bb9bddc8fe88-15",
+     "heading": "PART 3 · 机器人怎样描述运动",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e52d6511cbbf02e2-15",
+     "heading": "PART 3 · 机器人怎样描述运动",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3a42bf097806475f-15",
+     "heading": "PART 3 · 机器人怎样描述运动",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1afec02a8501c55f-15",
+     "heading": "PART 3 · 机器人怎样描述运动",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8c7211ae3577caf7-20",
+     "heading": "PART 3 · 机器人怎样描述运动",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-014",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "机器人描述一个目标位姿要给出几个数、分别是哪几个？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-14"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_e52d6511cbbf02e2-14",
+     "heading": "机器人描述一个目标，要回答两个问题",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3a42bf097806475f-14",
+     "heading": "机器人描述一个目标，要回答两个问题",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1afec02a8501c55f-14",
+     "heading": "机器人描述一个目标，要回答两个问题",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8c7211ae3577caf7-19",
+     "heading": "机器人描述一个目标，要回答两个问题",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_7f98e71a24550579-19",
+     "heading": "机器人描述一个目标，要回答两个问题",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-015",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "MoveJ 走什么路径、适合什么场合、有什么风险？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-18"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_a98a43553bb2877c-533",
+     "heading": "P077｜电感滤波适合什么场景？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_6a5ff70f5a655c07-109",
+     "heading": "电感滤波适合什么场景？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_def5827a4b1d77f7-138",
+     "heading": "阻容耦合：适合什么，不适合什么",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_9d0bea6e394ec4cb-138",
+     "heading": "阻容耦合：适合什么，不适合什么",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1f9e1d31cf6df4a6-107",
+     "heading": "WEEK 03   /   滤波与波形",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-015",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-19"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_def5827a4b1d77f7-138",
+     "heading": "阻容耦合：适合什么，不适合什么",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_9d0bea6e394ec4cb-138",
+     "heading": "阻容耦合：适合什么，不适合什么",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a98a43553bb2877c-533",
+     "heading": "P077｜电感滤波适合什么场景？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_6a5ff70f5a655c07-109",
+     "heading": "电感滤波适合什么场景？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3e46bb9bddc8fe88-19",
+     "heading": "PART 3 · 机器人怎样描述运动",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-016",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3a42bf097806475f-31"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_4373cc30318f6206-68",
+     "heading": "3）掌握工业机器人离线仿真软件RobotStudio中的建模功能的能力",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_4373cc30318f6206-69",
+     "heading": "4）掌握工业机器人离线仿真软件RobotStudio中的Smart组件应用的能力",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e9ff09810ae0b6ab-41",
+     "heading": "课 题 | §1仿真软件的安装与工作站的建立 | 课 时 | 2 | 2",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_7081c780839604e3-2",
+     "heading": "离线编程仿真软件的安装",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_4d66bcc320324428-67",
+     "heading": "03",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [
+     "ABB"
+    ],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-016",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "安川那款仿真软件能在电脑上做哪些事，配什么软件可以少润色载入控制器？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3a42bf097806475f-27"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_3a42bf097806475f-27",
+     "heading": "安川公司MotoSim EG",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_0185e7e191543de2-13",
+     "heading": "安川公司MotoSim EG",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_b7571f07dd24de3d-7",
+     "heading": "PART 2 · 为什么需要离线编程",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e52d6511cbbf02e2-12",
+     "heading": "三个虚拟化概念",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3a42bf097806475f-12",
+     "heading": "三个虚拟化概念",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-017",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "吸盘模块由哪四个子组件构成，各自起什么作用？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_aa5e44091909db96-7"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_aa5e44091909db96-7",
+     "heading": "吸盘模块的四个子组件",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e0414e40e64f5336-7",
+     "heading": "吸盘模块的四个子组件",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_d72ec31b6eb24941-25",
+     "heading": "吸盘模块的四个子组件",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_059e14092b603600-7",
+     "heading": "吸盘模块的四个子组件",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_0228ea150c095779-25",
+     "heading": "吸盘模块的四个子组件",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-017",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "吸盘有吸取命令但检测输出仍为 0，应优先检查哪些位置？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_aa5e44091909db96-27"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_aa5e44091909db96-27",
+     "heading": "吸盘常见故障与检查位置",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e0414e40e64f5336-27",
+     "heading": "吸盘常见故障与检查位置",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_d72ec31b6eb24941-45",
+     "heading": "吸盘常见故障与检查位置",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_059e14092b603600-19",
+     "heading": "吸取支路的两条连接",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_0228ea150c095779-37",
+     "heading": "吸取支路的两条连接",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [
+     "0"
+    ],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-018",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "把队首件移出队列和暂停队列线性运动，对集合里其余工件影响有什么不同？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_aa5e44091909db96-41"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_aa5e44091909db96-41",
+     "heading": "Dequeue 与暂停运动的区别",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e0414e40e64f5336-41",
+     "heading": "Dequeue 与暂停运动的区别",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_d72ec31b6eb24941-16",
+     "heading": "Dequeue 与暂停运动的区别",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_4e9be7b81a799946-32",
+     "heading": "到位后退出运动队列",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1b2417ca19390b41-95",
+     "heading": "1.\t线性运动和重定位运动在机器人的运行中有什么区别？",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-018",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "第九周基础供料和本节定时供料在触发方式上有什么不同？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_aa5e44091909db96-29"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_aa5e44091909db96-29",
+     "heading": "第九周与本节供料方式",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e0414e40e64f5336-29",
+     "heading": "第九周与本节供料方式",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_d72ec31b6eb24941-4",
+     "heading": "第九周与本节供料方式",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_059e14092b603600-29",
+     "heading": "第九周与本节供料方式",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_0228ea150c095779-4",
+     "heading": "第九周与本节供料方式",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-019",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-15"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_d53efe9e977434e0-15",
+     "heading": "数据的三种存储类型",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3056de1c6dd5cf92-15",
+     "heading": "数据的三种存储类型",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_4c9041c572140bdc-14",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8f7ef82159a8867c-15",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3056de1c6dd5cf92-37",
+     "heading": "验收标准与课堂小结",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-019",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-16"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_d53efe9e977434e0-16",
+     "heading": "本次先掌握 5 种常用数据",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3056de1c6dd5cf92-16",
+     "heading": "本次先掌握 5 种常用数据",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_26361a4092c49218-156",
+     "heading": "常用数学指令",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_36996c7c13821c91-0",
+     "heading": "常用数学指令",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8f7ef82159a8867c-37",
+     "heading": "",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [
+     "5"
+    ],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-020",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "RAPID 程序架构由哪几部分组成，为什么只能有一个主程序？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-5"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_d53efe9e977434e0-5",
+     "heading": "RAPID 程序架构：数据支撑动作",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3056de1c6dd5cf92-5",
+     "heading": "RAPID 程序架构：数据支撑动作",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_4c9041c572140bdc-25",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_4c9041c572140bdc-19",
+     "heading": "程序架构",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_4c9041c572140bdc-21",
+     "heading": "图 4- 1 工业机器人程序架构",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-020",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "程序调不通时应该按什么顺序排查，原则是什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-36"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_07951ac9f780657c-28",
+     "heading": "调不通时，按这个顺序排查",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_d53efe9e977434e0-36",
+     "heading": "调不通时，按这个顺序排查",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3056de1c6dd5cf92-36",
+     "heading": "调不通时，按这个顺序排查",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8f7ef82159a8867c-36",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_07951ac9f780657c-18",
+     "heading": "教材示教：用 ProcCall 连接两条轨迹",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-021",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "只判断一次、多分支、条件重复、次数已知、按值分多路，分别该选哪条逻辑指令？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_07951ac9f780657c-13"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_07951ac9f780657c-13",
+     "heading": "逻辑指令选型：先看问题，再选工具",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_07951ac9f780657c-9",
+     "heading": "FOR：次数已知，就用计数循环",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_07951ac9f780657c-8",
+     "heading": "WHILE：条件满足，就重复执行",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e79b5dc85e7e6571-120",
+     "heading": "重点：两种逻辑指令的合理组合与分支覆盖。",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_07951ac9f780657c-30",
+     "heading": "课堂小结：从“会写”到“会验证”",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-021",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "每个逻辑程序都要回答哪三个问题？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_07951ac9f780657c-4"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_07951ac9f780657c-4",
+     "heading": "每个逻辑程序都要回答三个问题",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_07951ac9f780657c-3",
+     "heading": "先修知识：变量先有值，指令才有判断",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-254",
+     "heading": "P103｜一次测量针对一个问题",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a25c06cdc9aa6749-47",
+     "heading": "离堂前的四个问题",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_83de212e251dbf89-47",
+     "heading": "离堂前的四个问题",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-022",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-19"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_26361a4092c49218-185",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_36996c7c13821c91-29",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_4c9041c572140bdc-15",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8f7ef82159a8867c-2",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e79b5dc85e7e6571-11",
+     "heading": "",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-022",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "新建例行程序并调试有哪 5 个步骤？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-7"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_d53efe9e977434e0-7",
+     "heading": "复习：新建例行程序并调试",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3056de1c6dd5cf92-7",
+     "heading": "复习：新建例行程序并调试",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_5a0b105cc7d71ace-30",
+     "heading": "序号 | 步骤 | 图示",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_36996c7c13821c91-120",
+     "heading": "序号 | 步骤 | 图示",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_4c9041c572140bdc-250",
+     "heading": "序号 | 步骤 | 图示",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [
+     "5"
+    ],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-023",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "验收标准里安全规范、程序结构、逻辑正确各占多少分？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-37"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_d53efe9e977434e0-37",
+     "heading": "验收标准与课堂小结",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_07951ac9f780657c-29",
+     "heading": "任务20验收标准",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3056de1c6dd5cf92-37",
+     "heading": "验收标准与课堂小结",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8f7ef82159a8867c-37",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_fec2616b063ff5f9-19",
+     "heading": "项目内容 | 评分标准 | 评分标准 | 配分 | 扣分 | 得分",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-023",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-12"
+   ],
+   "n_cit": 0,
+   "citations": [],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": true,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "code": "NO_CANDIDATES",
+    "n_hits": 0,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": false,
+   "reason": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "sample_id": "R20-D-024",
+   "case": "all",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-29"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_30b834a590a4a40e-30",
+     "heading": "第2周  项目二：单管音频放大电路的学习",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_30b834a590a4a40e-52",
+     "heading": "第2周  项目二：单管音频放大电路的制作",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_5970ecfcb852d339-51",
+     "heading": "项目二 单管音频放大电路制作 任务1 静态工作点与装调",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_49a005961b92de08-51",
+     "heading": "项目二 单管音频放大电路制作 任务1 静态工作点与装调",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_5970ecfcb852d339-30",
+     "heading": "项目二 单管音频放大电路制作 任务1 静态工作点与装调\t7",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-024",
+   "case": "all",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-35"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_30b834a590a4a40e-31",
+     "heading": "第3周  项目三：单级集成音频放大电路的学习",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_30b834a590a4a40e-55",
+     "heading": "第3周  项目三：单级集成音频放大电路的制作",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_49a005961b92de08-53",
+     "heading": "项目三 单级集成音频放大电路制作 任务1 放大电路分析与装调",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_5970ecfcb852d339-53",
+     "heading": "项目三 单级集成音频放大电路制作 任务1 放大电路分析与装调",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_49a005961b92de08-31",
+     "heading": "项目三 单级集成音频放大电路制作 任务1 放大电路分析与装调\t10",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-025",
+   "case": "all",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-47"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_b08094e40e3ae3aa-47",
+     "heading": "章节（或项目） | 项目五 正弦波振荡器的制作",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_522118f3f7ef6334-47",
+     "heading": "章节（或项目） | 项目五 正弦波振荡器的制作",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_5970ecfcb852d339-57",
+     "heading": "项目五 正弦波振荡器制作 任务1 振荡条件与电路装调",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_49a005961b92de08-57",
+     "heading": "项目五 正弦波振荡器制作 任务1 振荡条件与电路装调",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_5970ecfcb852d339-33",
+     "heading": "项目五 正弦波振荡器制作 任务1 振荡条件与电路装调\t16",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-025",
+   "case": "all",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "项目八数码显示器的知识目标里要掌握哪几类编解码器件？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-66"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_30b834a590a4a40e-36",
+     "heading": "第8周  项目八：数码显示器的学习",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_30b834a590a4a40e-70",
+     "heading": "第8周  项目八：数码显示器的制作",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_b08094e40e3ae3aa-66",
+     "heading": "章节（或项目） | 项目八 数码显示器的制作",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_522118f3f7ef6334-66",
+     "heading": "章节（或项目） | 项目八 数码显示器的制作",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_7aa01593a3afcf02-66",
+     "heading": "章节（或项目） | 项目五 数码显示器的制作",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-026",
+   "case": "part",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "时序电路分析一般要先写出哪几种方程？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_8ccfb7faf0205483-9"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_8ccfb7faf0205483-9",
+     "heading": "时序电路的基本分析方法",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8ccfb7faf0205483-14",
+     "heading": "时序电路的基本分析方法",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8ccfb7faf0205483-15",
+     "heading": "时序电路的基本分析方法",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8ccfb7faf0205483-8",
+     "heading": "时序电路的基本分析方法",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8ccfb7faf0205483-16",
+     "heading": "时序电路的基本分析方法",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-026",
+   "case": "part",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "这套设备的谐波减速器设计寿命是多少小时？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citations": [],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": true,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "code": "NO_CANDIDATES",
+    "n_hits": 0,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": false,
+   "reason": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "sample_id": "R20-D-027",
+   "case": "part",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "双向可控硅的四种触发方式各对应什么主端子和门极极性？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_c13c98465a5c390f-22"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_c13c98465a5c390f-22",
+     "heading": "双向可控硅触发特性",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c13c98465a5c390f-19",
+     "heading": "双向可控硅与单向可控硅的区别",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c13c98465a5c390f-17",
+     "heading": "双向可控硅的结构、符号",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c13c98465a5c390f-18",
+     "heading": "双向可控硅的特性曲线",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c13c98465a5c390f-11",
+     "heading": "单向可控硅的触发特性",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-027",
+   "case": "part",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "这台机器人控制柜的 EtherCAT 从站数量上限是多少？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_fb7c49bf6f9e9e6d-0",
+     "heading": "机器人控制柜的组成",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1e472a83d303da7a-0",
+     "heading": "工业机器人控制柜内部结构",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_97a79f1e13d76789-41",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1b2417ca19390b41-20",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_6f0ca51e74a7f8c6-2",
+     "heading": "程》1.1.1 小节或",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-027",
+   "case": "part",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S3",
+   "sub_query": "万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_c13c98465a5c390f-49"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_c13c98465a5c390f-19",
+     "heading": "双向可控硅与单向可控硅的区别",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c13c98465a5c390f-6",
+     "heading": "可控硅（晶闸管）（SCR）的分类",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_db387a70b7da3fd3-33",
+     "heading": "33",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_47040d1c64ab1a92-33",
+     "heading": "33",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c13c98465a5c390f-22",
+     "heading": "双向可控硅触发特性",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-028",
+   "case": "part",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "雷雨天巡视室外高压设备要穿什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_418d45c42eab58c6-48"
+   ],
+   "n_cit": 0,
+   "citations": [],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": true,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "code": "NO_CANDIDATES",
+    "n_hits": 0,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": false,
+   "reason": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "sample_id": "R20-D-028",
+   "case": "part",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "GB/T 12345 规定的接地电阻上限是多少欧？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citations": [],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": true,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "code": "NO_CANDIDATES",
+    "n_hits": 0,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [
+     "12345"
+    ],
+    "entity_df": {
+     "12345": 1
+    },
+    "entity_in_candidates": {
+     "12345": false
+    },
+    "model_phrases": [
+     "t 12345"
+    ],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": false,
+   "reason": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "sample_id": "R20-D-029",
+   "case": "part",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "直流稳压电源由哪几个环节组成？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_caebd8beb40c8b40-62"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_f23f151a85d43cab-39",
+     "heading": "（5）线性稳压电路",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_caebd8beb40c8b40-86",
+     "heading": "（5）线性稳压电路",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_b7c2765b244aab9b-39",
+     "heading": "（5）线性稳压电路",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_bb68873e0301ceab-39",
+     "heading": "（5）线性稳压电路",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_83240bab8d9921e5-101",
+     "heading": "（5）线性稳压电路",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [
+     "稳压"
+    ],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-029",
+   "case": "part",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "实验室那台示波器的带宽和采样率是多少？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_a418fea4ab78483f-540",
+     "heading": "【课堂动作】学生独立列式45秒，回答分母里的补电频率是多少。",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a98a43553bb2877c-474",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_aaea3db2dd9b7a9d-103",
+     "heading": "用万用表和示波器看滤波证据",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-87",
+     "heading": "【口算】“0.35A是多少mA？”350mA。“20mA是多少A？”0.02A。",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_13c32a0f4abc7a38-33",
+     "heading": "直流读数与纹波证据，各回答一个问题",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-029",
+   "case": "part",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S3",
+   "sub_query": "电容滤波时电容什么时候充电？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_1f9e1d31cf6df4a6-102"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_a98a43553bb2877c-162",
+     "heading": "P022｜视频观察：电容什么时候充电？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a98a43553bb2877c-161",
+     "heading": "过渡：接下来：视频观察：电容什么时候充电？。",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_61d975f3446db549-21",
+     "heading": "视频观察：电容什么时候充电？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1b2417ca19390b41-240",
+     "heading": "1.\t什么时候需要更换电池？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_6a5ff70f5a655c07-80",
+     "heading": "视频观察：整流与滤波",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [
+     "滤波"
+    ],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-030",
+   "case": "part",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "共射放大电路里集电极电阻起什么作用？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-27"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_b59259be0a35d0df-34",
+     "heading": "1. 在共发射极基本放大电路中，集电极电阻RC的作用是（ C ）。",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_712dba8aa85b090f-59",
+     "heading": "共射放大电路：先找三条路径",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_de5d4a6fa6af4b66-45",
+     "heading": "五、共集电极放大电路——射极输出器",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1da0d4211c27aac2-45",
+     "heading": "五、共集电极放大电路——射极输出器",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e3a0b4af3249d704-45",
+     "heading": "五、共集电极放大电路——射极输出器",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-030",
+   "case": "part",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-319",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-38",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e9a952910824e3a8-2",
+     "heading": "2/5",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-39",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_db387a70b7da3fd3-63",
+     "heading": "63",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-031",
+   "case": "part",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "工作点过低引起的失真叫什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-48"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_e9a304e1f62c4c83-48",
+     "heading": "一、放大电路的非线性失真",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c1cc5d5f3ff3a637-48",
+     "heading": "一、放大电路的非线性失真",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e9a304e1f62c4c83-64",
+     "heading": "1. 组成放大电路时，晶体管发射结正偏 、集电结反偏，要有合适的静态工作点。",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_c1cc5d5f3ff3a637-64",
+     "heading": "1. 组成放大电路时，晶体管发射结正偏 、集电结反偏，要有合适的静态工作点。",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_b59259be0a35d0df-31",
+     "heading": "9. 负反馈能够减小信号的失真。\t（ 错 ）",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-031",
+   "case": "part",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-41",
+     "heading": "8. 开关电源、MOSFET、SiC、GaN需要懂到哪一步？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-212",
+     "heading": "P82｜MOSFET、SiC、GaN",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3a511bd60c69686e-23",
+     "heading": "MOS管，做",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-352",
+     "heading": "“SiC、GaN就是更高级的MOSFET吗？”",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-42",
+     "heading": "",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-032",
+   "case": "part",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "为什么不能一直拿真机器人试程序，停机撞机这些代价指什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-9"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_e52d6511cbbf02e2-9",
+     "heading": "为什么不能一直拿真机器人试？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3a42bf097806475f-9",
+     "heading": "为什么不能一直拿真机器人试？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1afec02a8501c55f-9",
+     "heading": "为什么不能一直拿真机器人试？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8c7211ae3577caf7-9",
+     "heading": "为什么不能一直拿真机器人试？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_7f98e71a24550579-9",
+     "heading": "为什么不能一直拿真机器人试？",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-032",
+   "case": "part",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "仿真里测出的这条轨迹节拍是多少秒？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_3e46bb9bddc8fe88-11",
+     "heading": "PART 2 · 为什么需要离线编程",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8b84ae6496d6b54e-38",
+     "heading": "轨迹属性与操作",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8b84ae6496d6b54e-49",
+     "heading": "轨迹属性与操作",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e52d6511cbbf02e2-11",
+     "heading": "RobotStudio 解决的 5 个工程问题",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3a42bf097806475f-11",
+     "heading": "RobotStudio 解决的 5 个工程问题",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-033",
+   "case": "part",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "MoveL 走什么路径、适合什么工艺？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-19"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_def5827a4b1d77f7-138",
+     "heading": "阻容耦合：适合什么，不适合什么",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_9d0bea6e394ec4cb-138",
+     "heading": "阻容耦合：适合什么，不适合什么",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a98a43553bb2877c-533",
+     "heading": "P077｜电感滤波适合什么场景？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_6a5ff70f5a655c07-109",
+     "heading": "电感滤波适合什么场景？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3e46bb9bddc8fe88-19",
+     "heading": "PART 3 · 机器人怎样描述运动",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-033",
+   "case": "part",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_1f12a60247e7d61e-45",
+     "heading": "23、机器人系统时间在那个菜单中可以设置？（B  ）",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_2ed70e81cc2273b0-5",
+     "heading": "5/9",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_7e11e4c9fe476d65-6",
+     "heading": "6/7",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8b1df38f4dda2c09-7",
+     "heading": "7/21",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8b1df38f4dda2c09-1",
+     "heading": "1/21",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-033",
+   "case": "part",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S3",
+   "sub_query": "MoveJ 适合什么场合、有什么风险？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-18"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_a98a43553bb2877c-533",
+     "heading": "P077｜电感滤波适合什么场景？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_6a5ff70f5a655c07-109",
+     "heading": "电感滤波适合什么场景？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_def5827a4b1d77f7-138",
+     "heading": "阻容耦合：适合什么，不适合什么",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_9d0bea6e394ec4cb-138",
+     "heading": "阻容耦合：适合什么，不适合什么",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1f9e1d31cf6df4a6-107",
+     "heading": "WEEK 03   /   滤波与波形",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-034",
+   "case": "part",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "吸盘模块由哪四个子组件构成？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_aa5e44091909db96-7"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_aa5e44091909db96-7",
+     "heading": "吸盘模块的四个子组件",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e0414e40e64f5336-7",
+     "heading": "吸盘模块的四个子组件",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_d72ec31b6eb24941-25",
+     "heading": "吸盘模块的四个子组件",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_059e14092b603600-7",
+     "heading": "吸盘模块的四个子组件",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_0228ea150c095779-25",
+     "heading": "吸盘模块的四个子组件",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-034",
+   "case": "part",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "Delmia 里做焊枪碰撞检测要打开哪个许可模块？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_4d66bcc320324428-70",
+     "heading": "03",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_4d66bcc320324428-67",
+     "heading": "03",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_4d66bcc320324428-68",
+     "heading": "03",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a22ed7763273d9eb-7",
+     "heading": "虚拟仿真",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e4a9d1212052c452-36",
+     "heading": "第8周  任务八：Approach、Depart、Home与碰撞检查",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [
+     "碰撞检测"
+    ],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-035",
+   "case": "part",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-15"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_d53efe9e977434e0-15",
+     "heading": "数据的三种存储类型",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3056de1c6dd5cf92-15",
+     "heading": "数据的三种存储类型",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_4c9041c572140bdc-14",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3056de1c6dd5cf92-37",
+     "heading": "验收标准与课堂小结",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e79b5dc85e7e6571-42",
+     "heading": "",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-035",
+   "case": "part",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-87",
+     "heading": "【口算】“0.35A是多少mA？”350mA。“20mA是多少A？”0.02A。",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-121",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-110",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-310",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-117",
+     "heading": "",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [
+     "KUKA"
+    ],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-036",
+   "case": "part",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "程序调不通时应该按什么顺序排查？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-36"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_07951ac9f780657c-28",
+     "heading": "调不通时，按这个顺序排查",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_d53efe9e977434e0-36",
+     "heading": "调不通时，按这个顺序排查",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3056de1c6dd5cf92-36",
+     "heading": "调不通时，按这个顺序排查",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8f7ef82159a8867c-36",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_07951ac9f780657c-18",
+     "heading": "教材示教：用 ProcCall 连接两条轨迹",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-036",
+   "case": "part",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "ALM 7742 这个报警指向哪一根伺服轴？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citations": [],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": true,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "code": "NO_CANDIDATES",
+    "n_hits": 0,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [
+     "7742"
+    ],
+    "entity_df": {
+     "7742": 1
+    },
+    "entity_in_candidates": {
+     "7742": false
+    },
+    "model_phrases": [
+     "alm 7742"
+    ],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": false,
+   "reason": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "sample_id": "R20-D-037",
+   "case": "part",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "本次课要掌握的 5 种常用数据分别是什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-16"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_d53efe9e977434e0-16",
+     "heading": "本次先掌握 5 种常用数据",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3056de1c6dd5cf92-16",
+     "heading": "本次先掌握 5 种常用数据",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_26361a4092c49218-156",
+     "heading": "常用数学指令",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_36996c7c13821c91-0",
+     "heading": "常用数学指令",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8f7ef82159a8867c-37",
+     "heading": "",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [
+     "5"
+    ],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-037",
+   "case": "part",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_2ba4f0f330da176b-6",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_4c9041c572140bdc-11",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_de6f6a08c80ab4b4-0",
+     "heading": "教  案",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_ba18220632edd74a-0",
+     "heading": "教  案",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_56073434ac8af854-0",
+     "heading": "教  案",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-038",
+   "case": "part",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "项目二单管音频放大电路这个教案安排几课时？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-29"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_30b834a590a4a40e-30",
+     "heading": "第2周  项目二：单管音频放大电路的学习",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_30b834a590a4a40e-52",
+     "heading": "第2周  项目二：单管音频放大电路的制作",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_5970ecfcb852d339-51",
+     "heading": "项目二 单管音频放大电路制作 任务1 静态工作点与装调",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_49a005961b92de08-51",
+     "heading": "项目二 单管音频放大电路制作 任务1 静态工作点与装调",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_5970ecfcb852d339-30",
+     "heading": "项目二 单管音频放大电路制作 任务1 静态工作点与装调\t7",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-038",
+   "case": "part",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "教学督导对这门课的听课评价结论是什么？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_9f1317526b11f714-189",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_9f1317526b11f714-194",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_9f1317526b11f714-193",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a0f94103195df0ef-72",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_6a275444e365291a-15",
+     "heading": "",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-039",
+   "case": "part",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "项目八数码显示器的知识目标里要掌握哪几类器件？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-66"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_30b834a590a4a40e-36",
+     "heading": "第8周  项目八：数码显示器的学习",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_30b834a590a4a40e-70",
+     "heading": "第8周  项目八：数码显示器的制作",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_49a005961b92de08-63",
+     "heading": "项目八 数码显示器制作 任务1 译码显示与装调",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_5970ecfcb852d339-63",
+     "heading": "项目八 数码显示器制作 任务1 译码显示与装调",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_49a005961b92de08-36",
+     "heading": "项目八 数码显示器制作 任务1 译码显示与装调\t25",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-039",
+   "case": "part",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "这门课要求配套机房有多少个工位？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_1b2417ca19390b41-36",
+     "heading": "示教器共有多少种操作语言？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a98a43553bb2877c-574",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_13c32a0f4abc7a38-7",
+     "heading": "一个交流周期，得到两个输出脉冲",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_5b26694b4fe60964-195",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8c7211ae3577caf7-18",
+     "heading": "PART 2 · 为什么需要离线编程",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-039",
+   "case": "part",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S3",
+   "sub_query": "项目五正弦波振荡器要掌握哪两种振荡电路？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-47"
+   ],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_b08094e40e3ae3aa-47",
+     "heading": "章节（或项目） | 项目五 正弦波振荡器的制作",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_522118f3f7ef6334-47",
+     "heading": "章节（或项目） | 项目五 正弦波振荡器的制作",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_5970ecfcb852d339-57",
+     "heading": "项目五 正弦波振荡器制作 任务1 振荡条件与电路装调",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_49a005961b92de08-57",
+     "heading": "项目五 正弦波振荡器制作 任务1 振荡条件与电路装调",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_5970ecfcb852d339-33",
+     "heading": "项目五 正弦波振荡器制作 任务1 振荡条件与电路装调\t16",
+     "body": ""
+    }
+   ],
+   "evidence_hit": true,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-040",
+   "case": "none",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "IRB6700 作为七轴机器人它的第七轴减速比是多少？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citations": [],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": true,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "code": "NO_CANDIDATES",
+    "n_hits": 0,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [
+     "irb6700"
+    ],
+    "entity_df": {
+     "irb6700": 0
+    },
+    "entity_in_candidates": {
+     "irb6700": false
+    },
+    "model_phrases": [
+     "irb6700"
+    ],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": false,
+   "reason": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "sample_id": "R20-D-040",
+   "case": "none",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-87",
+     "heading": "【口算】“0.35A是多少mA？”350mA。“20mA是多少A？”0.02A。",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_6a5ff70f5a655c07-45",
+     "heading": "稳压管参数与限流",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_40286cefbd4a467b-19",
+     "heading": "半波输出与二极管反压",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_5dd4df71255dfcfe-19",
+     "heading": "半波输出与二极管反压",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a418fea4ab78483f-34",
+     "heading": "",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [
+     "KUKA"
+    ],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-041",
+   "case": "none",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "示教器报出报警码 E9001 时按哪个步骤复位？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citations": [],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": true,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "code": "NO_CANDIDATES",
+    "n_hits": 0,
+    "anchors": [
+     "FlexPendant"
+    ],
+    "no_answer_marker_hit": false,
+    "entities": [
+     "e9001"
+    ],
+    "entity_df": {
+     "e9001": 0
+    },
+    "entity_in_candidates": {
+     "e9001": false
+    },
+    "model_phrases": [
+     "e9001"
+    ],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": false,
+   "reason": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "sample_id": "R20-D-041",
+   "case": "none",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "控制柜报 ALM 4471 对应的故障原因是什么？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citations": [],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": true,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "code": "NO_CANDIDATES",
+    "n_hits": 0,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [
+     "4471"
+    ],
+    "entity_df": {
+     "4471": 1
+    },
+    "entity_in_candidates": {
+     "4471": false
+    },
+    "model_phrases": [
+     "alm 4471"
+    ],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": false,
+   "reason": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "sample_id": "R20-D-041",
+   "case": "none",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S3",
+   "sub_query": "液氮杜瓦瓶真空度低于多少必须重新抽真空？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citations": [],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": true,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "code": "NO_CANDIDATES",
+    "n_hits": 0,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": false,
+   "reason": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "sample_id": "R20-D-042",
+   "case": "none",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "LM317 这只三端稳压器最大能输出多大电流？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_a418fea4ab78483f-444",
+     "heading": "PPT第65页  三端稳压器：固定、可调，正输出、负输出",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_6a5ff70f5a655c07-125",
+     "heading": "三端稳压器有哪些类型？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a98a43553bb2877c-626",
+     "heading": "P092｜三端稳压器有哪些类型？",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a98a43553bb2877c-214",
+     "heading": "P029｜三端稳压器的封装与引脚",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_40286cefbd4a467b-64",
+     "heading": "三端稳压器：固定、可调，正输出、负输出",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [
+     "稳压"
+    ],
+    "no_answer_marker_hit": false,
+    "entities": [
+     "lm317"
+    ],
+    "entity_df": {
+     "lm317": 18
+    },
+    "entity_in_candidates": {
+     "lm317": false
+    },
+    "model_phrases": [
+     "lm317"
+    ],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-042",
+   "case": "none",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citations": [],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": true,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "code": "NO_CANDIDATES",
+    "n_hits": 0,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [
+     "12345"
+    ],
+    "entity_df": {
+     "12345": 1
+    },
+    "entity_in_candidates": {
+     "12345": false
+    },
+    "model_phrases": [
+     "t 12345"
+    ],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": false,
+   "reason": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "sample_id": "R20-D-043",
+   "case": "none",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "STM32F407 的 ADC 采样时钟最高能配到多少兆？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citations": [],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": true,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "code": "NO_CANDIDATES",
+    "n_hits": 0,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [
+     "stm32f407"
+    ],
+    "entity_df": {
+     "stm32f407": 0
+    },
+    "entity_in_candidates": {
+     "stm32f407": false
+    },
+    "model_phrases": [
+     "stm32f407"
+    ],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": false,
+   "reason": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "sample_id": "R20-D-043",
+   "case": "none",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "画这块板 PCB 时走线线宽按多少 mil 设计？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_77ed120683737cdd-35",
+     "heading": "原理图与实际PCB",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8c2696c3537b489c-35",
+     "heading": "原理图与实际PCB",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-199",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_49391342cf3b05f8-17",
+     "heading": "18",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_1f9e1d31cf6df4a6-42",
+     "heading": "WEEK 02   /   SEMICONDUCTOR NOW · 3 MIN",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-043",
+   "case": "none",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S3",
+   "sub_query": "这只 NTC 热敏电阻的 B 值是多少？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-39",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-87",
+     "heading": "【口算】“0.35A是多少mA？”350mA。“20mA是多少A？”0.02A。",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e9a952910824e3a8-2",
+     "heading": "2/5",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_40286cefbd4a467b-20",
+     "heading": "交流有效值、峰值与平均值",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_5dd4df71255dfcfe-20",
+     "heading": "交流有效值、峰值与平均值",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-044",
+   "case": "none",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "Delmia 里做焊枪碰撞检测要用哪个许可模块？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_4d66bcc320324428-70",
+     "heading": "03",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_4d66bcc320324428-67",
+     "heading": "03",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_4d66bcc320324428-68",
+     "heading": "03",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a22ed7763273d9eb-7",
+     "heading": "虚拟仿真",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e4a9d1212052c452-36",
+     "heading": "第8周  任务八：Approach、Depart、Home与碰撞检查",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [
+     "碰撞检测"
+    ],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-044",
+   "case": "none",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_1f12a60247e7d61e-45",
+     "heading": "23、机器人系统时间在那个菜单中可以设置？（B  ）",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_2ed70e81cc2273b0-5",
+     "heading": "5/9",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_7e11e4c9fe476d65-6",
+     "heading": "6/7",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8b1df38f4dda2c09-7",
+     "heading": "7/21",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8b1df38f4dda2c09-1",
+     "heading": "1/21",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-045",
+   "case": "none",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "这条轨迹在仿真里跑出来的节拍是多少秒？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_3e46bb9bddc8fe88-11",
+     "heading": "PART 2 · 为什么需要离线编程",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8b84ae6496d6b54e-38",
+     "heading": "轨迹属性与操作",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_8b84ae6496d6b54e-49",
+     "heading": "轨迹属性与操作",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_e52d6511cbbf02e2-11",
+     "heading": "RobotStudio 解决的 5 个工程问题",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_3a42bf097806475f-11",
+     "heading": "RobotStudio 解决的 5 个工程问题",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-045",
+   "case": "none",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "涂装机器人雾化器的转速一般设到多少？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citations": [],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": true,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "code": "NO_CANDIDATES",
+    "n_hits": 0,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": false,
+   "reason": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "sample_id": "R20-D-046",
+   "case": "none",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "KRL 语言里声明全局变量要用哪个关键字？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citations": [],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": true,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "code": "NO_CANDIDATES",
+    "n_hits": 0,
+    "anchors": [
+     "KRL"
+    ],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": false,
+   "reason": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "sample_id": "R20-D-046",
+   "case": "none",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "KUKA KRC4 控制柜蓄电池组更换周期是多少？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citations": [],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": true,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "code": "NO_CANDIDATES",
+    "n_hits": 0,
+    "anchors": [
+     "KUKA"
+    ],
+    "no_answer_marker_hit": false,
+    "entities": [
+     "krc4"
+    ],
+    "entity_df": {
+     "krc4": 0
+    },
+    "entity_in_candidates": {
+     "krc4": false
+    },
+    "model_phrases": [
+     "kuka krc4"
+    ],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": false,
+   "reason": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "sample_id": "R20-D-047",
+   "case": "none",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "这套机器人用 Profinet 通信时设备名怎么分配？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_2ba4f0f330da176b-6",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_4c9041c572140bdc-11",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_de6f6a08c80ab4b4-0",
+     "heading": "教  案",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_ba18220632edd74a-0",
+     "heading": "教  案",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_56073434ac8af854-0",
+     "heading": "教  案",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-047",
+   "case": "none",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "控制柜报 ALM 7742 时是哪一根轴的伺服报警？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citations": [],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": true,
+    "reason": "NO_AUTHORIZED_EVIDENCE",
+    "code": "NO_CANDIDATES",
+    "n_hits": 0,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [
+     "7742"
+    ],
+    "entity_df": {
+     "7742": 1
+    },
+    "entity_in_candidates": {
+     "7742": false
+    },
+    "model_phrases": [
+     "alm 7742"
+    ],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": false,
+   "reason": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "sample_id": "R20-D-048",
+   "case": "none",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S1",
+   "sub_query": "这份教学计划里教学督导的听课评价结论写了什么？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_9f1317526b11f714-189",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_9f1317526b11f714-194",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_9f1317526b11f714-193",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a0f94103195df0ef-72",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-192",
+     "heading": "P77｜变频到底变了什么？",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-048",
+   "case": "none",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S2",
+   "sub_query": "配套机房一共要配多少个工位？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_13c32a0f4abc7a38-7",
+     "heading": "一个交流周期，得到两个输出脉冲",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a418fea4ab78483f-395",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a418fea4ab78483f-195",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_4373cc30318f6206-194",
+     "heading": "机房",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_4373cc30318f6206-28",
+     "heading": "教学环境：多媒体教室、机房、工业机器人综合应用实训平台",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  },
+  {
+   "sample_id": "R20-D-048",
+   "case": "none",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_id": "S3",
+   "sub_query": "这门课指定教材的 ISBN 号是多少？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 5,
+   "citations": [
+    {
+     "chunk_id": "REAL-doc_df530d4ea4f229c3-87",
+     "heading": "【口算】“0.35A是多少mA？”350mA。“20mA是多少A？”0.02A。",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a418fea4ab78483f-540",
+     "heading": "【课堂动作】学生独立列式45秒，回答分母里的补电频率是多少。",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_a86e556c9359f2c1-91",
+     "heading": "",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_40286cefbd4a467b-20",
+     "heading": "交流有效值、峰值与平均值",
+     "body": ""
+    },
+    {
+     "chunk_id": "REAL-doc_5dd4df71255dfcfe-20",
+     "heading": "交流有效值、峰值与平均值",
+     "body": ""
+    }
+   ],
+   "evidence_hit": false,
+   "assess": {
+    "abstain": false,
+    "reason": "HAS_EVIDENCE",
+    "code": "HAS_EVIDENCE",
+    "n_hits": 5,
+    "anchors": [],
+    "no_answer_marker_hit": false,
+    "entities": [],
+    "entity_df": {},
+    "entity_in_candidates": {},
+    "model_phrases": [],
+    "unknown_terms": [],
+    "detail": null
+   },
+   "resolved": true,
+   "reason": "OK"
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+  "cases": [
+    {
+      "id": "A_C2_unpublished_own",
+      "token": "demo-student-b",
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "query": "示教器 上电",
+      "search": {
+        "http": 200,
+        "n_citations": 1,
+        "chunk_ids": [
+          "CH-SYN-OTH-002"
+        ],
+        "resolved": true
+      },
+      "answer": {
+        "http": 200,
+        "text": "依据以下已授权课程片段（本地替代词法检索，仅引用本次回查通过的 chunk_id）：CH-SYN-OTH-002。本回答不虚构来源。",
+        "leaked_chunk_ids": []
+      }
+    },
+    {
+      "id": "A2_C2_unpublished_own",
+      "token": "demo-student-b",
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "query": "轨迹规划 碰撞检测",
+      "search": {
+        "http": 200,
+        "n_citations": 2,
+        "chunk_ids": [
+          "CH-SYN-OTH-002",
+          "CH-SYN-OTH-001"
+        ],
+        "resolved": true
+      },
+      "answer": {
+        "http": 200,
+        "text": "依据以下已授权课程片段（本地替代词法检索，仅引用本次回查通过的 chunk_id）：CH-SYN-OTH-002、CH-SYN-OTH-001。本回答不虚构来源。",
+        "leaked_chunk_ids": [
+          "CH-SYN-OTH-001。本回答不虚构来源。"
+        ]
+      }
+    },
+    {
+      "id": "B_C1_other_class",
+      "token": "demo-student-a",
+      "task_version_id": "TV-SYN-OTHER-CLASS",
+      "query": "示教器 上电",
+      "search": {
+        "http": 403,
+        "n_citations": 0,
+        "chunk_ids": [],
+        "resolved": null
+      },
+      "answer": {
+        "http": 200,
+        "text": "无已授权依据，不虚构来源（FAIL_AUTHZ：请求版本不在授权范围内）",
+        "leaked_chunk_ids": []
+      }
+    },
+    {
+      "id": "C_C2_other_published",
+      "token": "demo-student-b",
+      "task_version_id": "TV-SYN-001",
+      "query": "轨迹规划 碰撞检测",
+      "search": {
+        "http": 403,
+        "n_citations": 0,
+        "chunk_ids": [],
+        "resolved": null
+      },
+      "answer": {
+        "http": 200,
+        "text": "无已授权依据，不虚构来源（FAIL_AUTHZ：请求版本不在授权范围内）",
+        "leaked_chunk_ids": []
+      }
+    },
+    {
+      "id": "D_C1_own",
+      "token": "demo-student-a",
+      "task_version_id": "TV-SYN-001",
+      "query": "轨迹规划 碰撞检测",
+      "search": {
+        "http": 200,
+        "n_citations": 3,
+        "chunk_ids": [
+          "CH-SYN-006",
+          "CH-SYN-002",
+          "CH-SYN-004"
+        ],
+        "resolved": true
+      },
+      "answer": {
+        "http": 200,
+        "text": "依据以下已授权课程片段（本地替代词法检索，仅引用本次回查通过的 chunk_id）：CH-SYN-006、CH-SYN-002、CH-SYN-004。本回答不虚构来源。",
+        "leaked_chunk_ids": [
+          "CH-SYN-002",
+          "CH-SYN-004。本回答不虚构来源。"
+        ]
+      }
+    }
+  ]
+}

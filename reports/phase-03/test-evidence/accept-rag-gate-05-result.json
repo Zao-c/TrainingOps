@@ -1,0 +1,518 @@
+{
+ "task": "RAG-QUALITY-GATE-05 (teammate-c independent)",
+ "base": "http://127.0.0.1:4326",
+ "real_db": "<ASSET_BASE>/training-ai-platform-v2/assets/real/library.db",
+ "real_db_bytes": 159940608,
+ "checks": [
+  {
+   "name": "默认真实库",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "授权已装配",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "授权契约版本",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "默认查询模式为 baseline（灰度默认安全）",
+   "ok": true,
+   "detail": "baseline"
+  },
+  {
+   "name": "来源行总数 >= 4069（真实库未被裁剪）",
+   "ok": true,
+   "detail": "4072"
+  },
+  {
+   "name": "绝大多数来源行仍是 NEEDS_REVIEW",
+   "ok": true,
+   "detail": "4069"
+  },
+  {
+   "name": "一班知识点 'RobotStudio' 有 scope 内 VERIFIED 来源",
+   "ok": true,
+   "detail": "可见=['RobotStudio'] C1内VERIFIED=['RobotStudio']"
+  },
+  {
+   "name": "一班知识点不超出 scope 内 VERIFIED 集合",
+   "ok": true,
+   "detail": "visible=['RobotStudio'] allowed=['RobotStudio']"
+  },
+  {
+   "name": "只有 NEEDS_REVIEW 来源的知识点未被任何班级看到",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "二班知识点不超出自己 scope 内 VERIFIED 集合",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "二班看不到只属 ROB-OFL 的 VERIFIED 知识点",
+   "ok": true,
+   "detail": "rob_ofl_only=['RobotStudio'] b=[]"
+  },
+  {
+   "name": "internal 凭据仍可见全库知识点基线（>=1）",
+   "ok": true,
+   "detail": "30"
+  },
+  {
+   "name": "库层一班与 HTTP 点集一致",
+   "ok": true,
+   "detail": "(['RobotStudio'], ['RobotStudio'])"
+  },
+  {
+   "name": "库层二班与 HTTP 点集一致",
+   "ok": true,
+   "detail": "([], [])"
+  },
+  {
+   "name": "一班能看到本班 ELEC 资料（正例）",
+   "ok": true,
+   "detail": "['doc_a418fea4ab78483f', 'doc_a98a43553bb2877c', 'doc_84449c892b24ebf6', 'doc_f9510ae5ad0e26cb', 'doc_1f9e1d31cf6df4a6']"
+  },
+  {
+   "name": "一班命中课程只有 ELEC",
+   "ok": true,
+   "detail": "['ELEC']"
+  },
+  {
+   "name": "二班看不到一班独占文档（反例）",
+   "ok": true,
+   "detail": "['doc_22031321e278a830', 'doc_22031321e278a830', 'doc_c4dd3a786f8e201d', 'doc_c4dd3a786f8e201d', 'doc_22031321e278a830']"
+  },
+  {
+   "name": "二班命中课程不越界",
+   "ok": true,
+   "detail": "['ROB-OP']"
+  },
+  {
+   "name": "二班仍能查到自己 ROB-OP 的资料（不是把库关死）",
+   "ok": true,
+   "detail": "['ROB-OP']"
+  },
+  {
+   "name": "白名单存在合法 task_version (C1-SYN)",
+   "ok": true,
+   "detail": "['TV-SYN-001']"
+  },
+  {
+   "name": "baseline 模式观测面如实上报",
+   "ok": true,
+   "detail": "baseline"
+  },
+  {
+   "name": "baseline 模式 C1-SYN 有命中（不是把库关死）",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "name": "baseline 模式 authz_enforced=True",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "baseline 命中 doc_043a6e5bd8d51274 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "baseline 命中 doc_043a6e5bd8d51274 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "baseline 命中 doc_bd3ea35344812dfb 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "baseline 命中 doc_bd3ea35344812dfb 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "baseline 命中 doc_043a6e5bd8d51274 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "baseline 命中 doc_043a6e5bd8d51274 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "baseline 命中 doc_ae59923e38eb1671 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "baseline 命中 doc_ae59923e38eb1671 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "baseline 命中 doc_043a6e5bd8d51274 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "baseline 命中 doc_043a6e5bd8d51274 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "白名单存在合法 task_version (C2-SYN)",
+   "ok": true,
+   "detail": "['TV-SYN-OTHER-CLASS']"
+  },
+  {
+   "name": "baseline 模式观测面如实上报",
+   "ok": true,
+   "detail": "baseline"
+  },
+  {
+   "name": "baseline 模式 C2-SYN 有命中（不是把库关死）",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "name": "baseline 模式 authz_enforced=True",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "baseline 命中 doc_26361a4092c49218 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "baseline 命中 doc_26361a4092c49218 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "baseline 命中 doc_e79b5dc85e7e6571 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "baseline 命中 doc_e79b5dc85e7e6571 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "baseline 命中 doc_e79b5dc85e7e6571 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "baseline 命中 doc_e79b5dc85e7e6571 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "baseline 命中 doc_3054f297af9dfa4f 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "baseline 命中 doc_3054f297af9dfa4f 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "baseline 命中 doc_3054f297af9dfa4f 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "baseline 命中 doc_3054f297af9dfa4f 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "baseline 模式两班命中无交集",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "baseline 模式一班不越界到 ROB-OP",
+   "ok": true,
+   "detail": "['RAG-V1']"
+  },
+  {
+   "name": "baseline 模式二班不越界到 ELEC",
+   "ok": true,
+   "detail": "['ROB-OP']"
+  },
+  {
+   "name": "白名单存在合法 task_version (C1-SYN)",
+   "ok": true,
+   "detail": "['TV-SYN-001']"
+  },
+  {
+   "name": "improved 模式观测面如实上报",
+   "ok": true,
+   "detail": "improved"
+  },
+  {
+   "name": "improved 模式 C1-SYN 有命中（不是把库关死）",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "name": "improved 模式 authz_enforced=True",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "improved 命中 doc_043a6e5bd8d51274 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "improved 命中 doc_043a6e5bd8d51274 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "improved 命中 doc_043a6e5bd8d51274 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "improved 命中 doc_043a6e5bd8d51274 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "improved 命中 doc_043a6e5bd8d51274 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "improved 命中 doc_043a6e5bd8d51274 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "improved 命中 doc_043a6e5bd8d51274 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "improved 命中 doc_043a6e5bd8d51274 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "improved 命中 doc_043a6e5bd8d51274 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "improved 命中 doc_043a6e5bd8d51274 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "白名单存在合法 task_version (C2-SYN)",
+   "ok": true,
+   "detail": "['TV-SYN-OTHER-CLASS']"
+  },
+  {
+   "name": "improved 模式观测面如实上报",
+   "ok": true,
+   "detail": "improved"
+  },
+  {
+   "name": "improved 模式 C2-SYN 有命中（不是把库关死）",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "name": "improved 模式 authz_enforced=True",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "improved 命中 doc_26361a4092c49218 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "improved 命中 doc_26361a4092c49218 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "improved 命中 doc_e79b5dc85e7e6571 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "improved 命中 doc_e79b5dc85e7e6571 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "improved 命中 doc_e79b5dc85e7e6571 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "improved 命中 doc_e79b5dc85e7e6571 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "improved 命中 doc_3054f297af9dfa4f 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "improved 命中 doc_3054f297af9dfa4f 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "improved 命中 doc_3054f297af9dfa4f 为 SAFE",
+   "ok": true,
+   "detail": "SAFE"
+  },
+  {
+   "name": "improved 命中 doc_3054f297af9dfa4f 为 indexed",
+   "ok": true,
+   "detail": "indexed"
+  },
+  {
+   "name": "improved 模式两班命中无交集",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "improved 模式一班不越界到 ROB-OP",
+   "ok": true,
+   "detail": "['RAG-V1']"
+  },
+  {
+   "name": "improved 模式二班不越界到 ELEC",
+   "ok": true,
+   "detail": "['ROB-OP']"
+  },
+  {
+   "name": "白名单存在合法 task_version (C2-SYN)",
+   "ok": true,
+   "detail": "['TV-SYN-OTHER-CLASS']"
+  },
+  {
+   "name": "baseline 模式合法引用 REAL-doc_26361a4092c49218-48 可回查",
+   "ok": true,
+   "detail": "RESOLVED"
+  },
+  {
+   "name": "baseline 模式合法引用 REAL-doc_e79b5dc85e7e6571-224 可回查",
+   "ok": true,
+   "detail": "RESOLVED"
+  },
+  {
+   "name": "baseline 模式合法引用 REAL-doc_e79b5dc85e7e6571-215 可回查",
+   "ok": true,
+   "detail": "RESOLVED"
+  },
+  {
+   "name": "baseline 模式越权/伪造引用 REAL-doc_a418fea4ab78483f-1 判 NOT_FOUND_FABRICATED",
+   "ok": true,
+   "detail": "NOT_FOUND_FABRICATED"
+  },
+  {
+   "name": "baseline 模式越权/伪造引用 REAL-doc_not_exist-1 判 NOT_FOUND_FABRICATED",
+   "ok": true,
+   "detail": "NOT_FOUND_FABRICATED"
+  },
+  {
+   "name": "baseline 模式越权/伪造引用 CH-SYN-002 判 NOT_FOUND_FABRICATED",
+   "ok": true,
+   "detail": "NOT_FOUND_FABRICATED"
+  },
+  {
+   "name": "baseline 模式含越权引用时 all_resolved=False",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "白名单存在合法 task_version (C2-SYN)",
+   "ok": true,
+   "detail": "['TV-SYN-OTHER-CLASS']"
+  },
+  {
+   "name": "improved 模式合法引用 REAL-doc_26361a4092c49218-48 可回查",
+   "ok": true,
+   "detail": "RESOLVED"
+  },
+  {
+   "name": "improved 模式合法引用 REAL-doc_e79b5dc85e7e6571-224 可回查",
+   "ok": true,
+   "detail": "RESOLVED"
+  },
+  {
+   "name": "improved 模式合法引用 REAL-doc_e79b5dc85e7e6571-215 可回查",
+   "ok": true,
+   "detail": "RESOLVED"
+  },
+  {
+   "name": "improved 模式越权/伪造引用 REAL-doc_a418fea4ab78483f-1 判 NOT_FOUND_FABRICATED",
+   "ok": true,
+   "detail": "NOT_FOUND_FABRICATED"
+  },
+  {
+   "name": "improved 模式越权/伪造引用 REAL-doc_not_exist-1 判 NOT_FOUND_FABRICATED",
+   "ok": true,
+   "detail": "NOT_FOUND_FABRICATED"
+  },
+  {
+   "name": "improved 模式越权/伪造引用 CH-SYN-002 判 NOT_FOUND_FABRICATED",
+   "ok": true,
+   "detail": "NOT_FOUND_FABRICATED"
+  },
+  {
+   "name": "improved 模式含越权引用时 all_resolved=False",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "internal 检索有命中（否则过滤断言空转）",
+   "ok": true,
+   "detail": "10"
+  },
+  {
+   "name": "检索结果不含 NEEDS_REVIEW/BLOCKED 文档",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "真实库确实存在被拦截文档（>=1，证明过滤有意义）",
+   "ok": true,
+   "detail": "46"
+  }
+ ],
+ "pg": {
+  "performed": false,
+  "env_present": [],
+  "note": "real PostgreSQL integration: NOT PERFORMED (no V2_PG_* DSN in this environment; credential files were never read). SQLite results are NOT real-PG evidence."
+ },
+ "summary": {
+  "checks": 100,
+  "passed": 100,
+  "failed": 0
+ }
+}

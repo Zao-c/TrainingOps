@@ -1,0 +1,251 @@
+{
+ "core_docs": [
+  {
+   "doc_id": "doc_6fd5a7154a9ddd02",
+   "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第1章.pdf",
+   "status": "SAFE"
+  },
+  {
+   "doc_id": "doc_c2596f944d25f442",
+   "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第2章.pdf",
+   "status": "SAFE"
+  },
+  {
+   "doc_id": "doc_c7a0b23a32eb8076",
+   "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第3章.pdf",
+   "status": "SAFE"
+  },
+  {
+   "doc_id": "doc_45b01282cc793ed2",
+   "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第4章.pdf",
+   "status": "SAFE"
+  },
+  {
+   "doc_id": "doc_9cec9fa8f4da7297",
+   "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第5章.pdf",
+   "status": "SAFE"
+  },
+  {
+   "doc_id": "doc_7eba39921bb8b57a",
+   "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第6章.pdf",
+   "status": "SAFE"
+  },
+  {
+   "doc_id": "doc_7d54275b32f8a77e",
+   "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第7章.pdf",
+   "status": "SAFE"
+  },
+  {
+   "doc_id": "doc_0d58909a0b34a0c7",
+   "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第8章.pdf",
+   "status": "SAFE"
+  },
+  {
+   "doc_id": "doc_043a6e5bd8d51274",
+   "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+   "status": "SAFE"
+  }
+ ],
+ "gt_equivalence": [
+  {
+   "sample": "R20-D-001",
+   "sub": "S1",
+   "query": "时序电路分析时一般要先写出哪几种方程？",
+   "chapter": "10",
+   "gt_doc": "doc_8ccfb7faf0205483",
+   "gt_rel_path": "robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf",
+   "gt_body_len": 263,
+   "best_core": null,
+   "verdict": "NO_CANDIDATE"
+  },
+  {
+   "sample": "R20-D-001",
+   "sub": "S2",
+   "query": "用集成计数器做任意进制计数器时，同步级联有哪两种接法？",
+   "chapter": "10",
+   "gt_doc": "doc_8ccfb7faf0205483",
+   "gt_rel_path": "robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf",
+   "gt_body_len": 245,
+   "best_core": null,
+   "verdict": "NO_CANDIDATE"
+  },
+  {
+   "sample": "R20-D-001",
+   "sub": "S3",
+   "query": "简易频率计数码管不显示时应该按什么顺序逐级排查？",
+   "chapter": "10",
+   "gt_doc": "doc_8ccfb7faf0205483",
+   "gt_rel_path": "robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf",
+   "gt_body_len": 248,
+   "best_core": null,
+   "verdict": "NO_CANDIDATE"
+  },
+  {
+   "sample": "R20-D-002",
+   "sub": "S1",
+   "query": "用万用表怎么区分双向晶闸管的门极和主端子？",
+   "chapter": "6",
+   "gt_doc": "doc_c13c98465a5c390f",
+   "gt_rel_path": "robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf",
+   "gt_body_len": 255,
+   "best_core": {
+    "doc_id": "doc_7eba39921bb8b57a",
+    "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第6章.pdf",
+    "status": "SAFE",
+    "cov": 0.0172,
+    "n_core": 2363,
+    "n_gt": 174,
+    "n_inter": 3
+   },
+   "verdict": "NOT_EQUIVALENT"
+  },
+  {
+   "sample": "R20-D-002",
+   "sub": "S2",
+   "query": "双向可控硅的四种触发方式分别落在哪个象限？",
+   "chapter": "6",
+   "gt_doc": "doc_c13c98465a5c390f",
+   "gt_rel_path": "robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf",
+   "gt_body_len": 207,
+   "best_core": {
+    "doc_id": "doc_7eba39921bb8b57a",
+    "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第6章.pdf",
+    "status": "SAFE",
+    "cov": 0.08,
+    "n_core": 2363,
+    "n_gt": 50,
+    "n_inter": 4
+   },
+   "verdict": "NOT_EQUIVALENT"
+  },
+  {
+   "sample": "R20-D-004",
+   "sub": "S1",
+   "query": "逻辑代数里的变量能取哪些值，0 和 1 表示数值大小吗？",
+   "chapter": "7",
+   "gt_doc": "doc_cc538688833ba5cf",
+   "gt_rel_path": "robot-teaching-assistant/data/excluded/unrelated/第7章 门电路及其应用（转换副本）.pdf",
+   "gt_body_len": 280,
+   "best_core": {
+    "doc_id": "doc_7d54275b32f8a77e",
+    "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第7章.pdf",
+    "status": "SAFE",
+    "cov": 0.0219,
+    "n_core": 1981,
+    "n_gt": 137,
+    "n_inter": 3
+   },
+   "verdict": "NOT_EQUIVALENT"
+  },
+  {
+   "sample": "R20-D-004",
+   "sub": "S2",
+   "query": "二极管的单向导电性在正偏和反偏时分别是什么表现？",
+   "chapter": "7",
+   "gt_doc": "doc_cc538688833ba5cf",
+   "gt_rel_path": "robot-teaching-assistant/data/excluded/unrelated/第7章 门电路及其应用（转换副本）.pdf",
+   "gt_body_len": 300,
+   "best_core": {
+    "doc_id": "doc_7d54275b32f8a77e",
+    "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第7章.pdf",
+    "status": "SAFE",
+    "cov": 0.02,
+    "n_core": 1981,
+    "n_gt": 150,
+    "n_inter": 3
+   },
+   "verdict": "NOT_EQUIVALENT"
+  },
+  {
+   "sample": "R20-D-005",
+   "sub": "S1",
+   "query": "发光二极管正向导通电压大概多少、正常工作电流范围是多少？",
+   "chapter": "1",
+   "gt_doc": "doc_a8b8642ea125a53b",
+   "gt_rel_path": "robot-teaching-assistant/data/excluded/unrelated/第1章 半导体二极管及其应用（1）（转换副本）.pdf",
+   "gt_body_len": 323,
+   "best_core": {
+    "doc_id": "doc_6fd5a7154a9ddd02",
+    "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第1章.pdf",
+    "status": "SAFE",
+    "cov": 0.0321,
+    "n_core": 2169,
+    "n_gt": 187,
+    "n_inter": 6
+   },
+   "verdict": "NOT_EQUIVALENT"
+  },
+  {
+   "sample": "R20-D-005",
+   "sub": "S2",
+   "query": "理想运放的几个理想化参数分别趋向什么值？",
+   "chapter": "3",
+   "gt_doc": "doc_b4e3d8d54ae3673d",
+   "gt_rel_path": "robot-teaching-assistant/data/excluded/unrelated/第3章 集成运算放大电路及其应用（1）（转换副本）.pdf",
+   "gt_body_len": 155,
+   "best_core": {
+    "doc_id": "doc_c7a0b23a32eb8076",
+    "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第3章.pdf",
+    "status": "SAFE",
+    "cov": 0.0556,
+    "n_core": 2420,
+    "n_gt": 90,
+    "n_inter": 5
+   },
+   "verdict": "NOT_EQUIVALENT"
+  },
+  {
+   "sample": "R20-D-026",
+   "sub": "S1",
+   "query": "时序电路分析一般要先写出哪几种方程？",
+   "chapter": "10",
+   "gt_doc": "doc_8ccfb7faf0205483",
+   "gt_rel_path": "robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf",
+   "gt_body_len": 263,
+   "best_core": null,
+   "verdict": "NO_CANDIDATE"
+  },
+  {
+   "sample": "R20-D-027",
+   "sub": "S1",
+   "query": "双向可控硅的四种触发方式各对应什么主端子和门极极性？",
+   "chapter": "6",
+   "gt_doc": "doc_c13c98465a5c390f",
+   "gt_rel_path": "robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf",
+   "gt_body_len": 207,
+   "best_core": {
+    "doc_id": "doc_7eba39921bb8b57a",
+    "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第6章.pdf",
+    "status": "SAFE",
+    "cov": 0.08,
+    "n_core": 2363,
+    "n_gt": 50,
+    "n_inter": 4
+   },
+   "verdict": "NOT_EQUIVALENT"
+  },
+  {
+   "sample": "R20-D-027",
+   "sub": "S3",
+   "query": "万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+   "chapter": "6",
+   "gt_doc": "doc_c13c98465a5c390f",
+   "gt_rel_path": "robot-teaching-assistant/data/excluded/unrelated/第6章 可控整流电路及其应用（转换副本）.pdf",
+   "gt_body_len": 255,
+   "best_core": {
+    "doc_id": "doc_7eba39921bb8b57a",
+    "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人技术基础第6章.pdf",
+    "status": "SAFE",
+    "cov": 0.0172,
+    "n_core": 2363,
+    "n_gt": 174,
+    "n_inter": 3
+   },
+   "verdict": "NOT_EQUIVALENT"
+  }
+ ],
+ "summary": {
+  "NO_CANDIDATE": 4,
+  "NOT_EQUIVALENT": 8
+ }
+}

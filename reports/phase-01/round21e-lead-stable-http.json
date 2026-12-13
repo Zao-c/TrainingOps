@@ -1,0 +1,143 @@
+{
+  "mode": "grounded",
+  "questions": [
+    {
+      "id": "Q1",
+      "query": "时序电路分析要写出哪几种方程",
+      "answer": "根据已授权资料，需要写出：时钟方程、输出方程、驱动方程。时序电路的基本分析方法。仔细观察、分析给定时序电路，然后再逐一写出。因为任何时序电路的状态，都是由组成该时序电路的各个。可见上图所示是一个同步时序电路。\n（依据：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第9页（PDF 页码 unit_index=9））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第14页（PDF 页码 unit_index=14）））",
+      "n_citations": 3,
+      "citation_ids": [
+        "REAL-doc_8ccfb7faf0205483-9",
+        "REAL-doc_8ccfb7faf0205483-14",
+        "REAL-doc_8ccfb7faf0205483-15"
+      ],
+      "retrieval_status": "HIT",
+      "intent": "ASK_STEP_KNOWLEDGE",
+      "latency_ms": 787.3
+    },
+    {
+      "id": "Q2",
+      "query": "雷雨天巡视室外高压设备要穿什么",
+      "answer": "1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。3、雨天操作室外高压设备时，绝缘棒应有防雨罩，应穿绝缘靴。2、高压设备发生接地时，室内不得接近故障点4m以内，室外不得接近故障点8米以内，进入上述范围人员必须穿绝缘靴。\n（依据：robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。（第48张幻灯片（unit_index=48）））",
+      "n_citations": 3,
+      "citation_ids": [
+        "REAL-doc_418d45c42eab58c6-48",
+        "REAL-doc_418d45c42eab58c6-54",
+        "REAL-doc_418d45c42eab58c6-47"
+      ],
+      "retrieval_status": "HIT",
+      "intent": "ASK_STEP_KNOWLEDGE",
+      "latency_ms": 662.0
+    },
+    {
+      "id": "Q3",
+      "query": "EtherCAT 从站数量上限是多少",
+      "answer": "资料缺口：检索到的资料里没有出现「EtherCAT」，无法据此回答该问题，因此不作答以免编造。",
+      "n_citations": 3,
+      "citation_ids": [
+        "REAL-doc_df530d4ea4f229c3-87",
+        "REAL-doc_caebd8beb40c8b40-13",
+        "REAL-doc_a418fea4ab78483f-113"
+      ],
+      "retrieval_status": "HIT",
+      "intent": "ASK_STEP_KNOWLEDGE",
+      "latency_ms": 287.3
+    },
+    {
+      "id": "Q4",
+      "query": "LM317 最大输出电流是多少",
+      "answer": "资料缺口：检索到的资料里没有出现「LM317」，无法据此回答该问题，因此不作答以免编造。",
+      "n_citations": 3,
+      "citation_ids": [
+        "REAL-doc_40286cefbd4a467b-22",
+        "REAL-doc_5dd4df71255dfcfe-22",
+        "REAL-doc_df530d4ea4f229c3-117"
+      ],
+      "retrieval_status": "HIT",
+      "intent": "ASK_STEP_KNOWLEDGE",
+      "latency_ms": 647.1
+    },
+    {
+      "id": "Q5",
+      "query": "工业机器人坐标系设置操作步骤",
+      "answer": "工业机器人坐标系的作用是用于工业机器人的目标与位置确定，不同的坐标系适用于不 同情况下的编程使用。常用的工业机器人坐标系有大地坐标系、基坐标系、工具坐标系和工 件坐标系，这些坐标系都是笛卡尔坐标系。项目名称 | 工业机器人的手动操纵 | 工业机器人的手动操纵 | 工业机器人的手动操纵 | 任务名称 | 定义工具坐标系 | 定义工具坐标系 | 定义工具坐标系。机器人坐标系的分。工业机器人使。任务目标 | 1. 掌握工具坐标系设置的技能。\n（依据：robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx（第585段（Word 段落 unit_index=585））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx（第706段（Word 段落 unit_index=706））；robot-teaching-assistant/data/active/operation_programming/工业机器人的手动运行.pdf · 切换”让学生更直（第6页（PDF 页码 unit_index=6）））",
+      "n_citations": 3,
+      "citation_ids": [
+        "REAL-doc_043a6e5bd8d51274-585",
+        "REAL-doc_772e6098bf7f81c1-6",
+        "REAL-doc_043a6e5bd8d51274-706"
+      ],
+      "retrieval_status": "HIT",
+      "intent": "ASK_STEP_KNOWLEDGE",
+      "latency_ms": 1299.3
+    },
+    {
+      "id": "Q6",
+      "query": "实验课分几组？另外时序电路分析要写哪几种方程？",
+      "answer": "按子问题分别回答：\n1. 实验课分几组 —— 周次 教学模块、项目及任务 计划课时 备 注 理论课 实验课。\n（依据：【转换副本】《XXXXX》授课计划表 （2026版）（转换副本）.pdf · 北海职业学院 XXXX学院（第0页（PDF 页码 unit_index=0）））\n2. 时序电路分析要写哪几种方程 —— 根据已授权资料，需要写出：时钟方程、输出方程、驱动方程。时序电路的基本分析方法。仔细观察、分析给定时序电路，然后再逐一写出。可见上图所示是一个同步时序电路。对于同步时序电路。\n（依据：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第14页（PDF 页码 unit_index=14））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第9页（PDF 页码 unit_index=9）））",
+      "n_citations": 3,
+      "citation_ids": [
+        "REAL-doc_df530d4ea4f229c3-338",
+        "REAL-doc_a98a43553bb2877c-623",
+        "REAL-doc_4c2fd2bf93b06ac7-0"
+      ],
+      "retrieval_status": "HIT",
+      "intent": "ASK_STEP_KNOWLEDGE",
+      "latency_ms": 819.9
+    },
+    {
+      "id": "R1",
+      "query": "今天的课讲什么内容",
+      "answer": "P119｜今天的电路分析工具｜约1–2分钟。今天的电路，下次的波形。\n（依据：PPT/01_上课文件/第1周/第1周_教师讲稿.docx · P119｜今天的电路分析工具｜约1–2分钟（第329段（Word 段落 unit_index=329））；PPT/01_上课文件/实验一/电子技术实验一_常用仪器基本电路二极管与电容_预览.pdf · 今天的电路，下次的波形（第23页（PDF 页码 unit_index=23）））",
+      "n_citations": 3,
+      "citation_ids": [
+        "REAL-doc_df530d4ea4f229c3-329",
+        "REAL-doc_6b9589eccd42a953-23",
+        "REAL-doc_b9199e244acbc4cd-19"
+      ],
+      "retrieval_status": "HIT",
+      "intent": "ASK_STEP_KNOWLEDGE",
+      "latency_ms": 641.8
+    },
+    {
+      "id": "R2",
+      "query": "今天要完成什么训练任务",
+      "answer": "今天的任务（TV-SYN-001）：完成工业机器人离线编程的第二步轨迹规划练习；共 3 步。",
+      "n_citations": 0,
+      "citation_ids": [],
+      "retrieval_status": null,
+      "intent": "ASK_TODAY_TASK",
+      "latency_ms": 161.6
+    },
+    {
+      "id": "R3",
+      "query": "今天训练遇到困难，帮我记录",
+      "answer": "",
+      "n_citations": 0,
+      "citation_ids": [],
+      "retrieval_status": null,
+      "intent": "REQUEST_DIFFICULTY",
+      "latency_ms": 157.9
+    },
+    {
+      "id": "R4",
+      "query": "今天食堂几点开门",
+      "answer": "我没有把这句话理解成已授权的操作，未调用任何写入，也未虚构资料来源。",
+      "n_citations": 0,
+      "citation_ids": [],
+      "retrieval_status": null,
+      "intent": "UNKNOWN",
+      "latency_ms": 161.7
+    },
+    {
+      "id": "R5",
+      "query": "刷卡记录在哪里",
+      "answer": "我没有把这句话理解成已授权的操作，未调用任何写入，也未虚构资料来源。",
+      "n_citations": 0,
+      "citation_ids": [],
+      "retrieval_status": null,
+      "intent": "UNKNOWN",
+      "latency_ms": 165.7
+    }
+  ]
+}

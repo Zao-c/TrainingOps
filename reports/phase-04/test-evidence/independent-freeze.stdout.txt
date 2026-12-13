@@ -1,0 +1,9 @@
+BLIND_FILE=<ASSET_BASE>\training-ai-platform-v2\evaluations\phase-04\rag_round06_blind.jsonl
+N_SAMPLES=30
+RELEVANCE={"positive": 25, "unanswerable": 5}
+COURSES={"ELEC": 2, "PLAN-918": 2, "RAG-V1": 18, "ROB-OFL": 5, "ROB-OP": 3}
+SPLITS={"blind": 30, "final": 0}
+GOLDEN_SHA256=e26672f59c6668bf3d0a2afed801ad2496d7115536238c482e252eefd8be0a88
+FROZEN_AT=2026-11-10T13:20:00+08:00
+META=<ASSET_BASE>\training-ai-platform-v2\evaluations\phase-04\rag_round06_blind.frozen.json
+FIRST_LINE={"id": "B01", "query": "自注意力里 Query、Key、Value 三个向量是怎么把一句话里的词和词关联起来的？", "category": "rag_concept", "course_code": "RAG-V1", "identity": ["C1-SYN"], "expected_evidence": ["REAL-doc_ba1a7022eb35055a-2"], "relevance": "positive", "provenance_note": "1.1 自注意力计算过程：Q/K/V 点积+缩放+Softmax", "evidence_doc_id": 

@@ -1,0 +1,177 @@
+{
+  "shared_doc": {
+    "doc_id": "doc_df530d4ea4f229c3",
+    "course_code": "ELEC",
+    "sensitive_status": "SAFE",
+    "extract_status": "indexed",
+    "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx",
+    "source_root": "电子技术",
+    "slide_count": 0,
+    "page_count": 0
+  },
+  "n_contexts": 364,
+  "sample_contexts": [
+    {
+      "unit_index": 0,
+      "heading": "第一周教师备课与课堂讲稿",
+      "t": "第一周教师备课与课堂讲稿"
+    },
+    {
+      "unit_index": 1,
+      "heading": "",
+      "t": "适用：Week01_电子技术_制冷专业课堂V2.2_KCL_KVL.pptx，120页。这是教师自己预习、理解和口播用的"
+    },
+    {
+      "unit_index": 2,
+      "heading": "",
+      "t": "这份稿子有两种读法：课前先读第一部分，把制冷与电子的关系弄清；上课看第二部分，按页码选择对应口播。教材内容按连续页成组，"
+    }
+  ],
+  "probes": {
+    "C1|safe=True|电子技术": {
+      "n": 20,
+      "shared_hit": false,
+      "doc_ids": [
+        "doc_21c0f54406491b7c",
+        "doc_30b834a590a4a40e",
+        "doc_49a005961b92de08",
+        "doc_55bcccafb8062321",
+        "doc_5970ecfcb852d339",
+        "doc_5e2e725e91efaf8f"
+      ]
+    },
+    "C1|safe=True|讲稿": {
+      "n": 20,
+      "shared_hit": false,
+      "doc_ids": [
+        "doc_84449c892b24ebf6"
+      ]
+    },
+    "C1|safe=True|二极管": {
+      "n": 20,
+      "shared_hit": false,
+      "doc_ids": [
+        "doc_014d8baa202e3565",
+        "doc_09c3f87d8ceb8149",
+        "doc_1f9e1d31cf6df4a6",
+        "doc_2a77730c69476f88",
+        "doc_55bcccafb8062321"
+      ]
+    },
+    "C1|safe=True|第1周": {
+      "n": 20,
+      "shared_hit": false,
+      "doc_ids": [
+        "doc_30b834a590a4a40e",
+        "doc_59a42b3a19a421c1",
+        "doc_6a275444e365291a"
+      ]
+    },
+    "C1|safe=False|电子技术": {
+      "n": 20,
+      "shared_hit": false,
+      "doc_ids": [
+        "doc_10ec9861de2eb2e2",
+        "doc_21c0f54406491b7c",
+        "doc_30b834a590a4a40e",
+        "doc_49a005961b92de08",
+        "doc_49f63d53fe752967",
+        "doc_55bcccafb8062321"
+      ]
+    },
+    "C1|safe=False|讲稿": {
+      "n": 20,
+      "shared_hit": false,
+      "doc_ids": [
+        "doc_84449c892b24ebf6"
+      ]
+    },
+    "C1|safe=False|二极管": {
+      "n": 20,
+      "shared_hit": false,
+      "doc_ids": [
+        "doc_014d8baa202e3565",
+        "doc_09c3f87d8ceb8149",
+        "doc_1f9e1d31cf6df4a6",
+        "doc_2a77730c69476f88",
+        "doc_55bcccafb8062321"
+      ]
+    },
+    "C1|safe=False|第1周": {
+      "n": 20,
+      "shared_hit": false,
+      "doc_ids": [
+        "doc_30b834a590a4a40e",
+        "doc_59a42b3a19a421c1",
+        "doc_6a275444e365291a"
+      ]
+    },
+    "C2|safe=True|电子技术": {
+      "n": 20,
+      "shared_hit": true,
+      "doc_ids": [
+        "doc_22031321e278a830",
+        "doc_6360c986997f1150",
+        "doc_c4dd3a786f8e201d",
+        "doc_df530d4ea4f229c3"
+      ]
+    },
+    "C2|safe=True|讲稿": {
+      "n": 3,
+      "shared_hit": true,
+      "doc_ids": [
+        "doc_df530d4ea4f229c3"
+      ]
+    },
+    "C2|safe=True|二极管": {
+      "n": 20,
+      "shared_hit": false,
+      "doc_ids": [
+        "doc_22031321e278a830",
+        "doc_c4dd3a786f8e201d"
+      ]
+    },
+    "C2|safe=True|第1周": {
+      "n": 20,
+      "shared_hit": false,
+      "doc_ids": [
+        "doc_2cc50bbf696af9be",
+        "doc_e79b5dc85e7e6571"
+      ]
+    },
+    "C2|safe=False|电子技术": {
+      "n": 20,
+      "shared_hit": true,
+      "doc_ids": [
+        "doc_22031321e278a830",
+        "doc_6360c986997f1150",
+        "doc_c4dd3a786f8e201d",
+        "doc_df530d4ea4f229c3"
+      ]
+    },
+    "C2|safe=False|讲稿": {
+      "n": 3,
+      "shared_hit": true,
+      "doc_ids": [
+        "doc_df530d4ea4f229c3"
+      ]
+    },
+    "C2|safe=False|二极管": {
+      "n": 20,
+      "shared_hit": false,
+      "doc_ids": [
+        "doc_22031321e278a830",
+        "doc_c4dd3a786f8e201d"
+      ]
+    },
+    "C2|safe=False|第1周": {
+      "n": 20,
+      "shared_hit": false,
+      "doc_ids": [
+        "doc_2cc50bbf696af9be",
+        "doc_e79b5dc85e7e6571"
+      ]
+    }
+  },
+  "has_contexts_for_doc_api": false
+}

@@ -1,0 +1,2108 @@
+{
+ "schema_version": "rag-round07-eval/1",
+ "generated_at": "2026-11-10T20:15:41+08:00",
+ "split": "val",
+ "purpose": "development",
+ "contract_version": "rag-round07-equiv/1",
+ "k": 5,
+ "db": "library.db",
+ "n_samples": 41,
+ "identity": [
+  "C1-SYN",
+  "C2-SYN"
+ ],
+ "allowed_courses": [
+  "ELEC",
+  "ROB-OFL",
+  "RAG-V1",
+  "PLAN-918",
+  "ROB-OP"
+ ],
+ "equivalence_stats": {
+  "contract_version": "rag-round07-equiv/1",
+  "n_groups": 14723,
+  "n_multi_member_groups": 2658,
+  "size_histogram": {
+   "1": 12065,
+   "2": 2013,
+   "3": 215,
+   "4": 276,
+   "5": 29,
+   "6": 18,
+   "7": 43,
+   "8": 27,
+   "9": 1,
+   "10": 4,
+   "12": 3,
+   "13": 1,
+   "14": 1,
+   "15": 1,
+   "16": 6,
+   "17": 2,
+   "18": 1,
+   "19": 1,
+   "21": 2,
+   "22": 2,
+   "25": 1,
+   "28": 3,
+   "31": 3,
+   "32": 3,
+   "62": 1,
+   "63": 1
+  },
+  "multi_member_groups_by_course": {
+   "PLAN-918": 62,
+   "RAG-V1": 310,
+   "ELEC": 1683,
+   "ROB-OP": 314,
+   "ROB-OFL": 289
+  },
+  "n_chunks": 19413
+ },
+ "modes": {
+  "baseline": {
+   "available": true,
+   "reason": ""
+  },
+  "improved": {
+   "available": true,
+   "reason": ""
+  },
+  "multipath": {
+   "available": true,
+   "reason": ""
+  }
+ },
+ "aggregates": {
+  "baseline": {
+   "3": {
+    "k": 3,
+    "n_samples": 41,
+    "n_positive": 31,
+    "n_negative": 2,
+    "n_unanswerable": 8,
+    "recall_at_k_mean": 0.6129032258064516,
+    "precision_at_k_mean": 0.20430107526881713,
+    "mrr": 0.543010752688172,
+    "positive_full_recall_rate": 0.6129032258064516,
+    "irrelevant_citation_rate_micro": 0.8333333333333334,
+    "irrelevant_citation_rate_macro": 0.7723577235772358,
+    "total_returned_citations": 114,
+    "total_irrelevant_citations": 95,
+    "cross_course_error_citations_total": 0,
+    "course_mismatch_citations_total": 30,
+    "samples_with_cross_course_error": 0,
+    "abstain_accuracy_on_no_answer": 0.1,
+    "false_citation_rate_on_no_answer": 0.9,
+    "no_answer_samples": 10,
+    "latency_ms_mean": 579.9079902439022,
+    "latency_ms_p50": 496.9753000000008,
+    "latency_ms_p95": 1162.6054999999978,
+    "latency_ms_max": 2283.3311,
+    "n_failures": 21,
+    "recall_at_k_mean_equivalent": 0.6129032258064516,
+    "recall_at_k_mean_exact": 0.6129032258064516,
+    "equivalent_minus_exact": 0.0,
+    "precision_at_k_mean_equivalent": 0.2903225806451613,
+    "near_miss_total": 87,
+    "near_miss_by_reason": {
+     "content_not_equivalent": 41,
+     "course_mismatch": 30,
+     "unresolved_chunk": 16
+    },
+    "positive_false_rejection_rate": 0.06451612903225806,
+    "cross_course_error_citations": 0,
+    "course_mismatch_citations": 30,
+    "n_no_answer": 10
+   },
+   "5": {
+    "k": 5,
+    "n_samples": 41,
+    "n_positive": 31,
+    "n_negative": 2,
+    "n_unanswerable": 8,
+    "recall_at_k_mean": 0.6451612903225806,
+    "precision_at_k_mean": 0.12903225806451615,
+    "mrr": 0.5510752688172043,
+    "positive_full_recall_rate": 0.6451612903225806,
+    "irrelevant_citation_rate_micro": 0.8947368421052632,
+    "irrelevant_citation_rate_macro": 0.829268292682927,
+    "total_returned_citations": 190,
+    "total_irrelevant_citations": 170,
+    "cross_course_error_citations_total": 0,
+    "course_mismatch_citations_total": 54,
+    "samples_with_cross_course_error": 0,
+    "abstain_accuracy_on_no_answer": 0.1,
+    "false_citation_rate_on_no_answer": 0.9,
+    "no_answer_samples": 10,
+    "latency_ms_mean": 579.9079902439022,
+    "latency_ms_p50": 496.9753000000008,
+    "latency_ms_p95": 1162.6054999999978,
+    "latency_ms_max": 2283.3311,
+    "n_failures": 20,
+    "recall_at_k_mean_equivalent": 0.6451612903225806,
+    "recall_at_k_mean_exact": 0.6451612903225806,
+    "equivalent_minus_exact": 0.0,
+    "precision_at_k_mean_equivalent": 0.18064516129032263,
+    "near_miss_total": 162,
+    "near_miss_by_reason": {
+     "content_not_equivalent": 82,
+     "course_mismatch": 54,
+     "unresolved_chunk": 26
+    },
+    "positive_false_rejection_rate": 0.06451612903225806,
+    "cross_course_error_citations": 0,
+    "course_mismatch_citations": 54,
+    "n_no_answer": 10
+   }
+  },
+  "improved": {
+   "3": {
+    "k": 3,
+    "n_samples": 41,
+    "n_positive": 31,
+    "n_negative": 2,
+    "n_unanswerable": 8,
+    "recall_at_k_mean": 0.6129032258064516,
+    "precision_at_k_mean": 0.20430107526881713,
+    "mrr": 0.5537634408602151,
+    "positive_full_recall_rate": 0.6129032258064516,
+    "irrelevant_citation_rate_micro": 0.8333333333333334,
+    "irrelevant_citation_rate_macro": 0.7723577235772358,
+    "total_returned_citations": 114,
+    "total_irrelevant_citations": 95,
+    "cross_course_error_citations_total": 0,
+    "course_mismatch_citations_total": 25,
+    "samples_with_cross_course_error": 0,
+    "abstain_accuracy_on_no_answer": 0.1,
+    "false_citation_rate_on_no_answer": 0.9,
+    "no_answer_samples": 10,
+    "latency_ms_mean": 422.32325853658546,
+    "latency_ms_p50": 410.036599999998,
+    "latency_ms_p95": 685.7279999999975,
+    "latency_ms_max": 703.7124000000006,
+    "n_failures": 21,
+    "recall_at_k_mean_equivalent": 0.6129032258064516,
+    "recall_at_k_mean_exact": 0.6129032258064516,
+    "equivalent_minus_exact": 0.0,
+    "precision_at_k_mean_equivalent": 0.2903225806451613,
+    "near_miss_total": 87,
+    "near_miss_by_reason": {
+     "content_not_equivalent": 44,
+     "course_mismatch": 25,
+     "unresolved_chunk": 18
+    },
+    "positive_false_rejection_rate": 0.06451612903225806,
+    "cross_course_error_citations": 0,
+    "course_mismatch_citations": 25,
+    "n_no_answer": 10
+   },
+   "5": {
+    "k": 5,
+    "n_samples": 41,
+    "n_positive": 31,
+    "n_negative": 2,
+    "n_unanswerable": 8,
+    "recall_at_k_mean": 0.6774193548387096,
+    "precision_at_k_mean": 0.13548387096774198,
+    "mrr": 0.5698924731182796,
+    "positive_full_recall_rate": 0.6774193548387096,
+    "irrelevant_citation_rate_micro": 0.8894736842105263,
+    "irrelevant_citation_rate_macro": 0.8243902439024393,
+    "total_returned_citations": 190,
+    "total_irrelevant_citations": 169,
+    "cross_course_error_citations_total": 0,
+    "course_mismatch_citations_total": 45,
+    "samples_with_cross_course_error": 0,
+    "abstain_accuracy_on_no_answer": 0.1,
+    "false_citation_rate_on_no_answer": 0.9,
+    "no_answer_samples": 10,
+    "latency_ms_mean": 422.32325853658546,
+    "latency_ms_p50": 410.036599999998,
+    "latency_ms_p95": 685.7279999999975,
+    "latency_ms_max": 703.7124000000006,
+    "n_failures": 19,
+    "recall_at_k_mean_equivalent": 0.6774193548387096,
+    "recall_at_k_mean_exact": 0.6774193548387096,
+    "equivalent_minus_exact": 0.0,
+    "precision_at_k_mean_equivalent": 0.19354838709677422,
+    "near_miss_total": 160,
+    "near_miss_by_reason": {
+     "content_not_equivalent": 87,
+     "course_mismatch": 45,
+     "unresolved_chunk": 28
+    },
+    "positive_false_rejection_rate": 0.06451612903225806,
+    "cross_course_error_citations": 0,
+    "course_mismatch_citations": 45,
+    "n_no_answer": 10
+   }
+  },
+  "multipath": {
+   "3": {
+    "k": 3,
+    "n_samples": 41,
+    "n_positive": 31,
+    "n_negative": 2,
+    "n_unanswerable": 8,
+    "recall_at_k_mean": 0.6451612903225806,
+    "precision_at_k_mean": 0.21505376344086014,
+    "mrr": 0.5967741935483871,
+    "positive_full_recall_rate": 0.6451612903225806,
+    "irrelevant_citation_rate_micro": 0.8245614035087719,
+    "irrelevant_citation_rate_macro": 0.7642276422764227,
+    "total_returned_citations": 114,
+    "total_irrelevant_citations": 94,
+    "cross_course_error_citations_total": 0,
+    "course_mismatch_citations_total": 28,
+    "samples_with_cross_course_error": 0,
+    "abstain_accuracy_on_no_answer": 0.1,
+    "false_citation_rate_on_no_answer": 0.9,
+    "no_answer_samples": 10,
+    "latency_ms_mean": 1279.8817878048774,
+    "latency_ms_p50": 1215.7260000000038,
+    "latency_ms_p95": 2086.1637,
+    "latency_ms_max": 2459.8629000000046,
+    "n_failures": 20,
+    "recall_at_k_mean_equivalent": 0.6451612903225806,
+    "recall_at_k_mean_exact": 0.6451612903225806,
+    "equivalent_minus_exact": 0.0,
+    "precision_at_k_mean_equivalent": 0.21505376344086014,
+    "near_miss_total": 94,
+    "near_miss_by_reason": {
+     "content_not_equivalent": 47,
+     "course_mismatch": 28,
+     "unresolved_chunk": 19
+    },
+    "positive_false_rejection_rate": 0.06451612903225806,
+    "cross_course_error_citations": 0,
+    "course_mismatch_citations": 28,
+    "n_no_answer": 10
+   },
+   "5": {
+    "k": 5,
+    "n_samples": 41,
+    "n_positive": 31,
+    "n_negative": 2,
+    "n_unanswerable": 8,
+    "recall_at_k_mean": 0.6451612903225806,
+    "precision_at_k_mean": 0.12903225806451615,
+    "mrr": 0.5967741935483871,
+    "positive_full_recall_rate": 0.6451612903225806,
+    "irrelevant_citation_rate_micro": 0.8947368421052632,
+    "irrelevant_citation_rate_macro": 0.829268292682927,
+    "total_returned_citations": 190,
+    "total_irrelevant_citations": 170,
+    "cross_course_error_citations_total": 0,
+    "course_mismatch_citations_total": 49,
+    "samples_with_cross_course_error": 0,
+    "abstain_accuracy_on_no_answer": 0.1,
+    "false_citation_rate_on_no_answer": 0.9,
+    "no_answer_samples": 10,
+    "latency_ms_mean": 1279.8817878048774,
+    "latency_ms_p50": 1215.7260000000038,
+    "latency_ms_p95": 2086.1637,
+    "latency_ms_max": 2459.8629000000046,
+    "n_failures": 20,
+    "recall_at_k_mean_equivalent": 0.6451612903225806,
+    "recall_at_k_mean_exact": 0.6451612903225806,
+    "equivalent_minus_exact": 0.0,
+    "precision_at_k_mean_equivalent": 0.12903225806451615,
+    "near_miss_total": 170,
+    "near_miss_by_reason": {
+     "content_not_equivalent": 92,
+     "course_mismatch": 49,
+     "unresolved_chunk": 29
+    },
+    "positive_false_rejection_rate": 0.06451612903225806,
+    "cross_course_error_citations": 0,
+    "course_mismatch_citations": 49,
+    "n_no_answer": 10
+   }
+  }
+ },
+ "paired_deltas_vs_baseline": {
+  "improved": {
+   "k5": {
+    "recall": {
+     "mean_delta": 0.024390243902439025,
+     "ci95": [
+      0.0,
+      0.07317073170731707
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 41,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [
+      "R07-V-013"
+     ],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "R07-V-001",
+      "R07-V-002",
+      "R07-V-003",
+      "R07-V-004",
+      "R07-V-005",
+      "R07-V-006",
+      "R07-V-007",
+      "R07-V-008",
+      "R07-V-009",
+      "R07-V-010",
+      "R07-V-011",
+      "R07-V-012",
+      "R07-V-014",
+      "R07-V-015",
+      "R07-V-016",
+      "R07-V-017",
+      "R07-V-018",
+      "R07-V-019",
+      "R07-V-020",
+      "R07-V-021",
+      "R07-V-022",
+      "R07-V-023",
+      "R07-V-024",
+      "R07-V-025",
+      "R07-V-026",
+      "R07-V-027",
+      "R07-V-028",
+      "R07-V-029",
+      "R07-V-030",
+      "R07-V-031",
+      "R07-V-N03",
+      "R07-V-N08",
+      "R07-V-N12",
+      "R07-V-N13",
+      "R07-V-N16",
+      "R07-V-N19",
+      "R07-V-N21",
+      "R07-V-N24",
+      "R07-V-X03",
+      "R07-V-X04"
+     ]
+    },
+    "recall_exact": {
+     "mean_delta": 0.024390243902439025,
+     "ci95": [
+      0.0,
+      0.07317073170731707
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 41,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [
+      "R07-V-013"
+     ],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "R07-V-001",
+      "R07-V-002",
+      "R07-V-003",
+      "R07-V-004",
+      "R07-V-005",
+      "R07-V-006",
+      "R07-V-007",
+      "R07-V-008",
+      "R07-V-009",
+      "R07-V-010",
+      "R07-V-011",
+      "R07-V-012",
+      "R07-V-014",
+      "R07-V-015",
+      "R07-V-016",
+      "R07-V-017",
+      "R07-V-018",
+      "R07-V-019",
+      "R07-V-020",
+      "R07-V-021",
+      "R07-V-022",
+      "R07-V-023",
+      "R07-V-024",
+      "R07-V-025",
+      "R07-V-026",
+      "R07-V-027",
+      "R07-V-028",
+      "R07-V-029",
+      "R07-V-030",
+      "R07-V-031",
+      "R07-V-N03",
+      "R07-V-N08",
+      "R07-V-N12",
+      "R07-V-N13",
+      "R07-V-N16",
+      "R07-V-N19",
+      "R07-V-N21",
+      "R07-V-N24",
+      "R07-V-X03",
+      "R07-V-X04"
+     ]
+    },
+    "precision": {
+     "mean_delta": 0.004878048780487805,
+     "ci95": [
+      0.0,
+      0.014634146341463417
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 41,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [
+      "R07-V-013"
+     ],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "R07-V-001",
+      "R07-V-002",
+      "R07-V-003",
+      "R07-V-004",
+      "R07-V-005",
+      "R07-V-006",
+      "R07-V-007",
+      "R07-V-008",
+      "R07-V-009",
+      "R07-V-010",
+      "R07-V-011",
+      "R07-V-012",
+      "R07-V-014",
+      "R07-V-015",
+      "R07-V-016",
+      "R07-V-017",
+      "R07-V-018",
+      "R07-V-019",
+      "R07-V-020",
+      "R07-V-021",
+      "R07-V-022",
+      "R07-V-023",
+      "R07-V-024",
+      "R07-V-025",
+      "R07-V-026",
+      "R07-V-027",
+      "R07-V-028",
+      "R07-V-029",
+      "R07-V-030",
+      "R07-V-031",
+      "R07-V-N03",
+      "R07-V-N08",
+      "R07-V-N12",
+      "R07-V-N13",
+      "R07-V-N16",
+      "R07-V-N19",
+      "R07-V-N21",
+      "R07-V-N24",
+      "R07-V-X03",
+      "R07-V-X04"
+     ]
+    },
+    "rr": {
+     "mean_delta": 0.014227642276422762,
+     "ci95": [
+      -0.06707317073170732,
+      0.10162601626016259
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 41,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [
+      "R07-V-013",
+      "R07-V-014",
+      "R07-V-025"
+     ],
+     "regressed_ids": [
+      "R07-V-003",
+      "R07-V-004",
+      "R07-V-011"
+     ],
+     "unchanged_ids": [
+      "R07-V-001",
+      "R07-V-002",
+      "R07-V-005",
+      "R07-V-006",
+      "R07-V-007",
+      "R07-V-008",
+      "R07-V-009",
+      "R07-V-010",
+      "R07-V-012",
+      "R07-V-015",
+      "R07-V-016",
+      "R07-V-017",
+      "R07-V-018",
+      "R07-V-019",
+      "R07-V-020",
+      "R07-V-021",
+      "R07-V-022",
+      "R07-V-023",
+      "R07-V-024",
+      "R07-V-026",
+      "R07-V-027",
+      "R07-V-028",
+      "R07-V-029",
+      "R07-V-030",
+      "R07-V-031",
+      "R07-V-N03",
+      "R07-V-N08",
+      "R07-V-N12",
+      "R07-V-N13",
+      "R07-V-N16",
+      "R07-V-N19",
+      "R07-V-N21",
+      "R07-V-N24",
+      "R07-V-X03",
+      "R07-V-X04"
+     ]
+    },
+    "abstain": {
+     "mean_delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 41,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "R07-V-001",
+      "R07-V-002",
+      "R07-V-003",
+      "R07-V-004",
+      "R07-V-005",
+      "R07-V-006",
+      "R07-V-007",
+      "R07-V-008",
+      "R07-V-009",
+      "R07-V-010",
+      "R07-V-011",
+      "R07-V-012",
+      "R07-V-013",
+      "R07-V-014",
+      "R07-V-015",
+      "R07-V-016",
+      "R07-V-017",
+      "R07-V-018",
+      "R07-V-019",
+      "R07-V-020",
+      "R07-V-021",
+      "R07-V-022",
+      "R07-V-023",
+      "R07-V-024",
+      "R07-V-025",
+      "R07-V-026",
+      "R07-V-027",
+      "R07-V-028",
+      "R07-V-029",
+      "R07-V-030",
+      "R07-V-031",
+      "R07-V-N03",
+      "R07-V-N08",
+      "R07-V-N12",
+      "R07-V-N13",
+      "R07-V-N16",
+      "R07-V-N19",
+      "R07-V-N21",
+      "R07-V-N24",
+      "R07-V-X03",
+      "R07-V-X04"
+     ]
+    },
+    "false_citation_rate": {
+     "mean_delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 41,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "R07-V-001",
+      "R07-V-002",
+      "R07-V-003",
+      "R07-V-004",
+      "R07-V-005",
+      "R07-V-006",
+      "R07-V-007",
+      "R07-V-008",
+      "R07-V-009",
+      "R07-V-010",
+      "R07-V-011",
+      "R07-V-012",
+      "R07-V-013",
+      "R07-V-014",
+      "R07-V-015",
+      "R07-V-016",
+      "R07-V-017",
+      "R07-V-018",
+      "R07-V-019",
+      "R07-V-020",
+      "R07-V-021",
+      "R07-V-022",
+      "R07-V-023",
+      "R07-V-024",
+      "R07-V-025",
+      "R07-V-026",
+      "R07-V-027",
+      "R07-V-028",
+      "R07-V-029",
+      "R07-V-030",
+      "R07-V-031",
+      "R07-V-N03",
+      "R07-V-N08",
+      "R07-V-N12",
+      "R07-V-N13",
+      "R07-V-N16",
+      "R07-V-N19",
+      "R07-V-N21",
+      "R07-V-N24",
+      "R07-V-X03",
+      "R07-V-X04"
+     ]
+    }
+   }
+  },
+  "multipath": {
+   "k5": {
+    "recall": {
+     "mean_delta": 0.0,
+     "ci95": [
+      -0.07317073170731707,
+      0.07317073170731707
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 41,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [
+      "R07-V-013"
+     ],
+     "regressed_ids": [
+      "R07-V-003"
+     ],
+     "unchanged_ids": [
+      "R07-V-001",
+      "R07-V-002",
+      "R07-V-004",
+      "R07-V-005",
+      "R07-V-006",
+      "R07-V-007",
+      "R07-V-008",
+      "R07-V-009",
+      "R07-V-010",
+      "R07-V-011",
+      "R07-V-012",
+      "R07-V-014",
+      "R07-V-015",
+      "R07-V-016",
+      "R07-V-017",
+      "R07-V-018",
+      "R07-V-019",
+      "R07-V-020",
+      "R07-V-021",
+      "R07-V-022",
+      "R07-V-023",
+      "R07-V-024",
+      "R07-V-025",
+      "R07-V-026",
+      "R07-V-027",
+      "R07-V-028",
+      "R07-V-029",
+      "R07-V-030",
+      "R07-V-031",
+      "R07-V-N03",
+      "R07-V-N08",
+      "R07-V-N12",
+      "R07-V-N13",
+      "R07-V-N16",
+      "R07-V-N19",
+      "R07-V-N21",
+      "R07-V-N24",
+      "R07-V-X03",
+      "R07-V-X04"
+     ]
+    },
+    "recall_exact": {
+     "mean_delta": 0.0,
+     "ci95": [
+      -0.07317073170731707,
+      0.07317073170731707
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 41,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [
+      "R07-V-013"
+     ],
+     "regressed_ids": [
+      "R07-V-003"
+     ],
+     "unchanged_ids": [
+      "R07-V-001",
+      "R07-V-002",
+      "R07-V-004",
+      "R07-V-005",
+      "R07-V-006",
+      "R07-V-007",
+      "R07-V-008",
+      "R07-V-009",
+      "R07-V-010",
+      "R07-V-011",
+      "R07-V-012",
+      "R07-V-014",
+      "R07-V-015",
+      "R07-V-016",
+      "R07-V-017",
+      "R07-V-018",
+      "R07-V-019",
+      "R07-V-020",
+      "R07-V-021",
+      "R07-V-022",
+      "R07-V-023",
+      "R07-V-024",
+      "R07-V-025",
+      "R07-V-026",
+      "R07-V-027",
+      "R07-V-028",
+      "R07-V-029",
+      "R07-V-030",
+      "R07-V-031",
+      "R07-V-N03",
+      "R07-V-N08",
+      "R07-V-N12",
+      "R07-V-N13",
+      "R07-V-N16",
+      "R07-V-N19",
+      "R07-V-N21",
+      "R07-V-N24",
+      "R07-V-X03",
+      "R07-V-X04"
+     ]
+    },
+    "precision": {
+     "mean_delta": 0.0,
+     "ci95": [
+      -0.014634146341463417,
+      0.014634146341463417
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 41,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [
+      "R07-V-013"
+     ],
+     "regressed_ids": [
+      "R07-V-003"
+     ],
+     "unchanged_ids": [
+      "R07-V-001",
+      "R07-V-002",
+      "R07-V-004",
+      "R07-V-005",
+      "R07-V-006",
+      "R07-V-007",
+      "R07-V-008",
+      "R07-V-009",
+      "R07-V-010",
+      "R07-V-011",
+      "R07-V-012",
+      "R07-V-014",
+      "R07-V-015",
+      "R07-V-016",
+      "R07-V-017",
+      "R07-V-018",
+      "R07-V-019",
+      "R07-V-020",
+      "R07-V-021",
+      "R07-V-022",
+      "R07-V-023",
+      "R07-V-024",
+      "R07-V-025",
+      "R07-V-026",
+      "R07-V-027",
+      "R07-V-028",
+      "R07-V-029",
+      "R07-V-030",
+      "R07-V-031",
+      "R07-V-N03",
+      "R07-V-N08",
+      "R07-V-N12",
+      "R07-V-N13",
+      "R07-V-N16",
+      "R07-V-N19",
+      "R07-V-N21",
+      "R07-V-N24",
+      "R07-V-X03",
+      "R07-V-X04"
+     ]
+    },
+    "rr": {
+     "mean_delta": 0.034552845528455285,
+     "ci95": [
+      -0.036585365853658534,
+      0.11585365853658537
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 41,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [
+      "R07-V-013",
+      "R07-V-014",
+      "R07-V-025",
+      "R07-V-027"
+     ],
+     "regressed_ids": [
+      "R07-V-003",
+      "R07-V-011"
+     ],
+     "unchanged_ids": [
+      "R07-V-001",
+      "R07-V-002",
+      "R07-V-004",
+      "R07-V-005",
+      "R07-V-006",
+      "R07-V-007",
+      "R07-V-008",
+      "R07-V-009",
+      "R07-V-010",
+      "R07-V-012",
+      "R07-V-015",
+      "R07-V-016",
+      "R07-V-017",
+      "R07-V-018",
+      "R07-V-019",
+      "R07-V-020",
+      "R07-V-021",
+      "R07-V-022",
+      "R07-V-023",
+      "R07-V-024",
+      "R07-V-026",
+      "R07-V-028",
+      "R07-V-029",
+      "R07-V-030",
+      "R07-V-031",
+      "R07-V-N03",
+      "R07-V-N08",
+      "R07-V-N12",
+      "R07-V-N13",
+      "R07-V-N16",
+      "R07-V-N19",
+      "R07-V-N21",
+      "R07-V-N24",
+      "R07-V-X03",
+      "R07-V-X04"
+     ]
+    },
+    "abstain": {
+     "mean_delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 41,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "R07-V-001",
+      "R07-V-002",
+      "R07-V-003",
+      "R07-V-004",
+      "R07-V-005",
+      "R07-V-006",
+      "R07-V-007",
+      "R07-V-008",
+      "R07-V-009",
+      "R07-V-010",
+      "R07-V-011",
+      "R07-V-012",
+      "R07-V-013",
+      "R07-V-014",
+      "R07-V-015",
+      "R07-V-016",
+      "R07-V-017",
+      "R07-V-018",
+      "R07-V-019",
+      "R07-V-020",
+      "R07-V-021",
+      "R07-V-022",
+      "R07-V-023",
+      "R07-V-024",
+      "R07-V-025",
+      "R07-V-026",
+      "R07-V-027",
+      "R07-V-028",
+      "R07-V-029",
+      "R07-V-030",
+      "R07-V-031",
+      "R07-V-N03",
+      "R07-V-N08",
+      "R07-V-N12",
+      "R07-V-N13",
+      "R07-V-N16",
+      "R07-V-N19",
+      "R07-V-N21",
+      "R07-V-N24",
+      "R07-V-X03",
+      "R07-V-X04"
+     ]
+    },
+    "false_citation_rate": {
+     "mean_delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "direction": "inconclusive",
+     "significant_improvement": false,
+     "significant_degradation": false,
+     "n_pairs": 41,
+     "n_boot": 2000,
+     "seed": 20261110,
+     "improved_ids": [],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "R07-V-001",
+      "R07-V-002",
+      "R07-V-003",
+      "R07-V-004",
+      "R07-V-005",
+      "R07-V-006",
+      "R07-V-007",
+      "R07-V-008",
+      "R07-V-009",
+      "R07-V-010",
+      "R07-V-011",
+      "R07-V-012",
+      "R07-V-013",
+      "R07-V-014",
+      "R07-V-015",
+      "R07-V-016",
+      "R07-V-017",
+      "R07-V-018",
+      "R07-V-019",
+      "R07-V-020",
+      "R07-V-021",
+      "R07-V-022",
+      "R07-V-023",
+      "R07-V-024",
+      "R07-V-025",
+      "R07-V-026",
+      "R07-V-027",
+      "R07-V-028",
+      "R07-V-029",
+      "R07-V-030",
+      "R07-V-031",
+      "R07-V-N03",
+      "R07-V-N08",
+      "R07-V-N12",
+      "R07-V-N13",
+      "R07-V-N16",
+      "R07-V-N19",
+      "R07-V-N21",
+      "R07-V-N24",
+      "R07-V-X03",
+      "R07-V-X04"
+     ]
+    }
+   }
+  }
+ },
+ "failure_list": {
+  "baseline": [
+   {
+    "id": "R07-V-006",
+    "relevance": "positive",
+    "course_code": "RAG-V1",
+    "query": "A/D 转换电路里那个起寄存作用的部件由几个触发器构成，编码器又由几个与非门构成？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)",
+     "positive sample abstained (no evidence)"
+    ],
+    "retrieved_ids": [],
+    "expected_evidence": [
+     "REAL-doc_3a511bd60c69686e-25"
+    ]
+   },
+   {
+    "id": "R07-V-009",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "实验室直流稳压电源面板上，屏幕三行数字分别表示什么量？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_6b9589eccd42a953-3",
+     "REAL-doc_1154a3492334992f-3",
+     "REAL-doc_9f2e23661b5f84d6-3",
+     "REAL-doc_69b9653790116331-3",
+     "REAL-doc_779e68b74e44229c-2"
+    ],
+    "expected_evidence": [
+     "REAL-doc_6b9589eccd42a953-4"
+    ]
+   },
+   {
+    "id": "R07-V-013",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "三极管内部三块半导体的结构特点是什么？基区为什么要做得很薄？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_6a5ff70f5a655c07-4",
+     "REAL-doc_def5827a4b1d77f7-4",
+     "REAL-doc_916b4d3abcb46097-4",
+     "REAL-doc_8954fb49155a2384-4",
+     "REAL-doc_9d0bea6e394ec4cb-4"
+    ],
+    "expected_evidence": [
+     "REAL-doc_e9a304e1f62c4c83-5"
+    ]
+   },
+   {
+    "id": "R07-V-015",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "给放大电路加上负反馈以后，放大倍数、稳定性、失真和通频带会往哪个方向变？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_a7f1d13a0c1db46d-10",
+     "REAL-doc_373f263d41db18b1-10",
+     "REAL-doc_c21fbfe65bb36a6c-10",
+     "REAL-doc_b59259be0a35d0df-20",
+     "REAL-doc_c21fbfe65bb36a6c-6"
+    ],
+    "expected_evidence": [
+     "REAL-doc_a7f1d13a0c1db46d-6"
+    ]
+   },
+   {
+    "id": "R07-V-016",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "电容滤波时，电容什么时候充电、什么时候放电？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_a98a43553bb2877c-162",
+     "REAL-doc_a98a43553bb2877c-161",
+     "REAL-doc_61d975f3446db549-21",
+     "REAL-doc_6a5ff70f5a655c07-80",
+     "REAL-doc_1b2417ca19390b41-240"
+    ],
+    "expected_evidence": [
+     "REAL-doc_1f9e1d31cf6df4a6-102"
+    ]
+   },
+   {
+    "id": "R07-V-023",
+    "relevance": "positive",
+    "course_code": "ROB-OP",
+    "query": "开学第一课要恢复哪三项操作肌肉记忆，每项怎么验证？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)",
+     "positive sample abstained (no evidence)"
+    ],
+    "retrieved_ids": [],
+    "expected_evidence": [
+     "REAL-doc_d53efe9e977434e0-12"
+    ]
+   },
+   {
+    "id": "R07-V-024",
+    "relevance": "positive",
+    "course_code": "ROB-OP",
+    "query": "给数据赋初值和在程序里用赋值符号改值，分别适合什么场景？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_26361a4092c49218-185",
+     "REAL-doc_36996c7c13821c91-29",
+     "REAL-doc_4c9041c572140bdc-15",
+     "REAL-doc_8f7ef82159a8867c-2",
+     "REAL-doc_e79b5dc85e7e6571-11"
+    ],
+    "expected_evidence": [
+     "REAL-doc_d53efe9e977434e0-19"
+    ]
+   },
+   {
+    "id": "R07-V-028",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "项目一的任务五讲的是什么，安排在第几页？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_da87272ca3fc4c3a-2",
+     "REAL-doc_e27937bfa4a018c4-2",
+     "REAL-doc_bd506e64b35848ed-55",
+     "REAL-doc_bd506e64b35848ed-51",
+     "REAL-doc_bd506e64b35848ed-30"
+    ],
+    "expected_evidence": [
+     "REAL-doc_1a441321b0586d71-33"
+    ]
+   },
+   {
+    "id": "R07-V-029",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "集成功率放大电路制作项目的知识目标里，要掌握哪两种功放电路？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_5970ecfcb852d339-55",
+     "REAL-doc_49a005961b92de08-55",
+     "REAL-doc_5970ecfcb852d339-32",
+     "REAL-doc_49a005961b92de08-32",
+     "REAL-doc_b08094e40e3ae3aa-41"
+    ],
+    "expected_evidence": [
+     "REAL-doc_522118f3f7ef6334-41"
+    ]
+   },
+   {
+    "id": "R07-V-030",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "直流调光台灯制作项目要掌握哪两种器件的结构和特性？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_5970ecfcb852d339-59",
+     "REAL-doc_49a005961b92de08-59",
+     "REAL-doc_5970ecfcb852d339-34",
+     "REAL-doc_49a005961b92de08-34",
+     "REAL-doc_30b834a590a4a40e-64"
+    ],
+    "expected_evidence": [
+     "REAL-doc_522118f3f7ef6334-53"
+    ]
+   },
+   {
+    "id": "R07-V-031",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "第一个制作项目里，教案要求学生弄懂哪种滤波方式是怎么工作的？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_6a275444e365291a-7",
+     "REAL-doc_4373cc30318f6206-157",
+     "REAL-doc_c5c36132072a948e-0",
+     "REAL-doc_c5c36132072a948e-1",
+     "REAL-doc_77ed120683737cdd-63"
+    ],
+    "expected_evidence": [
+     "REAL-doc_522118f3f7ef6334-9"
+    ]
+   },
+   {
+    "id": "R07-V-N03",
+    "relevance": "unanswerable",
+    "course_code": "ROB-OP",
+    "query": "ABB 的 OmniCore 控制器上，安全 PLC 的输入点数有多少个？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_a25c06cdc9aa6749-3",
+     "REAL-doc_83de212e251dbf89-3",
+     "REAL-doc_2ba4f0f330da176b-6",
+     "REAL-doc_df530d4ea4f229c3-117",
+     "REAL-doc_df530d4ea4f229c3-276"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-N12",
+    "relevance": "unanswerable",
+    "course_code": "ELEC",
+    "query": "实验室那台示波器的带宽和采样率具体是多少？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_aaea3db2dd9b7a9d-103",
+     "REAL-doc_df530d4ea4f229c3-87",
+     "REAL-doc_13c32a0f4abc7a38-33",
+     "REAL-doc_a98a43553bb2877c-140",
+     "REAL-doc_6a5ff70f5a655c07-103"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-N13",
+    "relevance": "unanswerable",
+    "course_code": "ELEC",
+    "query": "用 SiC MOSFET 做 Buck 电路，开关频率一般取到多少合适？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_df530d4ea4f229c3-41",
+     "REAL-doc_df530d4ea4f229c3-212",
+     "REAL-doc_3a511bd60c69686e-23",
+     "REAL-doc_df530d4ea4f229c3-352",
+     "REAL-doc_df530d4ea4f229c3-42"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-N16",
+    "relevance": "unanswerable",
+    "course_code": "ROB-OFL",
+    "query": "仿真里测出的这条轨迹节拍是多少秒？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_3e46bb9bddc8fe88-11",
+     "REAL-doc_8b84ae6496d6b54e-38",
+     "REAL-doc_8b84ae6496d6b54e-49",
+     "REAL-doc_e52d6511cbbf02e2-11",
+     "REAL-doc_3a42bf097806475f-11"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-N19",
+    "relevance": "unanswerable",
+    "course_code": "PLAN-918",
+    "query": "这门课指定教材的 ISBN 号是多少？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_df530d4ea4f229c3-87",
+     "REAL-doc_a418fea4ab78483f-540",
+     "REAL-doc_a86e556c9359f2c1-91",
+     "REAL-doc_40286cefbd4a467b-20",
+     "REAL-doc_5dd4df71255dfcfe-20"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-N21",
+    "relevance": "unanswerable",
+    "course_code": "ROB-OP",
+    "query": "KRL 语言里声明全局变量要用哪个关键字？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_26361a4092c49218-25",
+     "REAL-doc_563e12932fda074f-49",
+     "REAL-doc_bb3ca1717670288d-47",
+     "REAL-doc_563e12932fda074f-11",
+     "REAL-doc_bb3ca1717670288d-11"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-N24",
+    "relevance": "unanswerable",
+    "course_code": "ELEC",
+    "query": "画这块板的 PCB 时，走线线宽按多少 mil 设计？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_043a6e5bd8d51274-825",
+     "REAL-doc_df530d4ea4f229c3-175",
+     "REAL-doc_8c5326e8a6f886b2-17",
+     "REAL-doc_043a6e5bd8d51274-1090",
+     "REAL-doc_77ed120683737cdd-35"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-X03",
+    "relevance": "negative",
+    "course_code": "RAG-V1",
+    "query": "RobotStudio 里用 Smart 组件做动态输送链的 Queue 参数怎么配？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_8f79b7eb859ccc2d-10",
+     "REAL-doc_8f79b7eb859ccc2d-4",
+     "REAL-doc_8f79b7eb859ccc2d-12",
+     "REAL-doc_8f79b7eb859ccc2d-18",
+     "REAL-doc_8f79b7eb859ccc2d-5"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-X04",
+    "relevance": "negative",
+    "course_code": "PLAN-918",
+    "query": "NTC 测温电路里回差电压的具体计算式是什么？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_df530d4ea4f229c3-38",
+     "REAL-doc_e9a304e1f62c4c83-88",
+     "REAL-doc_c1cc5d5f3ff3a637-88",
+     "REAL-doc_db387a70b7da3fd3-63",
+     "REAL-doc_c4b23ec4693bbd77-41"
+    ],
+    "expected_evidence": []
+   }
+  ],
+  "improved": [
+   {
+    "id": "R07-V-006",
+    "relevance": "positive",
+    "course_code": "RAG-V1",
+    "query": "A/D 转换电路里那个起寄存作用的部件由几个触发器构成，编码器又由几个与非门构成？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)",
+     "positive sample abstained (no evidence)"
+    ],
+    "retrieved_ids": [],
+    "expected_evidence": [
+     "REAL-doc_3a511bd60c69686e-25"
+    ]
+   },
+   {
+    "id": "R07-V-009",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "实验室直流稳压电源面板上，屏幕三行数字分别表示什么量？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_6b9589eccd42a953-3",
+     "REAL-doc_1154a3492334992f-3",
+     "REAL-doc_9f2e23661b5f84d6-3",
+     "REAL-doc_69b9653790116331-3",
+     "REAL-doc_779e68b74e44229c-2"
+    ],
+    "expected_evidence": [
+     "REAL-doc_6b9589eccd42a953-4"
+    ]
+   },
+   {
+    "id": "R07-V-015",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "给放大电路加上负反馈以后，放大倍数、稳定性、失真和通频带会往哪个方向变？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_b59259be0a35d0df-20",
+     "REAL-doc_a7f1d13a0c1db46d-10",
+     "REAL-doc_373f263d41db18b1-10",
+     "REAL-doc_c21fbfe65bb36a6c-10",
+     "REAL-doc_373f263d41db18b1-6"
+    ],
+    "expected_evidence": [
+     "REAL-doc_a7f1d13a0c1db46d-6"
+    ]
+   },
+   {
+    "id": "R07-V-016",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "电容滤波时，电容什么时候充电、什么时候放电？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_a98a43553bb2877c-162",
+     "REAL-doc_a98a43553bb2877c-161",
+     "REAL-doc_61d975f3446db549-21",
+     "REAL-doc_6a5ff70f5a655c07-80",
+     "REAL-doc_f23f151a85d43cab-22"
+    ],
+    "expected_evidence": [
+     "REAL-doc_1f9e1d31cf6df4a6-102"
+    ]
+   },
+   {
+    "id": "R07-V-023",
+    "relevance": "positive",
+    "course_code": "ROB-OP",
+    "query": "开学第一课要恢复哪三项操作肌肉记忆，每项怎么验证？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)",
+     "positive sample abstained (no evidence)"
+    ],
+    "retrieved_ids": [],
+    "expected_evidence": [
+     "REAL-doc_d53efe9e977434e0-12"
+    ]
+   },
+   {
+    "id": "R07-V-024",
+    "relevance": "positive",
+    "course_code": "ROB-OP",
+    "query": "给数据赋初值和在程序里用赋值符号改值，分别适合什么场景？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_26361a4092c49218-185",
+     "REAL-doc_36996c7c13821c91-29",
+     "REAL-doc_8f7ef82159a8867c-2",
+     "REAL-doc_e79b5dc85e7e6571-11",
+     "REAL-doc_26361a4092c49218-182"
+    ],
+    "expected_evidence": [
+     "REAL-doc_d53efe9e977434e0-19"
+    ]
+   },
+   {
+    "id": "R07-V-028",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "项目一的任务五讲的是什么，安排在第几页？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_bd506e64b35848ed-55",
+     "REAL-doc_bd506e64b35848ed-51",
+     "REAL-doc_bd506e64b35848ed-30",
+     "REAL-doc_1a441321b0586d71-52",
+     "REAL-doc_e27937bfa4a018c4-2"
+    ],
+    "expected_evidence": [
+     "REAL-doc_1a441321b0586d71-33"
+    ]
+   },
+   {
+    "id": "R07-V-029",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "集成功率放大电路制作项目的知识目标里，要掌握哪两种功放电路？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_5970ecfcb852d339-55",
+     "REAL-doc_49a005961b92de08-55",
+     "REAL-doc_5970ecfcb852d339-32",
+     "REAL-doc_49a005961b92de08-32",
+     "REAL-doc_30b834a590a4a40e-58"
+    ],
+    "expected_evidence": [
+     "REAL-doc_522118f3f7ef6334-41"
+    ]
+   },
+   {
+    "id": "R07-V-030",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "直流调光台灯制作项目要掌握哪两种器件的结构和特性？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_5970ecfcb852d339-59",
+     "REAL-doc_49a005961b92de08-59",
+     "REAL-doc_5970ecfcb852d339-34",
+     "REAL-doc_49a005961b92de08-34",
+     "REAL-doc_30b834a590a4a40e-64"
+    ],
+    "expected_evidence": [
+     "REAL-doc_522118f3f7ef6334-53"
+    ]
+   },
+   {
+    "id": "R07-V-031",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "第一个制作项目里，教案要求学生弄懂哪种滤波方式是怎么工作的？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_6a275444e365291a-7",
+     "REAL-doc_4373cc30318f6206-157",
+     "REAL-doc_c5c36132072a948e-0",
+     "REAL-doc_c5c36132072a948e-1",
+     "REAL-doc_49a005961b92de08-51"
+    ],
+    "expected_evidence": [
+     "REAL-doc_522118f3f7ef6334-9"
+    ]
+   },
+   {
+    "id": "R07-V-N03",
+    "relevance": "unanswerable",
+    "course_code": "ROB-OP",
+    "query": "ABB 的 OmniCore 控制器上，安全 PLC 的输入点数有多少个？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_a25c06cdc9aa6749-3",
+     "REAL-doc_83de212e251dbf89-3",
+     "REAL-doc_df530d4ea4f229c3-117",
+     "REAL-doc_df530d4ea4f229c3-276",
+     "REAL-doc_df530d4ea4f229c3-319"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-N12",
+    "relevance": "unanswerable",
+    "course_code": "ELEC",
+    "query": "实验室那台示波器的带宽和采样率具体是多少？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_aaea3db2dd9b7a9d-103",
+     "REAL-doc_13c32a0f4abc7a38-33",
+     "REAL-doc_a98a43553bb2877c-140",
+     "REAL-doc_6a5ff70f5a655c07-103",
+     "REAL-doc_61d975f3446db549-18"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-N13",
+    "relevance": "unanswerable",
+    "course_code": "ELEC",
+    "query": "用 SiC MOSFET 做 Buck 电路，开关频率一般取到多少合适？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_df530d4ea4f229c3-41",
+     "REAL-doc_df530d4ea4f229c3-212",
+     "REAL-doc_df530d4ea4f229c3-352",
+     "REAL-doc_df530d4ea4f229c3-42",
+     "REAL-doc_df530d4ea4f229c3-210"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-N16",
+    "relevance": "unanswerable",
+    "course_code": "ROB-OFL",
+    "query": "仿真里测出的这条轨迹节拍是多少秒？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_3e46bb9bddc8fe88-11",
+     "REAL-doc_8b84ae6496d6b54e-38",
+     "REAL-doc_8b84ae6496d6b54e-49",
+     "REAL-doc_8b84ae6496d6b54e-39",
+     "REAL-doc_8b84ae6496d6b54e-40"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-N19",
+    "relevance": "unanswerable",
+    "course_code": "PLAN-918",
+    "query": "这门课指定教材的 ISBN 号是多少？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_df530d4ea4f229c3-56",
+     "REAL-doc_df530d4ea4f229c3-87",
+     "REAL-doc_40286cefbd4a467b-20",
+     "REAL-doc_5dd4df71255dfcfe-20",
+     "REAL-doc_1b2417ca19390b41-36"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-N21",
+    "relevance": "unanswerable",
+    "course_code": "ROB-OP",
+    "query": "KRL 语言里声明全局变量要用哪个关键字？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_563e12932fda074f-11",
+     "REAL-doc_bb3ca1717670288d-11",
+     "REAL-doc_26361a4092c49218-6",
+     "REAL-doc_df530d4ea4f229c3-218",
+     "REAL-doc_4c9041c572140bdc-10"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-N24",
+    "relevance": "unanswerable",
+    "course_code": "ELEC",
+    "query": "画这块板的 PCB 时，走线线宽按多少 mil 设计？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_77ed120683737cdd-35",
+     "REAL-doc_8c2696c3537b489c-35",
+     "REAL-doc_df530d4ea4f229c3-199",
+     "REAL-doc_49391342cf3b05f8-17",
+     "REAL-doc_1f9e1d31cf6df4a6-42"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-X03",
+    "relevance": "negative",
+    "course_code": "RAG-V1",
+    "query": "RobotStudio 里用 Smart 组件做动态输送链的 Queue 参数怎么配？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_8f79b7eb859ccc2d-10",
+     "REAL-doc_8f79b7eb859ccc2d-12",
+     "REAL-doc_8f79b7eb859ccc2d-18",
+     "REAL-doc_8f79b7eb859ccc2d-34",
+     "REAL-doc_4373cc30318f6206-116"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-X04",
+    "relevance": "negative",
+    "course_code": "PLAN-918",
+    "query": "NTC 测温电路里回差电压的具体计算式是什么？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_df530d4ea4f229c3-38",
+     "REAL-doc_e9a304e1f62c4c83-88",
+     "REAL-doc_c1cc5d5f3ff3a637-88",
+     "REAL-doc_db387a70b7da3fd3-63",
+     "REAL-doc_c4b23ec4693bbd77-41"
+    ],
+    "expected_evidence": []
+   }
+  ],
+  "multipath": [
+   {
+    "id": "R07-V-003",
+    "relevance": "positive",
+    "course_code": "RAG-V1",
+    "query": "发光二极管正向导通电压大概多少，正常工作电流在什么范围？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_83240bab8d9921e5-43",
+     "REAL-doc_1f9e1d31cf6df4a6-57",
+     "REAL-doc_95eb85cf441de32f-5",
+     "REAL-doc_59a42b3a19a421c1-33",
+     "REAL-doc_1f9e1d31cf6df4a6-56"
+    ],
+    "expected_evidence": [
+     "REAL-doc_a8b8642ea125a53b-29"
+    ]
+   },
+   {
+    "id": "R07-V-006",
+    "relevance": "positive",
+    "course_code": "RAG-V1",
+    "query": "A/D 转换电路里那个起寄存作用的部件由几个触发器构成，编码器又由几个与非门构成？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)",
+     "positive sample abstained (no evidence)"
+    ],
+    "retrieved_ids": [],
+    "expected_evidence": [
+     "REAL-doc_3a511bd60c69686e-25"
+    ]
+   },
+   {
+    "id": "R07-V-009",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "实验室直流稳压电源面板上，屏幕三行数字分别表示什么量？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_6b9589eccd42a953-3",
+     "REAL-doc_9f2e23661b5f84d6-3",
+     "REAL-doc_bb68873e0301ceab-49",
+     "REAL-doc_83240bab8d9921e5-112",
+     "REAL-doc_5970ecfcb852d339-49"
+    ],
+    "expected_evidence": [
+     "REAL-doc_6b9589eccd42a953-4"
+    ]
+   },
+   {
+    "id": "R07-V-015",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "给放大电路加上负反馈以后，放大倍数、稳定性、失真和通频带会往哪个方向变？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_a7f1d13a0c1db46d-10",
+     "REAL-doc_b59259be0a35d0df-20",
+     "REAL-doc_373f263d41db18b1-10",
+     "REAL-doc_c21fbfe65bb36a6c-10",
+     "REAL-doc_373f263d41db18b1-6"
+    ],
+    "expected_evidence": [
+     "REAL-doc_a7f1d13a0c1db46d-6"
+    ]
+   },
+   {
+    "id": "R07-V-016",
+    "relevance": "positive",
+    "course_code": "ELEC",
+    "query": "电容滤波时，电容什么时候充电、什么时候放电？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_a98a43553bb2877c-162",
+     "REAL-doc_a98a43553bb2877c-161",
+     "REAL-doc_61d975f3446db549-21",
+     "REAL-doc_6a5ff70f5a655c07-80",
+     "REAL-doc_f23f151a85d43cab-22"
+    ],
+    "expected_evidence": [
+     "REAL-doc_1f9e1d31cf6df4a6-102"
+    ]
+   },
+   {
+    "id": "R07-V-023",
+    "relevance": "positive",
+    "course_code": "ROB-OP",
+    "query": "开学第一课要恢复哪三项操作肌肉记忆，每项怎么验证？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)",
+     "positive sample abstained (no evidence)"
+    ],
+    "retrieved_ids": [],
+    "expected_evidence": [
+     "REAL-doc_d53efe9e977434e0-12"
+    ]
+   },
+   {
+    "id": "R07-V-024",
+    "relevance": "positive",
+    "course_code": "ROB-OP",
+    "query": "给数据赋初值和在程序里用赋值符号改值，分别适合什么场景？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_26361a4092c49218-185",
+     "REAL-doc_8f7ef82159a8867c-2",
+     "REAL-doc_e79b5dc85e7e6571-11",
+     "REAL-doc_4c9041c572140bdc-15",
+     "REAL-doc_26361a4092c49218-182"
+    ],
+    "expected_evidence": [
+     "REAL-doc_d53efe9e977434e0-19"
+    ]
+   },
+   {
+    "id": "R07-V-028",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "项目一的任务五讲的是什么，安排在第几页？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_bd506e64b35848ed-55",
+     "REAL-doc_bd506e64b35848ed-51",
+     "REAL-doc_e27937bfa4a018c4-2",
+     "REAL-doc_bd506e64b35848ed-30",
+     "REAL-doc_1a441321b0586d71-52"
+    ],
+    "expected_evidence": [
+     "REAL-doc_1a441321b0586d71-33"
+    ]
+   },
+   {
+    "id": "R07-V-029",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "集成功率放大电路制作项目的知识目标里，要掌握哪两种功放电路？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_5970ecfcb852d339-55",
+     "REAL-doc_49a005961b92de08-55",
+     "REAL-doc_5970ecfcb852d339-32",
+     "REAL-doc_49a005961b92de08-32",
+     "REAL-doc_b08094e40e3ae3aa-41"
+    ],
+    "expected_evidence": [
+     "REAL-doc_522118f3f7ef6334-41"
+    ]
+   },
+   {
+    "id": "R07-V-030",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "直流调光台灯制作项目要掌握哪两种器件的结构和特性？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_5970ecfcb852d339-59",
+     "REAL-doc_49a005961b92de08-59",
+     "REAL-doc_5970ecfcb852d339-34",
+     "REAL-doc_49a005961b92de08-34",
+     "REAL-doc_30b834a590a4a40e-64"
+    ],
+    "expected_evidence": [
+     "REAL-doc_522118f3f7ef6334-53"
+    ]
+   },
+   {
+    "id": "R07-V-031",
+    "relevance": "positive",
+    "course_code": "PLAN-918",
+    "query": "第一个制作项目里，教案要求学生弄懂哪种滤波方式是怎么工作的？",
+    "failure_reasons": [
+     "recall_at_k<1.0 (0.000)"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_6a275444e365291a-7",
+     "REAL-doc_4373cc30318f6206-157",
+     "REAL-doc_c5c36132072a948e-0",
+     "REAL-doc_c5c36132072a948e-1",
+     "REAL-doc_49a005961b92de08-51"
+    ],
+    "expected_evidence": [
+     "REAL-doc_522118f3f7ef6334-9"
+    ]
+   },
+   {
+    "id": "R07-V-N03",
+    "relevance": "unanswerable",
+    "course_code": "ROB-OP",
+    "query": "ABB 的 OmniCore 控制器上，安全 PLC 的输入点数有多少个？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_a25c06cdc9aa6749-3",
+     "REAL-doc_2ba4f0f330da176b-6",
+     "REAL-doc_b05ef3c3010c4db3-52",
+     "REAL-doc_df530d4ea4f229c3-117",
+     "REAL-doc_df530d4ea4f229c3-276"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-N12",
+    "relevance": "unanswerable",
+    "course_code": "ELEC",
+    "query": "实验室那台示波器的带宽和采样率具体是多少？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_6a5ff70f5a655c07-103",
+     "REAL-doc_13c32a0f4abc7a38-33",
+     "REAL-doc_a98a43553bb2877c-140",
+     "REAL-doc_61d975f3446db549-18",
+     "REAL-doc_a98a43553bb2877c-139"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-N13",
+    "relevance": "unanswerable",
+    "course_code": "ELEC",
+    "query": "用 SiC MOSFET 做 Buck 电路，开关频率一般取到多少合适？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_df530d4ea4f229c3-41",
+     "REAL-doc_df530d4ea4f229c3-212",
+     "REAL-doc_df530d4ea4f229c3-352",
+     "REAL-doc_df530d4ea4f229c3-42",
+     "REAL-doc_df530d4ea4f229c3-213"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-N16",
+    "relevance": "unanswerable",
+    "course_code": "ROB-OFL",
+    "query": "仿真里测出的这条轨迹节拍是多少秒？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_3e46bb9bddc8fe88-11",
+     "REAL-doc_8b84ae6496d6b54e-38",
+     "REAL-doc_8b84ae6496d6b54e-49",
+     "REAL-doc_e52d6511cbbf02e2-11",
+     "REAL-doc_8b84ae6496d6b54e-39"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-N19",
+    "relevance": "unanswerable",
+    "course_code": "PLAN-918",
+    "query": "这门课指定教材的 ISBN 号是多少？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_df530d4ea4f229c3-87",
+     "REAL-doc_40286cefbd4a467b-20",
+     "REAL-doc_5dd4df71255dfcfe-20",
+     "REAL-doc_a418fea4ab78483f-540",
+     "REAL-doc_a86e556c9359f2c1-91"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-N21",
+    "relevance": "unanswerable",
+    "course_code": "ROB-OP",
+    "query": "KRL 语言里声明全局变量要用哪个关键字？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_563e12932fda074f-11",
+     "REAL-doc_26361a4092c49218-6",
+     "REAL-doc_563e12932fda074f-49",
+     "REAL-doc_df530d4ea4f229c3-218",
+     "REAL-doc_bb3ca1717670288d-47"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-N24",
+    "relevance": "unanswerable",
+    "course_code": "ELEC",
+    "query": "画这块板的 PCB 时，走线线宽按多少 mil 设计？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_77ed120683737cdd-35",
+     "REAL-doc_49391342cf3b05f8-17",
+     "REAL-doc_77ed120683737cdd-45",
+     "REAL-doc_77ed120683737cdd-46",
+     "REAL-doc_77ed120683737cdd-24"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-X03",
+    "relevance": "negative",
+    "course_code": "RAG-V1",
+    "query": "RobotStudio 里用 Smart 组件做动态输送链的 Queue 参数怎么配？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_8f79b7eb859ccc2d-10",
+     "REAL-doc_8f79b7eb859ccc2d-12",
+     "REAL-doc_8f79b7eb859ccc2d-18",
+     "REAL-doc_8f79b7eb859ccc2d-34",
+     "REAL-doc_4373cc30318f6206-116"
+    ],
+    "expected_evidence": []
+   },
+   {
+    "id": "R07-V-X04",
+    "relevance": "negative",
+    "course_code": "PLAN-918",
+    "query": "NTC 测温电路里回差电压的具体计算式是什么？",
+    "failure_reasons": [
+     "should_abstain_but_returned_5_citations"
+    ],
+    "retrieved_ids": [
+     "REAL-doc_df530d4ea4f229c3-38",
+     "REAL-doc_db387a70b7da3fd3-63",
+     "REAL-doc_c4b23ec4693bbd77-41",
+     "REAL-doc_c4b23ec4693bbd77-40",
+     "REAL-doc_db387a70b7da3fd3-62"
+    ],
+    "expected_evidence": []
+   }
+  ]
+ },
+ "regressions": {
+  "improved": [],
+  "multipath": [
+   "R07-V-003"
+  ]
+ },
+ "notes": [
+  "不以样本条数多作为有效理由；逐样本 delta 与配对 bootstrap 95% CI 并列。",
+  "Recall 同时给 exact（标注 chunk_id 精确匹配）与 equivalent（语义等价组契约）两套口径，差值即副本归一化带来的口径影响，不是模型提升。",
+  "near_miss 逐条列出相似但不等价的命中，证明相似页面未被算成命中。",
+  "cross_course_error_citations 恒为 0 是硬护栏（SQL 授权下推）。",
+  "PG 集成 NOT PERFORMED（无 V2_PG_* DSN；未读凭据文件、未设假 DSN）。"
+ ],
+ "dedupe_coverage": {
+  "coverage_dedupe_off": 0.6774193548387096,
+  "coverage_dedupe_on": 0.6451612903225806,
+  "delta_on_minus_off": -0.032258064516129004,
+  "definition": "正例中至少命中一条等价有效证据的比例（等价契约口径）",
+  "note": "improved=无同页去重路径，multipath=含同页去重路径；两者差即去重对有效证据覆盖率的影响（同批数据）。"
+ }
+}

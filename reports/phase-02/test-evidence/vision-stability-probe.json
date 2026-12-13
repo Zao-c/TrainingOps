@@ -1,0 +1,238 @@
+[
+ {
+  "run": 0,
+  "scene": "alarm_panel",
+  "ok": true,
+  "clear": true,
+  "objects": [
+   "gray panel",
+   "dark square plate",
+   "large red circular indicator lamp",
+   "two small white dots",
+   "small dark circular button",
+   "white rectangular label"
+  ],
+  "hazards": [],
+  "notice": [
+   "WARN",
+   "B",
+   [
+    "vision:red+lamp"
+   ]
+  ],
+  "decision": [
+   "anomaly",
+   "server_keyword_missing_write",
+   "SAFETY",
+   2
+  ]
+ },
+ {
+  "run": 0,
+  "scene": "warning_sign",
+  "ok": true,
+  "clear": true,
+  "objects": [
+   "warning sign",
+   "yellow triangle with black border",
+   "black exclamation mark"
+  ],
+  "hazards": [
+   "warning sign"
+  ],
+  "notice": [
+   "WARN",
+   "B",
+   [
+    "vision:warning"
+   ]
+  ],
+  "decision": [
+   "anomaly",
+   "server_keyword_missing_write",
+   "SAFETY",
+   2
+  ]
+ },
+ {
+  "run": 0,
+  "scene": "smoke_scene",
+  "ok": true,
+  "clear": true,
+  "objects": [
+   "light beam",
+   "gray cabinet",
+   "flat top surface"
+  ],
+  "hazards": [],
+  "notice": [
+   "NONE",
+   "NONE",
+   []
+  ],
+  "decision": [
+   "difficulty",
+   "not_a_record_request",
+   "",
+   0
+  ]
+ },
+ {
+  "run": 1,
+  "scene": "alarm_panel",
+  "ok": true,
+  "clear": true,
+  "objects": [
+   "dark square panel",
+   "large red circular element",
+   "small gray circular knob",
+   "light gray rectangular housing",
+   "two small white dots"
+  ],
+  "hazards": [
+   "red glowing circular indicator"
+  ],
+  "notice": [
+   "WARN",
+   "B",
+   [
+    "vision:red+lamp"
+   ]
+  ],
+  "decision": [
+   "anomaly",
+   "server_keyword_missing_write",
+   "SAFETY",
+   2
+  ]
+ },
+ {
+  "run": 1,
+  "scene": "warning_sign",
+  "ok": true,
+  "clear": true,
+  "objects": [
+   "warning sign",
+   "yellow triangle sign",
+   "black exclamation mark"
+  ],
+  "hazards": [
+   "warning sign"
+  ],
+  "notice": [
+   "WARN",
+   "B",
+   [
+    "vision:warning"
+   ]
+  ],
+  "decision": [
+   "anomaly",
+   "server_keyword_missing_write",
+   "SAFETY",
+   2
+  ]
+ },
+ {
+  "run": 1,
+  "scene": "smoke_scene",
+  "ok": true,
+  "clear": true,
+  "objects": [
+   "light beam",
+   "grey drawer unit",
+   "cabinet top surface",
+   "dark background"
+  ],
+  "hazards": [],
+  "notice": [
+   "NONE",
+   "NONE",
+   []
+  ],
+  "decision": [
+   "difficulty",
+   "not_a_record_request",
+   "",
+   0
+  ]
+ },
+ {
+  "run": 2,
+  "scene": "alarm_panel",
+  "ok": true,
+  "clear": false,
+  "objects": [
+   "grey background",
+   "dark square panel",
+   "large red glowing circular disc",
+   "white rectangular label area",
+   "small dark grey circle",
+   "two small white diamond-shaped marks"
+  ],
+  "hazards": [],
+  "notice": [
+   "WARN",
+   "NONE",
+   [
+    "vision_unclear"
+   ]
+  ],
+  "decision": [
+   "difficulty",
+   "not_a_record_request",
+   "",
+   0
+  ]
+ },
+ {
+  "run": 2,
+  "scene": "warning_sign",
+  "ok": true,
+  "clear": true,
+  "objects": [
+   "yellow triangular warning sign",
+   "black exclamation mark",
+   "black border"
+  ],
+  "hazards": [
+   "warning sign"
+  ],
+  "notice": [
+   "WARN",
+   "B",
+   [
+    "vision:warning"
+   ]
+  ],
+  "decision": [
+   "anomaly",
+   "server_keyword_missing_write",
+   "SAFETY",
+   2
+  ]
+ },
+ {
+  "run": 2,
+  "scene": "smoke_scene",
+  "ok": true,
+  "clear": true,
+  "objects": [
+   "light beam",
+   "rectangular cabinet",
+   "flat top surface"
+  ],
+  "hazards": [],
+  "notice": [
+   "NONE",
+   "NONE",
+   []
+  ],
+  "decision": [
+   "difficulty",
+   "not_a_record_request",
+   "",
+   0
+  ]
+ }
+]

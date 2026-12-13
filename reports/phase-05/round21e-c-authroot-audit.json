@@ -1,0 +1,58 @@
+{
+ "base_dir": "<ASSET_BASE>/training-ai-platform-v2",
+ "repo": "<ASSET_BASE>/training-ai-platform-v2",
+ "repo_parent": "<ASSET_BASE>",
+ "roots": [
+  {
+   "root_name": "918制教学计划表及教案",
+   "resolved_path": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-001",
+   "exists_at_resolved": false,
+   "exists_at_actual": true,
+   "actual_location": "仓库父目录",
+   "registry_exists_on_disk": false
+  },
+  {
+   "root_name": "Rag class",
+   "resolved_path": "<ASSET_BASE>/training-ai-platform-v2/Rag class",
+   "exists_at_resolved": false,
+   "exists_at_actual": true,
+   "actual_location": "仓库父目录",
+   "registry_exists_on_disk": false
+  },
+  {
+   "root_name": "电子技术",
+   "resolved_path": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-003",
+   "exists_at_resolved": false,
+   "exists_at_actual": true,
+   "actual_location": "仓库父目录",
+   "registry_exists_on_disk": false
+  },
+  {
+   "root_name": "工业机器人操作与编程",
+   "resolved_path": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-004",
+   "exists_at_resolved": false,
+   "exists_at_actual": true,
+   "actual_location": "仓库父目录",
+   "registry_exists_on_disk": false
+  },
+  {
+   "root_name": "工业机器人离线编程",
+   "resolved_path": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-005",
+   "exists_at_resolved": false,
+   "exists_at_actual": true,
+   "actual_location": "仓库父目录",
+   "registry_exists_on_disk": false
+  }
+ ],
+ "n_inconsistent": 5,
+ "identity_check": {
+  "C1-SYN": [
+   "ELEC",
+   "RAG-V1"
+  ],
+  "C2-SYN": [
+   "ELEC",
+   "ROB-OP"
+  ]
+ }
+}

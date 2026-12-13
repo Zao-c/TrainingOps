@@ -1,0 +1,750 @@
+{
+  "cases": [
+    {
+      "case": "baseline",
+      "c2_version": null,
+      "db": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\d5http-4ledg7r9\\http-baseline.db",
+      "health": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "service": "V2 local demo",
+          "db": "SQLite (core, LOCAL SUBSTITUTE - not a real PostgreSQL run)",
+          "checkpointer": "SqliteSaver (checkpoint, LOCAL SUBSTITUTE - not a real PostgreSQL run)",
+          "persistence": {
+            "core": {
+              "backend": "sqlite"
+            },
+            "business": {
+              "backend": "sqlite"
+            },
+            "checkpoint": {
+              "backend": "sqlite"
+            },
+            "postgres_configured": false,
+            "env_names": [
+              "V2_PG_CORE_DSN",
+              "V2_PG_BIZ_DSN",
+              "V2_PG_CKPT_DSN"
+            ]
+          },
+          "router": "deterministic keyword router (local substitute)",
+          "router_mode": "local_substitute",
+          "router_is_local_substitute": true,
+          "model_role": "intent_routing_only",
+          "model_role_note": "The real model only classifies the student's intent and may choose a whitelisted read-only tool. Answers come from the authorized task book / course materials, and every write still needs a human confirmation plus a DB transaction.",
+          "rag_enabled": true,
+          "rag_source": "library",
+          "rag_default": "library",
+          "rag_query_mode": "baseline",
+          "rag_library_available": true,
+          "authz_contract_version": "material-scope-v1",
+          "authz_enforced": true,
+          "authz_provisioned": true,
+          "vision": "not_configured",
+          "vision_role": "observation_only",
+          "vision_role_note": "The vision model only reports what is visible in the picture. The category and severity are derived server-side by explainable rules, every write still needs the student's own confirmation, and no model may ever mark equipment as verified safe.",
+          "class_aliases": "class-aliases-v2",
+          "halt_4_open": true,
+          "halt_4_note": "Kept for compatibility. A real PostgreSQL 16 instance and the real deepseek-flash model are already exercised; the real teaching asset library is now the default RAG source (SAFE-only, provenance kept). Still open are production auth and frontend, the per-class course authorization mapping, the real image asset index and Phase 04.",
+          "open_items": [
+            "production_auth_and_frontend",
+            "per_class_real_course_authorization",
+            "real_image_asset_index",
+            "image_asset_library_phase04"
+          ]
+        }
+      },
+      "C1_lesson": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_lesson_task",
+          "data": {
+            "task_version_id": "TV-SYN-001",
+            "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+            "steps": [
+              {
+                "step_no": 1,
+                "title": "读取任务书",
+                "detail": "确认工件坐标系"
+              },
+              {
+                "step_no": 2,
+                "title": "轨迹规划",
+                "detail": "在仿真软件中绘制路径"
+              },
+              {
+                "step_no": 3,
+                "title": "提交结果",
+                "detail": "导出程序并保存"
+              }
+            ],
+            "material_refs": [
+              "EV-SYN-001",
+              "EV-SYN-002"
+            ]
+          }
+        }
+      },
+      "C2_lesson": {
+        "status": 403,
+        "body": {
+          "ok": false,
+          "fail_code": "FAIL_AUTHZ",
+          "message": "task class not in class_scope_ids",
+          "detail": {}
+        }
+      },
+      "TEACHER_lesson": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_lesson_task",
+          "data": {
+            "task_version_id": "TV-SYN-001",
+            "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+            "steps": [
+              {
+                "step_no": 1,
+                "title": "读取任务书",
+                "detail": "确认工件坐标系"
+              },
+              {
+                "step_no": 2,
+                "title": "轨迹规划",
+                "detail": "在仿真软件中绘制路径"
+              },
+              {
+                "step_no": 3,
+                "title": "提交结果",
+                "detail": "导出程序并保存"
+              }
+            ],
+            "material_refs": [
+              "EV-SYN-001",
+              "EV-SYN-002"
+            ]
+          }
+        }
+      },
+      "C2_progress": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_training_progress",
+          "data": {
+            "training_run_id": "TR-SYN-B",
+            "self_reported_progress": "合成进度：已完成第 1 步",
+            "verified_achievements": [],
+            "unresolved_difficulties": []
+          }
+        }
+      },
+      "C1_progress": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_training_progress",
+          "data": {
+            "training_run_id": "TR-SYN-A",
+            "self_reported_progress": "合成进度：已完成第 1 步",
+            "verified_achievements": [],
+            "unresolved_difficulties": []
+          }
+        }
+      },
+      "C2_materials": {
+        "status": 404,
+        "body": {
+          "ok": false,
+          "fail_code": "FAIL_NOT_FOUND",
+          "message": "unknown task_version_id",
+          "detail": {}
+        }
+      }
+    },
+    {
+      "case": "c2v0",
+      "c2_version": 0,
+      "db": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\d5http-4ledg7r9\\http-c2v0.db",
+      "health": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "service": "V2 local demo",
+          "db": "SQLite (core, LOCAL SUBSTITUTE - not a real PostgreSQL run)",
+          "checkpointer": "SqliteSaver (checkpoint, LOCAL SUBSTITUTE - not a real PostgreSQL run)",
+          "persistence": {
+            "core": {
+              "backend": "sqlite"
+            },
+            "business": {
+              "backend": "sqlite"
+            },
+            "checkpoint": {
+              "backend": "sqlite"
+            },
+            "postgres_configured": false,
+            "env_names": [
+              "V2_PG_CORE_DSN",
+              "V2_PG_BIZ_DSN",
+              "V2_PG_CKPT_DSN"
+            ]
+          },
+          "router": "deterministic keyword router (local substitute)",
+          "router_mode": "local_substitute",
+          "router_is_local_substitute": true,
+          "model_role": "intent_routing_only",
+          "model_role_note": "The real model only classifies the student's intent and may choose a whitelisted read-only tool. Answers come from the authorized task book / course materials, and every write still needs a human confirmation plus a DB transaction.",
+          "rag_enabled": true,
+          "rag_source": "library",
+          "rag_default": "library",
+          "rag_query_mode": "baseline",
+          "rag_library_available": true,
+          "authz_contract_version": "material-scope-v1",
+          "authz_enforced": true,
+          "authz_provisioned": true,
+          "vision": "not_configured",
+          "vision_role": "observation_only",
+          "vision_role_note": "The vision model only reports what is visible in the picture. The category and severity are derived server-side by explainable rules, every write still needs the student's own confirmation, and no model may ever mark equipment as verified safe.",
+          "class_aliases": "class-aliases-v2",
+          "halt_4_open": true,
+          "halt_4_note": "Kept for compatibility. A real PostgreSQL 16 instance and the real deepseek-flash model are already exercised; the real teaching asset library is now the default RAG source (SAFE-only, provenance kept). Still open are production auth and frontend, the per-class course authorization mapping, the real image asset index and Phase 04.",
+          "open_items": [
+            "production_auth_and_frontend",
+            "per_class_real_course_authorization",
+            "real_image_asset_index",
+            "image_asset_library_phase04"
+          ]
+        }
+      },
+      "C1_lesson": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_lesson_task",
+          "data": {
+            "task_version_id": "TV-SYN-001",
+            "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+            "steps": [
+              {
+                "step_no": 1,
+                "title": "读取任务书",
+                "detail": "确认工件坐标系"
+              },
+              {
+                "step_no": 2,
+                "title": "轨迹规划",
+                "detail": "在仿真软件中绘制路径"
+              },
+              {
+                "step_no": 3,
+                "title": "提交结果",
+                "detail": "导出程序并保存"
+              }
+            ],
+            "material_refs": [
+              "EV-SYN-001",
+              "EV-SYN-002"
+            ]
+          }
+        }
+      },
+      "C2_lesson": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_lesson_task",
+          "data": {
+            "task_version_id": "TV-SYN-OTHER-CLASS",
+            "goal": "C2 合成任务（隔离库）",
+            "steps": [
+              {
+                "step_no": 1,
+                "title": "C2 步骤",
+                "detail": "隔离库"
+              }
+            ],
+            "material_refs": [
+              "EV-SYN-WRONG"
+            ]
+          }
+        }
+      },
+      "TEACHER_lesson": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_lesson_task",
+          "data": {
+            "task_version_id": "TV-SYN-001",
+            "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+            "steps": [
+              {
+                "step_no": 1,
+                "title": "读取任务书",
+                "detail": "确认工件坐标系"
+              },
+              {
+                "step_no": 2,
+                "title": "轨迹规划",
+                "detail": "在仿真软件中绘制路径"
+              },
+              {
+                "step_no": 3,
+                "title": "提交结果",
+                "detail": "导出程序并保存"
+              }
+            ],
+            "material_refs": [
+              "EV-SYN-001",
+              "EV-SYN-002"
+            ]
+          }
+        }
+      },
+      "C2_progress": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_training_progress",
+          "data": {
+            "training_run_id": "TR-SYN-B",
+            "self_reported_progress": "合成进度：已完成第 1 步",
+            "verified_achievements": [],
+            "unresolved_difficulties": []
+          }
+        }
+      },
+      "C1_progress": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_training_progress",
+          "data": {
+            "training_run_id": "TR-SYN-A",
+            "self_reported_progress": "合成进度：已完成第 1 步",
+            "verified_achievements": [],
+            "unresolved_difficulties": []
+          }
+        }
+      },
+      "C2_materials": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "search_lesson_materials",
+          "data": {
+            "task_version_id": "TV-SYN-OTHER-CLASS",
+            "evidences": [
+              {
+                "evidence_id": "EV-SYN-WRONG",
+                "file_version": "v1",
+                "locator": "synthetic/other_class.md",
+                "summary": "合成资料：错误课次，禁止被当前课次命中"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "c2v1",
+      "c2_version": 1,
+      "db": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\d5http-4ledg7r9\\http-c2v1.db",
+      "health": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "service": "V2 local demo",
+          "db": "SQLite (core, LOCAL SUBSTITUTE - not a real PostgreSQL run)",
+          "checkpointer": "SqliteSaver (checkpoint, LOCAL SUBSTITUTE - not a real PostgreSQL run)",
+          "persistence": {
+            "core": {
+              "backend": "sqlite"
+            },
+            "business": {
+              "backend": "sqlite"
+            },
+            "checkpoint": {
+              "backend": "sqlite"
+            },
+            "postgres_configured": false,
+            "env_names": [
+              "V2_PG_CORE_DSN",
+              "V2_PG_BIZ_DSN",
+              "V2_PG_CKPT_DSN"
+            ]
+          },
+          "router": "deterministic keyword router (local substitute)",
+          "router_mode": "local_substitute",
+          "router_is_local_substitute": true,
+          "model_role": "intent_routing_only",
+          "model_role_note": "The real model only classifies the student's intent and may choose a whitelisted read-only tool. Answers come from the authorized task book / course materials, and every write still needs a human confirmation plus a DB transaction.",
+          "rag_enabled": true,
+          "rag_source": "library",
+          "rag_default": "library",
+          "rag_query_mode": "baseline",
+          "rag_library_available": true,
+          "authz_contract_version": "material-scope-v1",
+          "authz_enforced": true,
+          "authz_provisioned": true,
+          "vision": "not_configured",
+          "vision_role": "observation_only",
+          "vision_role_note": "The vision model only reports what is visible in the picture. The category and severity are derived server-side by explainable rules, every write still needs the student's own confirmation, and no model may ever mark equipment as verified safe.",
+          "class_aliases": "class-aliases-v2",
+          "halt_4_open": true,
+          "halt_4_note": "Kept for compatibility. A real PostgreSQL 16 instance and the real deepseek-flash model are already exercised; the real teaching asset library is now the default RAG source (SAFE-only, provenance kept). Still open are production auth and frontend, the per-class course authorization mapping, the real image asset index and Phase 04.",
+          "open_items": [
+            "production_auth_and_frontend",
+            "per_class_real_course_authorization",
+            "real_image_asset_index",
+            "image_asset_library_phase04"
+          ]
+        }
+      },
+      "C1_lesson": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_lesson_task",
+          "data": {
+            "task_version_id": "TV-SYN-001",
+            "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+            "steps": [
+              {
+                "step_no": 1,
+                "title": "读取任务书",
+                "detail": "确认工件坐标系"
+              },
+              {
+                "step_no": 2,
+                "title": "轨迹规划",
+                "detail": "在仿真软件中绘制路径"
+              },
+              {
+                "step_no": 3,
+                "title": "提交结果",
+                "detail": "导出程序并保存"
+              }
+            ],
+            "material_refs": [
+              "EV-SYN-001",
+              "EV-SYN-002"
+            ]
+          }
+        }
+      },
+      "C2_lesson": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_lesson_task",
+          "data": {
+            "task_version_id": "TV-SYN-OTHER-CLASS",
+            "goal": "C2 合成任务（隔离库）",
+            "steps": [
+              {
+                "step_no": 1,
+                "title": "C2 步骤",
+                "detail": "隔离库"
+              }
+            ],
+            "material_refs": [
+              "EV-SYN-WRONG"
+            ]
+          }
+        }
+      },
+      "TEACHER_lesson": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_lesson_task",
+          "data": {
+            "task_version_id": "TV-SYN-001",
+            "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+            "steps": [
+              {
+                "step_no": 1,
+                "title": "读取任务书",
+                "detail": "确认工件坐标系"
+              },
+              {
+                "step_no": 2,
+                "title": "轨迹规划",
+                "detail": "在仿真软件中绘制路径"
+              },
+              {
+                "step_no": 3,
+                "title": "提交结果",
+                "detail": "导出程序并保存"
+              }
+            ],
+            "material_refs": [
+              "EV-SYN-001",
+              "EV-SYN-002"
+            ]
+          }
+        }
+      },
+      "C2_progress": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_training_progress",
+          "data": {
+            "training_run_id": "TR-SYN-B",
+            "self_reported_progress": "合成进度：已完成第 1 步",
+            "verified_achievements": [],
+            "unresolved_difficulties": []
+          }
+        }
+      },
+      "C1_progress": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_training_progress",
+          "data": {
+            "training_run_id": "TR-SYN-A",
+            "self_reported_progress": "合成进度：已完成第 1 步",
+            "verified_achievements": [],
+            "unresolved_difficulties": []
+          }
+        }
+      },
+      "C2_materials": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "search_lesson_materials",
+          "data": {
+            "task_version_id": "TV-SYN-OTHER-CLASS",
+            "evidences": [
+              {
+                "evidence_id": "EV-SYN-WRONG",
+                "file_version": "v1",
+                "locator": "synthetic/other_class.md",
+                "summary": "合成资料：错误课次，禁止被当前课次命中"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "c2v2",
+      "c2_version": 2,
+      "db": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\d5http-4ledg7r9\\http-c2v2.db",
+      "health": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "service": "V2 local demo",
+          "db": "SQLite (core, LOCAL SUBSTITUTE - not a real PostgreSQL run)",
+          "checkpointer": "SqliteSaver (checkpoint, LOCAL SUBSTITUTE - not a real PostgreSQL run)",
+          "persistence": {
+            "core": {
+              "backend": "sqlite"
+            },
+            "business": {
+              "backend": "sqlite"
+            },
+            "checkpoint": {
+              "backend": "sqlite"
+            },
+            "postgres_configured": false,
+            "env_names": [
+              "V2_PG_CORE_DSN",
+              "V2_PG_BIZ_DSN",
+              "V2_PG_CKPT_DSN"
+            ]
+          },
+          "router": "deterministic keyword router (local substitute)",
+          "router_mode": "local_substitute",
+          "router_is_local_substitute": true,
+          "model_role": "intent_routing_only",
+          "model_role_note": "The real model only classifies the student's intent and may choose a whitelisted read-only tool. Answers come from the authorized task book / course materials, and every write still needs a human confirmation plus a DB transaction.",
+          "rag_enabled": true,
+          "rag_source": "library",
+          "rag_default": "library",
+          "rag_query_mode": "baseline",
+          "rag_library_available": true,
+          "authz_contract_version": "material-scope-v1",
+          "authz_enforced": true,
+          "authz_provisioned": true,
+          "vision": "not_configured",
+          "vision_role": "observation_only",
+          "vision_role_note": "The vision model only reports what is visible in the picture. The category and severity are derived server-side by explainable rules, every write still needs the student's own confirmation, and no model may ever mark equipment as verified safe.",
+          "class_aliases": "class-aliases-v2",
+          "halt_4_open": true,
+          "halt_4_note": "Kept for compatibility. A real PostgreSQL 16 instance and the real deepseek-flash model are already exercised; the real teaching asset library is now the default RAG source (SAFE-only, provenance kept). Still open are production auth and frontend, the per-class course authorization mapping, the real image asset index and Phase 04.",
+          "open_items": [
+            "production_auth_and_frontend",
+            "per_class_real_course_authorization",
+            "real_image_asset_index",
+            "image_asset_library_phase04"
+          ]
+        }
+      },
+      "C1_lesson": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_lesson_task",
+          "data": {
+            "task_version_id": "TV-SYN-001",
+            "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+            "steps": [
+              {
+                "step_no": 1,
+                "title": "读取任务书",
+                "detail": "确认工件坐标系"
+              },
+              {
+                "step_no": 2,
+                "title": "轨迹规划",
+                "detail": "在仿真软件中绘制路径"
+              },
+              {
+                "step_no": 3,
+                "title": "提交结果",
+                "detail": "导出程序并保存"
+              }
+            ],
+            "material_refs": [
+              "EV-SYN-001",
+              "EV-SYN-002"
+            ]
+          }
+        }
+      },
+      "C2_lesson": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_lesson_task",
+          "data": {
+            "task_version_id": "TV-SYN-OTHER-CLASS",
+            "goal": "C2 合成任务（隔离库）",
+            "steps": [
+              {
+                "step_no": 1,
+                "title": "C2 步骤",
+                "detail": "隔离库"
+              }
+            ],
+            "material_refs": [
+              "EV-SYN-WRONG"
+            ]
+          }
+        }
+      },
+      "TEACHER_lesson": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_lesson_task",
+          "data": {
+            "task_version_id": "TV-SYN-001",
+            "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+            "steps": [
+              {
+                "step_no": 1,
+                "title": "读取任务书",
+                "detail": "确认工件坐标系"
+              },
+              {
+                "step_no": 2,
+                "title": "轨迹规划",
+                "detail": "在仿真软件中绘制路径"
+              },
+              {
+                "step_no": 3,
+                "title": "提交结果",
+                "detail": "导出程序并保存"
+              }
+            ],
+            "material_refs": [
+              "EV-SYN-001",
+              "EV-SYN-002"
+            ]
+          }
+        }
+      },
+      "C2_progress": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_training_progress",
+          "data": {
+            "training_run_id": "TR-SYN-B",
+            "self_reported_progress": "合成进度：已完成第 1 步",
+            "verified_achievements": [],
+            "unresolved_difficulties": []
+          }
+        }
+      },
+      "C1_progress": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "get_training_progress",
+          "data": {
+            "training_run_id": "TR-SYN-A",
+            "self_reported_progress": "合成进度：已完成第 1 步",
+            "verified_achievements": [],
+            "unresolved_difficulties": []
+          }
+        }
+      },
+      "C2_materials": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "tool": "search_lesson_materials",
+          "data": {
+            "task_version_id": "TV-SYN-OTHER-CLASS",
+            "evidences": [
+              {
+                "evidence_id": "EV-SYN-WRONG",
+                "file_version": "v1",
+                "locator": "synthetic/other_class.md",
+                "summary": "合成资料：错误课次，禁止被当前课次命中"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "library_db": "<ASSET_BASE>/training-ai-platform-v2/assets/real/library.db",
+  "summary": [
+    {
+      "case": "baseline",
+      "C1": 200,
+      "C2": 403,
+      "simultaneous_200": false
+    },
+    {
+      "case": "c2v0",
+      "C1": 200,
+      "C2": 200,
+      "simultaneous_200": true
+    },
+    {
+      "case": "c2v1",
+      "C1": 200,
+      "C2": 200,
+      "simultaneous_200": true
+    },
+    {
+      "case": "c2v2",
+      "C1": 200,
+      "C2": 200,
+      "simultaneous_200": true
+    }
+  ]
+}

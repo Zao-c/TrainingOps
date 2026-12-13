@@ -1,0 +1,92 @@
+[
+  {
+    "case": "1 时序电路分析要写出哪几种方程",
+    "query": "时序电路分析要写出哪几种方程",
+    "n_citations": 5,
+    "level": "L2_GROUNDED_CORRECT",
+    "enum_items": [
+      "时钟方程",
+      "输出方程",
+      "驱动方程"
+    ],
+    "gap": null,
+    "answer": "根据已授权资料，需要写出：时钟方程、输出方程、驱动方程。时序电路的基本分析方法。仔细观察、分析给定时序电路，然后再逐一写出。因为任何时序电路的状态，都是由组成该时序电路的各个。可见上图所示是一个同步时序电路。\n（依据：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第9页（PDF 页码 unit_index=9））；【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第14页（PDF 页码 unit_index=14）））",
+    "n_claims": 6,
+    "claim_chunk_ids": [
+      "REAL-doc_8ccfb7faf0205483-9",
+      "REAL-doc_8ccfb7faf0205483-9",
+      "REAL-doc_8ccfb7faf0205483-9",
+      "REAL-doc_8ccfb7faf0205483-9",
+      "REAL-doc_8ccfb7faf0205483-9",
+      "REAL-doc_8ccfb7faf0205483-14"
+    ],
+    "dropped": [],
+    "citation_only_text": "依据当前课次已授权资料：【转换副本】robot-teaching-assistant/data/excluded/unrelated/第10章 时序逻辑电路及其应用（转换副本）.pdf · 时序电路的基本分析方法（第9页（PDF 页码 unit_index=9））；【转换副本】robot-teaching-assist"
+  },
+  {
+    "case": "2 雷雨天巡视高压设备要穿什么",
+    "query": "雷雨天巡视高压设备要穿什么",
+    "n_citations": 5,
+    "level": "L2_GROUNDED_CORRECT",
+    "enum_items": [],
+    "gap": null,
+    "answer": "1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。3、雨天操作室外高压设备时，绝缘棒应有防雨罩，应穿绝缘靴。2、高压设备发生接地时，室内不得接近故障点4m以内，室外不得接近故障点8米以内，进入上述范围人员必须穿绝缘靴。4、接地电阻不合格，晴天操作巡视设备应穿绝缘靴。1.1.1、高压设备上工作需要全部停电或部分停电者。1.1.2、二次系统和照明等回路上的工作，需要将高压设备停电或做安全措施者。\n（依据：robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。（第48张幻灯片（unit_index=48））；robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 三、安全组织措施（第54张幻灯片（unit_index=54）））",
+    "n_claims": 6,
+    "claim_chunk_ids": [
+      "REAL-doc_418d45c42eab58c6-48",
+      "REAL-doc_418d45c42eab58c6-48",
+      "REAL-doc_418d45c42eab58c6-48",
+      "REAL-doc_418d45c42eab58c6-48",
+      "REAL-doc_418d45c42eab58c6-54",
+      "REAL-doc_418d45c42eab58c6-54"
+    ],
+    "dropped": [],
+    "citation_only_text": "依据当前课次已授权资料：robot-teaching-assistant/data/active/safety/电力安全知识-讲座.pptx · 1、雷雨天气，需要巡视室外高压设备时，应穿绝缘靴，并不得靠近避雷器和避雷针。（第48张幻灯片（unit_index=48））；robot-teaching-assistant"
+  },
+  {
+    "case": "3 EtherCAT 从站数量上限是多少",
+    "query": "EtherCAT 从站数量上限是多少",
+    "n_citations": 5,
+    "level": "L3_GAP_ABSTAIN",
+    "enum_items": [],
+    "gap": "检索到的资料里没有出现「EtherCAT」，无法据此回答该问题，因此不作答以免编造。",
+    "answer": "",
+    "n_claims": 0,
+    "claim_chunk_ids": [],
+    "dropped": [],
+    "citation_only_text": "依据当前课次已授权资料：PPT/01_上课文件/第1周/第1周_教师讲稿.docx · 【口算】“0.35A是多少mA？”350mA。“20mA是多少A？”0.02A。（第87段（Word 段落 unit_index=87））；PPT/03_参考资料/原始课件/第2周_常用元件原始课件.pptx · 14（第13张幻灯"
+  },
+  {
+    "case": "4 LM317 最大输出电流是多少",
+    "query": "LM317 最大输出电流是多少",
+    "n_citations": 5,
+    "level": "L3_GAP_ABSTAIN",
+    "enum_items": [],
+    "gap": "检索到的资料里没有出现「LM317」，无法据此回答该问题，因此不作答以免编造。",
+    "answer": "",
+    "n_claims": 0,
+    "claim_chunk_ids": [],
+    "dropped": [],
+    "citation_only_text": "依据当前课次已授权资料：11月1617ppt四件套/第3周_课件预览.pdf · 独立计算：半波输出（第22页（PDF 页码 unit_index=22））；PPT/99_归档_平时不用看/第3周/制作过程/课堂重构_20260927/preview.pdf · 独立计算：半波输出（第22页（PDF 页码 unit_i"
+  },
+  {
+    "case": "5 工业机器人坐标系设置操作步骤",
+    "query": "工业机器人坐标系设置操作步骤",
+    "n_citations": 5,
+    "level": "L2_GROUNDED_CORRECT",
+    "enum_items": [],
+    "gap": null,
+    "answer": "项目名称 | 工业机器人基础示教编程 | 工业机器人基础示教编程 | 工业机器人基础示教编程 | 任务名称 | 工件坐标系及其应用 | 工件坐标系及其应用 | 工件坐标系及其应用。知识目标： （1）工业机器人工件坐标系、工具坐标的应用和标定。教学重点：工业机器人工件坐标系、工具坐标的应用。教学难点：工业机器人工件坐标系、工具坐标的标定。知识目标：（1）工业机器人工件坐标系、工具坐标的应用和标定。10 | 手动操作操纵工业机器人的工具参考点靠近所需定义工件坐标的 Y1 点。\n（依据：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx（第294段（Word 段落 unit_index=294））；PPT/教学资料/教案与授课计划/制作记录/原教案模板预览.pdf · 章节（或项目） 工业机器人基础示教编程与调试（第5页（PDF 页码 unit_index=5））；【转换副本】往届/《工业机器人操作与编程课程》教案（转换副本）.pdf · 章节（或项目） 工业机器人基础示教编程与调试（第5页（PDF 页码 unit_index=5）））",
+    "n_claims": 6,
+    "claim_chunk_ids": [
+      "REAL-doc_4c9041c572140bdc-294",
+      "REAL-doc_ba18220632edd74a-5",
+      "REAL-doc_ba18220632edd74a-5",
+      "REAL-doc_ba18220632edd74a-5",
+      "REAL-doc_56073434ac8af854-5",
+      "REAL-doc_4c9041c572140bdc-317"
+    ],
+    "dropped": [],
+    "citation_only_text": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx（第294段（Word 段落 unit_index=294））；PPT/教学资料/教案与授课计划/制作记录/原教案模板预览.pdf · 章节（或项目） 工业机器"
+  }
+]

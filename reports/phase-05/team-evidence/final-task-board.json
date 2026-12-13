@@ -1,0 +1,97 @@
+{
+ "round": "RAG-TRUST-RELEASE-07",
+ "generated_at": "2026-11-10T13:10:14.189Z",
+ "members": [
+  {
+   "target": "lead",
+   "role": "lead",
+   "status": "running",
+   "model": "deepseek-v4.1-flash-sg"
+  },
+  {
+   "target": "teammate-a",
+   "role": "teammate",
+   "status": "running",
+   "description": "multipath 无答案拒答与证据可靠性",
+   "provider": "spawn",
+   "model": "deepseek-v4.1-flash-sg"
+  },
+  {
+   "target": "teammate-b",
+   "role": "teammate",
+   "status": "inactive",
+   "description": "检索评测集扩充与质量评估",
+   "provider": "spawn",
+   "model": "deepseek-v4.1-flash-sg"
+  },
+  {
+   "target": "teammate-c",
+   "role": "teammate",
+   "status": "inactive",
+   "description": "独立安全审查与验收",
+   "provider": "spawn",
+   "model": "deepseek-v4.1-flash-sg"
+  }
+ ],
+ "task_board": [
+  {
+   "id": "task-1",
+   "subject": "A: multipath 无答案拒答与证据可靠性（区分无资料 vs 证据不足）",
+   "status": "completed",
+   "owner": "teammate-a",
+   "blocked_by": [],
+   "write_scopes": [
+    "src/rag/retrieval.py",
+    "src/rag/library_service.py",
+    "src/agent/nodes.py",
+    "tests/unit",
+    "reports/phase-05"
+   ],
+   "revision": 3
+  },
+  {
+   "id": "task-2",
+   "subject": "B: 检索评测集扩充（dev/val/blind，5 门课）+ 语义等价证据契约 + 全指标比较",
+   "status": "completed",
+   "owner": "teammate-b",
+   "blocked_by": [],
+   "write_scopes": [
+    "evaluations/phase-05",
+    "scripts/eval_round07.py",
+    "src/rag/eval",
+    "tests/unit",
+    "reports/phase-05",
+    "docs/specs"
+   ],
+   "revision": 3
+  },
+  {
+   "id": "task-3",
+   "subject": "C: 独立安全审查与验收（跨班/敏感资料/伪造引用/拒答不硬编码/去重授权边界/新旧脚本口径）",
+   "status": "completed",
+   "owner": "teammate-c",
+   "blocked_by": [
+    "task-1",
+    "task-2"
+   ],
+   "write_scopes": [
+    "tests/unit",
+    "reports/phase-05"
+   ],
+   "revision": 3
+  },
+  {
+   "id": "task-4",
+   "subject": "Lead: 历史验收脚本过时断言修复 + 现行统一验收入口",
+   "status": "completed",
+   "owner": "lead",
+   "blocked_by": [],
+   "write_scopes": [
+    "scripts",
+    "tests/unit",
+    "reports/phase-05"
+   ],
+   "revision": 3
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "integrity": {
+  "n_samples": 37,
+  "manifest_n_blind": 37,
+  "golden_sha256": "efcf01d7228b69650bf596bb948af088f7c4b88926501cd8c15480e30cfe78b1",
+  "manifest_golden_sha256": "efcf01d7228b69650bf596bb948af088f7c4b88926501cd8c15480e30cfe78b1",
+  "golden_sha_match": true,
+  "per_sample_all_match": true,
+  "frozen_flag": true,
+  "frozen_at": "2026-11-10T20:30:00+08:00",
+  "blind_visible_to_optimizer": false,
+  "final_eval_only": true
+ },
+ "cond1_code_frozen": {
+  "satisfied": false,
+  "dirty_src_count": 6,
+  "dirty_src": [
+   "M src/agent/nodes.py",
+   " M src/agent/runner.py",
+   " M src/api/app.py",
+   " M src/api/extended.py",
+   " M src/rag/library_service.py",
+   "?? src/rag/evidence_select.py"
+  ],
+  "note": "gates 要求候选实现代码冻结（无未提交改动）"
+ },
+ "cond2_gates_fixed": {
+  "satisfied": true,
+  "gates_sha256": "5ff09c630d21a78b562496cbd43a2288c1ab346389207994821393a4683803e4",
+  "gates_mtime": 1794333668.2047439,
+  "note": "gates 固定于 2026-11-10T18:01:08Z，早于所有本轮验证运行"
+ },
+ "cond3_scripts_frozen": {
+  "satisfied": false,
+  "dirty_scripts_count": 36,
+  "dirty_tests_count": 2,
+  "dirty_scripts": [
+   "?? scripts/_bprobe2_tmp.py",
+   "?? scripts/_bprobe3_tmp.py",
+   "?? scripts/_bprobe4_tmp.py",
+   "?? scripts/_bprobe5_tmp.py",
+   "?? scripts/_bprobe6_tmp.py",
+   "?? scripts/_bprobe_tmp.py",
+   "?? scripts/accept_round21d.py",
+   "?? scripts/eval_round21d_b.py",
+   "?? scripts/lead_round21d_combos.py",
+   "?? scripts/review_round21d_c_abstain.py"
+  ],
+  "dirty_tests": [
+   "?? tests/unit/test_round21d_select.py",
+   "?? tests/unit/test_round21d_topk_unpin.py"
+  ],
+  "note": "评测/测试脚本仍在改动则不算冻结"
+ },
+ "cond4_config_final": {
+  "satisfied": false,
+  "reason": "本轮仍在 A0-A4 对照与 k 扫描中（k=3/4/5/10 结果并存），且 A3 未达 D-G5、A4 未达 D-G7，最终配置尚未定稿"
+ },
+ "executed_state": {
+  "state_file_exists": false,
+  "checked_paths": [
+   "<ASSET_BASE>/training-ai-platform-v2/evaluations/phase-05/.frozen_state.json",
+   "<ASSET_BASE>/training-ai-platform-v2/evaluations/phase-05/frozen_state.json"
+  ]
+ },
+ "verdict": {
+  "conditions": {
+   "1_代码冻结": false,
+   "2_门槛固定": true,
+   "3_脚本冻结": false,
+   "4_配置定稿": false
+  },
+  "all_satisfied": false,
+  "decision": "不满足启用条件 -> 保持未使用，并记录原因"
+ }
+}

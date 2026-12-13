@@ -1,0 +1,16 @@
+B 接缝跳过(当前)             误拒= 0/69  误答=23/35  引用总数=276
+A 修复前                  误拒= 3/69  误答=23/35  引用总数=267
+
+A 的 novel 误拒：
+   R20-D-003    S2   雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？
+   R20-D-023    S2   开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？
+   R20-D-028    S1   雷雨天巡视室外高压设备要穿什么？
+
+B 的 novel 误拒：
+
+B 相对 A 的判定变化：
+   R20-D-003    S2   ans=True  NOVEL_TERM_NOT_IN_CORPUS -> HAS_EVIDENCE | 雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？
+   R20-D-023    S2   ans=True  NOVEL_TERM_NOT_IN_CORPUS -> HAS_EVIDENCE | 开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？
+   R20-D-028    S1   ans=True  NOVEL_TERM_NOT_IN_CORPUS -> HAS_EVIDENCE | 雷雨天巡视室外高压设备要穿什么？
+
+-> reports/phase-01/round21e-b-novel-ab.json

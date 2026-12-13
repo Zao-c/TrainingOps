@@ -1,0 +1,9 @@
+{
+  "total": 26,
+  "passed": 26,
+  "failed": 0,
+  "failed_steps": [],
+  "evidence": "<ASSET_BASE>/training-ai-platform-v2/reports/core_business/release02_nl_http_evidence.jsonl",
+  "log": "<ASSET_BASE>/training-ai-platform-v2/reports/core_business/release02_nl_console.log",
+  "auth_mode": "real"
+}

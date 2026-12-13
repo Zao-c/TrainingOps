@@ -1,0 +1,12 @@
+V1 per_identity: {'C1-SYN': {'subs': 84, 'citations': 222}, 'C2-SYN': {'subs': 20, 'citations': 45}} | leaks: 0
+V2 no_c2 C1: OK C2: DENIED C2_by_pt: DENIED
+V2 c2_v0 C1: OK C2: DENIED C2_by_pt: OK
+V2 c2_v1 C1: OK C2: DENIED C2_by_pt: OK
+V2 c2_v2 C1: DENIED C2: OK C2_by_pt: OK
+V3: {"C2_reads_own_by_pt": {"status": "OK", "task_version_id": "TV-SYN-OTHER-CLASS"}, "C1_reads_C2_by_pt": {"status": "DENIED", "fail_code": "FAIL_AUTHZ", "message": "task class not in class_scope_ids"}, "C2_reads_C1_by_pt": {"status": "DENIED", "fail_code": "FAIL_AUTHZ", "message": "task class not in class_scope_ids"}, "unknown_pt": {"status": "DENIED", "fail_code": "FAIL_NOT_FOUND", "message": "no published task for this published_task_id"}}
+V4 C1 pt= PT-SYN-001 current: OK -> after fix: OK | preserved: True
+V4 C1->C2 pt= PT-SYN-OTHER current: FAIL_AUTHZ -> after fix: FAIL_NOT_FOUND | preserved: False
+V4 C2 pt= PT-SYN-OTHER current: OK -> after fix: OK | preserved: True
+V4 C2->C1 pt= PT-SYN-001 current: FAIL_AUTHZ -> after fix: FAIL_NOT_FOUND | preserved: False
+
+WROTE <ASSET_BASE>\training-ai-platform-v2\reports\phase-05\round21h-c-review-evidence\30-b-followup-verify.json

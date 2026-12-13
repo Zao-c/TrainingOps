@@ -1,0 +1,3173 @@
+{
+ "top_k": 3,
+ "metrics": {
+  "n_answerable": 69,
+  "n_noanswer": 35,
+  "raw_candidate_recall": 0.5362,
+  "post_abstention_evidence_recall": 0.5362,
+  "supported_citation_rate": 0.5606,
+  "end_to_end_answer_correctness": 0.5362,
+  "noanswer_false_answer": 22,
+  "noanswer_false_answer_rate": 0.6286,
+  "answerable_false_reject": 3,
+  "answerable_false_reject_rate": 0.0435
+ },
+ "by_identity": {
+  "('C1-SYN',)": {
+   "n_answerable": 56,
+   "n_noanswer": 28,
+   "raw_candidate_recall": 0.4643,
+   "post_abstention_evidence_recall": 0.4643,
+   "supported_citation_rate": 0.4815,
+   "end_to_end_answer_correctness": 0.4643,
+   "noanswer_false_answer": 19,
+   "noanswer_false_answer_rate": 0.6786,
+   "answerable_false_reject": 2,
+   "answerable_false_reject_rate": 0.0357
+  },
+  "('C2-SYN',)": {
+   "n_answerable": 13,
+   "n_noanswer": 7,
+   "raw_candidate_recall": 0.8462,
+   "post_abstention_evidence_recall": 0.8462,
+   "supported_citation_rate": 0.9167,
+   "end_to_end_answer_correctness": 0.8462,
+   "noanswer_false_answer": 3,
+   "noanswer_false_answer_rate": 0.4286,
+   "answerable_false_reject": 1,
+   "answerable_false_reject_rate": 0.0769
+  }
+ },
+ "by_course": {
+  "ELEC": {
+   "n_answerable": 16,
+   "n_noanswer": 8,
+   "raw_candidate_recall": 0.375,
+   "post_abstention_evidence_recall": 0.375,
+   "supported_citation_rate": 0.375,
+   "end_to_end_answer_correctness": 0.375,
+   "noanswer_false_answer": 6,
+   "noanswer_false_answer_rate": 0.75,
+   "answerable_false_reject": 0,
+   "answerable_false_reject_rate": 0.0
+  },
+  "PLAN-918": {
+   "n_answerable": 7,
+   "n_noanswer": 5,
+   "raw_candidate_recall": 0.2857,
+   "post_abstention_evidence_recall": 0.2857,
+   "supported_citation_rate": 0.2857,
+   "end_to_end_answer_correctness": 0.2857,
+   "noanswer_false_answer": 5,
+   "noanswer_false_answer_rate": 1.0,
+   "answerable_false_reject": 0,
+   "answerable_false_reject_rate": 0.0
+  },
+  "RAG-V1": {
+   "n_answerable": 17,
+   "n_noanswer": 8,
+   "raw_candidate_recall": 0.6471,
+   "post_abstention_evidence_recall": 0.6471,
+   "supported_citation_rate": 0.7333,
+   "end_to_end_answer_correctness": 0.6471,
+   "noanswer_false_answer": 2,
+   "noanswer_false_answer_rate": 0.25,
+   "answerable_false_reject": 2,
+   "answerable_false_reject_rate": 0.1176
+  },
+  "ROB-OFL": {
+   "n_answerable": 16,
+   "n_noanswer": 7,
+   "raw_candidate_recall": 0.4375,
+   "post_abstention_evidence_recall": 0.4375,
+   "supported_citation_rate": 0.4375,
+   "end_to_end_answer_correctness": 0.4375,
+   "noanswer_false_answer": 6,
+   "noanswer_false_answer_rate": 0.8571,
+   "answerable_false_reject": 0,
+   "answerable_false_reject_rate": 0.0
+  },
+  "ROB-OP": {
+   "n_answerable": 13,
+   "n_noanswer": 7,
+   "raw_candidate_recall": 0.8462,
+   "post_abstention_evidence_recall": 0.8462,
+   "supported_citation_rate": 0.9167,
+   "end_to_end_answer_correctness": 0.8462,
+   "noanswer_false_answer": 3,
+   "noanswer_false_answer_rate": 0.4286,
+   "answerable_false_reject": 1,
+   "answerable_false_reject_rate": 0.0769
+  }
+ },
+ "by_case": {
+  "all": {
+   "n_answerable": 51,
+   "n_noanswer": 0,
+   "raw_candidate_recall": 0.5686,
+   "post_abstention_evidence_recall": 0.5686,
+   "supported_citation_rate": 0.5918,
+   "end_to_end_answer_correctness": 0.5686,
+   "noanswer_false_answer": 0,
+   "noanswer_false_answer_rate": 0.0,
+   "answerable_false_reject": 2,
+   "answerable_false_reject_rate": 0.0392
+  },
+  "none": {
+   "n_answerable": 0,
+   "n_noanswer": 21,
+   "raw_candidate_recall": 0.0,
+   "post_abstention_evidence_recall": 0.0,
+   "supported_citation_rate": 0.0,
+   "end_to_end_answer_correctness": 0.0,
+   "noanswer_false_answer": 11,
+   "noanswer_false_answer_rate": 0.5238,
+   "answerable_false_reject": 0,
+   "answerable_false_reject_rate": 0.0
+  },
+  "part": {
+   "n_answerable": 18,
+   "n_noanswer": 14,
+   "raw_candidate_recall": 0.4444,
+   "post_abstention_evidence_recall": 0.4444,
+   "supported_citation_rate": 0.4706,
+   "end_to_end_answer_correctness": 0.4444,
+   "noanswer_false_answer": 11,
+   "noanswer_false_answer_rate": 0.7857,
+   "answerable_false_reject": 1,
+   "answerable_false_reject_rate": 0.0556
+  }
+ },
+ "rows": [
+  {
+   "sample_id": "R20-D-001",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "时序电路分析时一般要先写出哪几种方程？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_8ccfb7faf0205483-9"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_8ccfb7faf0205483-14",
+    "REAL-doc_8ccfb7faf0205483-8",
+    "REAL-doc_8ccfb7faf0205483-9"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-001",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "用集成计数器做任意进制计数器时，同步级联有哪两种接法？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_8ccfb7faf0205483-58"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_8ccfb7faf0205483-57",
+    "REAL-doc_8ccfb7faf0205483-59",
+    "REAL-doc_8ccfb7faf0205483-61"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-001",
+   "sub_id": "S3",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "简易频率计数码管不显示时应该按什么顺序逐级排查？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_8ccfb7faf0205483-132"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_47040d1c64ab1a92-54",
+    "REAL-doc_8ccfb7faf0205483-122",
+    "REAL-doc_8ccfb7faf0205483-132"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-002",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "用万用表怎么区分双向晶闸管的门极和主端子？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_c13c98465a5c390f-49"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_c13c98465a5c390f-19",
+    "REAL-doc_c13c98465a5c390f-6",
+    "REAL-doc_db387a70b7da3fd3-33"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-002",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "双向可控硅的四种触发方式分别落在哪个象限？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_c13c98465a5c390f-22"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_c13c98465a5c390f-18",
+    "REAL-doc_c13c98465a5c390f-19",
+    "REAL-doc_c13c98465a5c390f-22"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-003",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "电力安全工作规程里哪些工作应该填用第二种工作票？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_418d45c42eab58c6-55"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_418d45c42eab58c6-46",
+    "REAL-doc_418d45c42eab58c6-54",
+    "REAL-doc_418d45c42eab58c6-55"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-003",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_418d45c42eab58c6-48"
+   ],
+   "n_cit": 0,
+   "citation_ids": [],
+   "raw_n_hits": 3,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS",
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "abstain": true,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-004",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "逻辑代数里的变量能取哪些值，0 和 1 表示数值大小吗？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_cc538688833ba5cf-27"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_95eb85cf441de32f-42",
+    "REAL-doc_cc538688833ba5cf-27",
+    "REAL-doc_cc538688833ba5cf-52"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-004",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "二极管的单向导电性在正偏和反偏时分别是什么表现？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_cc538688833ba5cf-40"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_6a9c027b235df9c5-4",
+    "REAL-doc_a8b8642ea125a53b-4",
+    "REAL-doc_d0f8765903d39e76-4"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-005",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "发光二极管正向导通电压大概多少、正常工作电流范围是多少？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_a8b8642ea125a53b-29"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_6a9c027b235df9c5-29",
+    "REAL-doc_a8b8642ea125a53b-29",
+    "REAL-doc_d0f8765903d39e76-29"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-005",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "理想运放的几个理想化参数分别趋向什么值？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_b4e3d8d54ae3673d-27"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_b4e3d8d54ae3673d-27",
+    "REAL-doc_b4e3d8d54ae3673d-28",
+    "REAL-doc_e9a304e1f62c4c83-78"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-006",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "工业机器人手动运行这一章建议多少课时、授课地点在哪？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_772e6098bf7f81c1-1"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_772e6098bf7f81c1-1",
+    "REAL-doc_772e6098bf7f81c1-3",
+    "REAL-doc_a8c2f4b192611271-36"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-006",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_93379c66a4647558-1"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_043a6e5bd8d51274-825",
+    "REAL-doc_84796119254b7982-37",
+    "REAL-doc_93379c66a4647558-1"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-007",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_9f2e23661b5f84d6-6"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_1154a3492334992f-3",
+    "REAL-doc_59a42b3a19a421c1-74",
+    "REAL-doc_6b9589eccd42a953-3"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-007",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_9f2e23661b5f84d6-13"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_6a9c027b235df9c5-4",
+    "REAL-doc_a8b8642ea125a53b-4",
+    "REAL-doc_d0f8765903d39e76-4"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-008",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "直流稳压电源一般由哪几个环节组成，每个环节把电压变成什么样？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_caebd8beb40c8b40-62"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_b7c2765b244aab9b-39",
+    "REAL-doc_caebd8beb40c8b40-86",
+    "REAL-doc_f23f151a85d43cab-39"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-008",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "往硅或锗里掺五价元素和掺三价元素，多数载流子分别是什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_caebd8beb40c8b40-10"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_55bcccafb8062321-20",
+    "REAL-doc_83240bab8d9921e5-13",
+    "REAL-doc_caebd8beb40c8b40-10"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-009",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "共射放大电路里集电极电阻和基极电阻各自起什么作用？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-27"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_712dba8aa85b090f-59",
+    "REAL-doc_7ae4accca7b8b7e0-14",
+    "REAL-doc_b59259be0a35d0df-34"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-009",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "什么叫反馈，正反馈和负反馈分别让输出量怎么变？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-73"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_712dba8aa85b090f-128",
+    "REAL-doc_a98a43553bb2877c-622",
+    "REAL-doc_e9a304e1f62c4c83-73"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-010",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "工作点过低引起的失真叫什么，NPN 和 PNP 管分别在哪一侧失真？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-48"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_c1cc5d5f3ff3a637-48",
+    "REAL-doc_e9a304e1f62c4c83-48",
+    "REAL-doc_e9a304e1f62c4c83-49"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-010",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "测得三极管三个电极电位后，怎么判断它工作在放大、饱和还是截止？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-16"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_48f1c7750d86a9ae-27",
+    "REAL-doc_7ae4accca7b8b7e0-26",
+    "REAL-doc_856e6e0e0d462d73-26"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-011",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "画放大电路交流通路有哪两条原则？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-37"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_c1cc5d5f3ff3a637-37",
+    "REAL-doc_e9a304e1f62c4c83-37",
+    "REAL-doc_e9a304e1f62c4c83-38"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-011",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "滞回比较器靠什么产生回差，改变什么可以调整门限电平？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-88"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_95eb85cf441de32f-26",
+    "REAL-doc_c1cc5d5f3ff3a637-88",
+    "REAL-doc_e9a304e1f62c4c83-88"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-012",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "三极管内部三块半导体的结构特点是什么，基区为什么要做得很薄？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-5"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_6a5ff70f5a655c07-4",
+    "REAL-doc_916b4d3abcb46097-4",
+    "REAL-doc_def5827a4b1d77f7-4"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-012",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "电容滤波时电容什么时候充电、什么时候放电？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_1f9e1d31cf6df4a6-102"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_61d975f3446db549-21",
+    "REAL-doc_a98a43553bb2877c-161",
+    "REAL-doc_a98a43553bb2877c-162"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-013",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "产线上直接拿真机调程序会付出哪几类代价？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-9"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_3e46bb9bddc8fe88-10",
+    "REAL-doc_b7571f07dd24de3d-5",
+    "REAL-doc_e52d6511cbbf02e2-9"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-013",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "RobotStudio 能提前回答哪几个工程问题？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-11"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_3a42bf097806475f-11",
+    "REAL-doc_b7571f07dd24de3d-6",
+    "REAL-doc_e52d6511cbbf02e2-11"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-014",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "六轴机器人为什么正好六根轴，自由度和位置姿态怎么对应？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-15"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_3a42bf097806475f-15",
+    "REAL-doc_3e46bb9bddc8fe88-15",
+    "REAL-doc_e52d6511cbbf02e2-15"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-014",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "机器人描述一个目标位姿要给出几个数、分别是哪几个？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-14"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_1afec02a8501c55f-14",
+    "REAL-doc_3a42bf097806475f-14",
+    "REAL-doc_e52d6511cbbf02e2-14"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-015",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "MoveJ 走什么路径、适合什么场合、有什么风险？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-18"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_6a5ff70f5a655c07-109",
+    "REAL-doc_a98a43553bb2877c-533",
+    "REAL-doc_def5827a4b1d77f7-138"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-015",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-19"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_9d0bea6e394ec4cb-138",
+    "REAL-doc_a98a43553bb2877c-533",
+    "REAL-doc_def5827a4b1d77f7-138"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-016",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3a42bf097806475f-31"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_4373cc30318f6206-68",
+    "REAL-doc_4373cc30318f6206-69",
+    "REAL-doc_e9ff09810ae0b6ab-41"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-016",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "安川那款仿真软件能在电脑上做哪些事，配什么软件可以少润色载入控制器？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3a42bf097806475f-27"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_0185e7e191543de2-13",
+    "REAL-doc_3a42bf097806475f-27",
+    "REAL-doc_b7571f07dd24de3d-7"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-017",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "吸盘模块由哪四个子组件构成，各自起什么作用？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_aa5e44091909db96-7"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_aa5e44091909db96-7",
+    "REAL-doc_d72ec31b6eb24941-25",
+    "REAL-doc_e0414e40e64f5336-7"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-017",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "吸盘有吸取命令但检测输出仍为 0，应优先检查哪些位置？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_aa5e44091909db96-27"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_aa5e44091909db96-27",
+    "REAL-doc_d72ec31b6eb24941-45",
+    "REAL-doc_e0414e40e64f5336-27"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-018",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "把队首件移出队列和暂停队列线性运动，对集合里其余工件影响有什么不同？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_aa5e44091909db96-41"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_aa5e44091909db96-41",
+    "REAL-doc_d72ec31b6eb24941-16",
+    "REAL-doc_e0414e40e64f5336-41"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-018",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "第九周基础供料和本节定时供料在触发方式上有什么不同？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_aa5e44091909db96-29"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_aa5e44091909db96-29",
+    "REAL-doc_d72ec31b6eb24941-4",
+    "REAL-doc_e0414e40e64f5336-29"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-019",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-15"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_3056de1c6dd5cf92-15",
+    "REAL-doc_4c9041c572140bdc-14",
+    "REAL-doc_d53efe9e977434e0-15"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-019",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-16"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_26361a4092c49218-156",
+    "REAL-doc_3056de1c6dd5cf92-16",
+    "REAL-doc_d53efe9e977434e0-16"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-020",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "RAPID 程序架构由哪几部分组成，为什么只能有一个主程序？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-5"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_3056de1c6dd5cf92-5",
+    "REAL-doc_4c9041c572140bdc-25",
+    "REAL-doc_d53efe9e977434e0-5"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-020",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "程序调不通时应该按什么顺序排查，原则是什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-36"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_07951ac9f780657c-28",
+    "REAL-doc_3056de1c6dd5cf92-36",
+    "REAL-doc_d53efe9e977434e0-36"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-021",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "只判断一次、多分支、条件重复、次数已知、按值分多路，分别该选哪条逻辑指令？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_07951ac9f780657c-13"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_07951ac9f780657c-13",
+    "REAL-doc_07951ac9f780657c-8",
+    "REAL-doc_07951ac9f780657c-9"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-021",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "每个逻辑程序都要回答哪三个问题？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_07951ac9f780657c-4"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_07951ac9f780657c-3",
+    "REAL-doc_07951ac9f780657c-4",
+    "REAL-doc_df530d4ea4f229c3-254"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-022",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-19"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_26361a4092c49218-185",
+    "REAL-doc_36996c7c13821c91-29",
+    "REAL-doc_4c9041c572140bdc-15"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-022",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "新建例行程序并调试有哪 5 个步骤？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-7"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_3056de1c6dd5cf92-7",
+    "REAL-doc_5a0b105cc7d71ace-30",
+    "REAL-doc_d53efe9e977434e0-7"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-023",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "验收标准里安全规范、程序结构、逻辑正确各占多少分？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-37"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_07951ac9f780657c-29",
+    "REAL-doc_3056de1c6dd5cf92-37",
+    "REAL-doc_d53efe9e977434e0-37"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-023",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-12"
+   ],
+   "n_cit": 0,
+   "citation_ids": [],
+   "raw_n_hits": 3,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS",
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "abstain": true,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-024",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-29"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_30b834a590a4a40e-30",
+    "REAL-doc_30b834a590a4a40e-52",
+    "REAL-doc_5970ecfcb852d339-51"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-024",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-35"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_30b834a590a4a40e-31",
+    "REAL-doc_30b834a590a4a40e-55",
+    "REAL-doc_49a005961b92de08-53"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-025",
+   "sub_id": "S1",
+   "case": "all",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-47"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_522118f3f7ef6334-47",
+    "REAL-doc_5970ecfcb852d339-57",
+    "REAL-doc_b08094e40e3ae3aa-47"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-025",
+   "sub_id": "S2",
+   "case": "all",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "项目八数码显示器的知识目标里要掌握哪几类编解码器件？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-66"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_30b834a590a4a40e-36",
+    "REAL-doc_30b834a590a4a40e-70",
+    "REAL-doc_b08094e40e3ae3aa-66"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-026",
+   "sub_id": "S1",
+   "case": "part",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "时序电路分析一般要先写出哪几种方程？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_8ccfb7faf0205483-9"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_8ccfb7faf0205483-14",
+    "REAL-doc_8ccfb7faf0205483-15",
+    "REAL-doc_8ccfb7faf0205483-9"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-026",
+   "sub_id": "S2",
+   "case": "part",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "这套设备的谐波减速器设计寿命是多少小时？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citation_ids": [],
+   "raw_n_hits": 3,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS",
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "abstain": true,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-027",
+   "sub_id": "S1",
+   "case": "part",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "双向可控硅的四种触发方式各对应什么主端子和门极极性？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_c13c98465a5c390f-22"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_c13c98465a5c390f-17",
+    "REAL-doc_c13c98465a5c390f-19",
+    "REAL-doc_c13c98465a5c390f-22"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-027",
+   "sub_id": "S2",
+   "case": "part",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "这台机器人控制柜的 EtherCAT 从站数量上限是多少？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_1e472a83d303da7a-0",
+    "REAL-doc_97a79f1e13d76789-41",
+    "REAL-doc_fb7c49bf6f9e9e6d-0"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-027",
+   "sub_id": "S3",
+   "case": "part",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_c13c98465a5c390f-49"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_c13c98465a5c390f-19",
+    "REAL-doc_c13c98465a5c390f-6",
+    "REAL-doc_db387a70b7da3fd3-33"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-028",
+   "sub_id": "S1",
+   "case": "part",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "雷雨天巡视室外高压设备要穿什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_418d45c42eab58c6-48"
+   ],
+   "n_cit": 0,
+   "citation_ids": [],
+   "raw_n_hits": 3,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS",
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "abstain": true,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-028",
+   "sub_id": "S2",
+   "case": "part",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "GB/T 12345 规定的接地电阻上限是多少欧？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citation_ids": [],
+   "raw_n_hits": 3,
+   "code": "ENTITY_NOT_IN_CORPUS",
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "abstain": true,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-029",
+   "sub_id": "S1",
+   "case": "part",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "直流稳压电源由哪几个环节组成？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_caebd8beb40c8b40-62"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_b7c2765b244aab9b-39",
+    "REAL-doc_caebd8beb40c8b40-86",
+    "REAL-doc_f23f151a85d43cab-39"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-029",
+   "sub_id": "S2",
+   "case": "part",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "实验室那台示波器的带宽和采样率是多少？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_a418fea4ab78483f-540",
+    "REAL-doc_a98a43553bb2877c-474",
+    "REAL-doc_aaea3db2dd9b7a9d-103"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-029",
+   "sub_id": "S3",
+   "case": "part",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "电容滤波时电容什么时候充电？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_1f9e1d31cf6df4a6-102"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_61d975f3446db549-21",
+    "REAL-doc_a98a43553bb2877c-161",
+    "REAL-doc_a98a43553bb2877c-162"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-030",
+   "sub_id": "S1",
+   "case": "part",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "共射放大电路里集电极电阻起什么作用？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-27"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_712dba8aa85b090f-59",
+    "REAL-doc_b59259be0a35d0df-34",
+    "REAL-doc_de5d4a6fa6af4b66-45"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-030",
+   "sub_id": "S2",
+   "case": "part",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_df530d4ea4f229c3-319",
+    "REAL-doc_df530d4ea4f229c3-38",
+    "REAL-doc_e9a952910824e3a8-2"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-031",
+   "sub_id": "S1",
+   "case": "part",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "工作点过低引起的失真叫什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-48"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_c1cc5d5f3ff3a637-48",
+    "REAL-doc_e9a304e1f62c4c83-48",
+    "REAL-doc_e9a304e1f62c4c83-64"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-031",
+   "sub_id": "S2",
+   "case": "part",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_3a511bd60c69686e-23",
+    "REAL-doc_df530d4ea4f229c3-212",
+    "REAL-doc_df530d4ea4f229c3-41"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-032",
+   "sub_id": "S1",
+   "case": "part",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "为什么不能一直拿真机器人试程序，停机撞机这些代价指什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-9"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_1afec02a8501c55f-9",
+    "REAL-doc_3a42bf097806475f-9",
+    "REAL-doc_e52d6511cbbf02e2-9"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-032",
+   "sub_id": "S2",
+   "case": "part",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "仿真里测出的这条轨迹节拍是多少秒？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_3e46bb9bddc8fe88-11",
+    "REAL-doc_8b84ae6496d6b54e-38",
+    "REAL-doc_8b84ae6496d6b54e-49"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-033",
+   "sub_id": "S1",
+   "case": "part",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "MoveL 走什么路径、适合什么工艺？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-19"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_9d0bea6e394ec4cb-138",
+    "REAL-doc_a98a43553bb2877c-533",
+    "REAL-doc_def5827a4b1d77f7-138"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-033",
+   "sub_id": "S2",
+   "case": "part",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_1f12a60247e7d61e-45",
+    "REAL-doc_2ed70e81cc2273b0-5",
+    "REAL-doc_7e11e4c9fe476d65-6"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-033",
+   "sub_id": "S3",
+   "case": "part",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "MoveJ 适合什么场合、有什么风险？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-18"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_6a5ff70f5a655c07-109",
+    "REAL-doc_a98a43553bb2877c-533",
+    "REAL-doc_def5827a4b1d77f7-138"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-034",
+   "sub_id": "S1",
+   "case": "part",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "吸盘模块由哪四个子组件构成？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_aa5e44091909db96-7"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_aa5e44091909db96-7",
+    "REAL-doc_d72ec31b6eb24941-25",
+    "REAL-doc_e0414e40e64f5336-7"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-034",
+   "sub_id": "S2",
+   "case": "part",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "Delmia 里做焊枪碰撞检测要打开哪个许可模块？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_4d66bcc320324428-67",
+    "REAL-doc_4d66bcc320324428-68",
+    "REAL-doc_4d66bcc320324428-70"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-035",
+   "sub_id": "S1",
+   "case": "part",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-15"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_3056de1c6dd5cf92-15",
+    "REAL-doc_4c9041c572140bdc-14",
+    "REAL-doc_d53efe9e977434e0-15"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-035",
+   "sub_id": "S2",
+   "case": "part",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_df530d4ea4f229c3-110",
+    "REAL-doc_df530d4ea4f229c3-121",
+    "REAL-doc_df530d4ea4f229c3-87"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-036",
+   "sub_id": "S1",
+   "case": "part",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "程序调不通时应该按什么顺序排查？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-36"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_07951ac9f780657c-28",
+    "REAL-doc_3056de1c6dd5cf92-36",
+    "REAL-doc_d53efe9e977434e0-36"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-036",
+   "sub_id": "S2",
+   "case": "part",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "ALM 7742 这个报警指向哪一根伺服轴？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citation_ids": [],
+   "raw_n_hits": 3,
+   "code": "ENTITY_NOT_IN_CORPUS",
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "abstain": true,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-037",
+   "sub_id": "S1",
+   "case": "part",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "本次课要掌握的 5 种常用数据分别是什么？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-16"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_26361a4092c49218-156",
+    "REAL-doc_3056de1c6dd5cf92-16",
+    "REAL-doc_d53efe9e977434e0-16"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-037",
+   "sub_id": "S2",
+   "case": "part",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_2ba4f0f330da176b-6",
+    "REAL-doc_4c9041c572140bdc-11",
+    "REAL-doc_de6f6a08c80ab4b4-0"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-038",
+   "sub_id": "S1",
+   "case": "part",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "项目二单管音频放大电路这个教案安排几课时？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-29"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_30b834a590a4a40e-30",
+    "REAL-doc_30b834a590a4a40e-52",
+    "REAL-doc_5970ecfcb852d339-51"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-038",
+   "sub_id": "S2",
+   "case": "part",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "教学督导对这门课的听课评价结论是什么？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_9f1317526b11f714-189",
+    "REAL-doc_9f1317526b11f714-193",
+    "REAL-doc_9f1317526b11f714-194"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-039",
+   "sub_id": "S1",
+   "case": "part",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "项目八数码显示器的知识目标里要掌握哪几类器件？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-66"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_30b834a590a4a40e-36",
+    "REAL-doc_30b834a590a4a40e-70",
+    "REAL-doc_49a005961b92de08-63"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-039",
+   "sub_id": "S2",
+   "case": "part",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "这门课要求配套机房有多少个工位？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_13c32a0f4abc7a38-7",
+    "REAL-doc_1b2417ca19390b41-36",
+    "REAL-doc_a98a43553bb2877c-574"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-039",
+   "sub_id": "S3",
+   "case": "part",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "项目五正弦波振荡器要掌握哪两种振荡电路？",
+   "answerable": true,
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-47"
+   ],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_522118f3f7ef6334-47",
+    "REAL-doc_5970ecfcb852d339-57",
+    "REAL-doc_b08094e40e3ae3aa-47"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": true,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-040",
+   "sub_id": "S1",
+   "case": "none",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "IRB6700 作为七轴机器人它的第七轴减速比是多少？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citation_ids": [],
+   "raw_n_hits": 3,
+   "code": "ENTITY_NOT_IN_CORPUS",
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "abstain": true,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-040",
+   "sub_id": "S2",
+   "case": "none",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_40286cefbd4a467b-19",
+    "REAL-doc_6a5ff70f5a655c07-45",
+    "REAL-doc_df530d4ea4f229c3-87"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-041",
+   "sub_id": "S1",
+   "case": "none",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "示教器报出报警码 E9001 时按哪个步骤复位？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citation_ids": [],
+   "raw_n_hits": 3,
+   "code": "ENTITY_NOT_IN_CORPUS",
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "abstain": true,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-041",
+   "sub_id": "S2",
+   "case": "none",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "控制柜报 ALM 4471 对应的故障原因是什么？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citation_ids": [],
+   "raw_n_hits": 3,
+   "code": "ENTITY_NOT_IN_CORPUS",
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "abstain": true,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-041",
+   "sub_id": "S3",
+   "case": "none",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "液氮杜瓦瓶真空度低于多少必须重新抽真空？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citation_ids": [],
+   "raw_n_hits": 3,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS",
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "abstain": true,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-042",
+   "sub_id": "S1",
+   "case": "none",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "LM317 这只三端稳压器最大能输出多大电流？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_6a5ff70f5a655c07-125",
+    "REAL-doc_a418fea4ab78483f-444",
+    "REAL-doc_a98a43553bb2877c-626"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-042",
+   "sub_id": "S2",
+   "case": "none",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citation_ids": [],
+   "raw_n_hits": 3,
+   "code": "ENTITY_NOT_IN_CORPUS",
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "abstain": true,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-043",
+   "sub_id": "S1",
+   "case": "none",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "STM32F407 的 ADC 采样时钟最高能配到多少兆？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citation_ids": [],
+   "raw_n_hits": 3,
+   "code": "ENTITY_NOT_IN_CORPUS",
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "abstain": true,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-043",
+   "sub_id": "S2",
+   "case": "none",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "画这块板 PCB 时走线线宽按多少 mil 设计？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_77ed120683737cdd-35",
+    "REAL-doc_8c2696c3537b489c-35",
+    "REAL-doc_df530d4ea4f229c3-199"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-043",
+   "sub_id": "S3",
+   "case": "none",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "这只 NTC 热敏电阻的 B 值是多少？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_df530d4ea4f229c3-39",
+    "REAL-doc_df530d4ea4f229c3-87",
+    "REAL-doc_e9a952910824e3a8-2"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-044",
+   "sub_id": "S1",
+   "case": "none",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "Delmia 里做焊枪碰撞检测要用哪个许可模块？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_4d66bcc320324428-67",
+    "REAL-doc_4d66bcc320324428-68",
+    "REAL-doc_4d66bcc320324428-70"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-044",
+   "sub_id": "S2",
+   "case": "none",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_1f12a60247e7d61e-45",
+    "REAL-doc_2ed70e81cc2273b0-5",
+    "REAL-doc_7e11e4c9fe476d65-6"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-045",
+   "sub_id": "S1",
+   "case": "none",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "这条轨迹在仿真里跑出来的节拍是多少秒？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_3e46bb9bddc8fe88-11",
+    "REAL-doc_8b84ae6496d6b54e-38",
+    "REAL-doc_8b84ae6496d6b54e-49"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-045",
+   "sub_id": "S2",
+   "case": "none",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "涂装机器人雾化器的转速一般设到多少？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citation_ids": [],
+   "raw_n_hits": 3,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS",
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "abstain": true,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-046",
+   "sub_id": "S1",
+   "case": "none",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "KRL 语言里声明全局变量要用哪个关键字？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citation_ids": [],
+   "raw_n_hits": 3,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS",
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "abstain": true,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-046",
+   "sub_id": "S2",
+   "case": "none",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "KUKA KRC4 控制柜蓄电池组更换周期是多少？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citation_ids": [],
+   "raw_n_hits": 3,
+   "code": "ENTITY_NOT_IN_CORPUS",
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "abstain": true,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-047",
+   "sub_id": "S1",
+   "case": "none",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "这套机器人用 Profinet 通信时设备名怎么分配？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_2ba4f0f330da176b-6",
+    "REAL-doc_4c9041c572140bdc-11",
+    "REAL-doc_de6f6a08c80ab4b4-0"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-047",
+   "sub_id": "S2",
+   "case": "none",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "sub_query": "控制柜报 ALM 7742 时是哪一根轴的伺服报警？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 0,
+   "citation_ids": [],
+   "raw_n_hits": 3,
+   "code": "ENTITY_NOT_IN_CORPUS",
+   "reason": "INSUFFICIENT_EVIDENCE",
+   "abstain": true,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ROB-OP"
+   ]
+  },
+  {
+   "sample_id": "R20-D-048",
+   "sub_id": "S1",
+   "case": "none",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "这份教学计划里教学督导的听课评价结论写了什么？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_9f1317526b11f714-189",
+    "REAL-doc_9f1317526b11f714-193",
+    "REAL-doc_9f1317526b11f714-194"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-048",
+   "sub_id": "S2",
+   "case": "none",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "配套机房一共要配多少个工位？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_13c32a0f4abc7a38-7",
+    "REAL-doc_a418fea4ab78483f-195",
+    "REAL-doc_a418fea4ab78483f-395"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  },
+  {
+   "sample_id": "R20-D-048",
+   "sub_id": "S3",
+   "case": "none",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "sub_query": "这门课指定教材的 ISBN 号是多少？",
+   "answerable": false,
+   "expected": [],
+   "n_cit": 3,
+   "citation_ids": [
+    "REAL-doc_a418fea4ab78483f-540",
+    "REAL-doc_a86e556c9359f2c1-91",
+    "REAL-doc_df530d4ea4f229c3-87"
+   ],
+   "raw_n_hits": 3,
+   "code": "HAS_EVIDENCE",
+   "reason": "OK",
+   "abstain": false,
+   "evidence_hit": false,
+   "scope_courses": [
+    "ELEC",
+    "PLAN-918",
+    "RAG-V1",
+    "ROB-OFL"
+   ]
+  }
+ ]
+}

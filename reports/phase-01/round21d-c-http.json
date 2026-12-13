@@ -1,0 +1,103 @@
+{
+ "switch": {
+  "default": {
+   "http": 200,
+   "intent": "ASK_STEP_KNOWLEDGE",
+   "n_rag_citations": 3,
+   "answer_len": 286,
+   "retrieval_status": "HIT",
+   "answer_head": "依据当前课次已授权资料：PPT/working/ppt-master/projects/week01_first_move_20260908/sources/工业机器人离线编程与仿真PPT.pptx · 工业机器人离线编程与仿真（第0张幻灯",
+   "service_cfg": {
+    "env": null
+   }
+  },
+  "cand_k=10": {
+   "http": 200,
+   "intent": "ASK_STEP_KNOWLEDGE",
+   "n_rag_citations": 3,
+   "answer_len": 286,
+   "retrieval_status": "HIT",
+   "answer_head": "依据当前课次已授权资料：PPT/working/ppt-master/projects/week01_first_move_20260908/sources/工业机器人离线编程与仿真PPT.pptx · 工业机器人离线编程与仿真（第0张幻灯",
+   "service_cfg": {
+    "env": "10"
+   }
+  }
+ },
+ "security": [
+  {
+   "name": "health 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "rag_source=library",
+   "ok": true,
+   "detail": "library"
+  },
+  {
+   "name": "authz_enforced",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "知识提问 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "知识提问 retrieval_status=HIT",
+   "ok": true,
+   "detail": "HIT"
+  },
+  {
+   "name": "知识提问有引用",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "C2 未越权拿 ELEC 资料",
+   "ok": true,
+   "detail": "0/3"
+  },
+  {
+   "name": "多问句 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "多问句有分段披露",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "无答案不崩",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "无答案 rag_citations 为 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "参数查询 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "操作步骤 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "无关问题 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "无关问题 retrieval_status 不应为 None（应明确状态）",
+   "ok": false,
+   "detail": "None"
+  }
+ ]
+}

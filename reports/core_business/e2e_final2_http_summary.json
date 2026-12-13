@@ -1,0 +1,11 @@
+{
+  "total": 33,
+  "passed": 32,
+  "failed": 1,
+  "failed_steps": [
+    "Z_EXCEPTION"
+  ],
+  "new_chain_ready": true,
+  "backend": "real loopback HTTP + SQLite business DB (LOCAL SUBSTITUTE)",
+  "ts": "2026-11-13T01:07:38.774373+00:00"
+}

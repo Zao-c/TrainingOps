@@ -1,0 +1,13 @@
+scope_conditions(forged) = ('and 0 ', [])
+scope_admits(forged)     = False
+_is_unfiltered(forged)   = False
+_scope_is_unfiltered(forged) = False
+svc._scope_empty(forged) = True
+svc._authz_reason(forged) = empty material scope (fail closed): 0 course / 0 doc / 0 shared grant visible to this ctx -> 0 hits, not allow-all
+svc._scope_empty(SimpleNamespace) = True
+svc._authz_reason(SimpleNamespace) = empty material scope (fail closed): 0 course / 0 doc / 0 shared grant visible to this ctx -> 0 hits, not allow-all
+scope_conditions(SimpleNamespace) = ('and 0 ', [])
+scope_admits(SimpleNamespace) = False
+internal scope_conditions = ('', [])
+internal scope_admits = True
+internal svc._scope_empty = False

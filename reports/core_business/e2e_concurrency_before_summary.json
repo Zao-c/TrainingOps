@@ -1,0 +1,11 @@
+{
+  "tag": "concurrency_before",
+  "rounds": 12,
+  "workers": 8,
+  "passed": 12,
+  "failed": 0,
+  "max_db_occupying": 1,
+  "defect_reproduced": false,
+  "backend": "real loopback HTTP + SQLite business DB",
+  "ts": "2026-11-13T01:10:14.522675+00:00"
+}

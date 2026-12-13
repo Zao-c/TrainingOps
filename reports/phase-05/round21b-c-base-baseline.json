@@ -1,0 +1,51 @@
+{
+ "_note": "teammate-c 独立复算的 BASE 基准（不采信 B 自述）",
+ "source": "reports/phase-01/round21-b-evidence-raw.json (top_k=5)",
+ "computed_by": "scripts/review_round21b_c_base_recompute.py",
+ "answerable_gt": 69,
+ "noanswer_gt": 35,
+ "answerable_hit": 41,
+ "answerable_correct_rate": 0.5942,
+ "answerable_reject": 3,
+ "answerable_false_reject_rate": 0.0435,
+ "noanswer_false_answer": 22,
+ "noanswer_false_answer_rate": 0.6286,
+ "topk_invariance": {
+  "_note": "我独立扫 top_k=3/5/10/20，误答数恒为 22，零样本翻转",
+  "top_k_3": 22,
+  "top_k_5": 22,
+  "top_k_10": 22,
+  "top_k_20": 22,
+  "flips": 0,
+  "conclusion": "A 文档中的 23/35(65.71%) 是错误数字，正确为 22/35(62.86%)"
+ },
+ "novel_reversals": [
+  {
+   "sample": "R20-D-028/S1",
+   "query": "雷雨天巡视室外高压设备要穿什么？",
+   "gt_chunk": "REAL-doc_418d45c42eab58c6-48",
+   "n_cit": 0,
+   "evidence_hit": false,
+   "fts_rank1_is_gt": true,
+   "mechanism": "NOVEL_TERM_NOT_IN_CORPUS, detail=雷雨天巡视室外高压设备要穿什(DF=0)"
+  },
+  {
+   "sample": "R20-D-003/S2",
+   "query": "雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？",
+   "gt_chunk": "REAL-doc_418d45c42eab58c6-48",
+   "n_cit": 0,
+   "evidence_hit": false,
+   "fts_rank1_is_gt": true,
+   "mechanism": "同上"
+  },
+  {
+   "sample": "R20-D-023/S2",
+   "query": "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+   "gt_chunk": "REAL-doc_d53efe9e977434e0-12",
+   "n_cit": 0,
+   "evidence_hit": false,
+   "fts_rank1_is_gt": true,
+   "mechanism": "同上（长中文串被当术语）"
+  }
+ ]
+}

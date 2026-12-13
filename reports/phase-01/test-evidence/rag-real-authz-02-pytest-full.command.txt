@@ -1,0 +1,2 @@
+# cwd = training-ai-platform-v2
+PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe -m pytest tests/ -q -o addopts=""

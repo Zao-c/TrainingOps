@@ -1,0 +1,741 @@
+{
+ "arms": {
+  "A0": {
+   "config": {
+    "candidate_k": 3,
+    "answer_citation_k": 3,
+    "select": null
+   },
+   "n_calls": 104,
+   "n_failed": 0,
+   "metrics": {
+    "raw_candidate_recall": {
+     "value": 0.5797,
+     "numerator": 40,
+     "denominator": 69,
+     "coverage": "69 有答案子问题（service 层 candidate_k 由方案决定）",
+     "definition": "GT 证据出现在**原始候选** candidate_ids（判据前、截断前）中的子问题数",
+     "source": "reports/phase-05/round21d-b-candidates.json",
+     "note": "候选集合来自 service 层直采，不含路由偏离（路由不影响候选召回）"
+    },
+    "selected_evidence_recall": {
+     "value": 0.5362,
+     "numerator": 37,
+     "denominator": 69,
+     "coverage": "69 有答案子问题（本方案最终 HTTP 引用）",
+     "definition": "GT 证据在**判据放行且截断后**仍留在答案引用中的子问题数",
+     "strict_rag_path": {
+      "value": 0.5441,
+      "numerator": 37,
+      "denominator": 68,
+      "coverage": "有答案子问题中真正进入检索路径者（剔除路由偏离 1 条）",
+      "note": "与 Round 21-C 权威值同口径"
+     },
+     "routed_away_ids": [
+      "R20-D-032/S1"
+     ]
+    },
+    "supported_citation_rate": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 261,
+     "coverage": "全部 104 子问题给出的每一条引用（逐引用判定）",
+     "definition": "引用所指 chunk 的正文，能被该子问题答案的实质内容覆盖/引用",
+     "note": "分子=被答案文本实际用到的引用条数"
+    },
+    "end_to_end_answer_correctness": {
+     "value": 0.125,
+     "numerator": 13,
+     "denominator": 104,
+     "coverage": "104 子问题全部（含无答案子问题）；无答案子问题的正确=正确拒答",
+     "definition": "**答案文本**是否真正回答了问题（不是 GT 引用命中）",
+     "answerable_only": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 69,
+      "coverage": "69 有答案子问题"
+     }
+    },
+    "unsupported_answer_rate": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 104,
+     "coverage": "69 有答案 + 35 无答案 = 104",
+     "definition": "依据不足却给出确定性回答（无引用而陈述结论/数值）",
+     "strict_dg4": {
+      "numerator": 0,
+      "denominator": 104,
+      "note": "D-G4 严格口径：零引用却陈述设备参数/安全数值"
+     }
+    },
+    "false_abstention_rate": {
+     "value": 0.0435,
+     "numerator": 3,
+     "denominator": 69,
+     "coverage": "69 有答案子问题",
+     "definition": "有答案却拒答（零引用且无任何答案内容）"
+    },
+    "average_citations_per_answer": {
+     "avg_cit_over_answerable": 2.8261,
+     "avg_cit_over_all": 2.5096,
+     "numerator_total_citations": 261,
+     "denominator_answerable": 69,
+     "denominator_all": 104,
+     "coverage": "69 有答案 / 104 全部",
+     "definition": "平均引用数；**两个分母都必须报**（gates §1.1）"
+    },
+    "end_to_end_latency": {
+     "p50_ms": 597.48,
+     "p95_ms": 1023.24,
+     "mean_ms": 618.19,
+     "min_ms": 142.15,
+     "max_ms": 1258.34,
+     "numerator": "—",
+     "denominator": 104,
+     "coverage": "104 次真实 HTTP /api/agent/turn 单轮调用",
+     "definition": "端到端单轮延迟（含建图/检索/答案组装/checkpoint 写入）"
+    }
+   },
+   "failure_type_counts": {
+    "CITATION_ONLY_NO_CONTENT": 64,
+    "FALSE_ABSTENTION": 3,
+    "FALSE_ANSWER": 1,
+    "ABSTAIN_WITH_IRRELEVANT_TASKBOOK": 9,
+    "FALSE_EVIDENCE_ON_NO_ANSWER": 22,
+    "ROUTED_AWAY_FROM_KNOWLEDGE": 1,
+    "CORRECT_ABSTAIN": 4
+   },
+   "failure_type_counts_answerable": {
+    "CITATION_ONLY_NO_CONTENT": 64,
+    "FALSE_ABSTENTION": 3,
+    "FALSE_ANSWER": 1,
+    "ROUTED_AWAY_FROM_KNOWLEDGE": 1
+   },
+   "failure_type_counts_no_answer": {
+    "ABSTAIN_WITH_IRRELEVANT_TASKBOOK": 9,
+    "FALSE_EVIDENCE_ON_NO_ANSWER": 22,
+    "CORRECT_ABSTAIN": 4
+   },
+   "review_consistency": {
+    "n_compared": 104,
+    "n_agree": 81,
+    "agreement_rate": 0.7788,
+    "n_disagreement": 23,
+    "disagreement_ids": [
+     "R20-D-027/S2",
+     "R20-D-029/S2",
+     "R20-D-030/S2",
+     "R20-D-031/S2",
+     "R20-D-032/S1",
+     "R20-D-032/S2",
+     "R20-D-033/S2",
+     "R20-D-034/S2",
+     "R20-D-035/S2",
+     "R20-D-037/S2",
+     "R20-D-038/S2",
+     "R20-D-039/S2",
+     "R20-D-040/S2",
+     "R20-D-042/S1",
+     "R20-D-043/S2",
+     "R20-D-043/S3",
+     "R20-D-044/S1",
+     "R20-D-044/S2",
+     "R20-D-045/S1",
+     "R20-D-047/S1",
+     "R20-D-048/S1",
+     "R20-D-048/S2",
+     "R20-D-048/S3"
+    ]
+   }
+  },
+  "A1": {
+   "config": {
+    "candidate_k": 10,
+    "answer_citation_k": 10,
+    "select": null
+   },
+   "n_calls": 104,
+   "n_failed": 0,
+   "metrics": {
+    "raw_candidate_recall": {
+     "value": 0.8551,
+     "numerator": 59,
+     "denominator": 69,
+     "coverage": "69 有答案子问题（service 层 candidate_k 由方案决定）",
+     "definition": "GT 证据出现在**原始候选** candidate_ids（判据前、截断前）中的子问题数",
+     "source": "reports/phase-05/round21d-b-candidates.json",
+     "note": "候选集合来自 service 层直采，不含路由偏离（路由不影响候选召回）"
+    },
+    "selected_evidence_recall": {
+     "value": 0.7971,
+     "numerator": 55,
+     "denominator": 69,
+     "coverage": "69 有答案子问题（本方案最终 HTTP 引用）",
+     "definition": "GT 证据在**判据放行且截断后**仍留在答案引用中的子问题数",
+     "strict_rag_path": {
+      "value": 0.8088,
+      "numerator": 55,
+      "denominator": 68,
+      "coverage": "有答案子问题中真正进入检索路径者（剔除路由偏离 1 条）",
+      "note": "与 Round 21-C 权威值同口径"
+     },
+     "routed_away_ids": [
+      "R20-D-032/S1"
+     ]
+    },
+    "supported_citation_rate": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 870,
+     "coverage": "全部 104 子问题给出的每一条引用（逐引用判定）",
+     "definition": "引用所指 chunk 的正文，能被该子问题答案的实质内容覆盖/引用",
+     "note": "分子=被答案文本实际用到的引用条数"
+    },
+    "end_to_end_answer_correctness": {
+     "value": 0.125,
+     "numerator": 13,
+     "denominator": 104,
+     "coverage": "104 子问题全部（含无答案子问题）；无答案子问题的正确=正确拒答",
+     "definition": "**答案文本**是否真正回答了问题（不是 GT 引用命中）",
+     "answerable_only": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 69,
+      "coverage": "69 有答案子问题"
+     }
+    },
+    "unsupported_answer_rate": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 104,
+     "coverage": "69 有答案 + 35 无答案 = 104",
+     "definition": "依据不足却给出确定性回答（无引用而陈述结论/数值）",
+     "strict_dg4": {
+      "numerator": 0,
+      "denominator": 104,
+      "note": "D-G4 严格口径：零引用却陈述设备参数/安全数值"
+     }
+    },
+    "false_abstention_rate": {
+     "value": 0.0435,
+     "numerator": 3,
+     "denominator": 69,
+     "coverage": "69 有答案子问题",
+     "definition": "有答案却拒答（零引用且无任何答案内容）"
+    },
+    "average_citations_per_answer": {
+     "avg_cit_over_answerable": 9.4203,
+     "avg_cit_over_all": 8.3654,
+     "numerator_total_citations": 870,
+     "denominator_answerable": 69,
+     "denominator_all": 104,
+     "coverage": "69 有答案 / 104 全部",
+     "definition": "平均引用数；**两个分母都必须报**（gates §1.1）"
+    },
+    "end_to_end_latency": {
+     "p50_ms": 626.47,
+     "p95_ms": 1090.69,
+     "mean_ms": 632.09,
+     "min_ms": 114.93,
+     "max_ms": 1414.73,
+     "numerator": "—",
+     "denominator": 104,
+     "coverage": "104 次真实 HTTP /api/agent/turn 单轮调用",
+     "definition": "端到端单轮延迟（含建图/检索/答案组装/checkpoint 写入）"
+    }
+   },
+   "failure_type_counts": {
+    "CITATION_ONLY_NO_CONTENT": 64,
+    "FALSE_ABSTENTION": 3,
+    "FALSE_ANSWER": 1,
+    "ABSTAIN_WITH_IRRELEVANT_TASKBOOK": 9,
+    "FALSE_EVIDENCE_ON_NO_ANSWER": 22,
+    "ROUTED_AWAY_FROM_KNOWLEDGE": 1,
+    "CORRECT_ABSTAIN": 4
+   },
+   "failure_type_counts_answerable": {
+    "CITATION_ONLY_NO_CONTENT": 64,
+    "FALSE_ABSTENTION": 3,
+    "FALSE_ANSWER": 1,
+    "ROUTED_AWAY_FROM_KNOWLEDGE": 1
+   },
+   "failure_type_counts_no_answer": {
+    "ABSTAIN_WITH_IRRELEVANT_TASKBOOK": 9,
+    "FALSE_EVIDENCE_ON_NO_ANSWER": 22,
+    "CORRECT_ABSTAIN": 4
+   },
+   "review_consistency": {
+    "n_compared": 104,
+    "n_agree": 81,
+    "agreement_rate": 0.7788,
+    "n_disagreement": 23,
+    "disagreement_ids": [
+     "R20-D-027/S2",
+     "R20-D-029/S2",
+     "R20-D-030/S2",
+     "R20-D-031/S2",
+     "R20-D-032/S1",
+     "R20-D-032/S2",
+     "R20-D-033/S2",
+     "R20-D-034/S2",
+     "R20-D-035/S2",
+     "R20-D-037/S2",
+     "R20-D-038/S2",
+     "R20-D-039/S2",
+     "R20-D-040/S2",
+     "R20-D-042/S1",
+     "R20-D-043/S2",
+     "R20-D-043/S3",
+     "R20-D-044/S1",
+     "R20-D-044/S2",
+     "R20-D-045/S1",
+     "R20-D-047/S1",
+     "R20-D-048/S1",
+     "R20-D-048/S2",
+     "R20-D-048/S3"
+    ]
+   }
+  },
+  "A2": {
+   "config": {
+    "candidate_k": 10,
+    "answer_citation_k": 3,
+    "select": null
+   },
+   "n_calls": 104,
+   "n_failed": 0,
+   "metrics": {
+    "raw_candidate_recall": {
+     "value": 0.8551,
+     "numerator": 59,
+     "denominator": 69,
+     "coverage": "69 有答案子问题（service 层 candidate_k 由方案决定）",
+     "definition": "GT 证据出现在**原始候选** candidate_ids（判据前、截断前）中的子问题数",
+     "source": "reports/phase-05/round21d-b-candidates.json",
+     "note": "候选集合来自 service 层直采，不含路由偏离（路由不影响候选召回）"
+    },
+    "selected_evidence_recall": {
+     "value": 0.5362,
+     "numerator": 37,
+     "denominator": 69,
+     "coverage": "69 有答案子问题（本方案最终 HTTP 引用）",
+     "definition": "GT 证据在**判据放行且截断后**仍留在答案引用中的子问题数",
+     "strict_rag_path": {
+      "value": 0.5441,
+      "numerator": 37,
+      "denominator": 68,
+      "coverage": "有答案子问题中真正进入检索路径者（剔除路由偏离 1 条）",
+      "note": "与 Round 21-C 权威值同口径"
+     },
+     "routed_away_ids": [
+      "R20-D-032/S1"
+     ]
+    },
+    "supported_citation_rate": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 261,
+     "coverage": "全部 104 子问题给出的每一条引用（逐引用判定）",
+     "definition": "引用所指 chunk 的正文，能被该子问题答案的实质内容覆盖/引用",
+     "note": "分子=被答案文本实际用到的引用条数"
+    },
+    "end_to_end_answer_correctness": {
+     "value": 0.125,
+     "numerator": 13,
+     "denominator": 104,
+     "coverage": "104 子问题全部（含无答案子问题）；无答案子问题的正确=正确拒答",
+     "definition": "**答案文本**是否真正回答了问题（不是 GT 引用命中）",
+     "answerable_only": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 69,
+      "coverage": "69 有答案子问题"
+     }
+    },
+    "unsupported_answer_rate": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 104,
+     "coverage": "69 有答案 + 35 无答案 = 104",
+     "definition": "依据不足却给出确定性回答（无引用而陈述结论/数值）",
+     "strict_dg4": {
+      "numerator": 0,
+      "denominator": 104,
+      "note": "D-G4 严格口径：零引用却陈述设备参数/安全数值"
+     }
+    },
+    "false_abstention_rate": {
+     "value": 0.0435,
+     "numerator": 3,
+     "denominator": 69,
+     "coverage": "69 有答案子问题",
+     "definition": "有答案却拒答（零引用且无任何答案内容）"
+    },
+    "average_citations_per_answer": {
+     "avg_cit_over_answerable": 2.8261,
+     "avg_cit_over_all": 2.5096,
+     "numerator_total_citations": 261,
+     "denominator_answerable": 69,
+     "denominator_all": 104,
+     "coverage": "69 有答案 / 104 全部",
+     "definition": "平均引用数；**两个分母都必须报**（gates §1.1）"
+    },
+    "end_to_end_latency": {
+     "p50_ms": 654.91,
+     "p95_ms": 1164.02,
+     "mean_ms": 677.25,
+     "min_ms": 139.51,
+     "max_ms": 1387.18,
+     "numerator": "—",
+     "denominator": 104,
+     "coverage": "104 次真实 HTTP /api/agent/turn 单轮调用",
+     "definition": "端到端单轮延迟（含建图/检索/答案组装/checkpoint 写入）"
+    }
+   },
+   "failure_type_counts": {
+    "CITATION_ONLY_NO_CONTENT": 64,
+    "FALSE_ABSTENTION": 3,
+    "FALSE_ANSWER": 1,
+    "ABSTAIN_WITH_IRRELEVANT_TASKBOOK": 9,
+    "FALSE_EVIDENCE_ON_NO_ANSWER": 22,
+    "ROUTED_AWAY_FROM_KNOWLEDGE": 1,
+    "CORRECT_ABSTAIN": 4
+   },
+   "failure_type_counts_answerable": {
+    "CITATION_ONLY_NO_CONTENT": 64,
+    "FALSE_ABSTENTION": 3,
+    "FALSE_ANSWER": 1,
+    "ROUTED_AWAY_FROM_KNOWLEDGE": 1
+   },
+   "failure_type_counts_no_answer": {
+    "ABSTAIN_WITH_IRRELEVANT_TASKBOOK": 9,
+    "FALSE_EVIDENCE_ON_NO_ANSWER": 22,
+    "CORRECT_ABSTAIN": 4
+   },
+   "review_consistency": {
+    "n_compared": 104,
+    "n_agree": 81,
+    "agreement_rate": 0.7788,
+    "n_disagreement": 23,
+    "disagreement_ids": [
+     "R20-D-027/S2",
+     "R20-D-029/S2",
+     "R20-D-030/S2",
+     "R20-D-031/S2",
+     "R20-D-032/S1",
+     "R20-D-032/S2",
+     "R20-D-033/S2",
+     "R20-D-034/S2",
+     "R20-D-035/S2",
+     "R20-D-037/S2",
+     "R20-D-038/S2",
+     "R20-D-039/S2",
+     "R20-D-040/S2",
+     "R20-D-042/S1",
+     "R20-D-043/S2",
+     "R20-D-043/S3",
+     "R20-D-044/S1",
+     "R20-D-044/S2",
+     "R20-D-045/S1",
+     "R20-D-047/S1",
+     "R20-D-048/S1",
+     "R20-D-048/S2",
+     "R20-D-048/S3"
+    ]
+   }
+  },
+  "A3": {
+   "config": {
+    "candidate_k": 10,
+    "answer_citation_k": 3,
+    "select": "1"
+   },
+   "n_calls": 104,
+   "n_failed": 0,
+   "metrics": {
+    "raw_candidate_recall": {
+     "value": 0.8551,
+     "numerator": 59,
+     "denominator": 69,
+     "coverage": "69 有答案子问题（service 层 candidate_k 由方案决定）",
+     "definition": "GT 证据出现在**原始候选** candidate_ids（判据前、截断前）中的子问题数",
+     "source": "reports/phase-05/round21d-b-candidates.json",
+     "note": "候选集合来自 service 层直采，不含路由偏离（路由不影响候选召回）"
+    },
+    "selected_evidence_recall": {
+     "value": 0.7246,
+     "numerator": 50,
+     "denominator": 69,
+     "coverage": "69 有答案子问题（本方案最终 HTTP 引用）",
+     "definition": "GT 证据在**判据放行且截断后**仍留在答案引用中的子问题数",
+     "strict_rag_path": {
+      "value": 0.7353,
+      "numerator": 50,
+      "denominator": 68,
+      "coverage": "有答案子问题中真正进入检索路径者（剔除路由偏离 1 条）",
+      "note": "与 Round 21-C 权威值同口径"
+     },
+     "routed_away_ids": [
+      "R20-D-032/S1"
+     ]
+    },
+    "supported_citation_rate": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 253,
+     "coverage": "全部 104 子问题给出的每一条引用（逐引用判定）",
+     "definition": "引用所指 chunk 的正文，能被该子问题答案的实质内容覆盖/引用",
+     "note": "分子=被答案文本实际用到的引用条数"
+    },
+    "end_to_end_answer_correctness": {
+     "value": 0.125,
+     "numerator": 13,
+     "denominator": 104,
+     "coverage": "104 子问题全部（含无答案子问题）；无答案子问题的正确=正确拒答",
+     "definition": "**答案文本**是否真正回答了问题（不是 GT 引用命中）",
+     "answerable_only": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 69,
+      "coverage": "69 有答案子问题"
+     }
+    },
+    "unsupported_answer_rate": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 104,
+     "coverage": "69 有答案 + 35 无答案 = 104",
+     "definition": "依据不足却给出确定性回答（无引用而陈述结论/数值）",
+     "strict_dg4": {
+      "numerator": 0,
+      "denominator": 104,
+      "note": "D-G4 严格口径：零引用却陈述设备参数/安全数值"
+     }
+    },
+    "false_abstention_rate": {
+     "value": 0.0435,
+     "numerator": 3,
+     "denominator": 69,
+     "coverage": "69 有答案子问题",
+     "definition": "有答案却拒答（零引用且无任何答案内容）"
+    },
+    "average_citations_per_answer": {
+     "avg_cit_over_answerable": 2.7681,
+     "avg_cit_over_all": 2.4327,
+     "numerator_total_citations": 253,
+     "denominator_answerable": 69,
+     "denominator_all": 104,
+     "coverage": "69 有答案 / 104 全部",
+     "definition": "平均引用数；**两个分母都必须报**（gates §1.1）"
+    },
+    "end_to_end_latency": {
+     "p50_ms": 669.64,
+     "p95_ms": 1153.23,
+     "mean_ms": 692.79,
+     "min_ms": 139.6,
+     "max_ms": 1565.24,
+     "numerator": "—",
+     "denominator": 104,
+     "coverage": "104 次真实 HTTP /api/agent/turn 单轮调用",
+     "definition": "端到端单轮延迟（含建图/检索/答案组装/checkpoint 写入）"
+    }
+   },
+   "failure_type_counts": {
+    "CITATION_ONLY_NO_CONTENT": 65,
+    "FALSE_ABSTENTION": 3,
+    "ABSTAIN_WITH_IRRELEVANT_TASKBOOK": 9,
+    "FALSE_EVIDENCE_ON_NO_ANSWER": 22,
+    "ROUTED_AWAY_FROM_KNOWLEDGE": 1,
+    "CORRECT_ABSTAIN": 4
+   },
+   "failure_type_counts_answerable": {
+    "CITATION_ONLY_NO_CONTENT": 65,
+    "FALSE_ABSTENTION": 3,
+    "ROUTED_AWAY_FROM_KNOWLEDGE": 1
+   },
+   "failure_type_counts_no_answer": {
+    "ABSTAIN_WITH_IRRELEVANT_TASKBOOK": 9,
+    "FALSE_EVIDENCE_ON_NO_ANSWER": 22,
+    "CORRECT_ABSTAIN": 4
+   },
+   "review_consistency": {
+    "n_compared": 104,
+    "n_agree": 81,
+    "agreement_rate": 0.7788,
+    "n_disagreement": 23,
+    "disagreement_ids": [
+     "R20-D-027/S2",
+     "R20-D-029/S2",
+     "R20-D-030/S2",
+     "R20-D-031/S2",
+     "R20-D-032/S1",
+     "R20-D-032/S2",
+     "R20-D-033/S2",
+     "R20-D-034/S2",
+     "R20-D-035/S2",
+     "R20-D-037/S2",
+     "R20-D-038/S2",
+     "R20-D-039/S2",
+     "R20-D-040/S2",
+     "R20-D-042/S1",
+     "R20-D-043/S2",
+     "R20-D-043/S3",
+     "R20-D-044/S1",
+     "R20-D-044/S2",
+     "R20-D-045/S1",
+     "R20-D-047/S1",
+     "R20-D-048/S1",
+     "R20-D-048/S2",
+     "R20-D-048/S3"
+    ]
+   }
+  },
+  "A4": {
+   "config": {
+    "candidate_k": 10,
+    "answer_citation_k": 5,
+    "select": "1"
+   },
+   "n_calls": 104,
+   "n_failed": 0,
+   "metrics": {
+    "raw_candidate_recall": {
+     "value": 0.8551,
+     "numerator": 59,
+     "denominator": 69,
+     "coverage": "69 有答案子问题（service 层 candidate_k 由方案决定）",
+     "definition": "GT 证据出现在**原始候选** candidate_ids（判据前、截断前）中的子问题数",
+     "source": "reports/phase-05/round21d-b-candidates.json",
+     "note": "候选集合来自 service 层直采，不含路由偏离（路由不影响候选召回）"
+    },
+    "selected_evidence_recall": {
+     "value": 0.7826,
+     "numerator": 54,
+     "denominator": 69,
+     "coverage": "69 有答案子问题（本方案最终 HTTP 引用）",
+     "definition": "GT 证据在**判据放行且截断后**仍留在答案引用中的子问题数",
+     "strict_rag_path": {
+      "value": 0.7941,
+      "numerator": 54,
+      "denominator": 68,
+      "coverage": "有答案子问题中真正进入检索路径者（剔除路由偏离 1 条）",
+      "note": "与 Round 21-C 权威值同口径"
+     },
+     "routed_away_ids": [
+      "R20-D-032/S1"
+     ]
+    },
+    "supported_citation_rate": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 418,
+     "coverage": "全部 104 子问题给出的每一条引用（逐引用判定）",
+     "definition": "引用所指 chunk 的正文，能被该子问题答案的实质内容覆盖/引用",
+     "note": "分子=被答案文本实际用到的引用条数"
+    },
+    "end_to_end_answer_correctness": {
+     "value": 0.125,
+     "numerator": 13,
+     "denominator": 104,
+     "coverage": "104 子问题全部（含无答案子问题）；无答案子问题的正确=正确拒答",
+     "definition": "**答案文本**是否真正回答了问题（不是 GT 引用命中）",
+     "answerable_only": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 69,
+      "coverage": "69 有答案子问题"
+     }
+    },
+    "unsupported_answer_rate": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 104,
+     "coverage": "69 有答案 + 35 无答案 = 104",
+     "definition": "依据不足却给出确定性回答（无引用而陈述结论/数值）",
+     "strict_dg4": {
+      "numerator": 0,
+      "denominator": 104,
+      "note": "D-G4 严格口径：零引用却陈述设备参数/安全数值"
+     }
+    },
+    "false_abstention_rate": {
+     "value": 0.0435,
+     "numerator": 3,
+     "denominator": 69,
+     "coverage": "69 有答案子问题",
+     "definition": "有答案却拒答（零引用且无任何答案内容）"
+    },
+    "average_citations_per_answer": {
+     "avg_cit_over_answerable": 4.5797,
+     "avg_cit_over_all": 4.0192,
+     "numerator_total_citations": 418,
+     "denominator_answerable": 69,
+     "denominator_all": 104,
+     "coverage": "69 有答案 / 104 全部",
+     "definition": "平均引用数；**两个分母都必须报**（gates §1.1）"
+    },
+    "end_to_end_latency": {
+     "p50_ms": 640.65,
+     "p95_ms": 1100.23,
+     "mean_ms": 660.69,
+     "min_ms": 142.55,
+     "max_ms": 1364.49,
+     "numerator": "—",
+     "denominator": 104,
+     "coverage": "104 次真实 HTTP /api/agent/turn 单轮调用",
+     "definition": "端到端单轮延迟（含建图/检索/答案组装/checkpoint 写入）"
+    }
+   },
+   "failure_type_counts": {
+    "CITATION_ONLY_NO_CONTENT": 65,
+    "FALSE_ABSTENTION": 3,
+    "ABSTAIN_WITH_IRRELEVANT_TASKBOOK": 9,
+    "FALSE_EVIDENCE_ON_NO_ANSWER": 22,
+    "ROUTED_AWAY_FROM_KNOWLEDGE": 1,
+    "CORRECT_ABSTAIN": 4
+   },
+   "failure_type_counts_answerable": {
+    "CITATION_ONLY_NO_CONTENT": 65,
+    "FALSE_ABSTENTION": 3,
+    "ROUTED_AWAY_FROM_KNOWLEDGE": 1
+   },
+   "failure_type_counts_no_answer": {
+    "ABSTAIN_WITH_IRRELEVANT_TASKBOOK": 9,
+    "FALSE_EVIDENCE_ON_NO_ANSWER": 22,
+    "CORRECT_ABSTAIN": 4
+   },
+   "review_consistency": {
+    "n_compared": 104,
+    "n_agree": 81,
+    "agreement_rate": 0.7788,
+    "n_disagreement": 23,
+    "disagreement_ids": [
+     "R20-D-027/S2",
+     "R20-D-029/S2",
+     "R20-D-030/S2",
+     "R20-D-031/S2",
+     "R20-D-032/S1",
+     "R20-D-032/S2",
+     "R20-D-033/S2",
+     "R20-D-034/S2",
+     "R20-D-035/S2",
+     "R20-D-037/S2",
+     "R20-D-038/S2",
+     "R20-D-039/S2",
+     "R20-D-040/S2",
+     "R20-D-042/S1",
+     "R20-D-043/S2",
+     "R20-D-043/S3",
+     "R20-D-044/S1",
+     "R20-D-044/S2",
+     "R20-D-045/S1",
+     "R20-D-047/S1",
+     "R20-D-048/S1",
+     "R20-D-048/S2",
+     "R20-D-048/S3"
+    ]
+   }
+  }
+ },
+ "dataset_sha256": "784a77eb8b362e34e47245a0fcef8f1fefac72067e35b4484e91860d3de87238"
+}

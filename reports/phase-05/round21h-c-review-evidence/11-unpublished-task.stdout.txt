@@ -1,0 +1,51 @@
+{
+  "published_tasks": [
+    {
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "class_id": "C1-SYN"
+    }
+  ],
+  "TV-SYN-OTHER-CLASS_published": false,
+  "path1_tool": {
+    "status": "DENIED",
+    "fail_code": "FAIL_NOT_FOUND",
+    "message": "unknown task_version_id"
+  },
+  "path1b_lesson_task": {
+    "status": "DENIED",
+    "fail_code": "FAIL_AUTHZ"
+  },
+  "path2_rag_search_C2": {
+    "http": 200,
+    "n_citations": 0,
+    "chunk_ids": [],
+    "resolved": false
+  },
+  "path2_rag_search_C1": {
+    "http": 403,
+    "n_citations": 0,
+    "chunk_ids": [],
+    "resolved": null
+  },
+  "path2b_rag_answer_C2": {
+    "http": 200,
+    "answer": "无已授权依据，不虚构来源（NO_AUTHORIZED_EVIDENCE）"
+  },
+  "path3_rag_library_C2": {
+    "http": 200,
+    "keys": [
+      "ok",
+      "real",
+      "query",
+      "chunks",
+      "note",
+      "authz_enforced",
+      "authz_scope",
+      "authz_contract_version"
+    ],
+    "n_citations": 0
+  }
+}
+
+WROTE <ASSET_BASE>\training-ai-platform-v2\reports\phase-05\round21h-c-review-evidence\11-unpublished-task-rootcause.json

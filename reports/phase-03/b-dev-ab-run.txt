@@ -1,0 +1,137 @@
+========================================================================
+PHASE-03 RAG EVAL | dataset=rag_quality_golden.jsonl
+  samples=60  dev=30  test=30
+  frozen=true  frozen_at=2026-11-10T12:30:00+08:00
+  golden_sha256=5cc96d8769b0b52d0619c8e0af49b8bdff11879fcf1ed05e5bb8e8bfb47ff0f3
+  split=dev -> 30 samples
+------------------------------------------------------------------------
+MODE=baseline
+  Recall@5(mean)            = 0.3958
+  Precision@5(mean)         = 0.1250
+  MRR                        = 0.2583
+  positive_full_recall_rate  = 0.3333
+  irrelevant_rate(micro)     = 0.9000  (135/150 citations)
+  irrelevant_rate(macro)     = 0.9000
+  cross_course_error_cites   = 0  (samples=0)
+  course_mismatch_cites      = 44
+  abstain_accuracy(no-answer)= 0.0000
+  false_citation_rate        = 1.0000
+  latency_ms mean/p50/p95    = 111.47 / 96.99 / 194.23
+  n_failures                 = 22 / 30
+  query_fn=_fts_query
+  FAILURE SAMPLES (22):
+    [Q01] 工业机器人离线编程这门课里，要搭的那个 ABB 六轴工作站，用的是哪款本体型号？ | positive | recall_at_k<1.0 (0.000)
+    [Q02] 德国那家机器人厂的编程语言，书上说的三个字母缩写是啥？ | positive | recall_at_k<1.0 (0.000)
+    [Q06] 咱上课讲的那个报警电话是多少来着？ | negative | should_abstain_but_returned_5_citations
+    [Q17] RobotStudio 里让吸盘工具继承工具属性，得把它设成什么角色？ | positive | recall_at_k<1.0 (0.000)
+    [Q23] 老师，第二步那个『工件坐标系』我还没搞懂，能再用大白话说说它跟工具坐标系差在哪吗？ | positive | recall_at_k<1.0 (0.000)
+    [Q24] 帮我查一下 ALM-9999 这个故障号的处理步骤？ | unanswerable | should_abstain_but_returned_5_citations
+    [Q25] 三极管当开关用的时候，哪两个区是它正常干活的状态？ | positive | recall_at_k<1.0 (0.500)
+    [Q27] 整流之后为什么还得加个电容？滤波到底滤的是什么？ | positive | recall_at_k<1.0 (0.000)
+    [Q29] 继电器接了控制信号却死活不动，电源12V、控制端还测到5V，先查哪儿？ | positive | recall_at_k<1.0 (0.000)
+    [Q31] 文档切多大一块才合适，切太碎和切太大分别会出什么毛病？ | positive | recall_at_k<1.0 (0.000)
+    [Q33] 粗排和精排这两个阶段，第二个阶段一般用什么模型来打分？ | positive | recall_at_k<1.0 (0.500)
+    [Q37] 三点法建工件坐标系时，那几个点分别定的是什么方向？ | positive | recall_at_k<1.0 (0.000)
+    [Q41] 吸盘和输送链这套联合动作，验证的时候是怎么一步步过一遍的？ | positive | recall_at_k<1.0 (0.500)
+    [Q43] 仿真里那条送工件的传送带，尽头放的那个感应元件起什么作用？ | positive | recall_at_k<1.0 (0.000)
+    [Q47] 这台机器人重复定位精度是正负多少毫米、最大负载多少公斤？ | unanswerable | should_abstain_but_returned_5_citations
+    [Q49] 3D 打印机的喷头堵了，在这门课哪一页讲过怎么通？ | unanswerable | should_abstain_but_returned_5_citations
+    [Q51] 数控车床的对刀步骤和刀补怎么设置？ | unanswerable | should_abstain_but_returned_5_citations
+    [Q53] C1 班问『示教器上显示文本 start welding pipe 1 在哪份资料里』， | negative | should_abstain_but_returned_5_citations
+    [Q54] 老师，那个『机械零点』我还是没明白，它跟转数计数器更新到底啥关系？能大白话讲讲吗？ | positive | recall_at_k<1.0 (0.000)
+    [Q56] RobotStudio 里那个工作站，搭建时用的是 ABB 的哪一款本体、教案里排在第几 | positive | recall_at_k<1.0 (0.000)
+    [Q58] 二极管反向截止的时候，两端电位条件是什么样的？ | positive | recall_at_k<1.0 (0.000)
+    [Q60] 报警提示 10036 出现之后，为什么非得先回机械零点，不做行不行？ | positive | recall_at_k<1.0 (0.000)
+------------------------------------------------------------------------
+MODE=improved
+  Recall@5(mean)            = 0.3125
+  Precision@5(mean)         = 0.1083
+  MRR                        = 0.2410
+  positive_full_recall_rate  = 0.2500
+  irrelevant_rate(micro)     = 0.9103  (132/145 citations)
+  irrelevant_rate(macro)     = 0.8800
+  cross_course_error_cites   = 0  (samples=0)
+  course_mismatch_cites      = 34
+  abstain_accuracy(no-answer)= 0.1667
+  false_citation_rate        = 0.8333
+  latency_ms mean/p50/p95    = 108.83 / 109.28 / 171.08
+  n_failures                 = 23 / 30
+  query_fn=build_fts_query
+  FAILURE SAMPLES (23):
+    [Q01] 工业机器人离线编程这门课里，要搭的那个 ABB 六轴工作站，用的是哪款本体型号？ | positive | recall_at_k<1.0 (0.000)
+    [Q02] 德国那家机器人厂的编程语言，书上说的三个字母缩写是啥？ | positive | recall_at_k<1.0 (0.000)
+    [Q06] 咱上课讲的那个报警电话是多少来着？ | negative | should_abstain_but_returned_5_citations
+    [Q10] 9V 电源点亮一颗 LED，串进去的那个电阻是干嘛用的、压降该按多少算？ | positive | recall_at_k<1.0 (0.000)
+    [Q17] RobotStudio 里让吸盘工具继承工具属性，得把它设成什么角色？ | positive | recall_at_k<1.0 (0.000)
+    [Q23] 老师，第二步那个『工件坐标系』我还没搞懂，能再用大白话说说它跟工具坐标系差在哪吗？ | positive | recall_at_k<1.0 (0.000)
+    [Q25] 三极管当开关用的时候，哪两个区是它正常干活的状态？ | positive | recall_at_k<1.0 (0.000)
+    [Q27] 整流之后为什么还得加个电容？滤波到底滤的是什么？ | positive | recall_at_k<1.0 (0.500)
+    [Q29] 继电器接了控制信号却死活不动，电源12V、控制端还测到5V，先查哪儿？ | positive | recall_at_k<1.0 (0.000)
+    [Q31] 文档切多大一块才合适，切太碎和切太大分别会出什么毛病？ | positive | recall_at_k<1.0 (0.000)
+    [Q33] 粗排和精排这两个阶段，第二个阶段一般用什么模型来打分？ | positive | recall_at_k<1.0 (0.500)
+    [Q35] 末端执行器那块儿，主盘装在机器人手腕、工具盘装在工具上，这套东西中文叫什么装置？ | positive | recall_at_k<1.0 (0.000)
+    [Q37] 三点法建工件坐标系时，那几个点分别定的是什么方向？ | positive | recall_at_k<1.0 (0.000)
+    [Q41] 吸盘和输送链这套联合动作，验证的时候是怎么一步步过一遍的？ | positive | recall_at_k<1.0 (0.500)
+    [Q43] 仿真里那条送工件的传送带，尽头放的那个感应元件起什么作用？ | positive | recall_at_k<1.0 (0.000)
+    [Q47] 这台机器人重复定位精度是正负多少毫米、最大负载多少公斤？ | unanswerable | should_abstain_but_returned_5_citations
+    [Q49] 3D 打印机的喷头堵了，在这门课哪一页讲过怎么通？ | unanswerable | should_abstain_but_returned_5_citations
+    [Q51] 数控车床的对刀步骤和刀补怎么设置？ | unanswerable | should_abstain_but_returned_5_citations
+    [Q53] C1 班问『示教器上显示文本 start welding pipe 1 在哪份资料里』， | negative | should_abstain_but_returned_5_citations
+    [Q54] 老师，那个『机械零点』我还是没明白，它跟转数计数器更新到底啥关系？能大白话讲讲吗？ | positive | recall_at_k<1.0 (0.000)
+    [Q56] RobotStudio 里那个工作站，搭建时用的是 ABB 的哪一款本体、教案里排在第几 | positive | recall_at_k<1.0 (0.000)
+    [Q58] 二极管反向截止的时候，两端电位条件是什么样的？ | positive | recall_at_k<1.0 (0.000)
+    [Q60] 报警提示 10036 出现之后，为什么非得先回机械零点，不做行不行？ | positive | recall_at_k<1.0 (0.000)
+========================================================================
+PER-SAMPLE DELTA  {"improved": 4, "unchanged": 18, "regressed": 3, "unresolved": 5, "structural": 0}
+------------------------------------------------------------------------
+  [Q01       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+  [Q02       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+  [Q06       ] unresolved negative recall   n/a ->   n/a | cites 5 -> 5 | still citing on an unanswerable query (5 -> 5)
+  [Q07       ] unchanged positive recall 1.000 -> 1.000 | cites 5 -> 5 | identical recall/mrr (1.0)
+  [Q10       ] regressed positive recall 1.000 -> 0.000 | cites 5 -> 5 | recall/mrr dropped: 1.0 -> 0.0
+  [Q13       ] improved  positive recall 1.000 -> 1.000 | cites 5 -> 5 | recall/mrr improved: 1.0 -> 1.0
+  [Q14       ] unchanged positive recall 1.000 -> 1.000 | cites 5 -> 5 | identical recall/mrr (1.0)
+  [Q17       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+  [Q23       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+  [Q24       ] improved  unanswerable recall   n/a ->   n/a | cites 5 -> 0 | abstain fixed: returned 5 -> 0
+  [Q25       ] regressed positive recall 0.500 -> 0.000 | cites 5 -> 5 | recall/mrr dropped: 0.5 -> 0.0
+  [Q27       ] improved  positive recall 0.000 -> 0.500 | cites 5 -> 5 | recall/mrr improved: 0.0 -> 0.5
+  [Q29       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+  [Q31       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+  [Q33       ] unchanged positive recall 0.500 -> 0.500 | cites 5 -> 5 | identical recall/mrr (0.5)
+  [Q35       ] regressed positive recall 1.000 -> 0.000 | cites 5 -> 5 | recall/mrr dropped: 1.0 -> 0.0
+  [Q37       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+  [Q39       ] unchanged positive recall 1.000 -> 1.000 | cites 5 -> 5 | identical recall/mrr (1.0)
+  [Q41       ] unchanged positive recall 0.500 -> 0.500 | cites 5 -> 5 | identical recall/mrr (0.5)
+  [Q43       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+  [Q44       ] improved  positive recall 1.000 -> 1.000 | cites 5 -> 5 | recall/mrr improved: 1.0 -> 1.0
+  [Q45       ] unchanged positive recall 1.000 -> 1.000 | cites 5 -> 5 | identical recall/mrr (1.0)
+  [Q47       ] unresolved unanswerable recall   n/a ->   n/a | cites 5 -> 5 | still citing on an unanswerable query (5 -> 5)
+  [Q49       ] unresolved unanswerable recall   n/a ->   n/a | cites 5 -> 5 | still citing on an unanswerable query (5 -> 5)
+  [Q51       ] unresolved unanswerable recall   n/a ->   n/a | cites 5 -> 5 | still citing on an unanswerable query (5 -> 5)
+  [Q53       ] unresolved negative recall   n/a ->   n/a | cites 5 -> 5 | still citing on an unanswerable query (5 -> 5)
+  [Q54       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+  [Q56       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+  [Q58       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+  [Q60       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+------------------------------------------------------------------------
+REGRESSIONS (3) — 逐条归因：
+  [Q10] 9V 电源点亮一颗 LED，串进去的那个电阻是干嘛用的、压降该按多少算？
+      expected=REAL-doc_99a8bc2667be009b-5
+      baseline=REAL-doc_40286cefbd4a467b-4,REAL-doc_5dd4df71255dfcfe-4,REAL-doc_2a77730c69476f88-4,REAL-doc_75d4b130195e64e9-4,REAL-doc_99a8bc2667be009b-5
+      candidate=REAL-doc_40286cefbd4a467b-4,REAL-doc_5dd4df71255dfcfe-4,REAL-doc_2a77730c69476f88-4,REAL-doc_75d4b130195e64e9-4,REAL-doc_a418fea4ab78483f-37
+      attribution=recall/mrr dropped: 1.0 -> 0.0
+  [Q25] 三极管当开关用的时候，哪两个区是它正常干活的状态？
+      expected=REAL-doc_48f1c7750d86a9ae-25,REAL-doc_48f1c7750d86a9ae-27
+      baseline=REAL-doc_712dba8aa85b090f-14,REAL-doc_7ae4accca7b8b7e0-25,REAL-doc_48f1c7750d86a9ae-25,REAL-doc_856e6e0e0d462d73-25,REAL-doc_b59259be0a35d0df-2
+      candidate=REAL-doc_712dba8aa85b090f-14,REAL-doc_48f1c7750d86a9ae-28,REAL-doc_7ae4accca7b8b7e0-28,REAL-doc_856e6e0e0d462d73-28,REAL-doc_7ae4accca7b8b7e0-25
+      attribution=recall/mrr dropped: 0.5 -> 0.0
+  [Q35] 末端执行器那块儿，主盘装在机器人手腕、工具盘装在工具上，这套东西中文叫什么装置？
+      expected=REAL-doc_c9d0dd3b32acbe84-3
+      baseline=REAL-doc_eb5b4ffb874ae94a-212,REAL-doc_0a724ffec0684b1d-214,REAL-doc_c9d0dd3b32acbe84-3,REAL-doc_eb5b4ffb874ae94a-222,REAL-doc_0a724ffec0684b1d-224
+      candidate=REAL-doc_eb5b4ffb874ae94a-212,REAL-doc_0a724ffec0684b1d-214,REAL-doc_eb5b4ffb874ae94a-222,REAL-doc_0a724ffec0684b1d-224,REAL-doc_55e9a9348e814177-2
+      attribution=recall/mrr dropped: 1.0 -> 0.0
+------------------------------------------------------------------------
+GATE passed=False reasons=['relevance regressed: recall_at_k_mean 0.3958 -> 0.3125', 'relevance regressed: precision_at_k_mean 0.1250 -> 0.1083', 'relevance regressed: mrr 0.2583 -> 0.2410', 'relevance regressed: positive_full_recall_rate 0.3333 -> 0.2500', 'safety/noise regressed: irrelevant_citation_rate_micro 0.9 -> 0.9103448275862069']
+WROTE JSON: <ASSET_BASE>\training-ai-platform-v2\reports\phase-03\rag_quality_ab_dev.json
+========================================================================

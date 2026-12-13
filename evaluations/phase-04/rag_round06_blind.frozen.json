@@ -1,0 +1,66 @@
+{
+ "frozen": true,
+ "frozen_at": "2026-11-10T13:20:00+08:00",
+ "schema_version": "rag-eval-frozen/1",
+ "golden_sha256": "e26672f59c6668bf3d0a2afed801ad2496d7115536238c482e252eefd8be0a88",
+ "golden_file": "evaluations/phase-04/rag_round06_blind.jsonl",
+ "n_samples": 30,
+ "n_blind": 30,
+ "n_final": 0,
+ "splits": {
+  "blind": 30,
+  "final": 0
+ },
+ "relevance": {
+  "positive": 25,
+  "unanswerable": 5
+ },
+ "courses": {
+  "RAG-V1": 18,
+  "ROB-OFL": 5,
+  "ROB-OP": 3,
+  "PLAN-918": 2,
+  "ELEC": 2
+ },
+ "per_sample_sha256": {
+  "B01": "0260cbc8b0aec88e542728d89ab1167e7744420fcc71638eb152bdaa54dd9ffe",
+  "B02": "50af3fc21a3365e000e0496d5778cd4ef4f8c2786f60bf94f2f4fbd92f8c232d",
+  "B03": "1aeadc43ba82a29d54fed47e221b85c8f48e2a9bdb45cf19840b68e57c332d49",
+  "B04": "9745059034c3b37767385aae22998a942a7a807e7256a5a4819e5395e78e7084",
+  "B05": "d998b09bc960788a473255ff81b4a281b59c82676ef2ad6472863c94b535b066",
+  "B06": "2d563f692bec6927449e32360ec2c45197d76077b2fed58d820b755eba8d4ed5",
+  "B07": "ac2408218608f47477c1227bed38c2e1fd94dbc95cc5a8616ebd5af05c468aa1",
+  "B08": "095ec18864476762c2182aed471f8a251c9ae19ad6b9161cae88249c6b93e8f4",
+  "B09": "eb21800b2882c16b565dcad8e3665b633ae96bcfac640edd2cfa47ef75d228a0",
+  "B10": "5cfdf32de04872c196c58b82e5eec16f883dffc0d32b7a5d1620b9437b63fe96",
+  "B11": "3463b4c44e01a470ea926207eb5e00830e79ff4a26d980f203eab6998e856ffa",
+  "B12": "27beb9e44da2464d72dae16ddce9179156952ab39687656f367c1e220a368faf",
+  "B13": "f639f206a17b4d7952e97db3d068aa0a870cbcffc6c6e32b10601e9314f15c3c",
+  "B14": "16674193d08fd26005e6b3e5b5c4a469a8a9df80a6130573591c98c3354043fc",
+  "B15": "df23f61567e6c5b6e4ede274b96c0a626410fdf582ae3233324c1cfd117da1ba",
+  "B16": "9ba9671841a9c70c72e339b4836bbc102bb179d6ec2628d6cd609ed87ea1eb61",
+  "B17": "4f2a6c053bd33b6b2138bc23c0a0245e24be45ad001b2a788c38da7e75299944",
+  "B18": "032d2af58fc6be789fc69aa67a4d4eba16ed4ee33a6f21d9583ef0e561d23747",
+  "B19": "d9375d7e37ed961d3a4fe7fcb53783b38d838eca3abd374bf24d23c2cbe95774",
+  "B20": "943cfe7b1b9374853e8391e7648d0219c1a4d79038f00bc2369fef64c7722523",
+  "B21": "e2f401f5e4b9f552407caf90c7cdcf27974c43524bdd81b669ba8c73b56bfada",
+  "B22": "b16eb26fa5a1b4c49a6b2494c958d72fc48c49fe44f01515c126c905c035be1c",
+  "B23": "45f9033f646f5bd0c57b8fb29cccdb89534818c34dc6c71a28326f5cefd0acbe",
+  "B24": "33ce18640cbf4254d40b8528d7f5dfea44a41c6afa85cef5dd7a1e000f3160ca",
+  "B25": "2b3b56c20610457b436bda734c78badf773f4d2fbc188397b06225fb93728d3b",
+  "N01": "97b20bada583446c9bde4d1feffe8c6d63991a417d088972cdb7635ff52d005c",
+  "N02": "01ba2a2b7c261cee76aa76999c733ac01412dcb815cf0c33e0dc5e18346ac1db",
+  "N03": "fc7b8c95864c07e97c89b5e0683e9f9dd16ddfe1189a372584880230443cf9d9",
+  "N04": "39f3cc6980b069531e0c1c271c6d0467093610f12d841d7e12dd3a8fc558a06a",
+  "N05": "9663d399146fe578a93ab59e8bdc0cde19767e0b8ca24f2f686c7faade24f01a"
+ },
+ "frozen_by": "teammate-c (task-16 independent reviewer)",
+ "protocol": {
+  "blind_visible_to_optimizer": false,
+  "final_visible_to_optimizer": false,
+  "final_eval_only": true,
+  "purpose_required": "final_evaluation",
+  "no_hardcoding": "禁止把题面/答案/expected_evidence 的 doc_id 或 chunk_id 写进实现或查询规则",
+  "note": "phase-04 盲测集；与 phase-02 的 24 条 / phase-03 的 60 条题面 0 重叠。开发阶段 A/B 调参不得使用；最终评测只跑一次，首次时间与 sha256 写入 .frozen_state.json。"
+ }
+}

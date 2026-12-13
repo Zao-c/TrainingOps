@@ -1,0 +1,188 @@
+{
+  "tmp": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\v2probe-k4i1ac3r",
+  "results": {
+    "A_rag_knowledge": {
+      "exit": 0,
+      "result": {
+        "mode": "start",
+        "answer": "依据当前课次已授权资料：实训安全规范（synthetic/lesson_step5.md#sec1）；上电与回零流程（synthetic/lesson_step9.md#sec1）",
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "next": [],
+        "interrupt_value": null,
+        "operation_id": null,
+        "proposal_id": null,
+        "difficulty_count": 0,
+        "audit_count": 0,
+        "confirm_action": null,
+        "created": null,
+        "readback_found": null
+      },
+      "stderr_tail": "<ASSET_BASE>/training-ai-platform-v2/.venv/lib/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer"
+    },
+    "A2_rag_wrong_version": {
+      "exit": 0,
+      "result": {
+        "mode": "start",
+        "answer": "当前课次没有已授权资料片段，不虚构来源。",
+        "intent": "ASK_STEP_KNOWLEDGE",
+        "next": [],
+        "interrupt_value": null,
+        "operation_id": null,
+        "proposal_id": null,
+        "difficulty_count": 0,
+        "audit_count": 0,
+        "confirm_action": null,
+        "created": null,
+        "readback_found": null
+      },
+      "stderr_tail": "<ASSET_BASE>/training-ai-platform-v2/.venv/lib/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer"
+    },
+    "B1_anomaly_start": {
+      "exit": 0,
+      "result": {
+        "mode": "start",
+        "answer": "",
+        "intent": "REQUEST_DIFFICULTY",
+        "next": [
+          "human_confirm"
+        ],
+        "interrupt_value": {
+          "kind": "HUMAN_CONFIRM_REQUIRED",
+          "write_kind": "anomaly",
+          "training_run_id": "TR-SYN-A",
+          "proposal_id": "OP-46d99690c497",
+          "operation_id": "OP-46d99690c497",
+          "summary": "第二步上电时急停按钮位置与操作顺序仍不清楚（合成样例）",
+          "category": "SAFETY",
+          "severity": 2,
+          "evidence_refs": [
+            "synthetic/step2.png"
+          ],
+          "proposal_version": 1,
+          "preview": "[异常上报预览 / LOCAL-SUBSTITUTE 规则建议，非真实图像理解]\n类别(学生选择)=SAFETY | 严重度=2\n规范化描述=第二步上电时急停按钮位置与操作顺序仍不清楚（合成样例）\n建议类别=OTHER | 置信度=0.3\n建议理由=无规则命中：特征不足以判定，保守归类 OTHER（需人工确认）\n确认后才写库；CONFIRM 写入 / MODIFY 返回修改 / CANCEL 取消。",
+          "choices": [
+            "CONFIRM",
+            "MODIFY",
+            "CANCEL"
+          ]
+        },
+        "operation_id": "OP-46d99690c497",
+        "proposal_id": null,
+        "difficulty_count": 0,
+        "audit_count": 0,
+        "confirm_action": null,
+        "created": null,
+        "readback_found": null,
+        "anomaly_report_count": 0,
+        "anomaly_audit_count": 0
+      },
+      "stderr_tail": "<ASSET_BASE>/training-ai-platform-v2/.venv/lib/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer"
+    },
+    "B2_anomaly_confirm": {
+      "exit": 0,
+      "result": {
+        "mode": "resume",
+        "answer": "已保存并从业务库读回：record_id=AR-5b88d584e845，status=student_reported，created=True，读回命中=True",
+        "intent": "REQUEST_DIFFICULTY",
+        "next": [],
+        "interrupt_value": null,
+        "operation_id": "OP-46d99690c497",
+        "proposal_id": null,
+        "difficulty_count": 0,
+        "audit_count": 0,
+        "confirm_action": "CONFIRM",
+        "created": true,
+        "readback_found": true,
+        "anomaly_report_count": 1,
+        "anomaly_audit_count": 1
+      },
+      "stderr_tail": "<ASSET_BASE>/training-ai-platform-v2/.venv/lib/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer"
+    },
+    "B3_anomaly_duplicate_resume": {
+      "exit": 0,
+      "result": {
+        "mode": "resume",
+        "answer": "已保存并从业务库读回：record_id=AR-5b88d584e845，status=student_reported，created=True，读回命中=True",
+        "intent": "REQUEST_DIFFICULTY",
+        "next": [],
+        "interrupt_value": null,
+        "operation_id": "OP-46d99690c497",
+        "proposal_id": null,
+        "difficulty_count": 0,
+        "audit_count": 0,
+        "confirm_action": "CONFIRM",
+        "created": true,
+        "readback_found": true,
+        "anomaly_report_count": 1,
+        "anomaly_audit_count": 1
+      },
+      "stderr_tail": "<ASSET_BASE>/training-ai-platform-v2/.venv/lib/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer"
+    },
+    "C1_cancel_start": {
+      "exit": 0,
+      "result": {
+        "mode": "start",
+        "answer": "",
+        "intent": "REQUEST_DIFFICULTY",
+        "next": [
+          "human_confirm"
+        ],
+        "interrupt_value": {
+          "kind": "HUMAN_CONFIRM_REQUIRED",
+          "write_kind": "anomaly",
+          "training_run_id": "TR-SYN-A",
+          "proposal_id": "OP-85ff3ab69961",
+          "operation_id": "OP-85ff3ab69961",
+          "summary": "第二步上电时急停按钮位置与操作顺序仍不清楚（合成样例）",
+          "category": "SAFETY",
+          "severity": 2,
+          "evidence_refs": [
+            "synthetic/step2.png"
+          ],
+          "proposal_version": 1,
+          "preview": "[异常上报预览 / LOCAL-SUBSTITUTE 规则建议，非真实图像理解]\n类别(学生选择)=SAFETY | 严重度=2\n规范化描述=第二步上电时急停按钮位置与操作顺序仍不清楚（合成样例）\n建议类别=OTHER | 置信度=0.3\n建议理由=无规则命中：特征不足以判定，保守归类 OTHER（需人工确认）\n确认后才写库；CONFIRM 写入 / MODIFY 返回修改 / CANCEL 取消。",
+          "choices": [
+            "CONFIRM",
+            "MODIFY",
+            "CANCEL"
+          ]
+        },
+        "operation_id": "OP-85ff3ab69961",
+        "proposal_id": null,
+        "difficulty_count": 0,
+        "audit_count": 0,
+        "confirm_action": null,
+        "created": null,
+        "readback_found": null,
+        "anomaly_report_count": 0,
+        "anomaly_audit_count": 0
+      },
+      "stderr_tail": "<ASSET_BASE>/training-ai-platform-v2/.venv/lib/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer"
+    },
+    "C2_cancel_resume": {
+      "exit": 0,
+      "result": {
+        "mode": "resume",
+        "answer": "已取消保存，业务库没有任何新增记录（F01）。",
+        "intent": "REQUEST_DIFFICULTY",
+        "next": [],
+        "interrupt_value": null,
+        "operation_id": "OP-85ff3ab69961",
+        "proposal_id": null,
+        "difficulty_count": 0,
+        "audit_count": 0,
+        "confirm_action": "CANCEL",
+        "created": null,
+        "readback_found": null,
+        "anomaly_report_count": 0,
+        "anomaly_audit_count": 0
+      },
+      "stderr_tail": "<ASSET_BASE>/training-ai-platform-v2/.venv/lib/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\r\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer"
+    },
+    "_trace_privacy": {
+      "contains_plain_user_id": false,
+      "contains_user_hash": true,
+      "bytes": 424
+    }
+  }
+}

@@ -1,0 +1,45 @@
+# D-05 backup/restore drill - exact commands and results (Agent A)
+# Full raw log: reports/d05/backup_restore_drill.log (EXIT_CODE=0, DRILL RESULT: PASS)
+# Server: 127.0.0.1:8887, PostgreSQL 16.2 (pgserver bundled binaries), trust auth
+# BIN = .venv/lib/site-packages/pgserver/pginstall/bin
+# All databases are synthetic, UTF8, created with:
+#   CREATE DATABASE <name> ENCODING 'UTF8' TEMPLATE template0;
+# (Windows Chinese locale prerequisite: initdb --encoding=SQL_ASCII --no-locale;
+#  see reports/d05/pg_server_start.log and D-05-POSTGRES-REPORT.md)
+
+# 1) Build the source database (synthetic users/teacher/students/task/claim/
+#    progress/review/audit + one real PostgresSaver checkpoint):
+.venv/Scripts/python.exe scripts/d05_pg_backup_restore.py   # full drill
+
+# 2) BACKUP (custom format, real pg_dump):
+$BIN/pg_dump.exe -h 127.0.0.1 -p 8887 -U postgres -d v2_d05_bak_src -Fc -f <TEMP>/d05_pg_isolated/d05_backup.dump
+#   -> EXIT 0, dump_file_bytes = 89505
+$BIN/pg_restore.exe -l <TEMP>/d05_pg_isolated/d05_backup.dump   # TOC check -> EXIT 0
+
+# 3) RESTORE target: brand-new isolated UTF8 DB
+.venv/Scripts/python.exe scripts/d05_pg_env.py create v2_d05_bak_dst
+$BIN/pg_restore.exe -h 127.0.0.1 -p 8887 -U postgres -d v2_d05_bak_dst --no-owner --no-privileges <TEMP>/d05_pg_isolated/d05_backup.dump
+#   -> EXIT 0
+
+# 4) VERIFICATION (all real, on the restored DB):
+#   table_sets_equal = True (31 tables incl. alembic_version_* and checkpoint_*)
+#   row_counts_equal = True
+#   fingerprints_equal = True (sha256 of ordered row content for 10 key tables)
+#   restored_alembic_versions = ('c9d1e5f2a3b4', '92c3f41da314')
+#   restored_unique_constraints includes uq_claim_user_task
+#   restored_login_ok = True (student_a / synthetic test password)
+#   restored_teacher_scope = ['C1-SYN'] (RBAC identical)
+#   restored_business_state = (claims=1, progress=1, reviews=1, audits=7)
+#   checkpoint_rows_restored = 1
+
+# 5) CHECKPOINT POLICY / execution conditions:
+#   - Cold/quiesced backup: stop API writes, then pg_dump -Fc as above; the
+#     checkpoint_* tables are included and restore byte-for-byte.
+#   - Hot backup: add --exclude-table-data=checkpoints (and checkpoint_writes /
+#     checkpoint_blobs) to avoid a torn write; after pg_restore call
+#     PostgresSaver.setup() (CREATE TABLE IF NOT EXISTS, idempotent) and let
+#     in-flight threads restart from the last durable checkpoint / be re-run.
+#   - Always restore into a FRESH database (DROP ... WITH (FORCE) + CREATE ...
+#     TEMPLATE template0 ENCODING 'UTF8'); never mix a restore into a live DB.
+#   - Verify afterwards: Alembic heads, unique constraints, re-login, RBAC
+#     scope, business row counts + content fingerprints.

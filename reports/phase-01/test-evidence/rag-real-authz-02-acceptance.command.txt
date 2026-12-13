@@ -1,0 +1,4 @@
+# cwd = training-ai-platform-v2
+PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe scripts/accept_rag_authz_02.py
+# 真实 ThreadingHTTPServer(回环) + 真实 httpx + 真实 assets/real/library.db (156MB)
+# 输出 JSON: reports/phase-01/test-evidence/rag-real-authz-02-acceptance.json

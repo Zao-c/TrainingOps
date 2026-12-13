@@ -1,0 +1,134 @@
+{
+  "base_url": "http://127.0.0.1:9716",
+  "thread_id": "HTTP-MT-7",
+  "turns": [
+    {
+      "turn": "T1",
+      "http_status": 200,
+      "intent": "ASK_TODAY_TASK",
+      "answer": "今天的任务（TV-SYN-001）：完成工业机器人离线编程的第二步轨迹规划练习；共 3 步。",
+      "next": [],
+      "write_kind": "difficulty",
+      "safety_level": null,
+      "created": null,
+      "difficulty_count": 0,
+      "anomaly_report_count": 0,
+      "operation_id": null
+    },
+    {
+      "turn": "T2",
+      "http_status": 200,
+      "intent": "ASK_STEP_KNOWLEDGE",
+      "answer": "依据当前课次已授权资料：合成资料：轨迹规划的定义与常见错误；合成资料：仿真软件中绘制路径的操作要点",
+      "next": [],
+      "write_kind": "difficulty",
+      "safety_level": null,
+      "created": null,
+      "difficulty_count": 0,
+      "anomaly_report_count": 0,
+      "operation_id": null
+    },
+    {
+      "turn": "T3",
+      "http_status": 200,
+      "intent": "REQUEST_DIFFICULTY",
+      "answer": "",
+      "next": [
+        "human_confirm"
+      ],
+      "write_kind": "difficulty",
+      "safety_level": null,
+      "created": null,
+      "difficulty_count": 0,
+      "anomaly_report_count": 0,
+      "operation_id": "OP-SYN-ec59868b4d0a"
+    },
+    {
+      "turn": "T4",
+      "http_status": 200,
+      "intent": "REQUEST_DIFFICULTY",
+      "answer": "已保存并从业务库读回：record_id=DR-f089acd1eef3，status=student_reported，created=True，读回命中=True",
+      "next": [],
+      "write_kind": "difficulty",
+      "safety_level": null,
+      "created": true,
+      "difficulty_count": 1,
+      "anomaly_report_count": 0,
+      "operation_id": "OP-SYN-ec59868b4d0a"
+    },
+    {
+      "turn": "T5",
+      "http_status": 200,
+      "intent": "REQUEST_DIFFICULTY",
+      "answer": "",
+      "next": [
+        "human_confirm"
+      ],
+      "write_kind": "anomaly",
+      "safety_level": "STOP",
+      "created": null,
+      "difficulty_count": 1,
+      "anomaly_report_count": 0,
+      "operation_id": "OP-64ff75a1ccc2"
+    },
+    {
+      "turn": "T6",
+      "http_status": 200,
+      "intent": "REQUEST_DIFFICULTY",
+      "answer": "已保存并从业务库读回：record_id=AR-bacabfff8f42，status=student_reported，created=True，读回命中=True",
+      "next": [],
+      "write_kind": "anomaly",
+      "safety_level": "STOP",
+      "created": true,
+      "difficulty_count": 1,
+      "anomaly_report_count": 1,
+      "operation_id": "OP-64ff75a1ccc2"
+    }
+  ],
+  "teacher_queue_status": 200,
+  "teacher_queue": {
+    "ok": true,
+    "local_substitute": true,
+    "count": 1,
+    "queue": [
+      {
+        "record_id": "AR-bacabfff8f42",
+        "class_id": "C1-SYN",
+        "category": "SAFETY",
+        "severity": 2,
+        "severity_label": "high",
+        "description": "现在还有焦味，帮我上报",
+        "image_ref": "",
+        "status": "student_reported",
+        "claim_status": "student_reported",
+        "verified": false,
+        "reporter_hash": "ccec4bcbb4a2",
+        "created_at": "2026-11-08T08:33:26+00:00"
+      }
+    ],
+    "priority_rule": "category=SAFETY first, then severity desc, then newest",
+    "note": "status 恒为 student_reported；verified 只反映是否存在教师核验行；本接口不写业务表（F09）。"
+  },
+  "student_queue_status": 403,
+  "student_queue_fail_code": "FAIL_AUTHZ",
+  "checks": {
+    "T1_ASK_TODAY_TASK": true,
+    "T2_ASK_STEP_KNOWLEDGE": true,
+    "T3_interrupt_no_write": true,
+    "T4_confirmed_difficulty": true,
+    "T5_safety_escalation": true,
+    "T6_anomaly_confirmed": true,
+    "teacher_queue_ok": true,
+    "queue_top_is_safety": true,
+    "queue_status_student_reported": true,
+    "student_queue_forbidden": true
+  },
+  "all_checks_passed": true,
+  "trace_privacy": {
+    "plaintext_user_id_present": false,
+    "user_hash_present": true,
+    "sk_fragment_present": false,
+    "bytes": 5015
+  },
+  "note": "real DeepSeek flash over HTTP; SQLite/SqliteSaver LOCAL SUBSTITUTE; real PostgreSQL NOT PERFORMED"
+}

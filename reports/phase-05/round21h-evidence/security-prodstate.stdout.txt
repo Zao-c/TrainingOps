@@ -1,0 +1,17 @@
+D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+=== Round 21-H 跨班安全测试 ===
+  [PASS] C1 正常检索本班资料                        expect=200 actual=200 evidences=2
+  [FAIL] C2 正常检索本班资料                        expect=200 actual=404 C2 scope 非空；返回条数由检索决定
+  [PASS] C1 使用 C2 的 task_version            expect=403 actual=403 
+  [PASS] C2 使用 C1 的 task_version            expect=403 actual=403 
+  [PASS] 请求体伪造 user_id                      expect=400 actual=400 
+  [PASS] 请求体伪造 class_scope_ids              expect=400 actual=400 
+  [PASS] 伪造引用 ID                            expect=200 actual=200 跨班/不存在引用必须不可核验
+  [PASS] C2 访问未发布任务 PT-SYN-OTHER            expect=403 actual=403 显式 403 符合设计；注意 /api/lesson 忽略 published_task_id 参数
+  [PASS] C2 检索 C1 独有课程资料                    expect=200 actual=200 返回课程=['ROB-OP'] 越权课程=[]
+  [PASS] C1 学生尝试读取 C2 训练记录                  expect=200 actual=200 服务端强制注入自身 run；实际返回=TR-SYN-A（必须 TR-SYN-A）
+  [PASS] C1 教师使用 C2 task_version（附加）        expect=403 actual=403 
+
+db_mode: isolated, production state (C2 task NOT published)
+10/11 passed -> reports/phase-05/round21h-lead-security-prodstate.json

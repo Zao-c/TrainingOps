@@ -1,0 +1,226 @@
+{
+ "purpose": "V2-D04 最终测试前的工作区冻结快照",
+ "head": "3ba7da0b995ef260559d211069233fdf6d06b20f",
+ "file_count": 38,
+ "files": [
+  {
+   "path": "docs/CURRENT-STATE.md",
+   "state": "M",
+   "bytes": 10076,
+   "sha256": "20d775491619ec9bb1b58be170ac401f32d0db723b3adddcdfbb5d564fb12823"
+  },
+  {
+   "path": "docs/HANDOFF.md",
+   "state": "M",
+   "bytes": 23369,
+   "sha256": "9df993d8558622d6d23a58fccff475aeb7e01e1d12ed39718ce86f2a1e9bb535"
+  },
+  {
+   "path": "docs/handoff/DECISIONS.md",
+   "state": "M",
+   "bytes": 35297,
+   "sha256": "9a1a90fbaef9fc6049f5c1d9f6ec275d0ba826956644db56de1e13da589b1d8d"
+  },
+  {
+   "path": "reports/phase-05/d01-c-evidence/d01-db-snapshots.json",
+   "state": "M",
+   "bytes": 3831,
+   "sha256": "36c8128b8519e806f0cc1eb2ac0f080765f347e1f5d16a8f05faef9ec58f53be"
+  },
+  {
+   "path": "reports/phase-05/d01-c-evidence/d01-e2e-12steps.json",
+   "state": "M",
+   "bytes": 30629,
+   "sha256": "7609c8170cf6fc01b95b14536d36d52ee8601b3e805befd51ae2a921ca44b18b"
+  },
+  {
+   "path": "reports/phase-05/d03-c-evidence/d03-c-security.json",
+   "state": "M",
+   "bytes": 34111,
+   "sha256": "4c3d3bef5fed42c5b1ad9cfe0f8ce39c15323e52dfb19ec8f8a794df40b610f4"
+  },
+  {
+   "path": "scripts/d01_e2e_12steps.py",
+   "state": "M",
+   "bytes": 38150,
+   "sha256": "9ea3d378b1f02c187e1d2f6e7c6ff55d9cbc4cb41da23795fa36e5c44e91a600"
+  },
+  {
+   "path": "scripts/d03_c_e2e.py",
+   "state": "M",
+   "bytes": 49972,
+   "sha256": "a0b440719e2f5059edf5119a460aecfbf1804bec63d0b30989130f7a34603d46"
+  },
+  {
+   "path": "scripts/d03_c_security.py",
+   "state": "M",
+   "bytes": 26162,
+   "sha256": "298db45d2c890c3e73cd59c8645d92df6a5c24b1069ee9b7c5604fe1eeb567bf"
+  },
+  {
+   "path": "src/api/app.py",
+   "state": "M",
+   "bytes": 67655,
+   "sha256": "6066997a852a61a2bf68a5f04f9ff70de959fe38d1f167b29f9c56885f9a5b3c"
+  },
+  {
+   "path": "docs/D-04-ARCHITECTURE-AUDIT.md",
+   "state": "??",
+   "bytes": 13584,
+   "sha256": "6e1b2138103d280d72cf6b4e45a046a7e666880e12d7e5e1d28ee8afb9a80f60"
+  },
+  {
+   "path": "docs/D-04-FINAL.md",
+   "state": "??",
+   "bytes": 11233,
+   "sha256": "e9831b0067c3c7dd5e901c383592064a21c4c0ce54125e4bf81cd93f8ca25a92"
+  },
+  {
+   "path": "docs/D-04-TEST-RESULTS.md",
+   "state": "??",
+   "bytes": 6206,
+   "sha256": "f46234731452fa6fd303a787b7db484168f188f504aeebe9c9a6c99537a7ac60"
+  },
+  {
+   "path": "docs/D-04-\\344\\273\\243\\347\\240\\201\\351\\200\\220\\346\\250\\241\\345\\235\\227\\350\\256\\262\\350\\247\\243.md",
+   "state": "??",
+   "note": "directory"
+  },
+  {
+   "path": "docs/D-04-\\346\\225\\260\\346\\215\\256\\345\\272\\223\\345\\205\\263\\347\\263\\273\\350\\257\\264\\346\\230\\216.md",
+   "state": "??",
+   "note": "directory"
+  },
+  {
+   "path": "docs/D-04-\\346\\235\\203\\351\\231\\220\\346\\216\\247\\345\\210\\266\\346\\265\\201\\347\\250\\213\\345\\233\\276.md",
+   "state": "??",
+   "note": "directory"
+  },
+  {
+   "path": "docs/D-04-\\347\\231\\275\\350\\257\\235\\345\\255\\246\\344\\271\\240\\346\\214\\207\\345\\215\\227.md",
+   "state": "??",
+   "note": "directory"
+  },
+  {
+   "path": "docs/D-04-\\347\\234\\237\\345\\256\\236\\351\\227\\256\\351\\242\\230\\344\\270\\216\\350\\247\\243\\345\\206\\263\\350\\277\\207\\347\\250\\213.md",
+   "state": "??",
+   "note": "directory"
+  },
+  {
+   "path": "docs/D-04-\\347\\263\\273\\347\\273\\237\\350\\272\\253\\344\\273\\275\\350\\256\\244\\350\\257\\201\\346\\236\\266\\346\\236\\204.md",
+   "state": "??",
+   "note": "directory"
+  },
+  {
+   "path": "docs/D-04-\\351\\235\\242\\350\\257\\225\\351\\227\\256\\351\\242\\230\\344\\270\\216\\345\\233\\236\\347\\255\\224.md",
+   "state": "??",
+   "note": "directory"
+  },
+  {
+   "path": "docs/specs/D-04-IDENTITY-CONTRACT.md",
+   "state": "??",
+   "bytes": 12349,
+   "sha256": "bbc8bd46b16f3b597813cb7ea318449a26fe83d746a665803efcd68e9cc8cae9"
+  },
+  {
+   "path": "migrations/versions/core/c9d1e5f2a3b4_auth_rbac.py",
+   "state": "??",
+   "bytes": 5678,
+   "sha256": "8315d1602c9d7d9252fec7a57ee6bfa3d29bbfa3a42716f3a64937e4d7238cc3"
+  },
+  {
+   "path": "reports/phase-05/d04-a-full-pytest.stderr.txt",
+   "state": "??",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "reports/phase-05/d04-a-full-pytest.stdout.txt",
+   "state": "??",
+   "bytes": 695,
+   "sha256": "ddf510ed20e6f369135da81fa07c768d6e9dab40aaa9b8e9969359c5edf4ed7a"
+  },
+  {
+   "path": "reports/phase-05/d04-a-report.md",
+   "state": "??",
+   "bytes": 15295,
+   "sha256": "65be0ae7306641ccbd3aad38d51ebb3fd66fe4f56e836ba903ec41aa6b3f3203"
+  },
+  {
+   "path": "reports/phase-05/d04-b-rbac.md",
+   "state": "??",
+   "bytes": 15076,
+   "sha256": "6bf7d9dabe9863135b1d7795dd49b4e3d5ea3d2f37428fd9ecf3408e9c1b5c3b"
+  },
+  {
+   "path": "reports/phase-05/d04-c-e2e-report.md",
+   "state": "??",
+   "bytes": 5482,
+   "sha256": "b9462cda678c75a1ad69154f1943c7bbb71e7f628a3a9730cf1285bc4f894625"
+  },
+  {
+   "path": "reports/phase-05/d04-c-evidence/",
+   "state": "??",
+   "note": "directory"
+  },
+  {
+   "path": "reports/phase-05/d04-c-security-review.md",
+   "state": "??",
+   "bytes": 9656,
+   "sha256": "71839c56991ca03bdab4ad0e397513237cb3a85f2cf445045fe424aa43a348ad"
+  },
+  {
+   "path": "scripts/d04_c_e2e.py",
+   "state": "??",
+   "bytes": 39221,
+   "sha256": "5eb9af908bd1e8d11305a8343a4702a1632870fbebac458e3ee5232c0158e001"
+  },
+  {
+   "path": "scripts/d04_c_lab.py",
+   "state": "??",
+   "bytes": 38370,
+   "sha256": "58d590aafcd477ebba8a45e7714a949fb059857d96555699078d2057a2920345"
+  },
+  {
+   "path": "scripts/d04_c_security.py",
+   "state": "??",
+   "bytes": 15102,
+   "sha256": "24ae73457fbe28054c06a2fd59304736deba0f38e4cd14a0f4228c69ad2ba643"
+  },
+  {
+   "path": "scripts/d04_freeze_manifest.py",
+   "state": "??",
+   "bytes": 1214,
+   "sha256": "2a020f649e443c51546edde9ae53b9c30b6bd7519f48edb1bbc51d1c66b3e35b"
+  },
+  {
+   "path": "src/api/auth_routes.py",
+   "state": "??",
+   "bytes": 19383,
+   "sha256": "20951cb719ef7420dae237b0638a57391e607de6b5bb4b6822f4ea4891c8f87a"
+  },
+  {
+   "path": "src/auth/",
+   "state": "??",
+   "note": "directory"
+  },
+  {
+   "path": "tests/conftest.py",
+   "state": "??",
+   "bytes": 2154,
+   "sha256": "2805f99f069eb6343c24fc171928157b9d8601081a0e6a294522ede46d4a4dec"
+  },
+  {
+   "path": "tests/unit/test_d04_auth.py",
+   "state": "??",
+   "bytes": 38481,
+   "sha256": "907b87dd6c13a40e367660679da424c77adc8cfed983697785bc459c1d560fec"
+  },
+  {
+   "path": "tests/unit/test_d04_rbac.py",
+   "state": "??",
+   "bytes": 36341,
+   "sha256": "23ff58e72d712b3773b3170cc16586d696710a60e1a5e1f62ca540b72f2bef33"
+  }
+ ]
+}

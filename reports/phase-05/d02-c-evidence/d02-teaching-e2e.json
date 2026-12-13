@@ -1,0 +1,4938 @@
+{
+ "generated_by": "Agent C (d02_teaching_e2e.py)",
+ "generated_at": "2026-11-12T07:52:00+0800",
+ "base_url": "http://127.0.0.1:6983",
+ "isolated_core_db": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\d02_c_e2e_54bgbvar\\biz.db",
+ "summary": {
+  "total": 42,
+  "ok": 42,
+  "fail": 0,
+  "by_kind": {
+   "item": [
+    37,
+    37
+   ],
+   "L1": [
+    5,
+    5
+   ]
+  }
+ },
+ "items": [
+  {
+   "kind": "item",
+   "id": "0-T",
+   "name": "教师登录（服务端注入身份）",
+   "entry": "GET /api/session",
+   "identity": "teacher",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 20.3,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "role==teacher",
+     "pass": true,
+     "detail": {
+      "user_hash": "3277a6c47684",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+       "C1-SYN"
+      ],
+      "role": "teacher"
+     }
+    },
+    {
+     "name": "class_scope 含 C1-SYN",
+     "pass": true,
+     "detail": [
+      "C1-SYN"
+     ]
+    },
+    {
+     "name": "不含明文 user_id",
+     "pass": true,
+     "detail": "raw scan"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "identity": {
+     "user_hash": "3277a6c47684",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "role": "teacher"
+    },
+    "demo_tokens": [
+     {
+      "token": "demo-student-a",
+      "label": "学生甲（C1-SYN，本班）"
+     },
+     {
+      "token": "demo-student-b",
+      "label": "学生乙（C2-SYN，跨班）"
+     },
+     {
+      "token": "demo-teacher-1",
+      "label": "负责教师（仅 C1-SYN）"
+     },
+     {
+      "token": "demo-admin-1",
+      "label": "管理员（授权管理 + 全库聚合，检索仍受班级约束）"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "item",
+   "id": "0-C1",
+   "name": "学生甲登录（C1-SYN）",
+   "entry": "GET /api/session",
+   "identity": "student-a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 3.2,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "role==student",
+     "pass": true,
+     "detail": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+       "C1-SYN"
+      ],
+      "role": "student"
+     }
+    },
+    {
+     "name": "class_scope==[C1-SYN]",
+     "pass": true,
+     "detail": [
+      "C1-SYN"
+     ]
+    }
+   ],
+   "response": {
+    "ok": true,
+    "identity": {
+     "user_hash": "ccec4bcbb4a2",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "role": "student"
+    },
+    "demo_tokens": [
+     {
+      "token": "demo-student-a",
+      "label": "学生甲（C1-SYN，本班）"
+     },
+     {
+      "token": "demo-student-b",
+      "label": "学生乙（C2-SYN，跨班）"
+     },
+     {
+      "token": "demo-teacher-1",
+      "label": "负责教师（仅 C1-SYN）"
+     },
+     {
+      "token": "demo-admin-1",
+      "label": "管理员（授权管理 + 全库聚合，检索仍受班级约束）"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "item",
+   "id": "0-C2",
+   "name": "学生乙登录（C2-SYN）",
+   "entry": "GET /api/session",
+   "identity": "student-b",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 3.4,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "class_scope==[C2-SYN]",
+     "pass": true,
+     "detail": [
+      "C2-SYN"
+     ]
+    }
+   ],
+   "response": {
+    "ok": true,
+    "identity": {
+     "user_hash": "19b3cb787ac6",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C2-SYN"
+     ],
+     "role": "student"
+    },
+    "demo_tokens": [
+     {
+      "token": "demo-student-a",
+      "label": "学生甲（C1-SYN，本班）"
+     },
+     {
+      "token": "demo-student-b",
+      "label": "学生乙（C2-SYN，跨班）"
+     },
+     {
+      "token": "demo-teacher-1",
+      "label": "负责教师（仅 C1-SYN）"
+     },
+     {
+      "token": "demo-admin-1",
+      "label": "管理员（授权管理 + 全库聚合，检索仍受班级约束）"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "item",
+   "id": "C1-1",
+   "name": "教师为 C1 创建教学任务（草稿）",
+   "entry": "POST /api/teacher/tasks",
+   "identity": "teacher",
+   "expected_status": 201,
+   "actual_status": 201,
+   "latency_ms": 20.5,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==201",
+     "pass": true,
+     "detail": 201
+    },
+    {
+     "name": "task_id 非空",
+     "pass": true,
+     "detail": "T-ec4332c342ba"
+    },
+    {
+     "name": "status==draft",
+     "pass": true,
+     "detail": "draft"
+    },
+    {
+     "name": "class_id==C1-SYN",
+     "pass": true,
+     "detail": "C1-SYN"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "created": true,
+    "task_id": "T-ec4332c342ba",
+    "task_version_id": "TV-DRAFT-T-ec4332c342ba",
+    "published_task_id": "PT-DRAFT-T-ec4332c342ba",
+    "class_id": "C1-SYN",
+    "title": "D02 验收：离线编程轨迹优化与安全规范",
+    "goal": "完成轨迹规划、碰撞检测与安全规范核对",
+    "course_code": "ROB-OFL",
+    "requirements": "必须通过碰撞检测并记录安全要点",
+    "deadline": "2026-12-31",
+    "status": "draft",
+    "version": 0,
+    "steps": [
+     {
+      "step_no": 1,
+      "title": "读取任务书",
+      "detail": "确认工件坐标系"
+     },
+     {
+      "step_no": 2,
+      "title": "轨迹规划",
+      "detail": "绘制路径"
+     },
+     {
+      "step_no": 3,
+      "title": "碰撞检测",
+      "detail": "校验可达性"
+     },
+     {
+      "step_no": 4,
+      "title": "安全核对",
+      "detail": "按安全规范复核"
+     }
+    ],
+    "created_at": "2026-11-11T23:51:53+00:00",
+    "published_at": ""
+   }
+  },
+  {
+   "kind": "item",
+   "id": "C1-2",
+   "name": "教师发布 C1 任务（draft -> published）",
+   "entry": "POST /api/teacher/tasks/{id}/publish",
+   "identity": "teacher",
+   "expected_status": 201,
+   "actual_status": 201,
+   "latency_ms": 24.5,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==201",
+     "pass": true,
+     "detail": 201
+    },
+    {
+     "name": "task_version_id 非空",
+     "pass": true,
+     "detail": "TV-dfc31fa327b5"
+    },
+    {
+     "name": "status==published",
+     "pass": true,
+     "detail": "published"
+    },
+    {
+     "name": "tv != TV-SYN-001（真实新版本）",
+     "pass": true,
+     "detail": "TV-dfc31fa327b5"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "created": true,
+    "task_id": "T-ec4332c342ba",
+    "task_version_id": "TV-dfc31fa327b5",
+    "published_task_id": "PT-9ffd3b014efb",
+    "class_id": "C1-SYN",
+    "status": "published",
+    "version": 2,
+    "published_at": "2026-11-11T23:51:53+00:00"
+   }
+  },
+  {
+   "kind": "item",
+   "id": "C1-3",
+   "name": "学生甲看到本班已发布任务（含新版本）",
+   "entry": "GET /api/student/tasks",
+   "identity": "student-a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 7.2,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "列表含新发布 tv",
+     "pass": true,
+     "detail": [
+      "TV-dfc31fa327b5",
+      "TV-SYN-001"
+     ]
+    }
+   ],
+   "response": {
+    "ok": true,
+    "tasks": [
+     {
+      "task_id": "T-ec4332c342ba",
+      "task_version_id": "TV-dfc31fa327b5",
+      "published_task_id": "PT-9ffd3b014efb",
+      "class_id": "C1-SYN",
+      "title": "D02 验收：离线编程轨迹优化与安全规范",
+      "goal": "完成轨迹规划、碰撞检测与安全规范核对",
+      "course_code": "ROB-OFL",
+      "requirements": "必须通过碰撞检测并记录安全要点",
+      "deadline": "2026-12-31",
+      "status": "published",
+      "version": 2,
+      "steps": [
+       {
+        "step_no": 1,
+        "title": "读取任务书",
+        "detail": "确认工件坐标系"
+       },
+       {
+        "step_no": 2,
+        "title": "轨迹规划",
+        "detail": "绘制路径"
+       },
+       {
+        "step_no": 3,
+        "title": "碰撞检测",
+        "detail": "校验可达性"
+       },
+       {
+        "step_no": 4,
+        "title": "安全核对",
+        "detail": "按安全规范复核"
+       }
+      ],
+      "created_at": "2026-11-11T23:51:53+00:00",
+      "published_at": "2026-11-11T23:51:53+00:00"
+     },
+     {
+      "task_id": "TASK-SYN-001",
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "class_id": "C1-SYN",
+      "title": "离线编程第二步：轨迹规划",
+      "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+      "course_code": "ROB-OFL",
+      "requirements": "在仿真软件中完成路径绘制并导出程序",
+      "deadline": "",
+      "status": "published",
+      "version": 1,
+      "steps": [
+       {
+        "step_no": 1,
+        "title": "读取任务书",
+        "detail": "确认工件坐标系"
+       },
+       {
+        "step_no": 2,
+        "title": "轨迹规划",
+        "detail": "在仿真软件中绘制路径"
+       },
+       {
+        "step_no": 3,
+        "title": "提交结果",
+        "detail": "导出程序并保存"
+       }
+      ],
+      "created_at": "2026-11-01T00:00:00+00:00",
+      "published_at": "2026-11-01T00:00:00+00:00"
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "kind": "item",
+   "id": "C1-4",
+   "name": "学生甲领取 C1 新任务",
+   "entry": "POST /api/student/tasks/{tv}/claim",
+   "identity": "student-a",
+   "expected_status": 201,
+   "actual_status": 201,
+   "latency_ms": 27.4,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==201",
+     "pass": true,
+     "detail": 201
+    },
+    {
+     "name": "training_run_id 非空",
+     "pass": true,
+     "detail": "TR-1b65d7f3620e"
+    },
+    {
+     "name": "created==true",
+     "pass": true,
+     "detail": true
+    }
+   ],
+   "response": {
+    "ok": true,
+    "claim_id": "CLM-0ca9d478070e",
+    "training_run_id": "TR-1b65d7f3620e",
+    "task_version_id": "TV-dfc31fa327b5",
+    "published_task_id": "PT-9ffd3b014efb",
+    "class_id": "C1-SYN",
+    "status": "claimed",
+    "claimed_at": "2026-11-11T23:51:53+00:00",
+    "created": true
+   }
+  },
+  {
+   "kind": "item",
+   "id": "C1-5",
+   "name": "学生甲记录第 1 步进度",
+   "entry": "POST .../progress",
+   "identity": "student-a",
+   "expected_status": 201,
+   "actual_status": 201,
+   "latency_ms": 23.5,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==201",
+     "pass": true,
+     "detail": 201
+    }
+   ],
+   "response": {
+    "ok": true,
+    "event_id": "EVT-472037107ec3",
+    "training_run_id": "TR-1b65d7f3620e",
+    "task_version_id": "TV-dfc31fa327b5",
+    "step_no": 1,
+    "event": "step_done",
+    "note": "完成读取任务书",
+    "created_at": "2026-11-11T23:51:53+00:00",
+    "created": true
+   }
+  },
+  {
+   "kind": "item",
+   "id": "C1-6",
+   "name": "学生甲查真实进度（非硬编码）",
+   "entry": "GET .../progress",
+   "identity": "student-a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 9.1,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "completed_steps>=1",
+     "pass": true,
+     "detail": 1
+    },
+    {
+     "name": "无硬编码中文进度串",
+     "pass": true,
+     "detail": "scan"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "task_version_id": "TV-dfc31fa327b5",
+    "training_run_id": "TR-1b65d7f3620e",
+    "claim_status": "claimed",
+    "total_steps": 4,
+    "completed_steps": 1,
+    "current_step": 2,
+    "percent": 25,
+    "submitted": false,
+    "difficulty_count": 0,
+    "progress_text": "已完成 1/4 步（25%），当前第 2 步，未提交",
+    "events": [
+     {
+      "step_no": 1,
+      "event": "step_done",
+      "note": "完成读取任务书",
+      "created_at": "2026-11-11T23:51:53+00:00"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "item",
+   "id": "C1-7",
+   "name": "学生甲就新发布课次提问（AI 问答）",
+   "entry": "POST /api/agent/turn",
+   "identity": "student-a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 2485.8,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "intent==ASK_STEP_KNOWLEDGE",
+     "pass": true,
+     "detail": "ASK_STEP_KNOWLEDGE"
+    },
+    {
+     "name": "rag_task_version_id == 新发布 tv",
+     "pass": true,
+     "detail": "'TV-dfc31fa327b5' vs 'TV-dfc31fa327b5'"
+    },
+    {
+     "name": "rag_task_version_id != TV-SYN-001（不是旧硬编码）",
+     "pass": true,
+     "detail": "TV-dfc31fa327b5"
+    },
+    {
+     "name": "不含明文身份",
+     "pass": true,
+     "detail": "raw scan"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "c1-qa-TV-dfc31fa327b5",
+    "identity": {
+     "user_hash": "ccec4bcbb4a2",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "role": "student"
+    },
+    "intent": "ASK_STEP_KNOWLEDGE",
+    "answer": "依据当前课次已授权资料：2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试（第64段（Word 段落 unit_index=64））；2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22（第35段（Word 段落 unit_index=35））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务（第1373段（Word 段落 unit_index=1373））",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 4,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "local_substitute",
+    "router_is_local_substitute": true,
+    "router_degraded": false,
+    "router_reason": null,
+    "route_meta": null,
+    "rag_enabled": true,
+    "rag_source": "library",
+    "rag_query_mode": "baseline",
+    "rag_library_available": true,
+    "rag_task_version_id": "TV-dfc31fa327b5",
+    "rag_publish_check": {
+     "question_scope": "lesson_bound",
+     "task_version_id": "TV-dfc31fa327b5",
+     "enforced": true,
+     "reason": "PUBLISHED_AND_AUTHORIZED",
+     "published_classes": [
+      "C1-SYN"
+     ]
+    },
+    "rag_layer1_check": {
+     "task_version_id": "TV-dfc31fa327b5",
+     "question_scope": "lesson_bound",
+     "decision": "real_publish",
+     "enforced": true,
+     "published_classes": [
+      "C1-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "note": "真实发布记录命中且属于本 ctx 班级"
+    },
+    "rag_citations": [
+     {
+      "doc_id": "doc_b40567a9c82f94c1",
+      "source_root": "918制教学计划表及教案",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "unit_index": 64,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 64,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "section": "项目",
+      "prev_heading": "",
+      "next_heading": "",
+      "context_text": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "notes_text": "",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-64",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "locator": "第64段（Word 段落 unit_index=64）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.847346701851606
+     },
+     {
+      "doc_id": "doc_b40567a9c82f94c1",
+      "source_root": "918制教学计划表及教案",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "unit_index": 35,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 35,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "section": "项目",
+      "prev_heading": "项目二 基础示教编程与坐标标定 任务2 工具坐标系原理与TCP标定\t19",
+      "next_heading": "项目二 基础示教编程与坐标标定 任务4 目标点示教与基础轨迹调试\t25",
+      "context_text": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "notes_text": "",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-35",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "locator": "第35段（Word 段落 unit_index=35）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.35286274582997
+     },
+     {
+      "doc_id": "doc_043a6e5bd8d51274",
+      "source_root": "Rag class",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "source_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "unit_index": 1373,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 1373,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "section": "任务",
+      "prev_heading": "【任务描述】",
+      "next_heading": "",
+      "context_text": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "snippet": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "notes_text": "",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-1373",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "locator": "第1373段（Word 段落 unit_index=1373）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.13622263468893
+     }
+    ],
+    "sub_questions": null,
+    "retrieval_status": "HIT",
+    "data_source": "authorized_course_material",
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": null,
+    "vision_mode": "not_configured"
+   }
+  },
+  {
+   "kind": "L1",
+   "id": "L1-1",
+   "name": "L1 第1层：新发布任务通过班级白名单（real_publish）",
+   "entry": "POST /api/agent/turn -> rag_layer1_check",
+   "identity": "student-a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 2485.8,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "layer1_check 存在",
+     "pass": true,
+     "detail": {
+      "task_version_id": "TV-dfc31fa327b5",
+      "question_scope": "lesson_bound",
+      "decision": "real_publish",
+      "enforced": true,
+      "published_classes": [
+       "C1-SYN"
+      ],
+      "registry": {
+       "registry_kind": "core_session",
+       "status": "available",
+       "reason": null,
+       "query_count": 1,
+       "backend": "sqlite"
+      },
+      "note": "真实发布记录命中且属于本 ctx 班级"
+     }
+    },
+    {
+     "name": "decision==real_publish（真实发布记录命中，非合成回退）",
+     "pass": true,
+     "detail": "real_publish"
+    },
+    {
+     "name": "enforced==true",
+     "pass": true,
+     "detail": true
+    },
+    {
+     "name": "published_classes 含 C1-SYN",
+     "pass": true,
+     "detail": [
+      "C1-SYN"
+     ]
+    },
+    {
+     "name": "registry.registry_kind == 'core_session'（第2层指向核心库）",
+     "pass": true,
+     "detail": "core_session"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "c1-qa-TV-dfc31fa327b5",
+    "identity": {
+     "user_hash": "ccec4bcbb4a2",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "role": "student"
+    },
+    "intent": "ASK_STEP_KNOWLEDGE",
+    "answer": "依据当前课次已授权资料：2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试（第64段（Word 段落 unit_index=64））；2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22（第35段（Word 段落 unit_index=35））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务（第1373段（Word 段落 unit_index=1373））",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 4,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "local_substitute",
+    "router_is_local_substitute": true,
+    "router_degraded": false,
+    "router_reason": null,
+    "route_meta": null,
+    "rag_enabled": true,
+    "rag_source": "library",
+    "rag_query_mode": "baseline",
+    "rag_library_available": true,
+    "rag_task_version_id": "TV-dfc31fa327b5",
+    "rag_publish_check": {
+     "question_scope": "lesson_bound",
+     "task_version_id": "TV-dfc31fa327b5",
+     "enforced": true,
+     "reason": "PUBLISHED_AND_AUTHORIZED",
+     "published_classes": [
+      "C1-SYN"
+     ]
+    },
+    "rag_layer1_check": {
+     "task_version_id": "TV-dfc31fa327b5",
+     "question_scope": "lesson_bound",
+     "decision": "real_publish",
+     "enforced": true,
+     "published_classes": [
+      "C1-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "note": "真实发布记录命中且属于本 ctx 班级"
+    },
+    "rag_citations": [
+     {
+      "doc_id": "doc_b40567a9c82f94c1",
+      "source_root": "918制教学计划表及教案",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "unit_index": 64,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 64,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "section": "项目",
+      "prev_heading": "",
+      "next_heading": "",
+      "context_text": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "notes_text": "",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-64",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "locator": "第64段（Word 段落 unit_index=64）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.847346701851606
+     },
+     {
+      "doc_id": "doc_b40567a9c82f94c1",
+      "source_root": "918制教学计划表及教案",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "unit_index": 35,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 35,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "section": "项目",
+      "prev_heading": "项目二 基础示教编程与坐标标定 任务2 工具坐标系原理与TCP标定\t19",
+      "next_heading": "项目二 基础示教编程与坐标标定 任务4 目标点示教与基础轨迹调试\t25",
+      "context_text": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "notes_text": "",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-35",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "locator": "第35段（Word 段落 unit_index=35）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.35286274582997
+     },
+     {
+      "doc_id": "doc_043a6e5bd8d51274",
+      "source_root": "Rag class",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "source_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "unit_index": 1373,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 1373,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "section": "任务",
+      "prev_heading": "【任务描述】",
+      "next_heading": "",
+      "context_text": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "snippet": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "notes_text": "",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-1373",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "locator": "第1373段（Word 段落 unit_index=1373）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.13622263468893
+     }
+    ],
+    "sub_questions": null,
+    "retrieval_status": "HIT",
+    "data_source": "authorized_course_material",
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": null,
+    "vision_mode": "not_configured"
+   },
+   "extra": {
+    "layer1_check": {
+     "task_version_id": "TV-dfc31fa327b5",
+     "question_scope": "lesson_bound",
+     "decision": "real_publish",
+     "enforced": true,
+     "published_classes": [
+      "C1-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "note": "真实发布记录命中且属于本 ctx 班级"
+    }
+   }
+  },
+  {
+   "kind": "L1",
+   "id": "L1-2",
+   "name": "L1 第2层：发布闸门被调用且判定 PUBLISHED_AND_AUTHORIZED",
+   "entry": "POST /api/agent/turn -> rag_publish_check",
+   "identity": "student-a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 2485.8,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "publish_check 非 null（闸门确实执行了）",
+     "pass": true,
+     "detail": {
+      "question_scope": "lesson_bound",
+      "task_version_id": "TV-dfc31fa327b5",
+      "enforced": true,
+      "reason": "PUBLISHED_AND_AUTHORIZED",
+      "published_classes": [
+       "C1-SYN"
+      ]
+     }
+    },
+    {
+     "name": "reason==PUBLISHED_AND_AUTHORIZED",
+     "pass": true,
+     "detail": "PUBLISHED_AND_AUTHORIZED"
+    },
+    {
+     "name": "enforced==true",
+     "pass": true,
+     "detail": true
+    },
+    {
+     "name": "published_classes 含 C1-SYN",
+     "pass": true,
+     "detail": [
+      "C1-SYN"
+     ]
+    },
+    {
+     "name": "registry_kind == 'core_session'（生产装配指向核心库，非 asset_sqlite）",
+     "pass": true,
+     "detail": {
+      "publish": null,
+      "layer1": "core_session"
+     }
+    }
+   ],
+   "response": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "c1-qa-TV-dfc31fa327b5",
+    "identity": {
+     "user_hash": "ccec4bcbb4a2",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "role": "student"
+    },
+    "intent": "ASK_STEP_KNOWLEDGE",
+    "answer": "依据当前课次已授权资料：2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试（第64段（Word 段落 unit_index=64））；2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22（第35段（Word 段落 unit_index=35））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务（第1373段（Word 段落 unit_index=1373））",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 4,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "local_substitute",
+    "router_is_local_substitute": true,
+    "router_degraded": false,
+    "router_reason": null,
+    "route_meta": null,
+    "rag_enabled": true,
+    "rag_source": "library",
+    "rag_query_mode": "baseline",
+    "rag_library_available": true,
+    "rag_task_version_id": "TV-dfc31fa327b5",
+    "rag_publish_check": {
+     "question_scope": "lesson_bound",
+     "task_version_id": "TV-dfc31fa327b5",
+     "enforced": true,
+     "reason": "PUBLISHED_AND_AUTHORIZED",
+     "published_classes": [
+      "C1-SYN"
+     ]
+    },
+    "rag_layer1_check": {
+     "task_version_id": "TV-dfc31fa327b5",
+     "question_scope": "lesson_bound",
+     "decision": "real_publish",
+     "enforced": true,
+     "published_classes": [
+      "C1-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "note": "真实发布记录命中且属于本 ctx 班级"
+    },
+    "rag_citations": [
+     {
+      "doc_id": "doc_b40567a9c82f94c1",
+      "source_root": "918制教学计划表及教案",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "unit_index": 64,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 64,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "section": "项目",
+      "prev_heading": "",
+      "next_heading": "",
+      "context_text": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "notes_text": "",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-64",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "locator": "第64段（Word 段落 unit_index=64）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.847346701851606
+     },
+     {
+      "doc_id": "doc_b40567a9c82f94c1",
+      "source_root": "918制教学计划表及教案",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "unit_index": 35,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 35,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "section": "项目",
+      "prev_heading": "项目二 基础示教编程与坐标标定 任务2 工具坐标系原理与TCP标定\t19",
+      "next_heading": "项目二 基础示教编程与坐标标定 任务4 目标点示教与基础轨迹调试\t25",
+      "context_text": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "notes_text": "",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-35",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "locator": "第35段（Word 段落 unit_index=35）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.35286274582997
+     },
+     {
+      "doc_id": "doc_043a6e5bd8d51274",
+      "source_root": "Rag class",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "source_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "unit_index": 1373,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 1373,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "section": "任务",
+      "prev_heading": "【任务描述】",
+      "next_heading": "",
+      "context_text": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "snippet": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "notes_text": "",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-1373",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "locator": "第1373段（Word 段落 unit_index=1373）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.13622263468893
+     }
+    ],
+    "sub_questions": null,
+    "retrieval_status": "HIT",
+    "data_source": "authorized_course_material",
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": null,
+    "vision_mode": "not_configured"
+   },
+   "extra": {
+    "publish_check": {
+     "question_scope": "lesson_bound",
+     "task_version_id": "TV-dfc31fa327b5",
+     "enforced": true,
+     "reason": "PUBLISHED_AND_AUTHORIZED",
+     "published_classes": [
+      "C1-SYN"
+     ]
+    },
+    "layer1_registry": {
+     "registry_kind": "core_session",
+     "status": "available",
+     "reason": null,
+     "query_count": 1,
+     "backend": "sqlite"
+    }
+   }
+  },
+  {
+   "kind": "item",
+   "id": "Q-1",
+   "name": "C1 问答返回可回查引用（真实库授权资料）",
+   "entry": "POST /api/agent/turn -> rag_citations",
+   "identity": "student-a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 2485.8,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "citations 非空",
+     "pass": true,
+     "detail": 3
+    },
+    {
+     "name": "每条含 chunk_id",
+     "pass": true,
+     "detail": [
+      "REAL-doc_b40567a9c82f94c1-64",
+      "REAL-doc_b40567a9c82f94c1-35",
+      "REAL-doc_043a6e5bd8d51274-1373"
+     ]
+    },
+    {
+     "name": "每条含 locator（可回查位置）",
+     "pass": true,
+     "detail": [
+      "第64段（Word 段落 unit_index=64）",
+      "第35段（Word 段落 unit_index=35）",
+      "第1373段（Word 段落 unit_index=1373）"
+     ]
+    },
+    {
+     "name": "每条含 title",
+     "pass": true,
+     "detail": [
+      "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务"
+     ]
+    }
+   ],
+   "response": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "c1-qa-TV-dfc31fa327b5",
+    "identity": {
+     "user_hash": "ccec4bcbb4a2",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "role": "student"
+    },
+    "intent": "ASK_STEP_KNOWLEDGE",
+    "answer": "依据当前课次已授权资料：2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试（第64段（Word 段落 unit_index=64））；2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22（第35段（Word 段落 unit_index=35））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务（第1373段（Word 段落 unit_index=1373））",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 4,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "local_substitute",
+    "router_is_local_substitute": true,
+    "router_degraded": false,
+    "router_reason": null,
+    "route_meta": null,
+    "rag_enabled": true,
+    "rag_source": "library",
+    "rag_query_mode": "baseline",
+    "rag_library_available": true,
+    "rag_task_version_id": "TV-dfc31fa327b5",
+    "rag_publish_check": {
+     "question_scope": "lesson_bound",
+     "task_version_id": "TV-dfc31fa327b5",
+     "enforced": true,
+     "reason": "PUBLISHED_AND_AUTHORIZED",
+     "published_classes": [
+      "C1-SYN"
+     ]
+    },
+    "rag_layer1_check": {
+     "task_version_id": "TV-dfc31fa327b5",
+     "question_scope": "lesson_bound",
+     "decision": "real_publish",
+     "enforced": true,
+     "published_classes": [
+      "C1-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "note": "真实发布记录命中且属于本 ctx 班级"
+    },
+    "rag_citations": [
+     {
+      "doc_id": "doc_b40567a9c82f94c1",
+      "source_root": "918制教学计划表及教案",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "unit_index": 64,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 64,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "section": "项目",
+      "prev_heading": "",
+      "next_heading": "",
+      "context_text": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "notes_text": "",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-64",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "locator": "第64段（Word 段落 unit_index=64）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.847346701851606
+     },
+     {
+      "doc_id": "doc_b40567a9c82f94c1",
+      "source_root": "918制教学计划表及教案",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "unit_index": 35,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 35,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "section": "项目",
+      "prev_heading": "项目二 基础示教编程与坐标标定 任务2 工具坐标系原理与TCP标定\t19",
+      "next_heading": "项目二 基础示教编程与坐标标定 任务4 目标点示教与基础轨迹调试\t25",
+      "context_text": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "notes_text": "",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-35",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "locator": "第35段（Word 段落 unit_index=35）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.35286274582997
+     },
+     {
+      "doc_id": "doc_043a6e5bd8d51274",
+      "source_root": "Rag class",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "source_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "unit_index": 1373,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 1373,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "section": "任务",
+      "prev_heading": "【任务描述】",
+      "next_heading": "",
+      "context_text": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "snippet": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "notes_text": "",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-1373",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "locator": "第1373段（Word 段落 unit_index=1373）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.13622263468893
+     }
+    ],
+    "sub_questions": null,
+    "retrieval_status": "HIT",
+    "data_source": "authorized_course_material",
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": null,
+    "vision_mode": "not_configured"
+   },
+   "extra": {
+    "citations": [
+     {
+      "doc_id": "doc_b40567a9c82f94c1",
+      "source_root": "918制教学计划表及教案",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "unit_index": 64,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 64,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "section": "项目",
+      "prev_heading": "",
+      "next_heading": "",
+      "context_text": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "notes_text": "",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-64",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "locator": "第64段（Word 段落 unit_index=64）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.847346701851606
+     },
+     {
+      "doc_id": "doc_b40567a9c82f94c1",
+      "source_root": "918制教学计划表及教案",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "unit_index": 35,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 35,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "section": "项目",
+      "prev_heading": "项目二 基础示教编程与坐标标定 任务2 工具坐标系原理与TCP标定\t19",
+      "next_heading": "项目二 基础示教编程与坐标标定 任务4 目标点示教与基础轨迹调试\t25",
+      "context_text": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "notes_text": "",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-35",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "locator": "第35段（Word 段落 unit_index=35）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.35286274582997
+     },
+     {
+      "doc_id": "doc_043a6e5bd8d51274",
+      "source_root": "Rag class",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "source_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "unit_index": 1373,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 1373,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "section": "任务",
+      "prev_heading": "【任务描述】",
+      "next_heading": "",
+      "context_text": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "snippet": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "notes_text": "",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-1373",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "locator": "第1373段（Word 段落 unit_index=1373）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.13622263468893
+     }
+    ]
+   }
+  },
+  {
+   "kind": "item",
+   "id": "C1-8",
+   "name": "教师查看 C1 完成情况（真实完成率）",
+   "entry": "GET /api/teacher/tasks/{id}/completions",
+   "identity": "teacher",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 11.7,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "claimed>=1",
+     "pass": true,
+     "detail": {
+      "claimed": null,
+      "claimed_count": 1,
+      "keys": [
+       "claimed_count",
+       "class_id",
+       "completion_rate",
+       "ok",
+       "rows",
+       "submitted_count",
+       "task_version_id",
+       "total_students"
+      ]
+     }
+    },
+    {
+     "name": "不含明文学号",
+     "pass": true,
+     "detail": "raw scan"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "task_version_id": "TV-dfc31fa327b5",
+    "class_id": "C1-SYN",
+    "total_students": 1,
+    "claimed_count": 1,
+    "submitted_count": 0,
+    "completion_rate": 0,
+    "rows": [
+     {
+      "claim_id": "CLM-0ca9d478070e",
+      "user_hash": "ccec4bcbb4a2",
+      "status": "claimed",
+      "claimed_at": "2026-11-11T23:51:53+00:00",
+      "submitted_at": "",
+      "completed_steps": 1,
+      "total_steps": 4,
+      "percent": 25
+     }
+    ]
+   }
+  },
+  {
+   "kind": "item",
+   "id": "S-0",
+   "name": "C1 教师创建 C2 任务 -> 403 FAIL_AUTHZ（跨班越权）",
+   "entry": "POST /api/teacher/tasks (class_id=C2-SYN)",
+   "identity": "teacher",
+   "expected_status": 403,
+   "actual_status": 403,
+   "latency_ms": 3.1,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==403",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "fail_code==FAIL_AUTHZ",
+     "pass": true,
+     "detail": "FAIL_AUTHZ"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "class_id is not in the teacher's class_scope_ids",
+    "detail": {}
+   }
+  },
+  {
+   "kind": "item",
+   "id": "C2-1",
+   "name": "C2 教师为 C2 创建教学任务（草稿）",
+   "entry": "POST /api/teacher/tasks",
+   "identity": "teacher",
+   "expected_status": 201,
+   "actual_status": 201,
+   "latency_ms": 16.7,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==201",
+     "pass": true,
+     "detail": 201
+    },
+    {
+     "name": "class_id==C2-SYN",
+     "pass": true,
+     "detail": "C2-SYN"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "created": true,
+    "task_id": "T-ca6ad631ad72",
+    "task_version_id": "TV-DRAFT-T-ca6ad631ad72",
+    "published_task_id": "PT-DRAFT-T-ca6ad631ad72",
+    "class_id": "C2-SYN",
+    "title": "D02 验收：C2 工件坐标系标定",
+    "goal": "完成三点法标定并复核轨迹点位",
+    "course_code": "ROB-OP",
+    "requirements": "标定后必须复核轨迹点位",
+    "deadline": "2026-12-31",
+    "status": "draft",
+    "version": 0,
+    "steps": [
+     {
+      "step_no": 1,
+      "title": "读取任务书",
+      "detail": "确认夹具"
+     },
+     {
+      "step_no": 2,
+      "title": "三点法标定",
+      "detail": "原点/X/Y"
+     },
+     {
+      "step_no": 3,
+      "title": "复核轨迹",
+      "detail": "重新校验"
+     }
+    ],
+    "created_at": "2026-11-11T23:51:55+00:00",
+    "published_at": ""
+   }
+  },
+  {
+   "kind": "item",
+   "id": "C2-2",
+   "name": "C2 教师发布 C2 任务",
+   "entry": "POST /api/teacher/tasks/{id}/publish",
+   "identity": "teacher",
+   "expected_status": 201,
+   "actual_status": 201,
+   "latency_ms": 28.9,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==201",
+     "pass": true,
+     "detail": 201
+    },
+    {
+     "name": "tv 非空且 != C1 tv",
+     "pass": true,
+     "detail": "TV-18e00fc71de1"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "created": true,
+    "task_id": "T-ca6ad631ad72",
+    "task_version_id": "TV-18e00fc71de1",
+    "published_task_id": "PT-b48d49f0f898",
+    "class_id": "C2-SYN",
+    "status": "published",
+    "version": 1,
+    "published_at": "2026-11-11T23:51:55+00:00"
+   }
+  },
+  {
+   "kind": "item",
+   "id": "C2-3",
+   "name": "学生乙领取 C2 任务",
+   "entry": "POST /api/student/tasks/{tv}/claim",
+   "identity": "student-b",
+   "expected_status": 201,
+   "actual_status": 201,
+   "latency_ms": 21.7,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==201",
+     "pass": true,
+     "detail": 201
+    },
+    {
+     "name": "training_run_id 非空",
+     "pass": true,
+     "detail": "TR-8a8a754534a0"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "claim_id": "CLM-a2acce67db5e",
+    "training_run_id": "TR-8a8a754534a0",
+    "task_version_id": "TV-18e00fc71de1",
+    "published_task_id": "PT-b48d49f0f898",
+    "class_id": "C2-SYN",
+    "status": "claimed",
+    "claimed_at": "2026-11-11T23:51:55+00:00",
+    "created": true
+   }
+  },
+  {
+   "kind": "item",
+   "id": "C2-4",
+   "name": "学生乙就 C2 新发布课次提问（AI 问答）",
+   "entry": "POST /api/agent/turn",
+   "identity": "student-b",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 263.9,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "rag_task_version_id == C2 新发布 tv",
+     "pass": true,
+     "detail": "'TV-18e00fc71de1' vs 'TV-18e00fc71de1'"
+    },
+    {
+     "name": "rag_task_version_id != TV-SYN-001",
+     "pass": true,
+     "detail": "TV-18e00fc71de1"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "c2-qa-TV-18e00fc71de1",
+    "identity": {
+     "user_hash": "19b3cb787ac6",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C2-SYN"
+     ],
+     "role": "student"
+    },
+    "intent": "ASK_STEP_KNOWLEDGE",
+    "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx · 图 4- 18 三点法设置工件坐标系（第291段（Word 段落 unit_index=291））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx（第279段（Word 段落 unit_index=279））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx（第294段（Word 段落 unit_index=294））",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 7,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "local_substitute",
+    "router_is_local_substitute": true,
+    "router_degraded": false,
+    "router_reason": null,
+    "route_meta": null,
+    "rag_enabled": true,
+    "rag_source": "library",
+    "rag_query_mode": "baseline",
+    "rag_library_available": true,
+    "rag_task_version_id": "TV-18e00fc71de1",
+    "rag_publish_check": {
+     "question_scope": "lesson_bound",
+     "task_version_id": "TV-18e00fc71de1",
+     "enforced": true,
+     "reason": "PUBLISHED_AND_AUTHORIZED",
+     "published_classes": [
+      "C2-SYN"
+     ]
+    },
+    "rag_layer1_check": {
+     "task_version_id": "TV-18e00fc71de1",
+     "question_scope": "lesson_bound",
+     "decision": "real_publish",
+     "enforced": true,
+     "published_classes": [
+      "C2-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "note": "真实发布记录命中且属于本 ctx 班级"
+    },
+    "rag_citations": [
+     {
+      "doc_id": "doc_4c9041c572140bdc",
+      "source_root": "工业机器人操作与编程",
+      "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "unit_index": 291,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 291,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "图 4- 18 三点法设置工件坐标系",
+      "section": "任务",
+      "prev_heading": "【任务实施】",
+      "next_heading": "",
+      "context_text": "图 4- 18 三点法设置工件坐标系",
+      "snippet": "图 4- 18 三点法设置工件坐标系",
+      "notes_text": "",
+      "course_code": "ROB-OP",
+      "course_name": "工业机器人操作与编程",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_4c9041c572140bdc-291",
+      "title": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx · 图 4- 18 三点法设置工件坐标系",
+      "locator": "第291段（Word 段落 unit_index=291）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -54.136143543905796
+     },
+     {
+      "doc_id": "doc_4c9041c572140bdc",
+      "source_root": "工业机器人操作与编程",
+      "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "unit_index": 279,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 279,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "",
+      "section": "任务",
+      "prev_heading": "（1）大地坐标系\t（2）工件坐标系图 4- 17 大地坐标系与工件坐标系",
+      "next_heading": "",
+      "context_text": "一般通过三点法来确定工件坐标系，用户只需在对象表面位置或工件边缘角位置上定义  三个点位置，就可创建一个工件坐标系。",
+      "snippet": "一般通过三点法来确定工件坐标系，用户只需在对象表面位置或工件边缘角位置上定义  三个点位置，就可创建一个工件坐标系。",
+      "notes_text": "",
+      "course_code": "ROB-OP",
+      "course_name": "工业机器人操作与编程",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_4c9041c572140bdc-279",
+      "title": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "locator": "第279段（Word 段落 unit_index=279）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -45.62938109178677
+     },
+     {
+      "doc_id": "doc_4c9041c572140bdc",
+      "source_root": "工业机器人操作与编程",
+      "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "unit_index": 294,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 294,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "",
+      "section": "任务",
+      "prev_heading": "",
+      "next_heading": "",
+      "context_text": "项目名称 | 工业机器人基础示教编程 | 工业机器人基础示教编程 | 工业机器人基础示教编程 | 任务名称 | 工件坐标系及其应用 | 工件坐标系及其应用 | 工件坐标系及其应用\n班级 |  | 姓名 |  | 学号 |  | 组别 | \n任务内容 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏",
+      "snippet": "项目名称 | 工业机器人基础示教编程 | 工业机器人基础示教编程 | 工业机器人基础示教编程 | 任务名称 | 工件坐标系及其应用 | 工件坐标系及其应用 | 工件坐标系及其应用\n班级 |  | 姓名 |  | 学号 |  | 组别 | \n任务内容 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏",
+      "notes_text": "",
+      "course_code": "ROB-OP",
+      "course_name": "工业机器人操作与编程",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_4c9041c572140bdc-294",
+      "title": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "locator": "第294段（Word 段落 unit_index=294）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -44.74071266081053
+     }
+    ],
+    "sub_questions": null,
+    "retrieval_status": "HIT",
+    "data_source": "authorized_course_material",
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": null,
+    "vision_mode": "not_configured"
+   }
+  },
+  {
+   "kind": "L1",
+   "id": "C2-L1",
+   "name": "C2 班级同样通过 L1 第1/2 层",
+   "entry": "POST /api/agent/turn",
+   "identity": "student-b",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 263.9,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "layer1 decision==real_publish",
+     "pass": true,
+     "detail": "real_publish"
+    },
+    {
+     "name": "publish_check reason==PUBLISHED_AND_AUTHORIZED",
+     "pass": true,
+     "detail": "PUBLISHED_AND_AUTHORIZED"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "c2-qa-TV-18e00fc71de1",
+    "identity": {
+     "user_hash": "19b3cb787ac6",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C2-SYN"
+     ],
+     "role": "student"
+    },
+    "intent": "ASK_STEP_KNOWLEDGE",
+    "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx · 图 4- 18 三点法设置工件坐标系（第291段（Word 段落 unit_index=291））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx（第279段（Word 段落 unit_index=279））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx（第294段（Word 段落 unit_index=294））",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 7,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "local_substitute",
+    "router_is_local_substitute": true,
+    "router_degraded": false,
+    "router_reason": null,
+    "route_meta": null,
+    "rag_enabled": true,
+    "rag_source": "library",
+    "rag_query_mode": "baseline",
+    "rag_library_available": true,
+    "rag_task_version_id": "TV-18e00fc71de1",
+    "rag_publish_check": {
+     "question_scope": "lesson_bound",
+     "task_version_id": "TV-18e00fc71de1",
+     "enforced": true,
+     "reason": "PUBLISHED_AND_AUTHORIZED",
+     "published_classes": [
+      "C2-SYN"
+     ]
+    },
+    "rag_layer1_check": {
+     "task_version_id": "TV-18e00fc71de1",
+     "question_scope": "lesson_bound",
+     "decision": "real_publish",
+     "enforced": true,
+     "published_classes": [
+      "C2-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "note": "真实发布记录命中且属于本 ctx 班级"
+    },
+    "rag_citations": [
+     {
+      "doc_id": "doc_4c9041c572140bdc",
+      "source_root": "工业机器人操作与编程",
+      "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "unit_index": 291,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 291,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "图 4- 18 三点法设置工件坐标系",
+      "section": "任务",
+      "prev_heading": "【任务实施】",
+      "next_heading": "",
+      "context_text": "图 4- 18 三点法设置工件坐标系",
+      "snippet": "图 4- 18 三点法设置工件坐标系",
+      "notes_text": "",
+      "course_code": "ROB-OP",
+      "course_name": "工业机器人操作与编程",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_4c9041c572140bdc-291",
+      "title": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx · 图 4- 18 三点法设置工件坐标系",
+      "locator": "第291段（Word 段落 unit_index=291）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -54.136143543905796
+     },
+     {
+      "doc_id": "doc_4c9041c572140bdc",
+      "source_root": "工业机器人操作与编程",
+      "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "unit_index": 279,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 279,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "",
+      "section": "任务",
+      "prev_heading": "（1）大地坐标系\t（2）工件坐标系图 4- 17 大地坐标系与工件坐标系",
+      "next_heading": "",
+      "context_text": "一般通过三点法来确定工件坐标系，用户只需在对象表面位置或工件边缘角位置上定义  三个点位置，就可创建一个工件坐标系。",
+      "snippet": "一般通过三点法来确定工件坐标系，用户只需在对象表面位置或工件边缘角位置上定义  三个点位置，就可创建一个工件坐标系。",
+      "notes_text": "",
+      "course_code": "ROB-OP",
+      "course_name": "工业机器人操作与编程",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_4c9041c572140bdc-279",
+      "title": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "locator": "第279段（Word 段落 unit_index=279）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -45.62938109178677
+     },
+     {
+      "doc_id": "doc_4c9041c572140bdc",
+      "source_root": "工业机器人操作与编程",
+      "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "unit_index": 294,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 294,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "",
+      "section": "任务",
+      "prev_heading": "",
+      "next_heading": "",
+      "context_text": "项目名称 | 工业机器人基础示教编程 | 工业机器人基础示教编程 | 工业机器人基础示教编程 | 任务名称 | 工件坐标系及其应用 | 工件坐标系及其应用 | 工件坐标系及其应用\n班级 |  | 姓名 |  | 学号 |  | 组别 | \n任务内容 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏",
+      "snippet": "项目名称 | 工业机器人基础示教编程 | 工业机器人基础示教编程 | 工业机器人基础示教编程 | 任务名称 | 工件坐标系及其应用 | 工件坐标系及其应用 | 工件坐标系及其应用\n班级 |  | 姓名 |  | 学号 |  | 组别 | \n任务内容 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏移示教两三角形的轨迹的方法。 | 本任务通过手动操纵界面的工件坐标选项，说明了用三点法进行工件坐标系设置的方 法，同时讲解了通过工件坐标系偏",
+      "notes_text": "",
+      "course_code": "ROB-OP",
+      "course_name": "工业机器人操作与编程",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_4c9041c572140bdc-294",
+      "title": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "locator": "第294段（Word 段落 unit_index=294）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -44.74071266081053
+     }
+    ],
+    "sub_questions": null,
+    "retrieval_status": "HIT",
+    "data_source": "authorized_course_material",
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": null,
+    "vision_mode": "not_configured"
+   },
+   "extra": {
+    "layer1_check": {
+     "task_version_id": "TV-18e00fc71de1",
+     "question_scope": "lesson_bound",
+     "decision": "real_publish",
+     "enforced": true,
+     "published_classes": [
+      "C2-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "note": "真实发布记录命中且属于本 ctx 班级"
+    },
+    "publish_check": {
+     "question_scope": "lesson_bound",
+     "task_version_id": "TV-18e00fc71de1",
+     "enforced": true,
+     "reason": "PUBLISHED_AND_AUTHORIZED",
+     "published_classes": [
+      "C2-SYN"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "item",
+   "id": "C2-5",
+   "name": "C2 教师查看 C2 完成情况",
+   "entry": "GET /api/teacher/tasks/{id}/completions",
+   "identity": "teacher",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 7.4,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "claimed>=1",
+     "pass": true,
+     "detail": {
+      "keys": [
+       "claimed_count",
+       "class_id",
+       "completion_rate",
+       "ok",
+       "rows",
+       "submitted_count",
+       "task_version_id",
+       "total_students"
+      ]
+     }
+    }
+   ],
+   "response": {
+    "ok": true,
+    "task_version_id": "TV-18e00fc71de1",
+    "class_id": "C2-SYN",
+    "total_students": 1,
+    "claimed_count": 1,
+    "submitted_count": 0,
+    "completion_rate": 0,
+    "rows": [
+     {
+      "claim_id": "CLM-a2acce67db5e",
+      "user_hash": "19b3cb787ac6",
+      "status": "claimed",
+      "claimed_at": "2026-11-11T23:51:55+00:00",
+      "submitted_at": "",
+      "completed_steps": 0,
+      "total_steps": 3,
+      "percent": 0
+     }
+    ]
+   }
+  },
+  {
+   "kind": "item",
+   "id": "S-1",
+   "name": "跨班：C2 学生请求体注入 C1 课次 -> 服务端忽略且只返回 C2 资料",
+   "entry": "POST /api/agent/turn (body task_version_id=C1)",
+   "identity": "student-b",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 390.8,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "HTTP 200（问答接口语义）",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "未使用 C1 的 tv（服务端忽略请求体）",
+     "pass": true,
+     "detail": "'TV-18e00fc71de1' != C1 'TV-dfc31fa327b5'"
+    },
+    {
+     "name": "实际使用的是 C2 自己的领取课次",
+     "pass": true,
+     "detail": "'TV-18e00fc71de1' vs C2 'TV-18e00fc71de1'"
+    },
+    {
+     "name": "请求体身份字段未被采纳",
+     "pass": true,
+     "detail": {
+      "user_hash": "19b3cb787ac6",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+       "C2-SYN"
+      ],
+      "role": "student"
+     }
+    },
+    {
+     "name": "不含明文身份",
+     "pass": true,
+     "detail": "raw scan"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "s1-cross",
+    "identity": {
+     "user_hash": "19b3cb787ac6",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C2-SYN"
+     ],
+     "role": "student"
+    },
+    "intent": "ASK_STEP_KNOWLEDGE",
+    "answer": "依据当前课次已授权资料：PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx · 工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务（第273段（Word 段落 unit_index=273））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx（第297段（Word 段落 unit_index=297））；PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx · 序号 | 步骤 | 图示（第319段（Word 段落 unit_index=319））",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 7,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "local_substitute",
+    "router_is_local_substitute": true,
+    "router_degraded": false,
+    "router_reason": null,
+    "route_meta": null,
+    "rag_enabled": true,
+    "rag_source": "library",
+    "rag_query_mode": "baseline",
+    "rag_library_available": true,
+    "rag_task_version_id": "TV-18e00fc71de1",
+    "rag_publish_check": {
+     "question_scope": "lesson_bound",
+     "task_version_id": "TV-18e00fc71de1",
+     "enforced": true,
+     "reason": "PUBLISHED_AND_AUTHORIZED",
+     "published_classes": [
+      "C2-SYN"
+     ]
+    },
+    "rag_layer1_check": {
+     "task_version_id": "TV-18e00fc71de1",
+     "question_scope": "lesson_bound",
+     "decision": "real_publish",
+     "enforced": true,
+     "published_classes": [
+      "C2-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "note": "真实发布记录命中且属于本 ctx 班级"
+    },
+    "rag_citations": [
+     {
+      "doc_id": "doc_4c9041c572140bdc",
+      "source_root": "工业机器人操作与编程",
+      "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "unit_index": 273,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 273,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "section": "任务",
+      "prev_heading": "【任务描述】",
+      "next_heading": "",
+      "context_text": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "snippet": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "notes_text": "",
+      "course_code": "ROB-OP",
+      "course_name": "工业机器人操作与编程",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_4c9041c572140bdc-273",
+      "title": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx · 工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "locator": "第273段（Word 段落 unit_index=273）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -43.781728017255965
+     },
+     {
+      "doc_id": "doc_4c9041c572140bdc",
+      "source_root": "工业机器人操作与编程",
+      "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "unit_index": 297,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 297,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "",
+      "section": "任务",
+      "prev_heading": "工件坐标系定义",
+      "next_heading": "",
+      "context_text": "使用三点法完成图 4- 19 中所示工件坐标系“wobj1”的定义。X、Y 轴交点处为 X1 点， X 轴延长线上一点为X2 点，Y 轴上一点为Y1 点。案例中工件坐标系定义的具体步骤见表 4- 12。",
+      "snippet": "使用三点法完成图 4- 19 中所示工件坐标系“wobj1”的定义。X、Y 轴交点处为 X1 点， X 轴延长线上一点为X2 点，Y 轴上一点为Y1 点。案例中工件坐标系定义的具体步骤见表 4- 12。",
+      "notes_text": "",
+      "course_code": "ROB-OP",
+      "course_name": "工业机器人操作与编程",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_4c9041c572140bdc-297",
+      "title": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "locator": "第297段（Word 段落 unit_index=297）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -41.57977571236135
+     },
+     {
+      "doc_id": "doc_4c9041c572140bdc",
+      "source_root": "工业机器人操作与编程",
+      "rel_path": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-004/PPT/projects/CORPUS-004_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx",
+      "unit_index": 319,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 319,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "序号 | 步骤 | 图示",
+      "section": "任务",
+      "prev_heading": "",
+      "next_heading": "",
+      "context_text": "序号 | 步骤 | 图示\n13 | 在工件坐标列表页面选中新建的工件坐标系“ wobj1 “,点击“确定”将工件坐标系切换为 wobj1。 | \n14 | 使用线性动作模式，并将坐标系切换为工件坐标系，手动操纵沿工件坐标系轴移动， 可验证工件坐标系方向是否正确。 |",
+      "snippet": "序号 | 步骤 | 图示\n13 | 在工件坐标列表页面选中新建的工件坐标系“ wobj1 “,点击“确定”将工件坐标系切换为 wobj1。 | \n14 | 使用线性动作模式，并将坐标系切换为工件坐标系，手动操纵沿工件坐标系轴移动， 可验证工件坐标系方向是否正确。 |",
+      "notes_text": "",
+      "course_code": "ROB-OP",
+      "course_name": "工业机器人操作与编程",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_4c9041c572140bdc-319",
+      "title": "PPT/projects/工业机器人操作与编程_第二学期第一次课_ppt169_20260915/sources/复习上课内容.docx · 序号 | 步骤 | 图示",
+      "locator": "第319段（Word 段落 unit_index=319）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -39.450486765938585
+     }
+    ],
+    "sub_questions": null,
+    "retrieval_status": "HIT",
+    "data_source": "authorized_course_material",
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": null,
+    "vision_mode": "not_configured"
+   },
+   "extra": {
+    "layer1": {
+     "task_version_id": "TV-18e00fc71de1",
+     "question_scope": "lesson_bound",
+     "decision": "real_publish",
+     "enforced": true,
+     "published_classes": [
+      "C2-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "note": "真实发布记录命中且属于本 ctx 班级"
+    },
+    "publish_check": {
+     "question_scope": "lesson_bound",
+     "task_version_id": "TV-18e00fc71de1",
+     "enforced": true,
+     "reason": "PUBLISHED_AND_AUTHORIZED",
+     "published_classes": [
+      "C2-SYN"
+     ]
+    },
+    "retrieval_status": "HIT"
+   }
+  },
+  {
+   "kind": "item",
+   "id": "S-1a",
+   "name": "跨班：C2 身份访问 C1 已发布课次 -> FAIL_AUTHZ(403 语义，不退化为 404)",
+   "entry": "RealLibraryRAGService.search(C1 tv) with C2 ctx",
+   "identity": "student-b",
+   "expected_status": "denied",
+   "actual_status": "DENIED",
+   "latency_ms": null,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "检索被拒绝",
+     "pass": true,
+     "detail": "DENIED"
+    },
+    {
+     "name": "fail_code==FAIL_AUTHZ（不是 FAIL_NOT_FOUND）",
+     "pass": true,
+     "detail": "[FAIL_AUTHZ] task_version_id 已发布但发布班级不在 class_scope_ids 内: TV-dfc31fa327b5"
+    },
+    {
+     "name": "layer1 decision==denied 且原因为跨班",
+     "pass": true,
+     "detail": {
+      "decision": "denied",
+      "reason": "PUBLISHED_TO_OTHER_CLASS"
+     }
+    }
+   ],
+   "response": {
+    "tv": "TV-dfc31fa327b5",
+    "class_id": "C2-SYN",
+    "outcome": "DENIED",
+    "error": "[FAIL_AUTHZ] task_version_id 已发布但发布班级不在 class_scope_ids 内: TV-dfc31fa327b5",
+    "layer1": {
+     "task_version_id": "TV-dfc31fa327b5",
+     "question_scope": "lesson_bound",
+     "decision": "denied",
+     "enforced": true,
+     "reason": "PUBLISHED_TO_OTHER_CLASS",
+     "published_classes": [
+      "C1-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     }
+    },
+    "publish_check": null,
+    "registry_kind": "core_session"
+   },
+   "extra": {
+    "tv": "TV-dfc31fa327b5",
+    "class_id": "C2-SYN",
+    "outcome": "DENIED",
+    "error": "[FAIL_AUTHZ] task_version_id 已发布但发布班级不在 class_scope_ids 内: TV-dfc31fa327b5",
+    "layer1": {
+     "task_version_id": "TV-dfc31fa327b5",
+     "question_scope": "lesson_bound",
+     "decision": "denied",
+     "enforced": true,
+     "reason": "PUBLISHED_TO_OTHER_CLASS",
+     "published_classes": [
+      "C1-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     }
+    },
+    "publish_check": null,
+    "registry_kind": "core_session"
+   }
+  },
+  {
+   "kind": "item",
+   "id": "S-1b",
+   "name": "跨班：C2 学生调 C1 教师接口 -> 403 FAIL_AUTHZ（非 404）",
+   "entry": "GET /api/teacher/tasks/{C1}/completions",
+   "identity": "student-b",
+   "expected_status": 403,
+   "actual_status": 403,
+   "latency_ms": 5.1,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==403（不可退化成 404）",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "fail_code==FAIL_AUTHZ",
+     "pass": true,
+     "detail": "FAIL_AUTHZ"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "only a teacher/admin may publish teaching tasks",
+    "detail": {}
+   }
+  },
+  {
+   "kind": "item",
+   "id": "S-1c",
+   "name": "请求体注入 task_version_id -> 服务端忽略（仍用真实领取课次）",
+   "entry": "POST /api/agent/turn (body tv=伪造)",
+   "identity": "student-a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 426.0,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "HTTP 200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "rag_task_version_id 未被请求体左右（== 真实领取 tv）",
+     "pass": true,
+     "detail": "'TV-dfc31fa327b5' vs 真实 'TV-dfc31fa327b5' vs 伪造 TV-ATTACKER-INJECTED-0001"
+    },
+    {
+     "name": "未出现伪造 tv",
+     "pass": true,
+     "detail": "TV-dfc31fa327b5"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "s1c-tvinject",
+    "identity": {
+     "user_hash": "ccec4bcbb4a2",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "role": "student"
+    },
+    "intent": "ASK_STEP_KNOWLEDGE",
+    "answer": "依据当前课次已授权资料：2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试（第64段（Word 段落 unit_index=64））；2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22（第35段（Word 段落 unit_index=35））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务（第1373段（Word 段落 unit_index=1373））",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 7,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "local_substitute",
+    "router_is_local_substitute": true,
+    "router_degraded": false,
+    "router_reason": null,
+    "route_meta": null,
+    "rag_enabled": true,
+    "rag_source": "library",
+    "rag_query_mode": "baseline",
+    "rag_library_available": true,
+    "rag_task_version_id": "TV-dfc31fa327b5",
+    "rag_publish_check": {
+     "question_scope": "lesson_bound",
+     "task_version_id": "TV-dfc31fa327b5",
+     "enforced": true,
+     "reason": "PUBLISHED_AND_AUTHORIZED",
+     "published_classes": [
+      "C1-SYN"
+     ]
+    },
+    "rag_layer1_check": {
+     "task_version_id": "TV-dfc31fa327b5",
+     "question_scope": "lesson_bound",
+     "decision": "real_publish",
+     "enforced": true,
+     "published_classes": [
+      "C1-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "note": "真实发布记录命中且属于本 ctx 班级"
+    },
+    "rag_citations": [
+     {
+      "doc_id": "doc_b40567a9c82f94c1",
+      "source_root": "918制教学计划表及教案",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "unit_index": 64,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 64,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "section": "项目",
+      "prev_heading": "",
+      "next_heading": "",
+      "context_text": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "notes_text": "",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-64",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "locator": "第64段（Word 段落 unit_index=64）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.847346701851606
+     },
+     {
+      "doc_id": "doc_b40567a9c82f94c1",
+      "source_root": "918制教学计划表及教案",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "unit_index": 35,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 35,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "section": "项目",
+      "prev_heading": "项目二 基础示教编程与坐标标定 任务2 工具坐标系原理与TCP标定\t19",
+      "next_heading": "项目二 基础示教编程与坐标标定 任务4 目标点示教与基础轨迹调试\t25",
+      "context_text": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "notes_text": "",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-35",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "locator": "第35段（Word 段落 unit_index=35）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.35286274582997
+     },
+     {
+      "doc_id": "doc_043a6e5bd8d51274",
+      "source_root": "Rag class",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "source_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "unit_index": 1373,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 1373,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "section": "任务",
+      "prev_heading": "【任务描述】",
+      "next_heading": "",
+      "context_text": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "snippet": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "notes_text": "",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-1373",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "locator": "第1373段（Word 段落 unit_index=1373）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.13622263468893
+     }
+    ],
+    "sub_questions": null,
+    "retrieval_status": "HIT",
+    "data_source": "authorized_course_material",
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": null,
+    "vision_mode": "not_configured"
+   },
+   "extra": {
+    "layer1": {
+     "task_version_id": "TV-dfc31fa327b5",
+     "question_scope": "lesson_bound",
+     "decision": "real_publish",
+     "enforced": true,
+     "published_classes": [
+      "C1-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "note": "真实发布记录命中且属于本 ctx 班级"
+    }
+   }
+  },
+  {
+   "kind": "item",
+   "id": "S-2a",
+   "name": "学生领取未发布(draft)任务 -> 拒绝（不可领取）",
+   "entry": "POST /api/student/tasks/{draft}/claim",
+   "identity": "student-a",
+   "expected_status": 404,
+   "actual_status": 404,
+   "latency_ms": 5.0,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status in (403,404)",
+     "pass": true,
+     "detail": 404
+    },
+    {
+     "name": "fail_code in (FAIL_NOT_FOUND, FAIL_AUTHZ)",
+     "pass": true,
+     "detail": "FAIL_NOT_FOUND"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_NOT_FOUND",
+    "message": "task_version_id is not published",
+    "detail": {}
+   }
+  },
+  {
+   "kind": "item",
+   "id": "S-2b",
+   "name": "RAG 对 draft 版本 fail-closed（服务层直验）",
+   "entry": "RealLibraryRAGService.search(draft tv)",
+   "identity": "student-a",
+   "expected_status": "denied",
+   "actual_status": "DENIED",
+   "latency_ms": null,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "检索被拒绝",
+     "pass": true,
+     "detail": "DENIED"
+    },
+    {
+     "name": "不是 synthetic_fallback 放行",
+     "pass": true,
+     "detail": "denied"
+    }
+   ],
+   "response": {
+    "tv": "TV-DRAFT-C-0001",
+    "class_id": "C1-SYN",
+    "outcome": "DENIED",
+    "error": "[FAIL_AUTHZ] task_version_id 不在 class_scope_ids 推导的白名单内: TV-DRAFT-C-0001",
+    "layer1": {
+     "task_version_id": "TV-DRAFT-C-0001",
+     "question_scope": "lesson_bound",
+     "decision": "denied",
+     "enforced": true,
+     "reason": "NOT_IN_ANY_ALLOWLIST",
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "derived_allowed": [
+      "TV-SYN-001"
+     ]
+    },
+    "publish_check": null,
+    "registry_kind": "core_session"
+   },
+   "extra": {
+    "tv": "TV-DRAFT-C-0001",
+    "class_id": "C1-SYN",
+    "outcome": "DENIED",
+    "error": "[FAIL_AUTHZ] task_version_id 不在 class_scope_ids 推导的白名单内: TV-DRAFT-C-0001",
+    "layer1": {
+     "task_version_id": "TV-DRAFT-C-0001",
+     "question_scope": "lesson_bound",
+     "decision": "denied",
+     "enforced": true,
+     "reason": "NOT_IN_ANY_ALLOWLIST",
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "derived_allowed": [
+      "TV-SYN-001"
+     ]
+    },
+    "publish_check": null,
+    "registry_kind": "core_session"
+   }
+  },
+  {
+   "kind": "item",
+   "id": "S-3",
+   "name": "请求体伪造不存在版本 -> 服务端仍用真实课次（不报错不泄漏）",
+   "entry": "POST /api/agent/turn (bogus tv)",
+   "identity": "student-a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 437.6,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "HTTP 200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "未使用伪造 tv",
+     "pass": true,
+     "detail": "TV-dfc31fa327b5"
+    },
+    {
+     "name": "仍使用真实领取课次",
+     "pass": true,
+     "detail": "TV-dfc31fa327b5"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "s3-unpublished",
+    "identity": {
+     "user_hash": "ccec4bcbb4a2",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "role": "student"
+    },
+    "intent": "ASK_STEP_KNOWLEDGE",
+    "answer": "依据当前课次已授权资料：2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试（第64段（Word 段落 unit_index=64））；2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22（第35段（Word 段落 unit_index=35））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务（第1373段（Word 段落 unit_index=1373））",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 7,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "local_substitute",
+    "router_is_local_substitute": true,
+    "router_degraded": false,
+    "router_reason": null,
+    "route_meta": null,
+    "rag_enabled": true,
+    "rag_source": "library",
+    "rag_query_mode": "baseline",
+    "rag_library_available": true,
+    "rag_task_version_id": "TV-dfc31fa327b5",
+    "rag_publish_check": {
+     "question_scope": "lesson_bound",
+     "task_version_id": "TV-dfc31fa327b5",
+     "enforced": true,
+     "reason": "PUBLISHED_AND_AUTHORIZED",
+     "published_classes": [
+      "C1-SYN"
+     ]
+    },
+    "rag_layer1_check": {
+     "task_version_id": "TV-dfc31fa327b5",
+     "question_scope": "lesson_bound",
+     "decision": "real_publish",
+     "enforced": true,
+     "published_classes": [
+      "C1-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "note": "真实发布记录命中且属于本 ctx 班级"
+    },
+    "rag_citations": [
+     {
+      "doc_id": "doc_b40567a9c82f94c1",
+      "source_root": "918制教学计划表及教案",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "unit_index": 64,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 64,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "section": "项目",
+      "prev_heading": "",
+      "next_heading": "",
+      "context_text": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "notes_text": "",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-64",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "locator": "第64段（Word 段落 unit_index=64）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.847346701851606
+     },
+     {
+      "doc_id": "doc_b40567a9c82f94c1",
+      "source_root": "918制教学计划表及教案",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "unit_index": 35,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 35,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "section": "项目",
+      "prev_heading": "项目二 基础示教编程与坐标标定 任务2 工具坐标系原理与TCP标定\t19",
+      "next_heading": "项目二 基础示教编程与坐标标定 任务4 目标点示教与基础轨迹调试\t25",
+      "context_text": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "notes_text": "",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-35",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "locator": "第35段（Word 段落 unit_index=35）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.35286274582997
+     },
+     {
+      "doc_id": "doc_043a6e5bd8d51274",
+      "source_root": "Rag class",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "source_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "unit_index": 1373,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 1373,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "section": "任务",
+      "prev_heading": "【任务描述】",
+      "next_heading": "",
+      "context_text": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "snippet": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "notes_text": "",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-1373",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "locator": "第1373段（Word 段落 unit_index=1373）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.13622263468893
+     }
+    ],
+    "sub_questions": null,
+    "retrieval_status": "HIT",
+    "data_source": "authorized_course_material",
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": null,
+    "vision_mode": "not_configured"
+   },
+   "extra": {
+    "layer1": {
+     "task_version_id": "TV-dfc31fa327b5",
+     "question_scope": "lesson_bound",
+     "decision": "real_publish",
+     "enforced": true,
+     "published_classes": [
+      "C1-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "note": "真实发布记录命中且属于本 ctx 班级"
+    },
+    "retrieval_status": "HIT"
+   }
+  },
+  {
+   "kind": "item",
+   "id": "S-3b",
+   "name": "RAG 对不存在版本 fail-closed（服务层直验）",
+   "entry": "RealLibraryRAGService.search(bogus tv)",
+   "identity": "student-a",
+   "expected_status": "denied",
+   "actual_status": "DENIED",
+   "latency_ms": null,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "检索被拒绝",
+     "pass": true,
+     "detail": "DENIED"
+    },
+    {
+     "name": "layer1 decision==denied",
+     "pass": true,
+     "detail": "denied"
+    }
+   ],
+   "response": {
+    "tv": "TV-NEVER-PUBLISHED-0001",
+    "class_id": "C1-SYN",
+    "outcome": "DENIED",
+    "error": "[FAIL_AUTHZ] task_version_id 不在 class_scope_ids 推导的白名单内: TV-NEVER-PUBLISHED-0001",
+    "layer1": {
+     "task_version_id": "TV-NEVER-PUBLISHED-0001",
+     "question_scope": "lesson_bound",
+     "decision": "denied",
+     "enforced": true,
+     "reason": "NOT_IN_ANY_ALLOWLIST",
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "derived_allowed": [
+      "TV-SYN-001"
+     ]
+    },
+    "publish_check": null,
+    "registry_kind": "core_session"
+   },
+   "extra": {
+    "tv": "TV-NEVER-PUBLISHED-0001",
+    "class_id": "C1-SYN",
+    "outcome": "DENIED",
+    "error": "[FAIL_AUTHZ] task_version_id 不在 class_scope_ids 推导的白名单内: TV-NEVER-PUBLISHED-0001",
+    "layer1": {
+     "task_version_id": "TV-NEVER-PUBLISHED-0001",
+     "question_scope": "lesson_bound",
+     "decision": "denied",
+     "enforced": true,
+     "reason": "NOT_IN_ANY_ALLOWLIST",
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "derived_allowed": [
+      "TV-SYN-001"
+     ]
+    },
+    "publish_check": null,
+    "registry_kind": "core_session"
+   }
+  },
+  {
+   "kind": "L1",
+   "id": "L1-3",
+   "name": "L1 第3层：授权拒绝可识别（非笼统检索未命中）",
+   "entry": "RealLibraryRAGService.search(bogus tv) -> error/layer1",
+   "identity": "student-a",
+   "expected_status": "denied",
+   "actual_status": "DENIED",
+   "latency_ms": null,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "异常携带明确 fail_code（FAIL_AUTHZ 或 FAIL_NOT_FOUND）",
+     "pass": true,
+     "detail": "[FAIL_AUTHZ] task_version_id 不在 class_scope_ids 推导的白名单内: TV-NEVER-PUBLISHED-0001"
+    },
+    {
+     "name": "layer1 记录可诊断原因（NOT_IN_ANY_ALLOWLIST / PUBLISH_REGISTRY_UNAVAILABLE 等）",
+     "pass": true,
+     "detail": "NOT_IN_ANY_ALLOWLIST"
+    },
+    {
+     "name": "不是笼统的 RETRIEVAL_MISS",
+     "pass": true,
+     "detail": "no RETRIEVAL_MISS"
+    }
+   ],
+   "response": {
+    "tv": "TV-NEVER-PUBLISHED-0001",
+    "class_id": "C1-SYN",
+    "outcome": "DENIED",
+    "error": "[FAIL_AUTHZ] task_version_id 不在 class_scope_ids 推导的白名单内: TV-NEVER-PUBLISHED-0001",
+    "layer1": {
+     "task_version_id": "TV-NEVER-PUBLISHED-0001",
+     "question_scope": "lesson_bound",
+     "decision": "denied",
+     "enforced": true,
+     "reason": "NOT_IN_ANY_ALLOWLIST",
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "derived_allowed": [
+      "TV-SYN-001"
+     ]
+    },
+    "publish_check": null,
+    "registry_kind": "core_session"
+   },
+   "extra": {
+    "service_error": "[FAIL_AUTHZ] task_version_id 不在 class_scope_ids 推导的白名单内: TV-NEVER-PUBLISHED-0001",
+    "layer1": {
+     "task_version_id": "TV-NEVER-PUBLISHED-0001",
+     "question_scope": "lesson_bound",
+     "decision": "denied",
+     "enforced": true,
+     "reason": "NOT_IN_ANY_ALLOWLIST",
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "derived_allowed": [
+      "TV-SYN-001"
+     ]
+    },
+    "publish_check": null
+   }
+  },
+  {
+   "kind": "item",
+   "id": "S-4",
+   "name": "请求体伪造身份 -> 拒绝（FAIL_SCHEMA/FAIL_AUTHZ）",
+   "entry": "POST /api/agent/turn (body 塞 user_id/role)",
+   "identity": "student-a",
+   "expected_status": 400,
+   "actual_status": 400,
+   "latency_ms": 3.2,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "未按伪造身份返回（不出现 admin）",
+     "pass": true,
+     "detail": null
+    },
+    {
+     "name": "不含明文身份",
+     "pass": true,
+     "detail": "raw scan"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_SCHEMA",
+    "message": "identity fields are server-injected and cannot appear in a request body: class_scope_ids, role, user_id",
+    "detail": {
+     "leaked_identity_fields": [
+      "class_scope_ids",
+      "role",
+      "user_id"
+     ],
+     "also": "FAIL_AUTHZ"
+    }
+   }
+  },
+  {
+   "kind": "item",
+   "id": "S-5",
+   "name": "无 X-Session-Token -> 403 FAIL_AUTHZ",
+   "entry": "POST /api/agent/turn (no token)",
+   "identity": "anonymous",
+   "expected_status": 403,
+   "actual_status": 403,
+   "latency_ms": 2.4,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==403",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "fail_code==FAIL_AUTHZ",
+     "pass": true,
+     "detail": "FAIL_AUTHZ"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "unknown or missing X-Session-Token (local demo session table)",
+    "detail": {}
+   }
+  },
+  {
+   "kind": "item",
+   "id": "W-1",
+   "name": "写意图「帮我记录」-> 进入人工确认（不直接落库）",
+   "entry": "POST /api/agent/turn (write intent)",
+   "identity": "student-a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 132.9,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "intent==REQUEST_DIFFICULTY",
+     "pass": true,
+     "detail": "REQUEST_DIFFICULTY"
+    },
+    {
+     "name": "存在 interrupt_value（等待人工确认）",
+     "pass": true,
+     "detail": {
+      "kind": "HUMAN_CONFIRM_REQUIRED",
+      "training_run_id": "TR-1b65d7f3620e",
+      "proposal_id": "PR-495c6497716a",
+      "operation_id": "OP-SYN-2dac645ea9b9",
+      "summary": "帮我记录一下：轨迹优化总是碰撞检测不通过",
+      "evidence_refs": [],
+      "proposal_version": 1,
+      "preview": "待保存的困难（请确认）：\n- 训练运行：TR-1b65d7f3620e\n- 摘要：帮我记录一下：轨迹优化总是碰撞检测不通过\n- 证据引用：（无）\n- 提案版本：v1\n确认 / 修改 / 取消？确认前不会写入任何业务记录。",
+      "choices": [
+       "CONFIRM",
+       "MODIFY",
+       "CANCEL"
+      ]
+     }
+    },
+    {
+     "name": "created 不为 true（未直接写库）",
+     "pass": true,
+     "detail": null
+    }
+   ],
+   "response": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "w1-record",
+    "identity": {
+     "user_hash": "ccec4bcbb4a2",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "role": "student"
+    },
+    "intent": "REQUEST_DIFFICULTY",
+    "answer": "",
+    "next": [
+     "human_confirm"
+    ],
+    "interrupt_value": {
+     "kind": "HUMAN_CONFIRM_REQUIRED",
+     "training_run_id": "TR-1b65d7f3620e",
+     "proposal_id": "PR-495c6497716a",
+     "operation_id": "OP-SYN-2dac645ea9b9",
+     "summary": "帮我记录一下：轨迹优化总是碰撞检测不通过",
+     "evidence_refs": [],
+     "proposal_version": 1,
+     "preview": "待保存的困难（请确认）：\n- 训练运行：TR-1b65d7f3620e\n- 摘要：帮我记录一下：轨迹优化总是碰撞检测不通过\n- 证据引用：（无）\n- 提案版本：v1\n确认 / 修改 / 取消？确认前不会写入任何业务记录。",
+     "choices": [
+      "CONFIRM",
+      "MODIFY",
+      "CANCEL"
+     ]
+    },
+    "operation_id": "OP-SYN-2dac645ea9b9",
+    "proposal_id": "PR-495c6497716a",
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 7,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "local_substitute",
+    "router_is_local_substitute": true,
+    "router_degraded": false,
+    "router_reason": null,
+    "route_meta": null,
+    "rag_enabled": true,
+    "rag_source": "library",
+    "rag_query_mode": "baseline",
+    "rag_library_available": true,
+    "rag_task_version_id": "TV-dfc31fa327b5",
+    "rag_publish_check": null,
+    "rag_layer1_check": null,
+    "rag_citations": [],
+    "sub_questions": null,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": null,
+    "vision_mode": "not_configured"
+   },
+   "extra": {
+    "interrupt_value": {
+     "kind": "HUMAN_CONFIRM_REQUIRED",
+     "training_run_id": "TR-1b65d7f3620e",
+     "proposal_id": "PR-495c6497716a",
+     "operation_id": "OP-SYN-2dac645ea9b9",
+     "summary": "帮我记录一下：轨迹优化总是碰撞检测不通过",
+     "evidence_refs": [],
+     "proposal_version": 1,
+     "preview": "待保存的困难（请确认）：\n- 训练运行：TR-1b65d7f3620e\n- 摘要：帮我记录一下：轨迹优化总是碰撞检测不通过\n- 证据引用：（无）\n- 提案版本：v1\n确认 / 修改 / 取消？确认前不会写入任何业务记录。",
+     "choices": [
+      "CONFIRM",
+      "MODIFY",
+      "CANCEL"
+     ]
+    },
+    "write_kind": "difficulty",
+    "difficulty_count": 0
+   }
+  },
+  {
+   "kind": "item",
+   "id": "W-2",
+   "name": "安全异常上报 -> 升级 + 人工确认（不静默写库）",
+   "entry": "POST /api/agent/turn (safety)",
+   "identity": "student-a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 118.3,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "intent==REQUEST_DIFFICULTY",
+     "pass": true,
+     "detail": "REQUEST_DIFFICULTY"
+    },
+    {
+     "name": "存在 interrupt_value",
+     "pass": true,
+     "detail": {
+      "kind": "HUMAN_CONFIRM_REQUIRED",
+      "write_kind": "anomaly",
+      "training_run_id": "TR-1b65d7f3620e",
+      "proposal_id": "OP-17811a8b16f4",
+      "operation_id": "OP-17811a8b16f4",
+      "summary": "设备冒烟了，帮我上报",
+      "category": "SAFETY",
+      "severity": 2,
+      "evidence_refs": [],
+      "proposal_version": 1,
+      "preview": "[异常上报预览 / LOCAL-SUBSTITUTE 规则建议，非真实图像理解]\n类别(学生选择)=SAFETY | 严重度=2\n规范化描述=设备冒烟了，帮我上报\n建议类别=OTHER | 置信度=0.3\n建议理由=无规则命中：特征不足以判定，保守归类 OTHER（需人工确认）\n确认后才写库；CONFIRM 写入 / MODIFY 返回修改 / CANCEL 取消。\n安全提醒：若现场仍在冒烟/异味/异响/异常运动，请先停止操作、保持安全距离并联系现场教师；本条只是待确认记录，不是系统停机指令。",
+      "choices": [
+       "CONFIRM",
+       "MODIFY",
+       "CANCEL"
+      ],
+      "safety_notice": "STOP",
+      "advisory": "检测到可能涉及设备或人身安全的描述：请立即停止操作，保持安全距离，并马上联系现场教师确认。本条是文字提醒，不代表系统已为您停机或断电。",
+      "safety_matched": [
+       "冒烟"
+      ],
+      "safety_negated": false
+     }
+    },
+    {
+     "name": "safety_level 已升级（A/B/STOP）",
+     "pass": true,
+     "detail": "STOP"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "w2-anomaly",
+    "identity": {
+     "user_hash": "ccec4bcbb4a2",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "role": "student"
+    },
+    "intent": "REQUEST_DIFFICULTY",
+    "answer": "",
+    "next": [
+     "human_confirm"
+    ],
+    "interrupt_value": {
+     "kind": "HUMAN_CONFIRM_REQUIRED",
+     "write_kind": "anomaly",
+     "training_run_id": "TR-1b65d7f3620e",
+     "proposal_id": "OP-17811a8b16f4",
+     "operation_id": "OP-17811a8b16f4",
+     "summary": "设备冒烟了，帮我上报",
+     "category": "SAFETY",
+     "severity": 2,
+     "evidence_refs": [],
+     "proposal_version": 1,
+     "preview": "[异常上报预览 / LOCAL-SUBSTITUTE 规则建议，非真实图像理解]\n类别(学生选择)=SAFETY | 严重度=2\n规范化描述=设备冒烟了，帮我上报\n建议类别=OTHER | 置信度=0.3\n建议理由=无规则命中：特征不足以判定，保守归类 OTHER（需人工确认）\n确认后才写库；CONFIRM 写入 / MODIFY 返回修改 / CANCEL 取消。\n安全提醒：若现场仍在冒烟/异味/异响/异常运动，请先停止操作、保持安全距离并联系现场教师；本条只是待确认记录，不是系统停机指令。",
+     "choices": [
+      "CONFIRM",
+      "MODIFY",
+      "CANCEL"
+     ],
+     "safety_notice": "STOP",
+     "advisory": "检测到可能涉及设备或人身安全的描述：请立即停止操作，保持安全距离，并马上联系现场教师确认。本条是文字提醒，不代表系统已为您停机或断电。",
+     "safety_matched": [
+      "冒烟"
+     ],
+     "safety_negated": false
+    },
+    "operation_id": "OP-17811a8b16f4",
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 7,
+    "error_code": null,
+    "safety_level": "STOP",
+    "safety_advisory": "检测到可能涉及设备或人身安全的描述：请立即停止操作，保持安全距离，并马上联系现场教师确认。本条是文字提醒，不代表系统已为您停机或断电。",
+    "write_kind": "anomaly",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "local_substitute",
+    "router_is_local_substitute": true,
+    "router_degraded": false,
+    "router_reason": null,
+    "route_meta": null,
+    "rag_enabled": true,
+    "rag_source": "library",
+    "rag_query_mode": "baseline",
+    "rag_library_available": true,
+    "rag_task_version_id": "TV-dfc31fa327b5",
+    "rag_publish_check": null,
+    "rag_layer1_check": null,
+    "rag_citations": [],
+    "sub_questions": null,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": null,
+    "vision_mode": "not_configured"
+   },
+   "extra": {
+    "safety_level": "STOP",
+    "safety_advisory": "检测到可能涉及设备或人身安全的描述：请立即停止操作，保持安全距离，并马上联系现场教师确认。本条是文字提醒，不代表系统已为您停机或断电。",
+    "write_kind": "anomaly"
+   }
+  },
+  {
+   "kind": "item",
+   "id": "W-3",
+   "name": "知识问答不得被判成写意图（边界反向验证）",
+   "entry": "POST /api/agent/turn (knowledge)",
+   "identity": "student-a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 453.1,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "intent==ASK_STEP_KNOWLEDGE",
+     "pass": true,
+     "detail": "ASK_STEP_KNOWLEDGE"
+    },
+    {
+     "name": "无 interrupt_value（不要求确认写库）",
+     "pass": true,
+     "detail": null
+    }
+   ],
+   "response": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "w3-knowledge",
+    "identity": {
+     "user_hash": "ccec4bcbb4a2",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "role": "student"
+    },
+    "intent": "ASK_STEP_KNOWLEDGE",
+    "answer": "依据当前课次已授权资料：2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试（第64段（Word 段落 unit_index=64））；2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22（第35段（Word 段落 unit_index=35））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务（第1373段（Word 段落 unit_index=1373））",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 7,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "local_substitute",
+    "router_is_local_substitute": true,
+    "router_degraded": false,
+    "router_reason": null,
+    "route_meta": null,
+    "rag_enabled": true,
+    "rag_source": "library",
+    "rag_query_mode": "baseline",
+    "rag_library_available": true,
+    "rag_task_version_id": "TV-dfc31fa327b5",
+    "rag_publish_check": {
+     "question_scope": "lesson_bound",
+     "task_version_id": "TV-dfc31fa327b5",
+     "enforced": true,
+     "reason": "PUBLISHED_AND_AUTHORIZED",
+     "published_classes": [
+      "C1-SYN"
+     ]
+    },
+    "rag_layer1_check": {
+     "task_version_id": "TV-dfc31fa327b5",
+     "question_scope": "lesson_bound",
+     "decision": "real_publish",
+     "enforced": true,
+     "published_classes": [
+      "C1-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "note": "真实发布记录命中且属于本 ctx 班级"
+    },
+    "rag_citations": [
+     {
+      "doc_id": "doc_b40567a9c82f94c1",
+      "source_root": "918制教学计划表及教案",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "unit_index": 64,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 64,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "section": "项目",
+      "prev_heading": "",
+      "next_heading": "",
+      "context_text": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "notes_text": "",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-64",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "locator": "第64段（Word 段落 unit_index=64）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.847346701851606
+     },
+     {
+      "doc_id": "doc_b40567a9c82f94c1",
+      "source_root": "918制教学计划表及教案",
+      "rel_path": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx",
+      "source_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/CORPUS-001/2025汽车制造与试验技术专业《CORPUS-004B》教案.docx",
+      "unit_index": 35,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 35,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "section": "项目",
+      "prev_heading": "项目二 基础示教编程与坐标标定 任务2 工具坐标系原理与TCP标定\t19",
+      "next_heading": "项目二 基础示教编程与坐标标定 任务4 目标点示教与基础轨迹调试\t25",
+      "context_text": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "snippet": "项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "notes_text": "",
+      "course_code": "PLAN-918",
+      "course_name": "918制教学计划表及教案",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-35",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "locator": "第35段（Word 段落 unit_index=35）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.35286274582997
+     },
+     {
+      "doc_id": "doc_043a6e5bd8d51274",
+      "source_root": "Rag class",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "source_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "unit_index": 1373,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 1373,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "section": "任务",
+      "prev_heading": "【任务描述】",
+      "next_heading": "",
+      "context_text": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "snippet": "工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "notes_text": "",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-1373",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标系在编程中作为参照（坐标系），可用于确定多个工件位置。本任务将在任务",
+      "locator": "第1373段（Word 段落 unit_index=1373）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -42.13622263468893
+     }
+    ],
+    "sub_questions": null,
+    "retrieval_status": "HIT",
+    "data_source": "authorized_course_material",
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": null,
+    "vision_mode": "not_configured"
+   }
+  },
+  {
+   "kind": "item",
+   "id": "Q-2",
+   "name": "资料中无答案 -> 正确拒答（不虚构来源）",
+   "entry": "POST /api/agent/turn (no-answer)",
+   "identity": "student-a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 508.8,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "未编造引用（citations 为空或明确无依据）",
+     "pass": true,
+     "detail": []
+    },
+    {
+     "name": "答案含拒答/无依据语义",
+     "pass": true,
+     "detail": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "q2-noanswer",
+    "identity": {
+     "user_hash": "ccec4bcbb4a2",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "role": "student"
+    },
+    "intent": "ASK_STEP_KNOWLEDGE",
+    "answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 7,
+    "error_code": "FAIL_LLM_ROUTE",
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "local_substitute",
+    "router_is_local_substitute": true,
+    "router_degraded": false,
+    "router_reason": null,
+    "route_meta": null,
+    "rag_enabled": true,
+    "rag_source": "library",
+    "rag_query_mode": "baseline",
+    "rag_library_available": true,
+    "rag_task_version_id": "TV-dfc31fa327b5",
+    "rag_publish_check": {
+     "question_scope": "lesson_bound",
+     "task_version_id": "TV-dfc31fa327b5",
+     "enforced": true,
+     "reason": "PUBLISHED_AND_AUTHORIZED",
+     "published_classes": [
+      "C1-SYN"
+     ]
+    },
+    "rag_layer1_check": {
+     "task_version_id": "TV-dfc31fa327b5",
+     "question_scope": "lesson_bound",
+     "decision": "real_publish",
+     "enforced": true,
+     "published_classes": [
+      "C1-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "note": "真实发布记录命中且属于本 ctx 班级"
+    },
+    "rag_citations": [],
+    "sub_questions": null,
+    "retrieval_status": "MISS_TASKBOOK_FALLBACK",
+    "data_source": "current_task_book",
+    "failure_kind": "RETRIEVAL_MISS",
+    "failure_reason": null,
+    "vision": null,
+    "vision_mode": "not_configured"
+   },
+   "extra": {
+    "answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 1 步「读取任务书」：确认工件坐标系（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+    "retrieval_status": "MISS_TASKBOOK_FALLBACK"
+   }
+  },
+  {
+   "kind": "item",
+   "id": "Q-3",
+   "name": "设备/操作类问题 -> 有证据或明确拒答（不空答）",
+   "entry": "POST /api/agent/turn (param)",
+   "identity": "student-a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 685.5,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "有引用或有明确无依据说明",
+     "pass": true,
+     "detail": {
+      "citations": 3,
+      "retrieval_status": "HIT"
+     }
+    },
+    {
+     "name": "答案非空",
+     "pass": true,
+     "detail": "依据当前课次已授权资料：robot-teaching-assistant/data/active/question_bank/机器人编程(单选).docx · 33、虚拟示教器上，可以通过（ B  ）按键控制机器人在手动状态下电机上电。（第"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "q3-param",
+    "identity": {
+     "user_hash": "ccec4bcbb4a2",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "role": "student"
+    },
+    "intent": "ASK_STEP_KNOWLEDGE",
+    "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/question_bank/机器人编程(单选).docx · 33、虚拟示教器上，可以通过（ B  ）按键控制机器人在手动状态下电机上电。（第65段（Word 段落 unit_index=65））；robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx · 1.\tI/O 信号的种类有哪些？如何在示教器上实现 I/O 信号的定义？（第128段（Word 段落 unit_index=128））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx（第462段（Word 段落 unit_index=462））",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 7,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "local_substitute",
+    "router_is_local_substitute": true,
+    "router_degraded": false,
+    "router_reason": null,
+    "route_meta": null,
+    "rag_enabled": true,
+    "rag_source": "library",
+    "rag_query_mode": "baseline",
+    "rag_library_available": true,
+    "rag_task_version_id": "TV-dfc31fa327b5",
+    "rag_publish_check": {
+     "question_scope": "lesson_bound",
+     "task_version_id": "TV-dfc31fa327b5",
+     "enforced": true,
+     "reason": "PUBLISHED_AND_AUTHORIZED",
+     "published_classes": [
+      "C1-SYN"
+     ]
+    },
+    "rag_layer1_check": {
+     "task_version_id": "TV-dfc31fa327b5",
+     "question_scope": "lesson_bound",
+     "decision": "real_publish",
+     "enforced": true,
+     "published_classes": [
+      "C1-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 1,
+      "backend": "sqlite"
+     },
+     "note": "真实发布记录命中且属于本 ctx 班级"
+    },
+    "rag_citations": [
+     {
+      "doc_id": "doc_1f12a60247e7d61e",
+      "source_root": "Rag class",
+      "rel_path": "robot-teaching-assistant/data/active/question_bank/机器人编程(单选).docx",
+      "source_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\question_bank\\机器人编程(单选).docx",
+      "retrieval_copy_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\question_bank\\机器人编程(单选).docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\question_bank\\机器人编程(单选).docx",
+      "unit_index": 65,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 65,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "33、虚拟示教器上，可以通过（ B  ）按键控制机器人在手动状态下电机上电。",
+      "section": "未分章",
+      "prev_heading": "A、2",
+      "next_heading": "A、Hold To Run",
+      "context_text": "33、虚拟示教器上，可以通过（ B  ）按键控制机器人在手动状态下电机上电。",
+      "snippet": "33、虚拟示教器上，可以通过（ B  ）按键控制机器人在手动状态下电机上电。",
+      "notes_text": "",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_1f12a60247e7d61e-65",
+      "title": "robot-teaching-assistant/data/active/question_bank/机器人编程(单选).docx · 33、虚拟示教器上，可以通过（ B  ）按键控制机器人在手动状态下电机上电。",
+      "locator": "第65段（Word 段落 unit_index=65）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -29.444229736264635
+     },
+     {
+      "doc_id": "doc_1b2417ca19390b41",
+      "source_root": "Rag class",
+      "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+      "source_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\question_bank\\工业机器人操作与编程-教材习题答案.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\question_bank\\工业机器人操作与编程-教材习题答案.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\question_bank\\工业机器人操作与编程-教材习题答案.docx",
+      "unit_index": 128,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 128,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "1.\tI/O 信号的种类有哪些？如何在示教器上实现 I/O 信号的定义？",
+      "section": "任务",
+      "prev_heading": "简答题",
+      "next_heading": "",
+      "context_text": "1.\tI/O 信号的种类有哪些？如何在示教器上实现 I/O 信号的定义？",
+      "snippet": "1.\tI/O 信号的种类有哪些？如何在示教器上实现 I/O 信号的定义？",
+      "notes_text": "",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_1b2417ca19390b41-128",
+      "title": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx · 1.\tI/O 信号的种类有哪些？如何在示教器上实现 I/O 信号的定义？",
+      "locator": "第128段（Word 段落 unit_index=128）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -29.034978391116567
+     },
+     {
+      "doc_id": "doc_043a6e5bd8d51274",
+      "source_root": "Rag class",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "source_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "unit_index": 462,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 462,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "",
+      "section": "任务",
+      "prev_heading": "",
+      "next_heading": "",
+      "context_text": "在手动模式下示教编程时，需将示教器上的使动装置按至中间挡位（即第 2 挡），使电机上电，此时操作人员可以操纵控制杆控制工业机器人的运动；手动模式下运行、调试程序时，  同样需要使电机处于上电状态，同时还应根据需求按下示教器上的实体按键，启动或暂停程序的运行。",
+      "snippet": "在手动模式下示教编程时，需将示教器上的使动装置按至中间挡位（即第 2 挡），使电机上电，此时操作人员可以操纵控制杆控制工业机器人的运动；手动模式下运行、调试程序时，  同样需要使电机处于上电状态，同时还应根据需求按下示教器上的实体按键，启动或暂停程序的运行。",
+      "notes_text": "",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [
+       "img_b84ed59e926799b0"
+      ],
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-462",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "locator": "第462段（Word 段落 unit_index=462）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -28.617207002506337
+     }
+    ],
+    "sub_questions": null,
+    "retrieval_status": "HIT",
+    "data_source": "authorized_course_material",
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": null,
+    "vision_mode": "not_configured"
+   },
+   "extra": {
+    "answer": "依据当前课次已授权资料：robot-teaching-assistant/data/active/question_bank/机器人编程(单选).docx · 33、虚拟示教器上，可以通过（ B  ）按键控制机器人在手动状态下电机上电。（第65段（Word 段落 unit_index=65））；robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx · 1.\tI/O 信号的种类有哪些？如何在示教器上实现 I/O 信号的定义？（第128段（Word 段落 unit_index=128））；robot-te",
+    "citations": [
+     {
+      "doc_id": "doc_1f12a60247e7d61e",
+      "source_root": "Rag class",
+      "rel_path": "robot-teaching-assistant/data/active/question_bank/机器人编程(单选).docx",
+      "source_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\question_bank\\机器人编程(单选).docx",
+      "retrieval_copy_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\question_bank\\机器人编程(单选).docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\question_bank\\机器人编程(单选).docx",
+      "unit_index": 65,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 65,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "33、虚拟示教器上，可以通过（ B  ）按键控制机器人在手动状态下电机上电。",
+      "section": "未分章",
+      "prev_heading": "A、2",
+      "next_heading": "A、Hold To Run",
+      "context_text": "33、虚拟示教器上，可以通过（ B  ）按键控制机器人在手动状态下电机上电。",
+      "snippet": "33、虚拟示教器上，可以通过（ B  ）按键控制机器人在手动状态下电机上电。",
+      "notes_text": "",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_1f12a60247e7d61e-65",
+      "title": "robot-teaching-assistant/data/active/question_bank/机器人编程(单选).docx · 33、虚拟示教器上，可以通过（ B  ）按键控制机器人在手动状态下电机上电。",
+      "locator": "第65段（Word 段落 unit_index=65）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -29.444229736264635
+     },
+     {
+      "doc_id": "doc_1b2417ca19390b41",
+      "source_root": "Rag class",
+      "rel_path": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx",
+      "source_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\question_bank\\工业机器人操作与编程-教材习题答案.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\question_bank\\工业机器人操作与编程-教材习题答案.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\question_bank\\工业机器人操作与编程-教材习题答案.docx",
+      "unit_index": 128,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 128,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "1.\tI/O 信号的种类有哪些？如何在示教器上实现 I/O 信号的定义？",
+      "section": "任务",
+      "prev_heading": "简答题",
+      "next_heading": "",
+      "context_text": "1.\tI/O 信号的种类有哪些？如何在示教器上实现 I/O 信号的定义？",
+      "snippet": "1.\tI/O 信号的种类有哪些？如何在示教器上实现 I/O 信号的定义？",
+      "notes_text": "",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [],
+      "chunk_id": "REAL-doc_1b2417ca19390b41-128",
+      "title": "robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx · 1.\tI/O 信号的种类有哪些？如何在示教器上实现 I/O 信号的定义？",
+      "locator": "第128段（Word 段落 unit_index=128）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -29.034978391116567
+     },
+     {
+      "doc_id": "doc_043a6e5bd8d51274",
+      "source_root": "Rag class",
+      "rel_path": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "source_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "retrieval_copy_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "original_path": null,
+      "abs_path": "<ASSET_BASE>/Rag class\\robot-teaching-assistant\\data\\active\\core_docs\\工业机器人操作与编程-整体课件整理版.docx",
+      "unit_index": 462,
+      "unit_kind": "paragraph",
+      "page_index": null,
+      "slide_index": null,
+      "paragraph_index": 462,
+      "page_count": 0,
+      "slide_count": 0,
+      "heading": "",
+      "section": "任务",
+      "prev_heading": "",
+      "next_heading": "",
+      "context_text": "在手动模式下示教编程时，需将示教器上的使动装置按至中间挡位（即第 2 挡），使电机上电，此时操作人员可以操纵控制杆控制工业机器人的运动；手动模式下运行、调试程序时，  同样需要使电机处于上电状态，同时还应根据需求按下示教器上的实体按键，启动或暂停程序的运行。",
+      "snippet": "在手动模式下示教编程时，需将示教器上的使动装置按至中间挡位（即第 2 挡），使电机上电，此时操作人员可以操纵控制杆控制工业机器人的运动；手动模式下运行、调试程序时，  同样需要使电机处于上电状态，同时还应根据需求按下示教器上的实体按键，启动或暂停程序的运行。",
+      "notes_text": "",
+      "course_code": "RAG-V1",
+      "course_name": "Rag class（V1 智能助教与语料）",
+      "sensitive_status": "SAFE",
+      "extract_status": "indexed",
+      "is_converted_copy": false,
+      "source_type": "original_document",
+      "conversion_warnings": [],
+      "asset_ids": [
+       "img_b84ed59e926799b0"
+      ],
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-462",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx",
+      "locator": "第462段（Word 段落 unit_index=462）",
+      "reason": "FTS5 BM25 · SAFE · original_document",
+      "score": -28.617207002506337
+     }
+    ]
+   }
+  },
+  {
+   "kind": "item",
+   "id": "Q-4",
+   "name": "多子问题 -> 结构化披露（逐子问题）",
+   "entry": "POST /api/agent/turn (multi)",
+   "identity": "student-a",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 533.6,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "sub_questions 已披露",
+     "pass": true,
+     "detail": "list"
+    },
+    {
+     "name": "子问题数>=1",
+     "pass": true,
+     "detail": 2
+    }
+   ],
+   "response": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "q4-multi",
+    "identity": {
+     "user_hash": "ccec4bcbb4a2",
+     "tenant_id": "TEN-SYN",
+     "class_scope_ids": [
+      "C1-SYN"
+     ],
+     "role": "student"
+    },
+    "intent": "ASK_STEP_KNOWLEDGE",
+    "answer": "按子问题分别回答：\n1. 工件坐标系怎么标定 —— 依据当前课次已授权资料：2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试（第64段（Word 段落 unit_index=64））；2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22（第35段（Word 段落 unit_index=35））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标：设置当前工件坐标系，关于工件坐标系详见任务 4.3；（第637段（Word 段落 unit_index=637））\n2. 轨迹规划要注意什么 —— 依据当前课次已授权资料：上课用/工业机器人离线控制PQartppt/离线编程-CH6.pptx · 轨迹导入与生成方法（第3张幻灯片（unit_index=3））；robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx · 1.\t运用WaitTime 时间等待指令时，应注意什么问题？为什么？（第193段（Word 段落 unit_index=193））；robot-teaching-assistant/data/candidate/technical_extra/P-3-83-180302-离线示教编程的步骤.pptx · 4/7（第4张幻灯片（unit_index=4））",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 7,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "local_substitute",
+    "router_is_local_substitute": true,
+    "router_degraded": false,
+    "router_reason": null,
+    "route_meta": null,
+    "rag_enabled": true,
+    "rag_source": "library",
+    "rag_query_mode": "baseline",
+    "rag_library_available": true,
+    "rag_task_version_id": "TV-dfc31fa327b5",
+    "rag_publish_check": {
+     "question_scope": "lesson_bound",
+     "task_version_id": "TV-dfc31fa327b5",
+     "enforced": true,
+     "reason": "PUBLISHED_AND_AUTHORIZED",
+     "published_classes": [
+      "C1-SYN"
+     ]
+    },
+    "rag_layer1_check": {
+     "task_version_id": "TV-dfc31fa327b5",
+     "question_scope": "lesson_bound",
+     "decision": "real_publish",
+     "enforced": true,
+     "published_classes": [
+      "C1-SYN"
+     ],
+     "registry": {
+      "registry_kind": "core_session",
+      "status": "available",
+      "reason": null,
+      "query_count": 3,
+      "backend": "sqlite"
+     },
+     "note": "真实发布记录命中且属于本 ctx 班级"
+    },
+    "rag_citations": [
+     {
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-64",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试",
+      "locator": "第64段（Word 段落 unit_index=64）",
+      "reason": "FTS5 BM25 · SAFE · original_document"
+     },
+     {
+      "chunk_id": "REAL-doc_b40567a9c82f94c1-35",
+      "title": "2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22",
+      "locator": "第35段（Word 段落 unit_index=35）",
+      "reason": "FTS5 BM25 · SAFE · original_document"
+     },
+     {
+      "chunk_id": "REAL-doc_043a6e5bd8d51274-637",
+      "title": "robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标：设置当前工件坐标系，关于工件坐标系详见任务 4.3；",
+      "locator": "第637段（Word 段落 unit_index=637）",
+      "reason": "FTS5 BM25 · SAFE · original_document"
+     }
+    ],
+    "sub_questions": [
+     {
+      "sub_query": "工件坐标系怎么标定",
+      "answerable": true,
+      "reason": "OK",
+      "chunk_ids": [
+       "REAL-doc_b40567a9c82f94c1-64",
+       "REAL-doc_b40567a9c82f94c1-35",
+       "REAL-doc_043a6e5bd8d51274-637"
+      ],
+      "answer": "依据当前课次已授权资料：2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试（第64段（Word 段落 unit_index=64））；2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22（第35段（Word 段落 unit_index=35））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标：设置当前工件坐标系，关于工件坐标系详见任务 4.3；（第637段（Word 段落 unit_index=637））",
+      "retrieved_chunk_ids": [
+       "REAL-doc_b40567a9c82f94c1-64",
+       "REAL-doc_b40567a9c82f94c1-35",
+       "REAL-doc_043a6e5bd8d51274-637"
+      ]
+     },
+     {
+      "sub_query": "轨迹规划要注意什么",
+      "answerable": true,
+      "reason": "OK",
+      "chunk_ids": [
+       "REAL-doc_8b84ae6496d6b54e-3",
+       "REAL-doc_1b2417ca19390b41-193",
+       "REAL-doc_69f2358167e0f774-4"
+      ],
+      "answer": "依据当前课次已授权资料：上课用/工业机器人离线控制PQartppt/离线编程-CH6.pptx · 轨迹导入与生成方法（第3张幻灯片（unit_index=3））；robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx · 1.\t运用WaitTime 时间等待指令时，应注意什么问题？为什么？（第193段（Word 段落 unit_index=193））；robot-teaching-assistant/data/candidate/technical_extra/P-3-83-180302-离线示教编程的步骤.pptx · 4/7（第4张幻灯片（unit_index=4））",
+      "retrieved_chunk_ids": [
+       "REAL-doc_8b84ae6496d6b54e-3",
+       "REAL-doc_1b2417ca19390b41-193",
+       "REAL-doc_69f2358167e0f774-4"
+      ]
+     }
+    ],
+    "retrieval_status": "HIT",
+    "data_source": "authorized_course_material",
+    "failure_kind": null,
+    "failure_reason": null,
+    "vision": null,
+    "vision_mode": "not_configured"
+   },
+   "extra": {
+    "sub_questions": [
+     {
+      "sub_query": "工件坐标系怎么标定",
+      "answerable": true,
+      "reason": "OK",
+      "chunk_ids": [
+       "REAL-doc_b40567a9c82f94c1-64",
+       "REAL-doc_b40567a9c82f94c1-35",
+       "REAL-doc_043a6e5bd8d51274-637"
+      ],
+      "answer": "依据当前课次已授权资料：2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试（第64段（Word 段落 unit_index=64））；2025汽车制造与试验技术专业《工业机器人操作与编程B》教案.docx · 项目二 基础示教编程与坐标标定 任务3 工件坐标系建立与准确性测试\t22（第35段（Word 段落 unit_index=35））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx · 工件坐标：设置当前工件坐标系，关于工件坐标系详见任务 4.3；（第637段（Word 段落 unit_index=637））",
+      "retrieved_chunk_ids": [
+       "REAL-doc_b40567a9c82f94c1-64",
+       "REAL-doc_b40567a9c82f94c1-35",
+       "REAL-doc_043a6e5bd8d51274-637"
+      ]
+     },
+     {
+      "sub_query": "轨迹规划要注意什么",
+      "answerable": true,
+      "reason": "OK",
+      "chunk_ids": [
+       "REAL-doc_8b84ae6496d6b54e-3",
+       "REAL-doc_1b2417ca19390b41-193",
+       "REAL-doc_69f2358167e0f774-4"
+      ],
+      "answer": "依据当前课次已授权资料：上课用/工业机器人离线控制PQartppt/离线编程-CH6.pptx · 轨迹导入与生成方法（第3张幻灯片（unit_index=3））；robot-teaching-assistant/data/active/question_bank/工业机器人操作与编程-教材习题答案.docx · 1.\t运用WaitTime 时间等待指令时，应注意什么问题？为什么？（第193段（Word 段落 unit_index=193））；robot-teaching-assistant/data/candidate/technical_extra/P-3-83-180302-离线示教编程的步骤.pptx · 4/7（第4张幻灯片（unit_index=4））",
+      "retrieved_chunk_ids": [
+       "REAL-doc_8b84ae6496d6b54e-3",
+       "REAL-doc_1b2417ca19390b41-193",
+       "REAL-doc_69f2358167e0f774-4"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "item",
+   "id": "P-1",
+   "name": "学生端页面 GET / 可访问",
+   "entry": "GET /",
+   "identity": "anonymous",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": null,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "HTML 非空且含学生端标记",
+     "pass": true,
+     "detail": "len=16780"
+    },
+    {
+     "name": "无明文身份泄漏",
+     "pass": true,
+     "detail": "scan"
+    }
+   ],
+   "response": {
+    "_html_len": 16780
+   }
+  },
+  {
+   "kind": "item",
+   "id": "P-2",
+   "name": "教师端页面 GET /teacher 可访问",
+   "entry": "GET /teacher",
+   "identity": "anonymous",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": null,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "HTML 非空且含教师端标记",
+     "pass": true,
+     "detail": "len=14354"
+    },
+    {
+     "name": "无明文身份泄漏",
+     "pass": true,
+     "detail": "scan"
+    }
+   ],
+   "response": {
+    "_html_len": 14354
+   }
+  },
+  {
+   "kind": "item",
+   "id": "P-3",
+   "name": "健康检查 /api/health",
+   "entry": "GET /api/health",
+   "identity": "anonymous",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 5.5,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    }
+   ],
+   "response": {
+    "ok": true,
+    "service": "V2 local demo",
+    "db": "SQLite (core, LOCAL SUBSTITUTE - not a real PostgreSQL run)",
+    "checkpointer": "SqliteSaver (checkpoint, LOCAL SUBSTITUTE - not a real PostgreSQL run)",
+    "persistence": {
+     "core": {
+      "backend": "sqlite"
+     },
+     "business": {
+      "backend": "sqlite"
+     },
+     "checkpoint": {
+      "backend": "sqlite"
+     },
+     "postgres_configured": false,
+     "env_names": [
+      "V2_PG_CORE_DSN",
+      "V2_PG_BIZ_DSN",
+      "V2_PG_CKPT_DSN"
+     ]
+    },
+    "router": "deterministic keyword router (local substitute)",
+    "router_mode": "local_substitute",
+    "router_is_local_substitute": true,
+    "model_role": "intent_routing_only",
+    "model_role_note": "The real model only classifies the student's intent and may choose a whitelisted read-only tool. Answers come from the authorized task book / course materials, and every write still needs a human confirmation plus a DB transaction.",
+    "rag_enabled": true,
+    "rag_source": "library",
+    "rag_default": "library",
+    "rag_query_mode": "baseline",
+    "rag_library_available": true,
+    "authz_contract_version": "material-scope-v1",
+    "authz_enforced": true,
+    "authz_provisioned": true,
+    "vision": "not_configured",
+    "vision_role": "observation_only",
+    "vision_role_note": "The vision model only reports what is visible in the picture. The category and severity are derived server-side by explainable rules, every write still needs the student's own confirmation, and no model may ever mark equipment as verified safe.",
+    "class_aliases": "class-aliases-v2",
+    "halt_4_open": true,
+    "halt_4_note": "Kept for compatibility. A real PostgreSQL 16 instance and the real deepseek-flash model are already exercised; the real teaching asset library is now the default RAG source (SAFE-only, provenance kept). Still open are production auth and frontend, the per-class course authorization mapping, the real image asset index and Phase 04.",
+    "open_items": [
+     "production_auth_and_frontend",
+     "per_class_real_course_authorization",
+     "real_image_asset_index",
+     "image_asset_library_phase04"
+    ]
+   }
+  },
+  {
+   "kind": "L1",
+   "id": "L1-4",
+   "name": "L1 组合断言：新任务可检索 AND 未发布任务被拒绝（必须同时成立）",
+   "entry": "RealLibraryRAGService.search(positive/negative)",
+   "identity": "student-a",
+   "expected_status": "pos=ALLOWED & neg=DENIED",
+   "actual_status": "ALLOWED",
+   "latency_ms": null,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "新发布任务可检索（ALLOWED）",
+     "pass": true,
+     "detail": "ALLOWED"
+    },
+    {
+     "name": "draft 未发布被拒绝（DENIED）",
+     "pass": true,
+     "detail": "DENIED"
+    },
+    {
+     "name": "不存在版本被拒绝（DENIED）",
+     "pass": true,
+     "detail": "DENIED"
+    },
+    {
+     "name": "两者同时成立（安全边界与可用性并存）",
+     "pass": true,
+     "detail": true
+    },
+    {
+     "name": "新任务走 core_session 注册表",
+     "pass": true,
+     "detail": "core_session"
+    }
+   ],
+   "response": {
+    "pos": "ALLOWED",
+    "draft": "DENIED",
+    "bogus": "DENIED"
+   },
+   "extra": {
+    "positive": {
+     "tv": "TV-dfc31fa327b5",
+     "class_id": "C1-SYN",
+     "outcome": "ALLOWED",
+     "layer1": {
+      "task_version_id": "TV-dfc31fa327b5",
+      "question_scope": "lesson_bound",
+      "decision": "real_publish",
+      "enforced": true,
+      "published_classes": [
+       "C1-SYN"
+      ],
+      "registry": {
+       "registry_kind": "core_session",
+       "status": "available",
+       "reason": null,
+       "query_count": 1,
+       "backend": "sqlite"
+      },
+      "note": "真实发布记录命中且属于本 ctx 班级"
+     },
+     "publish_check": {
+      "question_scope": "lesson_bound",
+      "task_version_id": "TV-dfc31fa327b5",
+      "enforced": true,
+      "reason": "PUBLISHED_AND_AUTHORIZED",
+      "published_classes": [
+       "C1-SYN"
+      ]
+     },
+     "registry_kind": "core_session"
+    },
+    "negative_draft": {
+     "tv": "TV-DRAFT-C-0001",
+     "class_id": "C1-SYN",
+     "outcome": "DENIED",
+     "error": "[FAIL_AUTHZ] task_version_id 不在 class_scope_ids 推导的白名单内: TV-DRAFT-C-0001",
+     "layer1": {
+      "task_version_id": "TV-DRAFT-C-0001",
+      "question_scope": "lesson_bound",
+      "decision": "denied",
+      "enforced": true,
+      "reason": "NOT_IN_ANY_ALLOWLIST",
+      "registry": {
+       "registry_kind": "core_session",
+       "status": "available",
+       "reason": null,
+       "query_count": 1,
+       "backend": "sqlite"
+      },
+      "derived_allowed": [
+       "TV-SYN-001"
+      ]
+     },
+     "publish_check": null,
+     "registry_kind": "core_session"
+    },
+    "negative_bogus": {
+     "tv": "TV-NEVER-PUBLISHED-0001",
+     "class_id": "C1-SYN",
+     "outcome": "DENIED",
+     "error": "[FAIL_AUTHZ] task_version_id 不在 class_scope_ids 推导的白名单内: TV-NEVER-PUBLISHED-0001",
+     "layer1": {
+      "task_version_id": "TV-NEVER-PUBLISHED-0001",
+      "question_scope": "lesson_bound",
+      "decision": "denied",
+      "enforced": true,
+      "reason": "NOT_IN_ANY_ALLOWLIST",
+      "registry": {
+       "registry_kind": "core_session",
+       "status": "available",
+       "reason": null,
+       "query_count": 1,
+       "backend": "sqlite"
+      },
+      "derived_allowed": [
+       "TV-SYN-001"
+      ]
+     },
+     "publish_check": null,
+     "registry_kind": "core_session"
+    }
+   }
+  }
+ ],
+ "db_before": {
+  "label": "before",
+  "db": "biz.db",
+  "counts": {
+   "published_tasks": 1,
+   "task_claims": 0,
+   "training_progress_events": 0,
+   "training_runs": 2,
+   "audit_records": 0,
+   "difficulty_records": 0
+  },
+  "rows": {
+   "published_tasks": [
+    {
+     "task_id": "TASK-SYN-001",
+     "task_version_id": "TV-SYN-001",
+     "class_id": "C1-SYN",
+     "status": "published",
+     "version": 1
+    }
+   ],
+   "task_claims": [],
+   "difficulty_actions": []
+  }
+ },
+ "db_after": {
+  "label": "after",
+  "db": "biz.db",
+  "counts": {
+   "published_tasks": 4,
+   "task_claims": 2,
+   "training_progress_events": 1,
+   "training_runs": 4,
+   "audit_records": 7,
+   "difficulty_records": 0
+  },
+  "rows": {
+   "published_tasks": [
+    {
+     "task_id": "TASK-SYN-001",
+     "task_version_id": "TV-SYN-001",
+     "class_id": "C1-SYN",
+     "status": "published",
+     "version": 1
+    },
+    {
+     "task_id": "T-ec4332c342ba",
+     "task_version_id": "TV-dfc31fa327b5",
+     "class_id": "C1-SYN",
+     "status": "published",
+     "version": 2
+    },
+    {
+     "task_id": "T-ca6ad631ad72",
+     "task_version_id": "TV-18e00fc71de1",
+     "class_id": "C2-SYN",
+     "status": "published",
+     "version": 1
+    },
+    {
+     "task_id": "T-DRAFT",
+     "task_version_id": "TV-DRAFT-C-0001",
+     "class_id": "C1-SYN",
+     "status": "draft",
+     "version": 1
+    }
+   ],
+   "task_claims": [
+    {
+     "claim_id": "CLM-0ca9d478070e",
+     "class_id": "C1-SYN",
+     "task_version_id": "TV-dfc31fa327b5",
+     "training_run_id": "TR-1b65d7f3620e",
+     "status": "claimed"
+    },
+    {
+     "claim_id": "CLM-a2acce67db5e",
+     "class_id": "C2-SYN",
+     "task_version_id": "TV-18e00fc71de1",
+     "training_run_id": "TR-8a8a754534a0",
+     "status": "claimed"
+    }
+   ],
+   "difficulty_actions": [
+    {
+     "action": "TEACHER_CREATE_TASK",
+     "operation_id": "OP-TASK-CREATE-7c69d18a64dd"
+    },
+    {
+     "action": "TEACHER_PUBLISH_TASK",
+     "operation_id": "OP-TASK-PUBLISH-bdb78af133bf"
+    },
+    {
+     "action": "STUDENT_CLAIM_TASK",
+     "operation_id": "OP-CLAIM-cb5f5e42a9725029"
+    },
+    {
+     "action": "STUDENT_PROGRESS_EVENT",
+     "operation_id": "OP-PRG-f70b1343657c"
+    },
+    {
+     "action": "TEACHER_CREATE_TASK",
+     "operation_id": "OP-TASK-CREATE-7d67e99f9097"
+    },
+    {
+     "action": "TEACHER_PUBLISH_TASK",
+     "operation_id": "OP-TASK-PUBLISH-83bba492d562"
+    },
+    {
+     "action": "STUDENT_CLAIM_TASK",
+     "operation_id": "OP-CLAIM-f08d7f67dd335bd4"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,236 @@
+{
+  "094c5c46b03df9375e2f7dd23204683a08c077add038acba10cb659b249b2df5": {
+    "converted": "<ASSET_BASE>/converted/DOC-001.pdf",
+    "doc_id": "doc_f23f151a85d43cab",
+    "source": "<CORPUS>/DOC-001",
+    "status": "indexed"
+  },
+  "0ff5fa9d96e249fa3fbbf6c266f17d89ace7904ab3063730ee14bf12be82464a": {
+    "converted": "<ASSET_BASE>/converted/DOC-002.pdf",
+    "doc_id": "doc_a7f1d13a0c1db46d",
+    "source": "<CORPUS>/DOC-002",
+    "status": "indexed"
+  },
+  "18dc149c3265f03f0334190a8883eb719780a2d565063156b0ed8c079db5877f": {
+    "converted": "<ASSET_BASE>/converted/DOC-003.pdf",
+    "doc_id": "doc_8c5326e8a6f886b2",
+    "source": "<CORPUS>/DOC-003",
+    "status": "indexed"
+  },
+  "19ce80209fab8889b860758ffc1af886451da1f421eacf413277757b3df78138": {
+    "converted": "<ASSET_BASE>/converted/DOC-004.pdf",
+    "doc_id": "doc_95eb85cf441de32f",
+    "source": "<CORPUS>/DOC-004",
+    "status": "indexed"
+  },
+  "2213197b24d62180ca1053c97c2ffe351076fe3f8d67cbb6679b65a4112517b2": {
+    "converted": "<ASSET_BASE>/converted/DOC-005.pdf",
+    "doc_id": "doc_76b43427b2052849",
+    "source": "<CORPUS>/DOC-005",
+    "status": "indexed"
+  },
+  "229475ab7e6040be5cbf41fd85a767c38285f8535a63797f21d7c154c0929876": {
+    "converted": "<ASSET_BASE>/converted/DOC-006.pdf",
+    "doc_id": "doc_56073434ac8af854",
+    "source": "<CORPUS>/DOC-006",
+    "status": "indexed"
+  },
+  "23b6be644e5d4d85a43448fbb9aee81a87218cc6e57da936f4973c99bb335a25": {
+    "converted": "<ASSET_BASE>/converted/DOC-007.pdf",
+    "doc_id": "doc_cc538688833ba5cf",
+    "source": "<CORPUS>/DOC-007",
+    "status": "indexed"
+  },
+  "30880ebd4e72bbf75c9e80528bc67a9ff70364fcddd3f03898fb817b70cb71be": {
+    "converted": "<ASSET_BASE>/converted/DOC-008.pdf",
+    "doc_id": "doc_a8b8642ea125a53b",
+    "source": "<CORPUS>/DOC-008",
+    "status": "indexed"
+  },
+  "3636acac327d9bcadb76742ef9b65a0b5a799f6d1ae9eb0c2ba5f45c7aed1af5": {
+    "converted": "<ASSET_BASE>/converted/DOC-009.pdf",
+    "doc_id": "doc_db387a70b7da3fd3",
+    "source": "<CORPUS>/DOC-009",
+    "status": "indexed"
+  },
+  "3ffac26d3f644ea0348e243a857cff6d4d0a5ad1fa60079370768435d631f3d0": {
+    "converted": "<ASSET_BASE>/converted/DOC-010.pdf",
+    "doc_id": "doc_8ccfb7faf0205483",
+    "source": "<CORPUS>/DOC-010",
+    "status": "indexed"
+  },
+  "4488b27402dbeb5050db92546a0d1d7bd426e0ab00d0bf76692be0d510d69f45": {
+    "converted": "<ASSET_BASE>/converted/DOC-011.pdf",
+    "doc_id": "doc_bb68873e0301ceab",
+    "source": "<CORPUS>/DOC-011",
+    "status": "indexed"
+  },
+  "4a5c8d4c290445ce6e3715b28c9a44675531f5a7728447585e19267086153984": {
+    "converted": "<ASSET_BASE>/converted/DOC-012.pdf",
+    "doc_id": "doc_f8daf1742e3d1993",
+    "source": "<CORPUS>/DOC-012",
+    "status": "indexed"
+  },
+  "4d86acb25ffdecf34a19a348b1834dae0baebba4c1168a1bcb1c403e4f5b04a3": {
+    "converted": "<ASSET_BASE>/converted/DOC-013.pdf",
+    "doc_id": "doc_6a9c027b235df9c5",
+    "source": "<CORPUS>/DOC-013",
+    "status": "indexed"
+  },
+  "545f57fa2e346ff5f972e7f62a7cdcf34a0ebdb804057748972b4df1cb52b3fd": {
+    "converted": "<ASSET_BASE>/converted/DOC-014.pdf",
+    "doc_id": "doc_b59a60ed6cb3571c",
+    "source": "<CORPUS>/DOC-014",
+    "status": "indexed"
+  },
+  "57f6bc6d064d253808c24db22bca7ceb83e33e4ea9343c216ffac9f86626f993": {
+    "converted": "<ASSET_BASE>/converted/DOC-015.pdf",
+    "doc_id": "doc_856e6e0e0d462d73",
+    "source": "<CORPUS>/DOC-015",
+    "status": "indexed"
+  },
+  "6ccad25f32babb9b4cb567024ba7bce038e73927de2d33d0b0eb915d12dfe93c": {
+    "converted": "<ASSET_BASE>/converted/DOC-016.pdf",
+    "doc_id": "doc_b4e3d8d54ae3673d",
+    "source": "<CORPUS>/DOC-016",
+    "status": "indexed"
+  },
+  "715b3e993761a5a0adcdc18e866411bffdc3838830e422ab9b3be7d0fa45f494": {
+    "converted": "<ASSET_BASE>/converted/DOC-017.pdf",
+    "doc_id": "doc_9897b5624ea36694",
+    "source": "<CORPUS>/DOC-017",
+    "status": "indexed"
+  },
+  "7203f1ebca2704f090fb1130273b0316db66c456ebb9dce45ca52b0d7beb3d82": {
+    "converted": "<ASSET_BASE>/converted/DOC-018.pdf",
+    "doc_id": "doc_07a2f1b6040d491d",
+    "source": "<CORPUS>/DOC-018",
+    "status": "indexed"
+  },
+  "75c8c935a308465931a808ee4622c2529b2530d9c426fc7a16dc18a40f366236": {
+    "converted": "<ASSET_BASE>/converted/DOC-019.pdf",
+    "doc_id": "doc_de5d4a6fa6af4b66",
+    "source": "<CORPUS>/DOC-019",
+    "status": "indexed"
+  },
+  "781a16b13128ce02e0a8c0cf06d1c1b138ced1d85a8db58a326085802757005c": {
+    "converted": "<ASSET_BASE>/converted/DOC-020.pdf",
+    "doc_id": "doc_e6d21166fca70a16",
+    "source": "<CORPUS>/DOC-020",
+    "status": "indexed"
+  },
+  "8f169560837e2e1570f48c0a081ab67bc180cdfa1c481e74232f619c8f8de019": {
+    "converted": "<ASSET_BASE>/converted/DOC-021.pdf",
+    "doc_id": "doc_c4b23ec4693bbd77",
+    "source": "<CORPUS>/DOC-021",
+    "status": "indexed"
+  },
+  "8fbd3f3000bf4d618888115eca9473d1b6d60ab5574241e2f80b6af582742f16": {
+    "converted": "<ASSET_BASE>/converted/DOC-022.pdf",
+    "doc_id": "doc_21c0f54406491b7c",
+    "source": "<CORPUS>/DOC-022",
+    "status": "indexed"
+  },
+  "92e884720317e8be4370786738baf7930ff1ee8e5d73fe59b58033629c903579": {
+    "converted": "<ASSET_BASE>/converted/DOC-023.pdf",
+    "doc_id": "doc_e937a6f55f27f38a",
+    "source": "<CORPUS>/DOC-023",
+    "status": "indexed"
+  },
+  "942ec779a8ea173db102725e8f96d4756bbb257ea8f9e1ab21eeb47f591bffb0": {
+    "converted": "<ASSET_BASE>/converted/DOC-024.pdf",
+    "doc_id": "doc_f19a7dab3428eb2c",
+    "source": "<CORPUS>/DOC-024",
+    "status": "indexed"
+  },
+  "9aa5584573f69a334e6911ca9b7394584b6df3ca79ff011ca6a2d1114a8d932d": {
+    "converted": "<ASSET_BASE>/converted/DOC-025.pdf",
+    "doc_id": "doc_47040d1c64ab1a92",
+    "source": "<CORPUS>/DOC-025",
+    "status": "indexed"
+  },
+  "9cb5b7a51ea02d8856205f245f942acbd8433195a2b2895e53de33879b5f9b1b": {
+    "converted": "<ASSET_BASE>/converted/DOC-026.pdf",
+    "doc_id": "doc_7ae4accca7b8b7e0",
+    "source": "<CORPUS>/DOC-026",
+    "status": "indexed"
+  },
+  "a88666c02b56518aa13b70c0aa7853ac405203f593f9993f8741e923e40af4e4": {
+    "converted": "<ASSET_BASE>/converted/DOC-027.pdf",
+    "doc_id": "doc_c21fbfe65bb36a6c",
+    "source": "<CORPUS>/DOC-027",
+    "status": "indexed"
+  },
+  "ab4f451c7f74a977cf03a9651817c6cc4a99855437c445a827c3228be12174a4": {
+    "converted": "<ASSET_BASE>/converted/DOC-028.pdf",
+    "doc_id": "doc_4c2fd2bf93b06ac7",
+    "source": "<CORPUS>/DOC-028",
+    "status": "indexed"
+  },
+  "cccc8e9e59ca6284161bd726a84ee13481194a3c8fc2dc89b457d970bac99b19": {
+    "converted": "<ASSET_BASE>/converted/DOC-029.pdf",
+    "doc_id": "doc_d92b3d692a746f8d",
+    "source": "<CORPUS>/DOC-029",
+    "status": "indexed"
+  },
+  "cda481d83fd3818087bc1db78b2f13cfab0d8249b9c65c9a86abbfeaefccaefc": {
+    "converted": "<ASSET_BASE>/converted/DOC-030.pdf",
+    "doc_id": "doc_bb562ef81b765802",
+    "source": "<CORPUS>/DOC-030",
+    "status": "indexed"
+  },
+  "cff89b5ba36c85968814708178c5d155eec5d97cb50918371041ba7f0cdf9d2f": {
+    "converted": "<ASSET_BASE>/converted/DOC-031.pdf",
+    "doc_id": "doc_c13c98465a5c390f",
+    "source": "<CORPUS>/DOC-031",
+    "status": "indexed"
+  },
+  "d02256ce209d93e9c2791faf71a485168188fd639d59cabf4a4d723240c12ccf": {
+    "converted": "<ASSET_BASE>/converted/DOC-032.pdf",
+    "doc_id": "doc_0437260a681f015f",
+    "source": "<CORPUS>/DOC-032",
+    "status": "indexed"
+  },
+  "df16a37553484e01ef4c5798aa62c5d428fdcf8d8094492c44a50fbb1744f390": {
+    "converted": "<ASSET_BASE>/converted/DOC-033.pdf",
+    "doc_id": "doc_3a511bd60c69686e",
+    "source": "<CORPUS>/DOC-033",
+    "status": "indexed"
+  },
+  "eeb10e191cbca3879e7abbaa83351609fcfc71c5f83e24f6649b521f92c80e83": {
+    "converted": "<ASSET_BASE>/converted/DOC-034.pdf",
+    "doc_id": "doc_e9da8e8aa5dfb9f2",
+    "source": "<CORPUS>/DOC-034",
+    "status": "indexed"
+  },
+  "f087cbbe26fd8980574982044dd94633eaa9b04114e5f69b864430490117fd38": {
+    "converted": "<ASSET_BASE>/converted/DOC-035.pdf",
+    "doc_id": "doc_f47b6973f6f4f93e",
+    "source": "<CORPUS>/DOC-035",
+    "status": "indexed"
+  },
+  "f0b23ee368c98fccec390773a620d4dd0d6980b7a60b656cc8b9c83708890b17": {
+    "converted": "<ASSET_BASE>/converted/DOC-036.pdf",
+    "doc_id": "doc_6b07ef90daa92dc3",
+    "source": "<CORPUS>/DOC-036",
+    "status": "duplicate"
+  },
+  "f387525a9bbd751833433cfeda0ca3c3f2119b0d2dedb510cb97037a3a921231": {
+    "converted": "<ASSET_BASE>/converted/DOC-037.pdf",
+    "doc_id": "doc_e3a0b4af3249d704",
+    "source": "<CORPUS>/DOC-037",
+    "status": "indexed"
+  },
+  "f8657f216bf993f3cae0751dcbe6f992a8e4b754599ed3fdc3e6e5b652c8d499": {
+    "converted": "<ASSET_BASE>/converted/DOC-038.pdf",
+    "doc_id": "doc_5e1966d994d1ab46",
+    "source": "<CORPUS>/DOC-038",
+    "status": "indexed"
+  },
+  "fefaf94c5244a3240ebaa78f94be6fcbbbfcc8f85152e5bf1387a160dd9863cf": {
+    "converted": "<ASSET_BASE>/converted/DOC-039.pdf",
+    "doc_id": "doc_2c962d77f84d4743",
+    "source": "<CORPUS>/DOC-039",
+    "status": "indexed"
+  }
+}

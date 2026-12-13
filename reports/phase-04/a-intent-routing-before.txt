@@ -1,0 +1,11 @@
+D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+'示教器是什么' -> UNKNOWN
+'9V 电源点亮 LED 压降按多少算' -> UNKNOWN
+'二极管为啥只能一个方向通电' -> UNKNOWN
+'设备异响要上报异常' -> UNKNOWN
+'整流滤波稳压如何理解' -> ASK_STEP_KNOWLEDGE
+'机器人报警 10036 怎么处理' -> ASK_STEP_KNOWLEDGE
+'我今天训练遇到困难帮我记录' -> REQUEST_DIFFICULTY
+'今天要做什么' -> ASK_TODAY_TASK
+'我的进度如何' -> ASK_PROGRESS

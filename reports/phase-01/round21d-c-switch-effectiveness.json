@@ -1,0 +1,194 @@
+{
+ "layer12": {
+  "default": {
+   "env_candidate_k": null,
+   "svc.candidate_k": 3,
+   "svc.answer_citation_k": 3,
+   "queries": [
+    {
+     "query": "工业机器人离线编程的第二步是什么？",
+     "top_k_None": {
+      "n_candidates": 3,
+      "n_citations": 3,
+      "candidate_k_field": 3
+     },
+     "top_k_3": {
+      "n_candidates": 3,
+      "n_citations": 3,
+      "candidate_k_field": 3
+     }
+    },
+    {
+     "query": "二极管整流滤波的原理是什么？",
+     "top_k_None": {
+      "n_candidates": 3,
+      "n_citations": 3,
+      "candidate_k_field": 3
+     },
+     "top_k_3": {
+      "n_candidates": 3,
+      "n_citations": 3,
+      "candidate_k_field": 3
+     }
+    },
+    {
+     "query": "示教器的基本操作步骤是什么？",
+     "top_k_None": {
+      "n_candidates": 3,
+      "n_citations": 3,
+      "candidate_k_field": 3
+     },
+     "top_k_3": {
+      "n_candidates": 3,
+      "n_citations": 3,
+      "candidate_k_field": 3
+     }
+    },
+    {
+     "query": "工业机器人坐标系有哪几种？",
+     "top_k_None": {
+      "n_candidates": 3,
+      "n_citations": 3,
+      "candidate_k_field": 3
+     },
+     "top_k_3": {
+      "n_candidates": 3,
+      "n_citations": 3,
+      "candidate_k_field": 3
+     }
+    }
+   ]
+  },
+  "cand_k=10": {
+   "env_candidate_k": "10",
+   "svc.candidate_k": 10,
+   "svc.answer_citation_k": 3,
+   "queries": [
+    {
+     "query": "工业机器人离线编程的第二步是什么？",
+     "top_k_None": {
+      "n_candidates": 10,
+      "n_citations": 3,
+      "candidate_k_field": 10
+     },
+     "top_k_3": {
+      "n_candidates": 3,
+      "n_citations": 3,
+      "candidate_k_field": 3
+     }
+    },
+    {
+     "query": "二极管整流滤波的原理是什么？",
+     "top_k_None": {
+      "n_candidates": 10,
+      "n_citations": 3,
+      "candidate_k_field": 10
+     },
+     "top_k_3": {
+      "n_candidates": 3,
+      "n_citations": 3,
+      "candidate_k_field": 3
+     }
+    },
+    {
+     "query": "示教器的基本操作步骤是什么？",
+     "top_k_None": {
+      "n_candidates": 10,
+      "n_citations": 3,
+      "candidate_k_field": 10
+     },
+     "top_k_3": {
+      "n_candidates": 3,
+      "n_citations": 3,
+      "candidate_k_field": 3
+     }
+    },
+    {
+     "query": "工业机器人坐标系有哪几种？",
+     "top_k_None": {
+      "n_candidates": 10,
+      "n_citations": 3,
+      "candidate_k_field": 10
+     },
+     "top_k_3": {
+      "n_candidates": 3,
+      "n_citations": 3,
+      "candidate_k_field": 3
+     }
+    }
+   ]
+  }
+ },
+ "layer3_graph": {
+  "default": {
+   "env_candidate_k": null,
+   "svc_candidate_k": 3,
+   "last_search_n_candidates": 3,
+   "results": [
+    {
+     "query": "工业机器人离线编程的第二步是什么？",
+     "svc.candidate_k": 3,
+     "n_evidences": 3,
+     "n_citations_obs": null,
+     "retrieval_status": "HIT"
+    },
+    {
+     "query": "二极管整流滤波的原理是什么？",
+     "svc.candidate_k": 3,
+     "n_evidences": 3,
+     "n_citations_obs": null,
+     "retrieval_status": "HIT"
+    },
+    {
+     "query": "示教器的基本操作步骤是什么？",
+     "svc.candidate_k": 3,
+     "n_evidences": 3,
+     "n_citations_obs": null,
+     "retrieval_status": "HIT"
+    },
+    {
+     "query": "工业机器人坐标系有哪几种？",
+     "svc.candidate_k": 3,
+     "n_evidences": 3,
+     "n_citations_obs": null,
+     "retrieval_status": "HIT"
+    }
+   ]
+  },
+  "cand_k=10": {
+   "env_candidate_k": "10",
+   "svc_candidate_k": 10,
+   "last_search_n_candidates": 10,
+   "results": [
+    {
+     "query": "工业机器人离线编程的第二步是什么？",
+     "svc.candidate_k": 10,
+     "n_evidences": 3,
+     "n_citations_obs": null,
+     "retrieval_status": "HIT"
+    },
+    {
+     "query": "二极管整流滤波的原理是什么？",
+     "svc.candidate_k": 10,
+     "n_evidences": 3,
+     "n_citations_obs": null,
+     "retrieval_status": "HIT"
+    },
+    {
+     "query": "示教器的基本操作步骤是什么？",
+     "svc.candidate_k": 10,
+     "n_evidences": 3,
+     "n_citations_obs": null,
+     "retrieval_status": "HIT"
+    },
+    {
+     "query": "工业机器人坐标系有哪几种？",
+     "svc.candidate_k": 10,
+     "n_evidences": 3,
+     "n_citations_obs": null,
+     "retrieval_status": "HIT"
+    }
+   ]
+  }
+ }
+}

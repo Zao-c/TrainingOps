@@ -1,0 +1,47 @@
+============================= test session starts =============================
+platform win32 -- Python 3.9.13, pytest-8.4.2, pluggy-1.6.0 -- D:\work\2026第一学期\training-ai-platform-v2\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\work\2026第一学期\training-ai-platform-v2
+configfile: pytest.ini
+plugins: anyio-4.12.1, langsmith-0.4.37
+collecting ... collected 4 items
+
+tests/integration/test_d05_pg_migrations.py::test_D05_M1_empty_db_upgrade_creates_full_core_and_business_chains 
+[EVIDENCE] scratch_db_encoding = UTF8
+
+[EVIDENCE] core_history = [('c9d1e5f2a3b4', 'b8f4c2e61a07'), ('b8f4c2e61a07', '7e21d4a9c5f3'), ('7e21d4a9c5f3', '3c1f7a4d9b20'), ('3c1f7a4d9b20', 'd962b85a378c'), ('d962b85a378c', '')]
+
+[EVIDENCE] business_history = [('92c3f41da314', '')]
+
+[EVIDENCE] core_revision_after_upgrade = c9d1e5f2a3b4
+
+[EVIDENCE] business_revision_after_upgrade = 92c3f41da314
+
+[EVIDENCE] all_tables_after_upgrade = ['alembic_version_business', 'alembic_version_core', 'anomaly_reports', 'anomaly_verifications', 'audit_anomalies', 'audit_bookings', 'audit_records', 'audit_verifications', 'auth_login_attempts', 'auth_sessions', 'bookings', 'course_grants', 'difficulty_records', 'enrollments', 'equipment', 'material_grants', 'material_refs', 'material_shares', 'published_tasks', 'repair_tickets', 'task_claims', 'task_review_records', 'training_progress_events', 'training_runs', 'users', 'verification_records']
+
+[EVIDENCE] alembic_version_core = c9d1e5f2a3b4
+
+[EVIDENCE] alembic_version_business = 92c3f41da314
+PASSED
+tests/integration/test_d05_pg_migrations.py::test_D05_M2_upgrade_downgrade_reupgrade_roundtrip 
+[EVIDENCE] core_revision_after_downgrade_-1 = b8f4c2e61a07
+
+[EVIDENCE] core_tables_dropped_by_downgrade = ['auth_login_attempts', 'auth_sessions', 'users']
+
+[EVIDENCE] business_revision_after_downgrade_-1 = ''
+PASSED
+tests/integration/test_d05_pg_migrations.py::test_D05_M3_version_tables_are_independent 
+[EVIDENCE] version_tables_before_core_downgrade = ('c9d1e5f2a3b4', '92c3f41da314')
+
+[EVIDENCE] version_tables_after_core_downgrade = ('b8f4c2e61a07', '92c3f41da314')
+PASSED
+tests/integration/test_d05_pg_migrations.py::test_D05_M4_failed_migration_rolls_back_and_keeps_good_revision 
+[EVIDENCE] failed_migration_exception = RuntimeError: simulated DDL failure
+
+[EVIDENCE] revision_after_failed_migration = c9d1e5f2a3b4
+
+[EVIDENCE] d05_should_never_exist_present = False
+PASSED
+
+============================== 4 passed in 9.80s ==============================
+EXIT_CODE=0

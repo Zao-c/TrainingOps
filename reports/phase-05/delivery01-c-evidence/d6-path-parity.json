@@ -1,0 +1,137 @@
+{
+  "note": "真实库副本；C2 在 published_tasks 中无行（生产现状）",
+  "a_synthetic_CourseRAGService": {
+    "C1|TV-SYN-001": {
+      "resolved": true,
+      "n_citations": 3,
+      "chunk_ids": [
+        "CH-SYN-006",
+        "CH-SYN-002",
+        "CH-SYN-004"
+      ]
+    },
+    "C1|TV-SYN-OTHER-CLASS": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "message": "task_version_id 不在 class_scope_ids 推导的白名单内: TV-SYN-OTHER-CLASS"
+    },
+    "C1|TV-NOT-EXIST": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "message": "task_version_id 不在 class_scope_ids 推导的白名单内: TV-NOT-EXIST"
+    },
+    "C2|TV-SYN-001": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "message": "task_version_id 不在 class_scope_ids 推导的白名单内: TV-SYN-001"
+    },
+    "C2|TV-SYN-OTHER-CLASS": {
+      "resolved": true,
+      "n_citations": 2,
+      "chunk_ids": [
+        "CH-SYN-OTH-002",
+        "CH-SYN-OTH-001"
+      ]
+    },
+    "C2|TV-NOT-EXIST": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "message": "task_version_id 不在 class_scope_ids 推导的白名单内: TV-NOT-EXIST"
+    }
+  },
+  "b_real_library_RealLibraryRAGService": {
+    "C1|TV-SYN-001": {
+      "ok": true,
+      "resolved": true,
+      "n_citations": 3,
+      "publish_check": {
+        "question_scope": "lesson_bound",
+        "task_version_id": "TV-SYN-001",
+        "enforced": true,
+        "reason": "PUBLISHED_AND_AUTHORIZED",
+        "published_classes": [
+          "C1-SYN"
+        ]
+      }
+    },
+    "C1|TV-SYN-OTHER-CLASS": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "message": "task_version_id 不在 class_scope_ids 推导的白名单内: TV-SYN-OTHER-CLASS"
+    },
+    "C1|TV-NOT-EXIST": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "message": "task_version_id 不在 class_scope_ids 推导的白名单内: TV-NOT-EXIST"
+    },
+    "C2|TV-SYN-001": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "message": "task_version_id 不在 class_scope_ids 推导的白名单内: TV-SYN-001"
+    },
+    "C2|TV-SYN-OTHER-CLASS": {
+      "ok": false,
+      "fail_code": "FAIL_NOT_FOUND",
+      "message": "task_version_id 未在 published_tasks 中发布: TV-SYN-OTHER-CLASS"
+    },
+    "C2|TV-NOT-EXIST": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "message": "task_version_id 不在 class_scope_ids 推导的白名单内: TV-NOT-EXIST"
+    }
+  },
+  "c_tool_search_lesson_materials": {
+    "C1|TV-SYN-001": {
+      "ok": true,
+      "n": 2
+    },
+    "C1|TV-SYN-OTHER-CLASS": {
+      "ok": false,
+      "fail_code": "FAIL_NOT_FOUND",
+      "message": "unknown task_version_id"
+    },
+    "C1|TV-NOT-EXIST": {
+      "ok": false,
+      "fail_code": "FAIL_NOT_FOUND",
+      "message": "unknown task_version_id"
+    },
+    "C2|TV-SYN-001": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ",
+      "message": "task_version belongs to another class"
+    },
+    "C2|TV-SYN-OTHER-CLASS": {
+      "ok": false,
+      "fail_code": "FAIL_NOT_FOUND",
+      "message": "unknown task_version_id"
+    },
+    "C2|TV-NOT-EXIST": {
+      "ok": false,
+      "fail_code": "FAIL_NOT_FOUND",
+      "message": "unknown task_version_id"
+    }
+  },
+  "verdict": {
+    "same_task_version": "C2|TV-SYN-OTHER-CLASS",
+    "synthetic_path": {
+      "resolved": true,
+      "n_citations": 2,
+      "chunk_ids": [
+        "CH-SYN-OTH-002",
+        "CH-SYN-OTH-001"
+      ]
+    },
+    "real_library_path": {
+      "ok": false,
+      "fail_code": "FAIL_NOT_FOUND",
+      "message": "task_version_id 未在 published_tasks 中发布: TV-SYN-OTHER-CLASS"
+    },
+    "tool_path": {
+      "ok": false,
+      "fail_code": "FAIL_NOT_FOUND",
+      "message": "unknown task_version_id"
+    },
+    "synthetic_agrees_with_tool": false,
+    "real_library_agrees_with_tool": true
+  }
+}

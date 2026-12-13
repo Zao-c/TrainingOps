@@ -1,0 +1,189 @@
+{
+  "db_path": "<ASSET_BASE>/training-ai-platform-v2/assets/real/library.db",
+  "db_size": 159940608,
+  "tables": [
+    "annotations",
+    "assets",
+    "assets_fts",
+    "assets_fts_config",
+    "assets_fts_content",
+    "assets_fts_data",
+    "assets_fts_docsize",
+    "assets_fts_idx",
+    "audit_records",
+    "contexts",
+    "course_grants",
+    "difficulty_records",
+    "document_paths",
+    "documents",
+    "enrollments",
+    "knowledge_point_sources",
+    "knowledge_points",
+    "material_grants",
+    "material_refs",
+    "material_shares",
+    "occurrences",
+    "published_tasks",
+    "sources",
+    "training_runs"
+  ],
+  "ddl": {
+    "published_tasks": "CREATE TABLE published_tasks (\n\tid INTEGER NOT NULL, \n\ttask_version_id VARCHAR(64) NOT NULL, \n\tpublished_task_id VARCHAR(64) NOT NULL, \n\tclass_id VARCHAR(64) NOT NULL, \n\tgoal TEXT NOT NULL, \n\tsteps_json TEXT NOT NULL, \n\tmaterial_refs_json TEXT NOT NULL, \n\tversion INTEGER NOT NULL, \n\tPRIMARY KEY (id), \n\tUNIQUE (task_version_id)\n)",
+    "enrollments": "CREATE TABLE enrollments (\n\tid INTEGER NOT NULL, \n\tuser_id VARCHAR(64) NOT NULL, \n\tclass_id VARCHAR(64) NOT NULL, \n\trole VARCHAR(32) NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tPRIMARY KEY (id), \n\tCONSTRAINT uq_enroll UNIQUE (user_id, class_id)\n)",
+    "course_grants": "CREATE TABLE course_grants (\n\tid INTEGER NOT NULL, \n\tclass_id VARCHAR(64) NOT NULL, \n\tcourse_code VARCHAR(64) NOT NULL, \n\tgrant_id VARCHAR(64) NOT NULL, \n\toperation_id VARCHAR(64) NOT NULL, \n\tgranted_by VARCHAR(64) NOT NULL, \n\tgranted_at VARCHAR(32) NOT NULL, \n\tnote TEXT DEFAULT '' NOT NULL, \n\tcreated_at VARCHAR(32) NOT NULL, \n\tPRIMARY KEY (id), \n\tCONSTRAINT uq_course_grant UNIQUE (class_id, course_code), \n\tUNIQUE (grant_id), \n\tUNIQUE (operation_id)\n)",
+    "material_grants": "CREATE TABLE material_grants (\n\tid INTEGER NOT NULL, \n\tclass_id VARCHAR(64) NOT NULL, \n\tdoc_id VARCHAR(64) NOT NULL, \n\tcourse_code VARCHAR(64) NOT NULL, \n\tgrant_id VARCHAR(64) NOT NULL, \n\toperation_id VARCHAR(64) NOT NULL, \n\tgranted_by VARCHAR(64) NOT NULL, \n\tgranted_at VARCHAR(32) NOT NULL, \n\tnote TEXT DEFAULT '' NOT NULL, \n\tcreated_at VARCHAR(32) NOT NULL, \n\tPRIMARY KEY (id), \n\tCONSTRAINT uq_material_grant UNIQUE (class_id, doc_id), \n\tUNIQUE (grant_id), \n\tUNIQUE (operation_id)\n)",
+    "material_shares": "CREATE TABLE material_shares (\n\tid INTEGER NOT NULL, \n\tdoc_id VARCHAR(64) NOT NULL, \n\tscope VARCHAR(32) DEFAULT 'all_classes' NOT NULL, \n\tshare_id VARCHAR(64) NOT NULL, \n\toperation_id VARCHAR(64) NOT NULL, \n\tgranted_by VARCHAR(64) NOT NULL, \n\tgranted_at VARCHAR(32) NOT NULL, \n\tnote TEXT DEFAULT '' NOT NULL, \n\tcreated_at VARCHAR(32) NOT NULL, \n\tPRIMARY KEY (id), \n\tCONSTRAINT uq_material_share UNIQUE (doc_id, scope), \n\tUNIQUE (share_id), \n\tUNIQUE (operation_id)\n)",
+    "training_runs": "CREATE TABLE training_runs (\n\tid INTEGER NOT NULL, \n\ttraining_run_id VARCHAR(64) NOT NULL, \n\tuser_id VARCHAR(64) NOT NULL, \n\ttenant_id VARCHAR(64) NOT NULL, \n\tclass_id VARCHAR(64) NOT NULL, \n\tpublished_task_id VARCHAR(64) NOT NULL, \n\ttask_version_id VARCHAR(64) NOT NULL, \n\tstatus VARCHAR(32) NOT NULL, \n\tPRIMARY KEY (id), \n\tUNIQUE (training_run_id)\n)",
+    "documents": "CREATE TABLE documents (\n    doc_id TEXT PRIMARY KEY,\n    source_root TEXT NOT NULL,\n    rel_path TEXT NOT NULL,\n    abs_path TEXT NOT NULL,\n    file_class TEXT,\n    ext TEXT,\n    size_bytes INTEGER,\n    mtime TEXT,\n    sha256 TEXT NOT NULL,\n    course_code TEXT,\n    course_name TEXT,\n    title TEXT,\n    slide_count INTEGER DEFAULT 0,\n    page_count INTEGER DEFAULT 0,\n    image_occurrences INTEGER DEFAULT 0,\n    unique_images INTEGER DEFAULT 0,\n    rendered_slides INTEGER DEFAULT 0,\n    text_slides INTEGER DEFAULT 0,\n    extract_status TEXT DEFAULT 'pending',\n    sensitive_status TEXT DEFAULT '未检查',\n    sensitive_hits TEXT DEFAULT '[]',\n    warnings TEXT DEFAULT '[]',\n    indexed_at TEXT\n, usage_scope TEXT DEFAULT 'student_qa_ok', metric_eligible TEXT DEFAULT 'yes')"
+  },
+  "counts": {
+    "published_tasks": 1,
+    "enrollments": 3,
+    "course_grants": 5,
+    "material_grants": 1,
+    "material_shares": 2,
+    "training_runs": 2,
+    "documents": 530
+  },
+  "published_tasks_rows": [
+    {
+      "id": 1,
+      "task_version_id": "TV-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "class_id": "C1-SYN",
+      "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+      "steps_json": "[{\"step_no\": 1, \"title\": \"读取任务书\", \"detail\": \"确认工件坐标系\"}, {\"step_no\": 2, \"title\": \"轨迹规划\", \"detail\": \"在仿真软件中绘制路径\"}, {\"step_no\": 3, \"title\": \"提交结果\", \"detail\": \"导出程序并保存\"}]",
+      "material_refs_json": "[\"EV-SYN-001\", \"EV-SYN-002\"]",
+      "version": 1
+    }
+  ],
+  "all_enrollments": [
+    {
+      "id": 1,
+      "user_id": "U-SYN-A",
+      "class_id": "C1-SYN",
+      "role": "student",
+      "tenant_id": "TEN-SYN"
+    },
+    {
+      "id": 2,
+      "user_id": "U-SYN-B",
+      "class_id": "C2-SYN",
+      "role": "student",
+      "tenant_id": "TEN-SYN"
+    },
+    {
+      "id": 3,
+      "user_id": "U-SYN-T1",
+      "class_id": "C1-SYN",
+      "role": "teacher",
+      "tenant_id": "TEN-SYN"
+    }
+  ],
+  "all_course_grants": [
+    {
+      "id": 1,
+      "class_id": "C1-SYN",
+      "course_code": "ELEC",
+      "grant_id": "GRC-5055a2daa407",
+      "operation_id": "OP-GRANT-C1-ELEC",
+      "granted_by": "SEED-SYSTEM",
+      "granted_at": "2026-11-09 20:57:16+0800",
+      "note": "C1-SYN 授权课程：电子技术",
+      "created_at": "2026-11-09 20:57:16+0800"
+    },
+    {
+      "id": 2,
+      "class_id": "C1-SYN",
+      "course_code": "ROB-OFL",
+      "grant_id": "GRC-184c12d28db1",
+      "operation_id": "OP-GRANT-C1-ROB-OFL",
+      "granted_by": "SEED-SYSTEM",
+      "granted_at": "2026-11-09 20:57:16+0800",
+      "note": "C1-SYN 授权课程：工业机器人离线编程",
+      "created_at": "2026-11-09 20:57:16+0800"
+    },
+    {
+      "id": 3,
+      "class_id": "C1-SYN",
+      "course_code": "RAG-V1",
+      "grant_id": "GRC-c5410d9ab105",
+      "operation_id": "OP-GRANT-C1-RAG-V1",
+      "granted_by": "SEED-SYSTEM",
+      "granted_at": "2026-11-09 20:57:16+0800",
+      "note": "C1-SYN 授权课程：Rag class",
+      "created_at": "2026-11-09 20:57:16+0800"
+    },
+    {
+      "id": 4,
+      "class_id": "C1-SYN",
+      "course_code": "PLAN-918",
+      "grant_id": "GRC-1f68646a5f65",
+      "operation_id": "OP-GRANT-C1-PLAN-918",
+      "granted_by": "SEED-SYSTEM",
+      "granted_at": "2026-11-09 20:57:16+0800",
+      "note": "C1-SYN 授权课程：918 制教学计划表及教案",
+      "created_at": "2026-11-09 20:57:16+0800"
+    },
+    {
+      "id": 5,
+      "class_id": "C2-SYN",
+      "course_code": "ROB-OP",
+      "grant_id": "GRC-8fbae2220e73",
+      "operation_id": "OP-GRANT-C2-ROB-OP",
+      "granted_by": "SEED-SYSTEM",
+      "granted_at": "2026-11-09 20:57:16+0800",
+      "note": "C2-SYN 授权课程：工业机器人操作与编程",
+      "created_at": "2026-11-09 20:57:16+0800"
+    }
+  ],
+  "all_material_grants": [
+    {
+      "id": 1,
+      "class_id": "C2-SYN",
+      "doc_id": "doc_4c9041c572140bdc",
+      "course_code": "ROB-OP",
+      "grant_id": "GRM-396d21ee739d",
+      "operation_id": "OP-GRANT-C2-DOC-ROBOP-1",
+      "granted_by": "SEED-SYSTEM",
+      "granted_at": "2026-11-09 20:57:16+0800",
+      "note": "C2-SYN 单文档授权：ROB-OP 一份 SAFE 文档（course_code 仅作审计镜像）",
+      "created_at": "2026-11-09 20:57:16+0800"
+    }
+  ],
+  "all_material_shares": [
+    {
+      "id": 1,
+      "doc_id": "doc_df530d4ea4f229c3",
+      "scope": "all_classes",
+      "share_id": "SHR-f5f500feb8ed",
+      "operation_id": "OP-SHARE-PUBLIC-ELEC-001",
+      "granted_by": "SEED-SYSTEM",
+      "granted_at": "2026-11-09 20:57:16+0800",
+      "note": "公共共享：电子技术第 1 周教师讲稿（真实 SAFE 文档）",
+      "created_at": "2026-11-09 20:57:16+0800"
+    },
+    {
+      "id": 2,
+      "doc_id": "doc_public_sample_001",
+      "scope": "all_classes",
+      "share_id": "SHR-952523ce4c1d",
+      "operation_id": "OP-SHARE-PUBLIC-GHOST-001",
+      "granted_by": "SEED-SYSTEM",
+      "granted_at": "2026-11-09 20:57:16+0800",
+      "note": "公共共享样例：id 存在但真实库无此文档行 → 作用域含该 id 但检索不会命中",
+      "created_at": "2026-11-09 20:57:16+0800"
+    }
+  ],
+  "training_runs_cols": [
+    "id",
+    "training_run_id",
+    "user_id",
+    "tenant_id",
+    "class_id",
+    "published_task_id",
+    "task_version_id",
+    "status"
+  ],
+  "training_runs_syn": "ERR: no such column: run_id"
+}

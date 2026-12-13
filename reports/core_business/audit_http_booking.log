@@ -1,0 +1,44 @@
+D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+[HTTP] H0_health GET /api/health -> 200
+{"ok": true, "service": "V2 local demo", "db": "SQLite (core, LOCAL SUBSTITUTE - not a real PostgreSQL run)", "checkpointer": "SqliteSaver (checkpoint, LOCAL SUBSTITUTE - not a real PostgreSQL run)", "persistence": {"core": {"backend": "sqlite"}, "business": {"backend": "sqlite"}, "checkpoint": {"backend": "sqlite"}, "postgres_configured": false, "env_names": ["V2_PG_CORE_DSN", "V2_PG_BIZ_DSN", "V2_PG_CKPT_DSN"]}, "router": "deterministic keyword router (local substitute)", "router_mode": "local_substitute", "router_is_local_substitute": true, "model_role": "intent_routing_only", "model_role_note": "The real model only classifies the student's intent and may choose a whitelisted read-only tool. Answers come from the authorized task book / course materials, and every write still needs a human confirmation plus a DB transaction.", "rag_enabled": true, "rag_source": "library", "rag_default": "library", "rag_query_mode": "baseline", "rag_library_available": true, "authz_contract_version": "material-scope-v1", "authz_enforced": true, "authz_provisioned": true, "vision": "not_configured", "vision_role": "observation_only", "vision_role_note": "The vision model only reports what is visibl
+
+[HTTP] H1_equipment GET /api/booking/equipment -> 200
+{"ok": true, "local_substitute": true, "equipment": [{"equipment_id": "EQ-SYN-BUS-001", "class_id": "C1-SYN", "status": "available"}, {"equipment_id": "EQ-SYN-BUS-002", "class_id": "C1-SYN", "status": "available"}], "note": "仅列出本班设备；跨班设备不出现在结果里。"}
+
+[HTTP] H2_create POST /api/booking/create -> 200
+{"ok": true, "local_substitute": true, "result": {"record_id": "BK-eb73757dc5f7", "operation_id": "OP-AUDIT-BK-1", "created": true, "status": "pending", "trace_id": "TRC-52fb220c23ee", "masked_trace": {"trace_id": "TRC-52fb220c23ee", "request_id": "REQ-9398b40bbff3", "node_name": "", "tool_name": "create_booking", "response_status": "ok", "error_category": "", "user_hash": "ccec4bcbb4a2", "tenant_id": "TEN-SYN", "class_scope_ids": ["C1-SYN", "CLASS-SYN-BUS-1"], "training_run_id": "", "thread_id": "", "model_id": "", "prompt_version": "", "validation_result": "", "evidence_ids": [], "duration_ms": 0, "operation_id": "OP-AUDIT-BK-1", "record_id": "BK-eb73757dc5f7"}, "extra": {"idempotent": false, "equipment_id": "EQ-SYN-BUS-001", "time_slot": "2026-11-20T08:00"}}}
+
+[HTTP] H3_duplicate_slot POST /api/booking/create -> 400
+{"ok": false, "fail_code": "FAIL_BUSINESS_VALIDATION", "message": "double booking: equipment+time_slot already pending/approved", "detail": {}}
+
+[HTTP] H4_idempotent_replay POST /api/booking/create -> 200
+{"ok": true, "local_substitute": true, "result": {"record_id": "BK-eb73757dc5f7", "operation_id": "OP-AUDIT-BK-1", "created": false, "status": "pending", "trace_id": "TRC-bfb0f4c09a4c", "masked_trace": {"trace_id": "TRC-bfb0f4c09a4c", "request_id": "REQ-5e35f2d8be46", "node_name": "", "tool_name": "create_booking", "response_status": "idempotent_hit", "error_category": "", "user_hash": "ccec4bcbb4a2", "tenant_id": "TEN-SYN", "class_scope_ids": ["C1-SYN", "CLASS-SYN-BUS-1"], "training_run_id": "", "thread_id": "", "model_id": "", "prompt_version": "", "validation_result": "", "evidence_ids": [], "duration_ms": 0, "operation_id": "OP-AUDIT-BK-1", "record_id": "BK-eb73757dc5f7"}, "extra": {"idempotent": true, "equipment_id": "EQ-SYN-BUS-001", "time_slot": "2026-11-20T08:00"}}}
+
+[HTTP] H5_student_cannot_approve POST /api/booking/approve -> 403
+{"ok": false, "fail_code": "FAIL_AUTHZ", "message": "only a teacher/admin may perform this action", "detail": {}}
+
+[HTTP] H6_teacher_approve POST /api/booking/approve -> 200
+{"ok": true, "local_substitute": true, "result": {"record_id": "BK-eb73757dc5f7", "operation_id": "DECIDE-BK-eb73757dc5f7", "created": true, "status": "approved", "trace_id": "TRC-404d8c0d67b1", "masked_trace": {"trace_id": "TRC-404d8c0d67b1", "request_id": "REQ-c43a2071e90a", "node_name": "", "tool_name": "approve_booking", "response_status": "ok", "error_category": "", "user_hash": "3277a6c47684", "tenant_id": "TEN-SYN", "class_scope_ids": ["C1-SYN", "CLASS-SYN-BUS-1"], "training_run_id": "", "thread_id": "", "model_id": "", "prompt_version": "", "validation_result": "", "evidence_ids": [], "duration_ms": 0, "operation_id": "DECIDE-BK-eb73757dc5f7", "record_id": "BK-eb73757dc5f7"}, "extra": {"decision": "approved", "class_id": "C1-SYN"}}, "note": "仅教师可审批；仅 pending 可迁移。"}
+
+[HTTP] H7_crossclass_equipment GET /api/booking/equipment -> 200
+{"ok": true, "local_substitute": true, "equipment": [{"equipment_id": "EQ-SYN-BUS-003", "class_id": "C2-SYN", "status": "available"}], "note": "仅列出本班设备；跨班设备不出现在结果里。"}
+
+[HTTP] H8_repair POST /api/booking/repair -> 200
+{"ok": true, "local_substitute": true, "result": {"record_id": "TK-d9e041858d46", "operation_id": "RP-fc15f5aeb6db", "created": true, "status": "open", "trace_id": "TRC-642f389f5368", "masked_trace": {"trace_id": "TRC-642f389f5368", "request_id": "REQ-c10c38259468", "node_name": "", "tool_name": "report_repair", "response_status": "ok", "error_category": "", "user_hash": "ccec4bcbb4a2", "tenant_id": "TEN-SYN", "class_scope_ids": ["C1-SYN", "CLASS-SYN-BUS-1"], "training_run_id": "", "thread_id": "", "model_id": "", "prompt_version": "", "validation_result": "", "evidence_ids": [], "duration_ms": 0, "operation_id": "RP-fc15f5aeb6db", "record_id": "TK-d9e041858d46"}, "extra": {"equipment_id": "EQ-SYN-BUS-002", "equipment_status": "in_repair"}}}
+
+[HTTP] H9_book_in_repair POST /api/booking/create -> 400
+{"ok": false, "fail_code": "FAIL_BUSINESS_VALIDATION", "message": "equipment is in_repair, cannot be booked", "detail": {}}
+
+[HTTP] H10_close_repair POST /api/booking/close -> 200
+{"ok": true, "local_substitute": true, "result": {"record_id": "TK-d9e041858d46", "operation_id": "CLOSE-TK-d9e041858d46", "created": true, "status": "closed", "trace_id": "TRC-5c4426a1e20a", "masked_trace": {"trace_id": "TRC-5c4426a1e20a", "request_id": "REQ-ae9ec00d4dc2", "node_name": "", "tool_name": "close_repair", "response_status": "ok", "error_category": "", "user_hash": "3277a6c47684", "tenant_id": "TEN-SYN", "class_scope_ids": ["C1-SYN", "CLASS-SYN-BUS-1"], "training_run_id": "", "thread_id": "", "model_id": "", "prompt_version": "", "validation_result": "", "evidence_ids": [], "duration_ms": 0, "operation_id": "CLOSE-TK-d9e041858d46", "record_id": "TK-d9e041858d46"}, "extra": {"equipment_id": "EQ-SYN-BUS-002", "equipment_status": "available"}}, "note": "仅教师可关闭工单并恢复设备 available。"}
+
+[HTTP] H11_no_list_route GET /api/booking/list -> 404
+{"ok": false, "fail_code": "FAIL_NOT_FOUND", "message": "no such route: GET /api/booking/list"}
+
+[HTTP] H12_no_cancel_route POST /api/booking/cancel -> 404
+{"ok": false, "fail_code": "FAIL_NOT_FOUND", "message": "no such route: POST /api/booking/cancel"}
+
+[SUMMARY] total=13 statuses=[200, 200, 200, 400, 200, 403, 200, 200, 200, 400, 200, 404, 404]
+EXIT_CODE=0

@@ -1,0 +1,16 @@
+PG OBSERVATION (read-only, no auth change)
+CAPTURED: 2026-11-10T13:43:14+08:00
+--- netstat 5433 ---
+  TCP    127.0.0.1:5433         0.0.0.0:0              LISTENING       20612
+--- pg_isready ---
+127.0.0.1:5433 - accepting connections
+--- V2_PG env names only ---
+NO V2_PG_* DSN in session
+--- pg_hba (read-only, unmodified) ---
+local   all             all                                     trust
+host    all             all             127.0.0.1/32            scram-sha-256
+host    all             all             ::1/128                 scram-sha-256
+local   replication     all                                     trust
+host    replication     all             127.0.0.1/32            scram-sha-256
+host    replication     all             ::1/128                 scram-sha-256
+CONCLUSION: PostgreSQL integration NOT PERFORMED (no authorized V2_PG_* DSN; blocked credential file not read; pg_hba.conf not modified; SQLite/loopback results are NOT PG evidence).

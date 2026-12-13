@@ -1,0 +1,2437 @@
+{
+ "schema_version": "rag-round06-blind-eval/1",
+ "generated_at": "2026-11-10T13:40:00+08:00",
+ "golden_sha256": "e26672f59c6668bf3d0a2afed801ad2496d7115536238c482e252eefd8be0a88",
+ "frozen_at": "2026-11-10T13:20:00+08:00",
+ "k": 5,
+ "db": "library.db",
+ "n_samples": 30,
+ "modes": {
+  "baseline": {
+   "available": true,
+   "reason": ""
+  },
+  "improved": {
+   "available": true,
+   "reason": ""
+  },
+  "multipath": {
+   "available": true,
+   "reason": "search(multipath=True, fusion='rrf')"
+  }
+ },
+ "aggregates": {
+  "baseline": {
+   "3": {
+    "k": 3,
+    "n_samples": 30,
+    "n_positive": 25,
+    "n_no_answer": 5,
+    "recall_at_k": 0.64,
+    "precision_at_k": 0.2133333333333333,
+    "mrr": 0.4600000000000001,
+    "false_citation_rate": 0.8222222222222222,
+    "abstain_rate_on_no_answer": 0.0,
+    "total_citations": 90,
+    "cross_course_error_citations": 0
+   },
+   "5": {
+    "k": 5,
+    "n_samples": 30,
+    "n_positive": 25,
+    "n_no_answer": 5,
+    "recall_at_k": 0.76,
+    "precision_at_k": 0.15200000000000005,
+    "mrr": 0.486,
+    "false_citation_rate": 0.8733333333333335,
+    "abstain_rate_on_no_answer": 0.0,
+    "total_citations": 150,
+    "cross_course_error_citations": 0
+   }
+  },
+  "improved": {
+   "3": {
+    "k": 3,
+    "n_samples": 30,
+    "n_positive": 25,
+    "n_no_answer": 5,
+    "recall_at_k": 0.8,
+    "precision_at_k": 0.26666666666666655,
+    "mrr": 0.5866666666666667,
+    "false_citation_rate": 0.7444444444444444,
+    "abstain_rate_on_no_answer": 0.2,
+    "total_citations": 87,
+    "cross_course_error_citations": 0
+   },
+   "5": {
+    "k": 5,
+    "n_samples": 30,
+    "n_positive": 25,
+    "n_no_answer": 5,
+    "recall_at_k": 0.8,
+    "precision_at_k": 0.16000000000000003,
+    "mrr": 0.5866666666666667,
+    "false_citation_rate": 0.8333333333333335,
+    "abstain_rate_on_no_answer": 0.2,
+    "total_citations": 145,
+    "cross_course_error_citations": 0
+   }
+  },
+  "multipath": {
+   "3": {
+    "k": 3,
+    "n_samples": 30,
+    "n_positive": 25,
+    "n_no_answer": 5,
+    "recall_at_k": 0.84,
+    "precision_at_k": 0.2799999999999999,
+    "mrr": 0.62,
+    "false_citation_rate": 0.6666666666666666,
+    "abstain_rate_on_no_answer": 0.6,
+    "total_citations": 81,
+    "cross_course_error_citations": 0
+   },
+   "5": {
+    "k": 5,
+    "n_samples": 30,
+    "n_positive": 25,
+    "n_no_answer": 5,
+    "recall_at_k": 0.84,
+    "precision_at_k": 0.16800000000000004,
+    "mrr": 0.62,
+    "false_citation_rate": 0.7600000000000002,
+    "abstain_rate_on_no_answer": 0.6,
+    "total_citations": 135,
+    "cross_course_error_citations": 0
+   }
+  }
+ },
+ "paired_deltas_vs_baseline": {
+  "improved": {
+   "k3": {
+    "recall": {
+     "mean_delta": 0.13333333333333333,
+     "ci95": [
+      0.0,
+      0.3
+     ],
+     "improved_ids": [
+      "B04",
+      "B05",
+      "B09",
+      "B10",
+      "B11"
+     ],
+     "regressed_ids": [
+      "B15"
+     ],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B06",
+      "B07",
+      "B08",
+      "B12",
+      "B13",
+      "B14",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05"
+     ]
+    },
+    "precision": {
+     "mean_delta": 0.04444444444444444,
+     "ci95": [
+      0.0,
+      0.1
+     ],
+     "improved_ids": [
+      "B04",
+      "B05",
+      "B09",
+      "B10",
+      "B11"
+     ],
+     "regressed_ids": [
+      "B15"
+     ],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B06",
+      "B07",
+      "B08",
+      "B12",
+      "B13",
+      "B14",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05"
+     ]
+    },
+    "rr": {
+     "mean_delta": 0.10555555555555556,
+     "ci95": [
+      0.016666666666666666,
+      0.2222222222222222
+     ],
+     "improved_ids": [
+      "B04",
+      "B05",
+      "B06",
+      "B09",
+      "B10",
+      "B11"
+     ],
+     "regressed_ids": [
+      "B15"
+     ],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B07",
+      "B08",
+      "B12",
+      "B13",
+      "B14",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05"
+     ]
+    },
+    "false_citation_rate": {
+     "mean_delta": -0.07777777777777778,
+     "ci95": [
+      -0.16666666666666666,
+      -0.011111111111111112
+     ],
+     "improved_ids": [
+      "B04",
+      "B05",
+      "B09",
+      "B10",
+      "B11",
+      "N05"
+     ],
+     "regressed_ids": [
+      "B15"
+     ],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B06",
+      "B07",
+      "B08",
+      "B12",
+      "B13",
+      "B14",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02",
+      "N03",
+      "N04"
+     ]
+    },
+    "abstain": {
+     "mean_delta": 0.03333333333333333,
+     "ci95": [
+      0.0,
+      0.1
+     ],
+     "improved_ids": [
+      "N05"
+     ],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02",
+      "N03",
+      "N04"
+     ]
+    }
+   },
+   "k5": {
+    "recall": {
+     "mean_delta": 0.03333333333333333,
+     "ci95": [
+      -0.06666666666666667,
+      0.13333333333333333
+     ],
+     "improved_ids": [
+      "B04",
+      "B05"
+     ],
+     "regressed_ids": [
+      "B15"
+     ],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05"
+     ]
+    },
+    "precision": {
+     "mean_delta": 0.006666666666666667,
+     "ci95": [
+      -0.013333333333333334,
+      0.02666666666666667
+     ],
+     "improved_ids": [
+      "B04",
+      "B05"
+     ],
+     "regressed_ids": [
+      "B15"
+     ],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05"
+     ]
+    },
+    "rr": {
+     "mean_delta": 0.08388888888888887,
+     "ci95": [
+      0.005555555555555556,
+      0.18555555555555556
+     ],
+     "improved_ids": [
+      "B04",
+      "B05",
+      "B06",
+      "B09",
+      "B10",
+      "B11"
+     ],
+     "regressed_ids": [
+      "B15"
+     ],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B07",
+      "B08",
+      "B12",
+      "B13",
+      "B14",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05"
+     ]
+    },
+    "false_citation_rate": {
+     "mean_delta": -0.04,
+     "ci95": [
+      -0.12000000000000002,
+      0.006666666666666665
+     ],
+     "improved_ids": [
+      "B04",
+      "B05",
+      "N05"
+     ],
+     "regressed_ids": [
+      "B15"
+     ],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02",
+      "N03",
+      "N04"
+     ]
+    },
+    "abstain": {
+     "mean_delta": 0.03333333333333333,
+     "ci95": [
+      0.0,
+      0.1
+     ],
+     "improved_ids": [
+      "N05"
+     ],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02",
+      "N03",
+      "N04"
+     ]
+    }
+   }
+  },
+  "multipath": {
+   "k3": {
+    "recall": {
+     "mean_delta": 0.16666666666666666,
+     "ci95": [
+      0.03333333333333333,
+      0.3
+     ],
+     "improved_ids": [
+      "B04",
+      "B05",
+      "B09",
+      "B10",
+      "B11"
+     ],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B06",
+      "B07",
+      "B08",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05"
+     ]
+    },
+    "precision": {
+     "mean_delta": 0.05555555555555555,
+     "ci95": [
+      0.01111111111111111,
+      0.1
+     ],
+     "improved_ids": [
+      "B04",
+      "B05",
+      "B09",
+      "B10",
+      "B11"
+     ],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B06",
+      "B07",
+      "B08",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05"
+     ]
+    },
+    "rr": {
+     "mean_delta": 0.13333333333333333,
+     "ci95": [
+      0.03888888888888889,
+      0.2555555555555556
+     ],
+     "improved_ids": [
+      "B04",
+      "B05",
+      "B06",
+      "B09",
+      "B10",
+      "B11"
+     ],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B07",
+      "B08",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05"
+     ]
+    },
+    "false_citation_rate": {
+     "mean_delta": -0.15555555555555556,
+     "ci95": [
+      -0.27777777777777773,
+      -0.055555555555555566
+     ],
+     "improved_ids": [
+      "B04",
+      "B05",
+      "B09",
+      "B10",
+      "B11",
+      "N03",
+      "N04",
+      "N05"
+     ],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B06",
+      "B07",
+      "B08",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02"
+     ]
+    },
+    "abstain": {
+     "mean_delta": 0.1,
+     "ci95": [
+      0.0,
+      0.2
+     ],
+     "improved_ids": [
+      "N03",
+      "N04",
+      "N05"
+     ],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02"
+     ]
+    }
+   },
+   "k5": {
+    "recall": {
+     "mean_delta": 0.06666666666666667,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "improved_ids": [
+      "B04",
+      "B05"
+     ],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05"
+     ]
+    },
+    "precision": {
+     "mean_delta": 0.013333333333333334,
+     "ci95": [
+      0.0,
+      0.03333333333333333
+     ],
+     "improved_ids": [
+      "B04",
+      "B05"
+     ],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05"
+     ]
+    },
+    "rr": {
+     "mean_delta": 0.11166666666666665,
+     "ci95": [
+      0.023888888888888887,
+      0.22555555555555556
+     ],
+     "improved_ids": [
+      "B04",
+      "B05",
+      "B06",
+      "B09",
+      "B10",
+      "B11"
+     ],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B07",
+      "B08",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05"
+     ]
+    },
+    "false_citation_rate": {
+     "mean_delta": -0.11333333333333333,
+     "ci95": [
+      -0.23333333333333334,
+      -0.01333333333333333
+     ],
+     "improved_ids": [
+      "B04",
+      "B05",
+      "N03",
+      "N04",
+      "N05"
+     ],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02"
+     ]
+    },
+    "abstain": {
+     "mean_delta": 0.1,
+     "ci95": [
+      0.0,
+      0.2
+     ],
+     "improved_ids": [
+      "N03",
+      "N04",
+      "N05"
+     ],
+     "regressed_ids": [],
+     "unchanged_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "N01",
+      "N02"
+     ]
+    }
+   }
+  }
+ },
+ "per_sample": {
+  "baseline": {
+   "k3": {
+    "B01": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B02": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B03": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B04": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B05": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B06": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.3333333333333333,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B07": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B08": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B09": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B10": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B11": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B12": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B13": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B14": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B15": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.3333333333333333,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B16": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B17": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B18": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B19": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B20": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B21": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.3333333333333333,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B22": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B23": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B24": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B25": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "N01": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "N02": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "N03": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "N04": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "N05": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    }
+   },
+   "k5": {
+    "B01": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B02": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B03": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B04": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B05": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B06": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.3333333333333333,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B07": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B08": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B09": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.25,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B10": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.2,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B11": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.2,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B12": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B13": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B14": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B15": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.3333333333333333,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B16": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B17": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B18": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B19": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B20": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B21": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.3333333333333333,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B22": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B23": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B24": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B25": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "N01": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "N02": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "N03": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "N04": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "N05": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    }
+   }
+  },
+  "improved": {
+   "k3": {
+    "B01": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B02": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B03": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B04": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B05": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B06": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B07": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B08": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B09": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.3333333333333333,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B10": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B11": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B12": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B13": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B14": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B15": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B16": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B17": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B18": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B19": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B20": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B21": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.3333333333333333,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B22": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B23": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B24": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B25": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "N01": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "N02": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "N03": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "N04": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "N05": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 0.0,
+     "abstain": 1.0,
+     "n_citations": 0
+    }
+   },
+   "k5": {
+    "B01": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B02": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B03": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B04": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B05": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B06": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B07": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B08": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B09": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.3333333333333333,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B10": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B11": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B12": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B13": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B14": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B15": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B16": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B17": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B18": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B19": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B20": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B21": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.3333333333333333,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B22": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B23": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B24": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B25": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "N01": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "N02": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "N03": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "N04": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "N05": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 0.0,
+     "abstain": 1.0,
+     "n_citations": 0
+    }
+   }
+  },
+  "multipath": {
+   "k3": {
+    "B01": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B02": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B03": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B04": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B05": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B06": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B07": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B08": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B09": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.3333333333333333,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B10": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B11": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B12": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B13": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B14": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B15": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.3333333333333333,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B16": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B17": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B18": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 1.0,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B19": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B20": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B21": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.3333333333333333,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B22": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B23": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B24": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "B25": {
+     "recall": 1.0,
+     "precision": 0.3333333333333333,
+     "rr": 0.5,
+     "false_citation_rate": 0.6666666666666666,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "N01": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "N02": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 3
+    },
+    "N03": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 0.0,
+     "abstain": 1.0,
+     "n_citations": 0
+    },
+    "N04": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 0.0,
+     "abstain": 1.0,
+     "n_citations": 0
+    },
+    "N05": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 0.0,
+     "abstain": 1.0,
+     "n_citations": 0
+    }
+   },
+   "k5": {
+    "B01": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B02": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B03": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B04": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B05": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B06": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B07": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B08": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B09": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.3333333333333333,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B10": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B11": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B12": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B13": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B14": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B15": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.3333333333333333,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B16": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B17": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B18": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 1.0,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B19": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B20": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B21": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.3333333333333333,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B22": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B23": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B24": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "B25": {
+     "recall": 1.0,
+     "precision": 0.2,
+     "rr": 0.5,
+     "false_citation_rate": 0.8,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "N01": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "N02": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 1.0,
+     "abstain": 0.0,
+     "n_citations": 5
+    },
+    "N03": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 0.0,
+     "abstain": 1.0,
+     "n_citations": 0
+    },
+    "N04": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 0.0,
+     "abstain": 1.0,
+     "n_citations": 0
+    },
+    "N05": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "rr": 0.0,
+     "false_citation_rate": 0.0,
+     "abstain": 1.0,
+     "n_citations": 0
+    }
+   }
+  }
+ },
+ "notes": [
+  "不以样本条数多作为有效理由；逐样本 delta 与配对 bootstrap 95% CI 并列。",
+  "cross_course_error_citations 恒为 0 是硬护栏（SQL 授权下推），任一模式非 0 即判失败。",
+  "Q10 口径：5 份同页不同导出副本，按内容去重后代表页语义等价但 chunk_id 不同；若标注只保留一个 id，Recall 会变 0，属标注口径而非检索退化，报告如实写明，不要求关掉去重。",
+  "PG 集成 NOT PERFORMED（无 V2_PG_* DSN；未读凭据文件 / 未改 pg_hba.conf / 未设假 DSN）。"
+ ]
+}

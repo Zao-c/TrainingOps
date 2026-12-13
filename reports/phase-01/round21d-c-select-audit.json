@@ -1,0 +1,1571 @@
+{
+ "n": 69,
+ "gt_in_cand": 56,
+ "gt_in_sel": 56,
+ "dropped": 0,
+ "gate_killed": 0,
+ "rows": [
+  {
+   "sample_id": "R20-D-001",
+   "sub_id": "S1",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "时序电路分析时一般要先写出哪几种方程？",
+   "expected": [
+    "REAL-doc_8ccfb7faf0205483-9"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_8ccfb7faf0205483-9": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-001",
+   "sub_id": "S2",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "用集成计数器做任意进制计数器时，同步级联有哪两种接法？",
+   "expected": [
+    "REAL-doc_8ccfb7faf0205483-58"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_8ccfb7faf0205483-58": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-001",
+   "sub_id": "S3",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "简易频率计数码管不显示时应该按什么顺序逐级排查？",
+   "expected": [
+    "REAL-doc_8ccfb7faf0205483-132"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_8ccfb7faf0205483-132": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-002",
+   "sub_id": "S1",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "用万用表怎么区分双向晶闸管的门极和主端子？",
+   "expected": [
+    "REAL-doc_c13c98465a5c390f-49"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_c13c98465a5c390f-49": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-002",
+   "sub_id": "S2",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "双向可控硅的四种触发方式分别落在哪个象限？",
+   "expected": [
+    "REAL-doc_c13c98465a5c390f-22"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_c13c98465a5c390f-22": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-003",
+   "sub_id": "S1",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "电力安全工作规程里哪些工作应该填用第二种工作票？",
+   "expected": [
+    "REAL-doc_418d45c42eab58c6-55"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_418d45c42eab58c6-55": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-003",
+   "sub_id": "S2",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？",
+   "expected": [
+    "REAL-doc_418d45c42eab58c6-48"
+   ],
+   "gt_in_cand": false,
+   "gt_in_sel": false,
+   "n_cand": 0,
+   "n_sel": 0,
+   "gt_gate_reasons": {},
+   "gate_reasons_all": {},
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-004",
+   "sub_id": "S1",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "逻辑代数里的变量能取哪些值，0 和 1 表示数值大小吗？",
+   "expected": [
+    "REAL-doc_cc538688833ba5cf-27"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_cc538688833ba5cf-27": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-004",
+   "sub_id": "S2",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "二极管的单向导电性在正偏和反偏时分别是什么表现？",
+   "expected": [
+    "REAL-doc_cc538688833ba5cf-40"
+   ],
+   "gt_in_cand": false,
+   "gt_in_sel": false,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {},
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-005",
+   "sub_id": "S1",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "发光二极管正向导通电压大概多少、正常工作电流范围是多少？",
+   "expected": [
+    "REAL-doc_a8b8642ea125a53b-29"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_a8b8642ea125a53b-29": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-005",
+   "sub_id": "S2",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "理想运放的几个理想化参数分别趋向什么值？",
+   "expected": [
+    "REAL-doc_b4e3d8d54ae3673d-27"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_b4e3d8d54ae3673d-27": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-006",
+   "sub_id": "S1",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "工业机器人手动运行这一章建议多少课时、授课地点在哪？",
+   "expected": [
+    "REAL-doc_772e6098bf7f81c1-1"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_772e6098bf7f81c1-1": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-006",
+   "sub_id": "S2",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板？",
+   "expected": [
+    "REAL-doc_93379c66a4647558-1"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_93379c66a4647558-1": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-007",
+   "sub_id": "S1",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么？",
+   "expected": [
+    "REAL-doc_9f2e23661b5f84d6-6"
+   ],
+   "gt_in_cand": false,
+   "gt_in_sel": false,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {},
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-007",
+   "sub_id": "S2",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+   "expected": [
+    "REAL-doc_9f2e23661b5f84d6-13"
+   ],
+   "gt_in_cand": false,
+   "gt_in_sel": false,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {},
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-008",
+   "sub_id": "S1",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "直流稳压电源一般由哪几个环节组成，每个环节把电压变成什么样？",
+   "expected": [
+    "REAL-doc_caebd8beb40c8b40-62"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_caebd8beb40c8b40-62": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-008",
+   "sub_id": "S2",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "往硅或锗里掺五价元素和掺三价元素，多数载流子分别是什么？",
+   "expected": [
+    "REAL-doc_caebd8beb40c8b40-10"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_caebd8beb40c8b40-10": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-009",
+   "sub_id": "S1",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "共射放大电路里集电极电阻和基极电阻各自起什么作用？",
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-27"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_e9a304e1f62c4c83-27": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-009",
+   "sub_id": "S2",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "什么叫反馈，正反馈和负反馈分别让输出量怎么变？",
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-73"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_e9a304e1f62c4c83-73": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-010",
+   "sub_id": "S1",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "工作点过低引起的失真叫什么，NPN 和 PNP 管分别在哪一侧失真？",
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-48"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 4,
+   "gt_gate_reasons": {
+    "REAL-doc_e9a304e1f62c4c83-48": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 4,
+    "ENTITY_NOT_IN_CANDIDATE": 6
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-010",
+   "sub_id": "S2",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "测得三极管三个电极电位后，怎么判断它工作在放大、饱和还是截止？",
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-16"
+   ],
+   "gt_in_cand": false,
+   "gt_in_sel": false,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {},
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-011",
+   "sub_id": "S1",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "画放大电路交流通路有哪两条原则？",
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-37"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_e9a304e1f62c4c83-37": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-011",
+   "sub_id": "S2",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "滞回比较器靠什么产生回差，改变什么可以调整门限电平？",
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-88"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_e9a304e1f62c4c83-88": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-012",
+   "sub_id": "S1",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "三极管内部三块半导体的结构特点是什么，基区为什么要做得很薄？",
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-5"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_e9a304e1f62c4c83-5": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-012",
+   "sub_id": "S2",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "电容滤波时电容什么时候充电、什么时候放电？",
+   "expected": [
+    "REAL-doc_1f9e1d31cf6df4a6-102"
+   ],
+   "gt_in_cand": false,
+   "gt_in_sel": false,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {},
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-013",
+   "sub_id": "S1",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "产线上直接拿真机调程序会付出哪几类代价？",
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-9"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_3e46bb9bddc8fe88-9": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-013",
+   "sub_id": "S2",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "RobotStudio 能提前回答哪几个工程问题？",
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-11"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 7,
+   "gt_gate_reasons": {
+    "REAL-doc_3e46bb9bddc8fe88-11": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 7,
+    "ENTITY_NOT_IN_CANDIDATE": 3
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-014",
+   "sub_id": "S1",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "六轴机器人为什么正好六根轴，自由度和位置姿态怎么对应？",
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-15"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_3e46bb9bddc8fe88-15": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-014",
+   "sub_id": "S2",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "机器人描述一个目标位姿要给出几个数、分别是哪几个？",
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-14"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 1,
+   "gt_gate_reasons": {
+    "REAL-doc_3e46bb9bddc8fe88-14": "OK"
+   },
+   "gate_reasons_all": {
+    "DIMENSION_NOT_COVERED": 9,
+    "OK": 1
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-015",
+   "sub_id": "S1",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "MoveJ 走什么路径、适合什么场合、有什么风险？",
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-18"
+   ],
+   "gt_in_cand": false,
+   "gt_in_sel": false,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {},
+   "gate_reasons_all": {
+    "ENTITY_NOT_IN_CANDIDATE": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-015",
+   "sub_id": "S2",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-19"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 6,
+   "gt_gate_reasons": {
+    "REAL-doc_3e46bb9bddc8fe88-19": "OK"
+   },
+   "gate_reasons_all": {
+    "ENTITY_NOT_IN_CANDIDATE": 4,
+    "OK": 6
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-016",
+   "sub_id": "S1",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能？",
+   "expected": [
+    "REAL-doc_3a42bf097806475f-31"
+   ],
+   "gt_in_cand": false,
+   "gt_in_sel": false,
+   "n_cand": 10,
+   "n_sel": 1,
+   "gt_gate_reasons": {},
+   "gate_reasons_all": {
+    "ENTITY_NOT_IN_CANDIDATE": 9,
+    "OK": 1
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-016",
+   "sub_id": "S2",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "安川那款仿真软件能在电脑上做哪些事，配什么软件可以少润色载入控制器？",
+   "expected": [
+    "REAL-doc_3a42bf097806475f-27"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_3a42bf097806475f-27": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-017",
+   "sub_id": "S1",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "吸盘模块由哪四个子组件构成，各自起什么作用？",
+   "expected": [
+    "REAL-doc_aa5e44091909db96-7"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_aa5e44091909db96-7": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-017",
+   "sub_id": "S2",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "吸盘有吸取命令但检测输出仍为 0，应优先检查哪些位置？",
+   "expected": [
+    "REAL-doc_aa5e44091909db96-27"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_aa5e44091909db96-27": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-018",
+   "sub_id": "S1",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "把队首件移出队列和暂停队列线性运动，对集合里其余工件影响有什么不同？",
+   "expected": [
+    "REAL-doc_aa5e44091909db96-41"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_aa5e44091909db96-41": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-018",
+   "sub_id": "S2",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "第九周基础供料和本节定时供料在触发方式上有什么不同？",
+   "expected": [
+    "REAL-doc_aa5e44091909db96-29"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_aa5e44091909db96-29": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-019",
+   "sub_id": "S1",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "q": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别？",
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-15"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_d53efe9e977434e0-15": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-019",
+   "sub_id": "S2",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "q": "本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-16"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_d53efe9e977434e0-16": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-020",
+   "sub_id": "S1",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "q": "RAPID 程序架构由哪几部分组成，为什么只能有一个主程序？",
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-5"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 6,
+   "gt_gate_reasons": {
+    "REAL-doc_d53efe9e977434e0-5": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 6,
+    "ENTITY_NOT_IN_CANDIDATE": 4
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-020",
+   "sub_id": "S2",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "q": "程序调不通时应该按什么顺序排查，原则是什么？",
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-36"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_d53efe9e977434e0-36": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-021",
+   "sub_id": "S1",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "q": "只判断一次、多分支、条件重复、次数已知、按值分多路，分别该选哪条逻辑指令？",
+   "expected": [
+    "REAL-doc_07951ac9f780657c-13"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_07951ac9f780657c-13": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-021",
+   "sub_id": "S2",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "q": "每个逻辑程序都要回答哪三个问题？",
+   "expected": [
+    "REAL-doc_07951ac9f780657c-4"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_07951ac9f780657c-4": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-022",
+   "sub_id": "S1",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "q": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景？",
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-19"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_d53efe9e977434e0-19": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-022",
+   "sub_id": "S2",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "q": "新建例行程序并调试有哪 5 个步骤？",
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-7"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_d53efe9e977434e0-7": "NUMBER_NOT_IN_CANDIDATE"
+   },
+   "gate_reasons_all": {
+    "NUMBER_NOT_IN_CANDIDATE": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-023",
+   "sub_id": "S1",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "q": "验收标准里安全规范、程序结构、逻辑正确各占多少分？",
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-37"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_d53efe9e977434e0-37": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-023",
+   "sub_id": "S2",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "q": "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-12"
+   ],
+   "gt_in_cand": false,
+   "gt_in_sel": false,
+   "n_cand": 0,
+   "n_sel": 0,
+   "gt_gate_reasons": {},
+   "gate_reasons_all": {},
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-024",
+   "sub_id": "S1",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性？",
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-29"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_522118f3f7ef6334-29": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-024",
+   "sub_id": "S2",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？",
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-35"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_522118f3f7ef6334-35": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-025",
+   "sub_id": "S1",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容？",
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-47"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_522118f3f7ef6334-47": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-025",
+   "sub_id": "S2",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "项目八数码显示器的知识目标里要掌握哪几类编解码器件？",
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-66"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_522118f3f7ef6334-66": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-026",
+   "sub_id": "S1",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "时序电路分析一般要先写出哪几种方程？",
+   "expected": [
+    "REAL-doc_8ccfb7faf0205483-9"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_8ccfb7faf0205483-9": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-027",
+   "sub_id": "S1",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "双向可控硅的四种触发方式各对应什么主端子和门极极性？",
+   "expected": [
+    "REAL-doc_c13c98465a5c390f-22"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_c13c98465a5c390f-22": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-027",
+   "sub_id": "S3",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+   "expected": [
+    "REAL-doc_c13c98465a5c390f-49"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_c13c98465a5c390f-49": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-028",
+   "sub_id": "S1",
+   "course": "RAG-V1",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "雷雨天巡视室外高压设备要穿什么？",
+   "expected": [
+    "REAL-doc_418d45c42eab58c6-48"
+   ],
+   "gt_in_cand": false,
+   "gt_in_sel": false,
+   "n_cand": 0,
+   "n_sel": 0,
+   "gt_gate_reasons": {},
+   "gate_reasons_all": {},
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-029",
+   "sub_id": "S1",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "直流稳压电源由哪几个环节组成？",
+   "expected": [
+    "REAL-doc_caebd8beb40c8b40-62"
+   ],
+   "gt_in_cand": false,
+   "gt_in_sel": false,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {},
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-029",
+   "sub_id": "S3",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "电容滤波时电容什么时候充电？",
+   "expected": [
+    "REAL-doc_1f9e1d31cf6df4a6-102"
+   ],
+   "gt_in_cand": false,
+   "gt_in_sel": false,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {},
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-030",
+   "sub_id": "S1",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "共射放大电路里集电极电阻起什么作用？",
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-27"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_e9a304e1f62c4c83-27": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-031",
+   "sub_id": "S1",
+   "course": "ELEC",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "工作点过低引起的失真叫什么？",
+   "expected": [
+    "REAL-doc_e9a304e1f62c4c83-48"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_e9a304e1f62c4c83-48": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-032",
+   "sub_id": "S1",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "为什么不能一直拿真机器人试程序，停机撞机这些代价指什么？",
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-9"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_3e46bb9bddc8fe88-9": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-033",
+   "sub_id": "S1",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "MoveL 走什么路径、适合什么工艺？",
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-19"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 6,
+   "gt_gate_reasons": {
+    "REAL-doc_3e46bb9bddc8fe88-19": "OK"
+   },
+   "gate_reasons_all": {
+    "ENTITY_NOT_IN_CANDIDATE": 4,
+    "OK": 6
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-033",
+   "sub_id": "S3",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "MoveJ 适合什么场合、有什么风险？",
+   "expected": [
+    "REAL-doc_3e46bb9bddc8fe88-18"
+   ],
+   "gt_in_cand": false,
+   "gt_in_sel": false,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {},
+   "gate_reasons_all": {
+    "ENTITY_NOT_IN_CANDIDATE": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-034",
+   "sub_id": "S1",
+   "course": "ROB-OFL",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "吸盘模块由哪四个子组件构成？",
+   "expected": [
+    "REAL-doc_aa5e44091909db96-7"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_aa5e44091909db96-7": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-035",
+   "sub_id": "S1",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "q": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别？",
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-15"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_d53efe9e977434e0-15": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-036",
+   "sub_id": "S1",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "q": "程序调不通时应该按什么顺序排查？",
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-36"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_d53efe9e977434e0-36": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-037",
+   "sub_id": "S1",
+   "course": "ROB-OP",
+   "identity": [
+    "C2-SYN"
+   ],
+   "q": "本次课要掌握的 5 种常用数据分别是什么？",
+   "expected": [
+    "REAL-doc_d53efe9e977434e0-16"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_d53efe9e977434e0-16": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-038",
+   "sub_id": "S1",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "项目二单管音频放大电路这个教案安排几课时？",
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-29"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_522118f3f7ef6334-29": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-039",
+   "sub_id": "S1",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "项目八数码显示器的知识目标里要掌握哪几类器件？",
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-66"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_522118f3f7ef6334-66": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  },
+  {
+   "sample_id": "R20-D-039",
+   "sub_id": "S3",
+   "course": "PLAN-918",
+   "identity": [
+    "C1-SYN"
+   ],
+   "q": "项目五正弦波振荡器要掌握哪两种振荡电路？",
+   "expected": [
+    "REAL-doc_522118f3f7ef6334-47"
+   ],
+   "gt_in_cand": true,
+   "gt_in_sel": true,
+   "n_cand": 10,
+   "n_sel": 10,
+   "gt_gate_reasons": {
+    "REAL-doc_522118f3f7ef6334-47": "OK"
+   },
+   "gate_reasons_all": {
+    "OK": 10
+   },
+   "dropped_gt": false
+  }
+ ]
+}

@@ -1,0 +1,487 @@
+{
+ "n_no_answer": 35,
+ "n_ok": 24,
+ "OK_QUALIFIER_ABSENT": [
+  {
+   "id": "R20-D-030",
+   "sub_id": "S2",
+   "course": "ELEC",
+   "sub_query": "这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？",
+   "qualifiers": {
+    "B 值": 0
+   },
+   "entities": {
+    "NTC": 122,
+    "热敏电阻": 0,
+    "B值": 0
+   }
+  },
+  {
+   "id": "R20-D-031",
+   "sub_id": "S2",
+   "course": "ELEC",
+   "sub_query": "用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？",
+   "qualifiers": {
+    "开关频率": 0
+   },
+   "entities": {
+    "SiC": 70,
+    "MOSFET": 89,
+    "Buck": 1,
+    "SiC MOSFET": 5,
+    "开关频率": 0
+   }
+  },
+  {
+   "id": "R20-D-033",
+   "sub_id": "S2",
+   "course": "ROB-OFL",
+   "sub_query": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置？",
+   "qualifiers": {
+    "扇形宽度": 0
+   },
+   "entities": {
+    "RoboGuide": 23,
+    "喷涂": 59
+   }
+  },
+  {
+   "id": "R20-D-034",
+   "sub_id": "S2",
+   "course": "ROB-OFL",
+   "sub_query": "Delmia 里做焊枪碰撞检测要打开哪个许可模块？",
+   "qualifiers": {
+    "许可模块": 0
+   },
+   "entities": {
+    "Delmia": 1,
+    "里做焊枪": 0,
+    "焊枪": 170
+   }
+  },
+  {
+   "id": "R20-D-035",
+   "sub_id": "S2",
+   "course": "ROB-OP",
+   "sub_query": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+   "qualifiers": {
+    "最大扭矩": 0
+   },
+   "entities": {
+    "KUKA": 46,
+    "KR": 3,
+    "HX": 0
+   }
+  },
+  {
+   "id": "R20-D-036",
+   "sub_id": "S2",
+   "course": "ROB-OP",
+   "sub_query": "ALM 7742 这个报警指向哪一根伺服轴？",
+   "qualifiers": {},
+   "entities": {
+    "ALM": 0,
+    "7742": 1
+   }
+  },
+  {
+   "id": "R20-D-040",
+   "sub_id": "S1",
+   "course": "RAG-V1",
+   "sub_query": "IRB6700 作为七轴机器人它的第七轴减速比是多少？",
+   "qualifiers": {},
+   "entities": {
+    "IRB6700": 0,
+    "第七轴": 0
+   }
+  },
+  {
+   "id": "R20-D-040",
+   "sub_id": "S2",
+   "course": "RAG-V1",
+   "sub_query": "KUKA 的 KR HX 系列手腕允许最大扭矩是多少？",
+   "qualifiers": {
+    "最大扭矩": 0
+   },
+   "entities": {
+    "KUKA": 46,
+    "KR": 3,
+    "HX": 0
+   }
+  },
+  {
+   "id": "R20-D-041",
+   "sub_id": "S2",
+   "course": "RAG-V1",
+   "sub_query": "控制柜报 ALM 4471 对应的故障原因是什么？",
+   "qualifiers": {
+    "故障原因": 0
+   },
+   "entities": {
+    "ALM": 0,
+    "4471": 1
+   }
+  },
+  {
+   "id": "R20-D-041",
+   "sub_id": "S3",
+   "course": "RAG-V1",
+   "sub_query": "液氮杜瓦瓶真空度低于多少必须重新抽真空？",
+   "qualifiers": {},
+   "entities": {
+    "液氮": 0,
+    "真空度": 0
+   }
+  },
+  {
+   "id": "R20-D-042",
+   "sub_id": "S1",
+   "course": "ELEC",
+   "sub_query": "LM317 这只三端稳压器最大能输出多大电流？",
+   "qualifiers": {},
+   "entities": {
+    "LM317": 18,
+    "这只三端稳压器": 0,
+    "输出电流": 0
+   }
+  },
+  {
+   "id": "R20-D-042",
+   "sub_id": "S2",
+   "course": "ELEC",
+   "sub_query": "按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？",
+   "qualifiers": {
+    "接地电阻": 0
+   },
+   "entities": {
+    "12345": 1,
+    "GB/T 12345": 0,
+    "接地电阻": 0
+   }
+  },
+  {
+   "id": "R20-D-043",
+   "sub_id": "S1",
+   "course": "ELEC",
+   "sub_query": "STM32F407 的 ADC 采样时钟最高能配到多少兆？",
+   "qualifiers": {
+    "采样时钟": 0
+   },
+   "entities": {
+    "STM32F407": 0,
+    "ADC": 40
+   }
+  },
+  {
+   "id": "R20-D-043",
+   "sub_id": "S2",
+   "course": "ELEC",
+   "sub_query": "画这块板 PCB 时走线线宽按多少 mil 设计？",
+   "qualifiers": {
+    "走线线宽": 0
+   },
+   "entities": {
+    "PCB": 93,
+    "mil": 3,
+    "线宽": 4
+   }
+  },
+  {
+   "id": "R20-D-043",
+   "sub_id": "S3",
+   "course": "ELEC",
+   "sub_query": "这只 NTC 热敏电阻的 B 值是多少？",
+   "qualifiers": {
+    "B 值": 0
+   },
+   "entities": {
+    "NTC": 122,
+    "热敏电阻": 0,
+    "B值": 0
+   }
+  },
+  {
+   "id": "R20-D-044",
+   "sub_id": "S1",
+   "course": "ROB-OFL",
+   "sub_query": "Delmia 里做焊枪碰撞检测要用哪个许可模块？",
+   "qualifiers": {
+    "许可模块": 0
+   },
+   "entities": {
+    "Delmia": 1,
+    "里做焊枪": 0,
+    "焊枪": 170
+   }
+  },
+  {
+   "id": "R20-D-044",
+   "sub_id": "S2",
+   "course": "ROB-OFL",
+   "sub_query": "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？",
+   "qualifiers": {
+    "扇形宽度": 0
+   },
+   "entities": {
+    "RoboGuide": 23,
+    "喷涂": 59
+   }
+  },
+  {
+   "id": "R20-D-045",
+   "sub_id": "S2",
+   "course": "ROB-OFL",
+   "sub_query": "涂装机器人雾化器的转速一般设到多少？",
+   "qualifiers": {},
+   "entities": {
+    "涂装": 15,
+    "雾化": 4
+   }
+  },
+  {
+   "id": "R20-D-046",
+   "sub_id": "S1",
+   "course": "ROB-OP",
+   "sub_query": "KRL 语言里声明全局变量要用哪个关键字？",
+   "qualifiers": {
+    "全局变量": 0
+   },
+   "entities": {
+    "KRL": 6,
+    "全局变量": 0
+   }
+  },
+  {
+   "id": "R20-D-046",
+   "sub_id": "S2",
+   "course": "ROB-OP",
+   "sub_query": "KUKA KRC4 控制柜蓄电池组更换周期是多少？",
+   "qualifiers": {
+    "蓄电池": 0,
+    "更换周期": 0
+   },
+   "entities": {
+    "KUKA": 46,
+    "KRC4": 0,
+    "蓄电池": 0
+   }
+  },
+  {
+   "id": "R20-D-047",
+   "sub_id": "S2",
+   "course": "ROB-OP",
+   "sub_query": "控制柜报 ALM 7742 时是哪一根轴的伺服报警？",
+   "qualifiers": {
+    "伺服报警": 0
+   },
+   "entities": {
+    "ALM": 0,
+    "7742": 1
+   }
+  }
+ ],
+ "OK_ENTITY_ABSENT": [
+  {
+   "id": "R20-D-038",
+   "sub_id": "S2",
+   "course": "PLAN-918",
+   "sub_query": "教学督导对这门课的听课评价结论是什么？",
+   "qualifiers": {
+    "听课评价": 0,
+    "结论": 1777
+   },
+   "entities": {
+    "教学督导": 0,
+    "听课评价": 0
+   }
+  },
+  {
+   "id": "R20-D-041",
+   "sub_id": "S1",
+   "course": "RAG-V1",
+   "sub_query": "示教器报出报警码 E9001 时按哪个步骤复位？",
+   "qualifiers": {
+    "复位": 350
+   },
+   "entities": {
+    "E9001": 0,
+    "报警码": 0
+   }
+  },
+  {
+   "id": "R20-D-048",
+   "sub_id": "S1",
+   "course": "PLAN-918",
+   "sub_query": "这份教学计划里教学督导的听课评价结论写了什么？",
+   "qualifiers": {
+    "听课评价": 0,
+    "结论": 1777
+   },
+   "entities": {
+    "教学督导": 0,
+    "听课评价": 0
+   }
+  }
+ ],
+ "NEEDS_REVIEW": [
+  {
+   "id": "R20-D-026",
+   "sub_id": "S2",
+   "course": "RAG-V1",
+   "sub_query": "这套设备的谐波减速器设计寿命是多少小时？",
+   "qualifiers": {
+    "设计寿命": 0,
+    "寿命": 82
+   },
+   "entities": {
+    "备的谐波减速器": 0,
+    "谐波减速器": 2,
+    "设计寿命": 0
+   }
+  },
+  {
+   "id": "R20-D-027",
+   "sub_id": "S2",
+   "course": "RAG-V1",
+   "sub_query": "这台机器人控制柜的 EtherCAT 从站数量上限是多少？",
+   "qualifiers": {
+    "数量上限": 0,
+    "上限": 195
+   },
+   "entities": {
+    "EtherCAT": 11,
+    "台机器人控制柜": 0,
+    "从站": 1
+   }
+  },
+  {
+   "id": "R20-D-028",
+   "sub_id": "S2",
+   "course": "RAG-V1",
+   "sub_query": "GB/T 12345 规定的接地电阻上限是多少欧？",
+   "qualifiers": {
+    "接地电阻": 0,
+    "上限": 195
+   },
+   "entities": {
+    "12345": 1,
+    "GB/T 12345": 0,
+    "接地电阻": 0
+   }
+  },
+  {
+   "id": "R20-D-029",
+   "sub_id": "S2",
+   "course": "ELEC",
+   "sub_query": "实验室那台示波器的带宽和采样率是多少？",
+   "qualifiers": {
+    "采样率": 0,
+    "带宽": 63
+   },
+   "entities": {
+    "验室那台示波器": 0,
+    "示波器": 0,
+    "带宽": 63,
+    "200MHz": 0
+   }
+  },
+  {
+   "id": "R20-D-032",
+   "sub_id": "S2",
+   "course": "ROB-OFL",
+   "sub_query": "仿真里测出的这条轨迹节拍是多少秒？",
+   "qualifiers": {
+    "节拍": 127
+   },
+   "entities": {
+    "节拍": 127,
+    "仿真": 1887,
+    "秒": 1042
+   }
+  },
+  {
+   "id": "R20-D-037",
+   "sub_id": "S2",
+   "course": "ROB-OP",
+   "sub_query": "这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+   "qualifiers": {
+    "设备名": 0,
+    "分配": 1061
+   },
+   "entities": {
+    "Profinet": 27,
+    "地址": 222
+   }
+  },
+  {
+   "id": "R20-D-039",
+   "sub_id": "S2",
+   "course": "PLAN-918",
+   "sub_query": "这门课要求配套机房有多少个工位？",
+   "qualifiers": {
+    "工位": 271
+   },
+   "entities": {
+    "机房": 181,
+    "工位": 271,
+    "数量": 336
+   }
+  },
+  {
+   "id": "R20-D-045",
+   "sub_id": "S1",
+   "course": "ROB-OFL",
+   "sub_query": "这条轨迹在仿真里跑出来的节拍是多少秒？",
+   "qualifiers": {
+    "节拍": 127
+   },
+   "entities": {
+    "节拍": 127,
+    "仿真": 1887,
+    "秒": 1042
+   }
+  },
+  {
+   "id": "R20-D-047",
+   "sub_id": "S1",
+   "course": "ROB-OP",
+   "sub_query": "这套机器人用 Profinet 通信时设备名怎么分配？",
+   "qualifiers": {
+    "设备名": 0,
+    "分配": 1061
+   },
+   "entities": {
+    "Profinet": 27,
+    "地址": 222
+   }
+  },
+  {
+   "id": "R20-D-048",
+   "sub_id": "S2",
+   "course": "PLAN-918",
+   "sub_query": "配套机房一共要配多少个工位？",
+   "qualifiers": {
+    "工位": 271
+   },
+   "entities": {
+    "机房": 181,
+    "工位": 271,
+    "数量": 336
+   }
+  },
+  {
+   "id": "R20-D-048",
+   "sub_id": "S3",
+   "course": "PLAN-918",
+   "sub_query": "这门课指定教材的 ISBN 号是多少？",
+   "qualifiers": {
+    "ISBN": 0,
+    "教材": 1453
+   },
+   "entities": {
+    "ISBN": 0,
+    "教材": 1453
+   }
+  }
+ ]
+}

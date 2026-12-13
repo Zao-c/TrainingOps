@@ -1,0 +1,21 @@
+# D-05 / Lead integration smoke (REAL PostgreSQL 16.2, 127.0.0.1:5433)
+# Isolated UTF8 database: v2_d05_lead_smoke (CREATE DATABASE ... ENCODING 'UTF8' TEMPLATE template0)
+# Purpose: verify the deployment chain "fresh db -> Alembic upgrade -> revision readback" on real PG.
+
+STEP 1  CREATE DATABASE v2_d05_lead_smoke ENCODING 'UTF8' TEMPLATE template0  => OK
+STEP 2  M.upgrade("core",     "postgresql+psycopg://postgres@127.0.0.1:5433/v2_d05_lead_smoke") => c9d1e5f2a3b4
+STEP 3  M.upgrade("business", "postgresql+psycopg://postgres@127.0.0.1:5433/v2_d05_lead_smoke") => 92c3f41da314
+STEP 4  M.current_revision("core", sa)     => c9d1e5f2a3b4
+STEP 5  M.current_revision("business", sa) => 92c3f41da314
+STEP 6  T.describe() with V2_PG_CORE_DSN/V2_PG_BIZ_DSN set =>
+        core/business: {backend: postgresql, user: postgres, host: 127.0.0.1, port: 5433,
+                        database: v2_d05_lead_smoke}, checkpoint: sqlite, postgres_configured: true
+        (password redacted; no credential in this log)
+
+FINDING (real, not a migration bug):
+  M.describe(db_path) takes a SQLite *file path*, not a DSN. Passing a postgresql DSN makes it
+  fall back to SQLite and raise "unable to open database file". For PG deployments, health checks
+  must use M.current_revision(kind, sa_url) or T.describe() (reads V2_PG_*_DSN env vars, redacts
+  credentials). Noted to Agent B for D-05-DEPLOYMENT-GUIDE.md healthcheck section.
+
+EXIT_CODE = 0

@@ -1,0 +1,23 @@
+# V2-D05 / Agent B — REAL HTTP /api/health evidence
+# Time: 2026-11-13T02:31:00+08:00
+# Started the REAL service: .venv/Scripts/python.exe scripts/run_demo.py --host 127.0.0.1 --port 8765
+#   (SQLite mode, V2_AUTH_MODE=demo for the local probe only)
+# Startup log (real): "V2 demo listening on http://127.0.0.1:8765/",
+#   "ROUTER MODE: local_substitute", "STILL LOCAL: SQLite + SqliteSaver".
+# Then: python scripts/d05_deploy_log.py http://127.0.0.1:8765 -> PROBE_EXIT=0
+#   {"health_ok": true, "http_status": 200, "latency_ms": 15.1,
+#    "auth_mode": "demo", "is_real_authentication": false, "is_production": false,
+#    "db_backend": "sqlite", "checkpoint_backend": "sqlite",
+#    "rag_source": "library", "rag_default": "library",
+#    "router_mode": "local_substitute", "vision": "not_configured",
+#    "revision": "7124de3-d05"}
+# Raw /api/health field check (real urllib + json):
+#   ok=True
+#   auth={"mode":"demo","is_real_authentication":false,"demo_identity_is_insecure":true,"is_production":false,...}
+#   db="SQLite (core, LOCAL SUBSTITUTE - not a real PostgreSQL run)"
+#   checkpointer="SqliteSaver (checkpoint, LOCAL SUBSTITUTE - not a real PostgreSQL run)"
+#   rag_source=library, rag_default=library, router_mode=local_substitute
+#   sensitive_leak=[]  (no password/token/secret/dsn/fingerprint key)
+# SQLite unit subset: pytest tests/unit/test_api.py tests/unit/test_migrations.py -q
+#   -> 16 passed, PYTEST_EXIT=0
+# Server stopped after probe. No container was started (no docker on this host).

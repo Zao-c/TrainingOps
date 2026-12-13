@@ -1,0 +1,107 @@
+sssssssssssssssssssssssssssssssss....................................... [ 13%]
+........................................................................ [ 27%]
+............................F.......s..........F........................ [ 40%]
+........................................................................ [ 54%]
+..............F........F................................................ [ 68%]
+...........................s............................................ [ 81%]
+........................................................................ [ 95%]
+.........................                                                [100%]
+================================== FAILURES ===================================
+_____________ test_i9_none_scope_is_byte_identical_to_legacy_call _____________
+
+mini_library = ('C:\\Users\\Lenovo\\AppData\\Local\\Temp\\pytest-of-Lenovo\\pytest-316\\test_i9_none_scope_is_byte_ide0\\library.db', <src.library.search.Library object at 0x0000020CEDC1AEB0>)
+
+    def test_i9_none_scope_is_byte_identical_to_legacy_call(mini_library):
+        _, lib = mini_library
+        for query in ("示教器", "夹爪", "安全帽", "待复核", "刷卡记录"):
+            # (a) 失败关闭：None 不得返回任何行（旧契约在这一点上是放行，属漏洞）
+            explicit_none = lib.search_contexts(
+                query, safe_only=True, limit=10, material_scope=None)
+            assert explicit_none == [], \
+                "material_scope=None 必须 fail closed（0 行），实际: " + repr(explicit_none)
+            assert lib.search_contexts(query, safe_only=True, limit=10,
+                                       material_scope=empty_scope()) == [], \
+                "empty_scope() 同样必须 fail closed: " + query
+            # (b) 旧基线的字节级形状由显式内部凭据复现（内部维护通道，非请求路径）。
+            # 对比对象是「历史基线」本身：固定数量的 SAFE 命中必须仍能全部取回，
+            # 且字段集合与旧引擎一致（doc_id/unit_index/溯源字段都在）。
+            legacy = [h.to_dict() for h in lib.search_contexts(
+                query, safe_only=True, limit=10,
+                material_scope=internal_scope("test-legacy-baseline"))]
+            repeat = [h.to_dict() for h in lib.search_contexts(
+                query, safe_only=True, limit=10,
+                material_scope=internal_scope("test-legacy-baseline"))]
+            assert legacy == repeat, "internal baseline 必须可重复: " + query
+            if legacy:
+                must_have = {"doc_id", "unit_index", "rel_path", "source_root",
+                             "sensitive_status", "extract_status", "score"}
+>               assert must_have <= set(legacy[0]), (
+                    "旧基线溯源字段缺失（行为退化）: %s" % sorted(must_have - set(legacy[0])))
+E               AssertionError: 旧基线溯源字段缺失（行为退化）: ['extract_status', 'sensitive_status']
+E               assert {'doc_id', 'e...ce_root', ...} <= {'asset_ids',...el_path', ...}
+E                 
+E                 Extra items in the left set:
+E                 'sensitive_status'
+E                 'extract_status'
+
+tests\unit\test_authz_isolation.py:529: AssertionError
+________________ test_grant_writes_do_not_commit_on_their_own _________________
+
+bare_session = <sqlalchemy.orm.session.Session object at 0x0000020CEDF24430>
+
+    def test_grant_writes_do_not_commit_on_their_own(bare_session):
+        """The caller owns the transaction - a grant must be undoable."""
+        s = bare_session
+        grant_course(s, "C1-SYN", "ELEC", granted_by="U-SYN-T1", operation_id="OP-RB-1")
+        s.rollback()
+>       assert _count(s, CourseGrantRow) == 0
+E       assert 1 == 0
+E        +  where 1 = _count(<sqlalchemy.orm.session.Session object at 0x0000020CEDF24430>, CourseGrantRow)
+
+tests\unit\test_authz_model.py:271: AssertionError
+_______________________ test_stats_reports_real_library _______________________
+
+server = ('http://127.0.0.1:10215', <src.api.app.V2Application object at 0x0000020CEE822E20>, WindowsPath('C:/Users/Lenovo/AppData/Local/Temp/pytest-of-Lenovo/pytest-316/test_stats_reports_real_librar0'))
+
+    def test_stats_reports_real_library(server):
+        """HARDEN-03 契约 §1.2：teacher 的 stats 是 **scope 内聚合**，不是全库。
+    
+        旧断言（teacher 拿到 assets/annotations 全库计数）本轮废止：库规模本身就是
+        越权信息。教师端只保留与其授权范围同口径的文档面计数；全库视图只给 admin，
+        且必须显式 authz_full_library=true。
+        """
+        base, _, _ = server
+>       with httpx.Client(base_url=base, timeout=10) as c:
+E       KeyError: 'assets'
+
+tests\unit\test_library_real.py:124: KeyError
+________________ test_authorization_endpoint_lists_five_roots _________________
+
+server = ('http://127.0.0.1:10293', <src.api.app.V2Application object at 0x0000020CEFB09E80>, WindowsPath('C:/Users/Lenovo/AppData/Local/Temp/pytest-of-Lenovo/pytest-316/test_authorization_endpoint_li0'))
+
+    
+    
+    def test_platform_rag_search_can_switch_to_real_library(server):
+        base, _, _ = server
+>       with httpx.Client(base_url=base, timeout=10) as c:
+E       KeyError: 'live'
+
+tests\unit\test_library_real.py:245: KeyError
+============================== warnings summary ===============================
+.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18
+  <ASSET_BASE>\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+tests/unit/test_authz_model.py::test_authz_package_does_not_import_upper_layers
+  <unknown>:1: DeprecationWarning: invalid escape sequence \`
+
+tests/unit/test_authz_model.py::test_authz_package_does_not_import_upper_layers
+  <unknown>:62: DeprecationWarning: invalid escape sequence \`
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/test_authz_isolation.py::test_i9_none_scope_is_byte_identical_to_legacy_call
+FAILED tests/unit/test_authz_model.py::test_grant_writes_do_not_commit_on_their_own
+FAILED tests/unit/test_library_real.py::test_stats_reports_real_library - Key...
+FAILED tests/unit/test_library_real.py::test_authorization_endpoint_lists_five_roots
+4 failed, 490 passed, 35 skipped, 3 warnings in 183.65s (0:03:03)

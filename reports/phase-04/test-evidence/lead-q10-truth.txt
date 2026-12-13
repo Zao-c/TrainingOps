@@ -1,0 +1,36 @@
+LEAD INDEPENDENT FINDING — Q10 is a duplicate-export artifact, not a recall failure
+
+Five documents are DIFFERENT EXPORTS OF THE SAME 'Week 3' slide deck:
+  doc_40286cefbd4a467b  11月1617ppt四件套/第3周_课件预览.pdf          unit 4 notes=0
+  doc_5dd4df71255dfcfe  PPT/99_归档.../第3周/制作过程/.../preview.pdf    unit 4 notes=0
+  doc_2a77730c69476f88  .../appended_78.pptx                            unit 4 notes=311
+  doc_75d4b130195e64e9  .../candidate.pptx                              unit 4 notes=311
+  doc_99a8bc2667be009b  11月1617ppt四件套/第3周_上课课件.pptx            unit 5 notes=382
+All five contexts have IDENTICAL heading and body:
+  heading = 9V电源接LED：电阻要承担什么？
+  body    = 供电电压9V；LED压降2V / 目标电流10mA / 先求电阻压降，再求电阻值 / 电阻两端是9V、2V，还是7V？
+doc_a418fea4ab78483f is the teacher transcript (PPT第05页), heading prefixed 'PPT第05页'.
+
+bm25 (Q10 query '9V 电源点亮一颗 LED，串进去的那个电阻是干嘛用的、压降该按多少算？'):
+  baseline : ranks 1-4 = the four copies (-40.829/-40.829/-33.971/-33.971),
+             rank 5 = doc_99a8bc u5 (-32.753)  -> HIT
+  improved : rank 5 = doc_a418fea u37 (-32.557) steals the slot,
+             rank 6 = doc_99a8bc u5 (-30.515)   -> MISS, gap only 2.04
+top-10 also contains same-doc multi-unit duplicates: doc_a418fea ranks 6&7,
+doc_77ed120 ranks 8&10 (baseline); doc_77ed120 7&9, doc_8c2696 8&10 (improved).
+
+DEDUP EXPERIMENTS (Lead, independent):
+  by doc_id   : improved top-5 = [40286c, 5dd4df, 2a7773, 75d4b1, a418fea u37]
+                -> evidence STILL rank 6, so doc_id dedup alone does NOT fix Q10.
+  by (heading,body): the four copies AND doc_99a8bc u5 collapse into ONE entry,
+                so the eval's single expected chunk id can disappear (id-口径 problem).
+
+CONCLUSION:
+1. The eval set marks ONE specific duplicate export (doc_99a8bc-5) as the only
+   correct evidence. That is a labeling-口径 issue, not a retrieval defect.
+2. Content-level dedup (merge identical heading+body within the SAME course_code,
+   keep the highest-bm25 representative with its real doc_id/unit_index/authz origin)
+   is the correct engineering behavior; it should NOT be disabled to make Recall look good.
+3. Different courses' similar docs must NEVER be merged (no authz widening).
+4. After dedup, Q10 Recall-by-id may be 0 while the semantic answer is still present.
+   Report both facts honestly.

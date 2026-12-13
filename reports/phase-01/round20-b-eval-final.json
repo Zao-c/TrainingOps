@@ -1,0 +1,7560 @@
+{
+ "schema_version": "round20-multi-question-eval/2",
+ "generated_at": "2026-11-10T22:37:43+08:00",
+ "k": 5,
+ "dataset": "evaluations\\round20\\round20_multi_question.jsonl",
+ "dataset_sha256": "784a77eb8b362e34e47245a0fcef8f1fefac72067e35b4484e91860d3de87238",
+ "split_stats": {
+  "splitter_available": true,
+  "n_parts_distribution": {
+   "2": 40,
+   "3": 8
+  },
+  "n_queries_split_into_multi": 48,
+  "n_samples": 48
+ },
+ "n_samples": 48,
+ "n_subs": 104,
+ "arms": {
+  "baseline_no_split": {
+   "metrics": {
+    "n_samples": 48,
+    "n_annotated_subs": 104,
+    "n_answerable_subs": 69,
+    "n_no_answer_subs": 35,
+    "sub_detection_precision": 0.5,
+    "sub_detection_num": 24,
+    "sub_detection_den": 48,
+    "sub_recall": 0.23076923076923078,
+    "sub_recall_num": 24,
+    "sub_recall_den": 104,
+    "answerable_correct_rate": 0.4782608695652174,
+    "answerable_correct_num": 33,
+    "answerable_correct_den": 69,
+    "noanswer_false_answer_rate": 0.5428571428571428,
+    "noanswer_false_answer_num": 19,
+    "noanswer_false_answer_den": 35,
+    "answerable_false_reject_rate": 0.057971014492753624,
+    "answerable_false_reject_num": 4,
+    "answerable_false_reject_den": 69,
+    "citation_accuracy": 0.5076923076923077,
+    "citation_accuracy_num": 33,
+    "citation_accuracy_den": 65,
+    "overall_completion_rate": 0.2708333333333333,
+    "overall_completion_num": 13,
+    "overall_completion_den": 48
+   },
+   "metrics_by_case": {
+    "all": {
+     "n_samples": 25,
+     "n_annotated_subs": 51,
+     "n_answerable_subs": 51,
+     "n_no_answer_subs": 0,
+     "sub_detection_precision": 0.56,
+     "sub_detection_num": 14,
+     "sub_detection_den": 25,
+     "sub_recall": 0.27450980392156865,
+     "sub_recall_num": 14,
+     "sub_recall_den": 51,
+     "answerable_correct_rate": 0.5098039215686274,
+     "answerable_correct_num": 26,
+     "answerable_correct_den": 51,
+     "noanswer_false_answer_rate": 0.0,
+     "noanswer_false_answer_num": 0,
+     "noanswer_false_answer_den": 0,
+     "answerable_false_reject_rate": 0.0392156862745098,
+     "answerable_false_reject_num": 2,
+     "answerable_false_reject_den": 51,
+     "citation_accuracy": 0.5306122448979592,
+     "citation_accuracy_num": 26,
+     "citation_accuracy_den": 49,
+     "overall_completion_rate": 0.28,
+     "overall_completion_num": 7,
+     "overall_completion_den": 25
+    },
+    "part": {
+     "n_samples": 14,
+     "n_annotated_subs": 32,
+     "n_answerable_subs": 18,
+     "n_no_answer_subs": 14,
+     "sub_detection_precision": 0.42857142857142855,
+     "sub_detection_num": 6,
+     "sub_detection_den": 14,
+     "sub_recall": 0.1875,
+     "sub_recall_num": 6,
+     "sub_recall_den": 32,
+     "answerable_correct_rate": 0.3888888888888889,
+     "answerable_correct_num": 7,
+     "answerable_correct_den": 18,
+     "noanswer_false_answer_rate": 0.8571428571428571,
+     "noanswer_false_answer_num": 12,
+     "noanswer_false_answer_den": 14,
+     "answerable_false_reject_rate": 0.1111111111111111,
+     "answerable_false_reject_num": 2,
+     "answerable_false_reject_den": 18,
+     "citation_accuracy": 0.4375,
+     "citation_accuracy_num": 7,
+     "citation_accuracy_den": 16,
+     "overall_completion_rate": 0.0,
+     "overall_completion_num": 0,
+     "overall_completion_den": 14
+    },
+    "none": {
+     "n_samples": 9,
+     "n_annotated_subs": 21,
+     "n_answerable_subs": 0,
+     "n_no_answer_subs": 21,
+     "sub_detection_precision": 0.4444444444444444,
+     "sub_detection_num": 4,
+     "sub_detection_den": 9,
+     "sub_recall": 0.19047619047619047,
+     "sub_recall_num": 4,
+     "sub_recall_den": 21,
+     "answerable_correct_rate": 0.0,
+     "answerable_correct_num": 0,
+     "answerable_correct_den": 0,
+     "noanswer_false_answer_rate": 0.3333333333333333,
+     "noanswer_false_answer_num": 7,
+     "noanswer_false_answer_den": 21,
+     "answerable_false_reject_rate": 0.0,
+     "answerable_false_reject_num": 0,
+     "answerable_false_reject_den": 0,
+     "citation_accuracy": 0.0,
+     "citation_accuracy_num": 0,
+     "citation_accuracy_den": 0,
+     "overall_completion_rate": 0.6666666666666666,
+     "overall_completion_num": 6,
+     "overall_completion_den": 9
+    }
+   }
+  },
+  "with_split": {
+   "metrics": {
+    "n_samples": 48,
+    "n_annotated_subs": 104,
+    "n_answerable_subs": 69,
+    "n_no_answer_subs": 35,
+    "sub_detection_precision": 0.9230769230769231,
+    "sub_detection_num": 96,
+    "sub_detection_den": 104,
+    "sub_recall": 0.9230769230769231,
+    "sub_recall_num": 96,
+    "sub_recall_den": 104,
+    "answerable_correct_rate": 0.5362318840579711,
+    "answerable_correct_num": 37,
+    "answerable_correct_den": 69,
+    "noanswer_false_answer_rate": 0.5428571428571428,
+    "noanswer_false_answer_num": 19,
+    "noanswer_false_answer_den": 35,
+    "answerable_false_reject_rate": 0.13043478260869565,
+    "answerable_false_reject_num": 9,
+    "answerable_false_reject_den": 69,
+    "citation_accuracy": 0.6166666666666667,
+    "citation_accuracy_num": 37,
+    "citation_accuracy_den": 60,
+    "overall_completion_rate": 0.2916666666666667,
+    "overall_completion_num": 14,
+    "overall_completion_den": 48
+   },
+   "metrics_by_case": {
+    "all": {
+     "n_samples": 25,
+     "n_annotated_subs": 51,
+     "n_answerable_subs": 51,
+     "n_no_answer_subs": 0,
+     "sub_detection_precision": 0.9607843137254902,
+     "sub_detection_num": 49,
+     "sub_detection_den": 51,
+     "sub_recall": 0.9607843137254902,
+     "sub_recall_num": 49,
+     "sub_recall_den": 51,
+     "answerable_correct_rate": 0.5686274509803921,
+     "answerable_correct_num": 29,
+     "answerable_correct_den": 51,
+     "noanswer_false_answer_rate": 0.0,
+     "noanswer_false_answer_num": 0,
+     "noanswer_false_answer_den": 0,
+     "answerable_false_reject_rate": 0.11764705882352941,
+     "answerable_false_reject_num": 6,
+     "answerable_false_reject_den": 51,
+     "citation_accuracy": 0.6444444444444445,
+     "citation_accuracy_num": 29,
+     "citation_accuracy_den": 45,
+     "overall_completion_rate": 0.36,
+     "overall_completion_num": 9,
+     "overall_completion_den": 25
+    },
+    "part": {
+     "n_samples": 14,
+     "n_annotated_subs": 32,
+     "n_answerable_subs": 18,
+     "n_no_answer_subs": 14,
+     "sub_detection_precision": 0.875,
+     "sub_detection_num": 28,
+     "sub_detection_den": 32,
+     "sub_recall": 0.875,
+     "sub_recall_num": 28,
+     "sub_recall_den": 32,
+     "answerable_correct_rate": 0.4444444444444444,
+     "answerable_correct_num": 8,
+     "answerable_correct_den": 18,
+     "noanswer_false_answer_rate": 0.7142857142857143,
+     "noanswer_false_answer_num": 10,
+     "noanswer_false_answer_den": 14,
+     "answerable_false_reject_rate": 0.16666666666666666,
+     "answerable_false_reject_num": 3,
+     "answerable_false_reject_den": 18,
+     "citation_accuracy": 0.5333333333333333,
+     "citation_accuracy_num": 8,
+     "citation_accuracy_den": 15,
+     "overall_completion_rate": 0.14285714285714285,
+     "overall_completion_num": 2,
+     "overall_completion_den": 14
+    },
+    "none": {
+     "n_samples": 9,
+     "n_annotated_subs": 21,
+     "n_answerable_subs": 0,
+     "n_no_answer_subs": 21,
+     "sub_detection_precision": 0.9047619047619048,
+     "sub_detection_num": 19,
+     "sub_detection_den": 21,
+     "sub_recall": 0.9047619047619048,
+     "sub_recall_num": 19,
+     "sub_recall_den": 21,
+     "answerable_correct_rate": 0.0,
+     "answerable_correct_num": 0,
+     "answerable_correct_den": 0,
+     "noanswer_false_answer_rate": 0.42857142857142855,
+     "noanswer_false_answer_num": 9,
+     "noanswer_false_answer_den": 21,
+     "answerable_false_reject_rate": 0.0,
+     "answerable_false_reject_num": 0,
+     "answerable_false_reject_den": 0,
+     "citation_accuracy": 0.0,
+     "citation_accuracy_num": 0,
+     "citation_accuracy_den": 0,
+     "overall_completion_rate": 0.3333333333333333,
+     "overall_completion_num": 3,
+     "overall_completion_den": 9
+    }
+   }
+  },
+  "oracle_split": {
+   "metrics": {
+    "n_samples": 48,
+    "n_annotated_subs": 104,
+    "n_answerable_subs": 69,
+    "n_no_answer_subs": 35,
+    "sub_detection_precision": 1.0,
+    "sub_detection_num": 104,
+    "sub_detection_den": 104,
+    "sub_recall": 1.0,
+    "sub_recall_num": 104,
+    "sub_recall_den": 104,
+    "answerable_correct_rate": 0.5942028985507246,
+    "answerable_correct_num": 41,
+    "answerable_correct_den": 69,
+    "noanswer_false_answer_rate": 0.6285714285714286,
+    "noanswer_false_answer_num": 22,
+    "noanswer_false_answer_den": 35,
+    "answerable_false_reject_rate": 0.043478260869565216,
+    "answerable_false_reject_num": 3,
+    "answerable_false_reject_den": 69,
+    "citation_accuracy": 0.6212121212121212,
+    "citation_accuracy_num": 41,
+    "citation_accuracy_den": 66,
+    "overall_completion_rate": 0.2916666666666667,
+    "overall_completion_num": 14,
+    "overall_completion_den": 48
+   },
+   "metrics_by_case": {
+    "all": {
+     "n_samples": 25,
+     "n_annotated_subs": 51,
+     "n_answerable_subs": 51,
+     "n_no_answer_subs": 0,
+     "sub_detection_precision": 1.0,
+     "sub_detection_num": 51,
+     "sub_detection_den": 51,
+     "sub_recall": 1.0,
+     "sub_recall_num": 51,
+     "sub_recall_den": 51,
+     "answerable_correct_rate": 0.6274509803921569,
+     "answerable_correct_num": 32,
+     "answerable_correct_den": 51,
+     "noanswer_false_answer_rate": 0.0,
+     "noanswer_false_answer_num": 0,
+     "noanswer_false_answer_den": 0,
+     "answerable_false_reject_rate": 0.0392156862745098,
+     "answerable_false_reject_num": 2,
+     "answerable_false_reject_den": 51,
+     "citation_accuracy": 0.6530612244897959,
+     "citation_accuracy_num": 32,
+     "citation_accuracy_den": 49,
+     "overall_completion_rate": 0.4,
+     "overall_completion_num": 10,
+     "overall_completion_den": 25
+    },
+    "part": {
+     "n_samples": 14,
+     "n_annotated_subs": 32,
+     "n_answerable_subs": 18,
+     "n_no_answer_subs": 14,
+     "sub_detection_precision": 1.0,
+     "sub_detection_num": 32,
+     "sub_detection_den": 32,
+     "sub_recall": 1.0,
+     "sub_recall_num": 32,
+     "sub_recall_den": 32,
+     "answerable_correct_rate": 0.5,
+     "answerable_correct_num": 9,
+     "answerable_correct_den": 18,
+     "noanswer_false_answer_rate": 0.7857142857142857,
+     "noanswer_false_answer_num": 11,
+     "noanswer_false_answer_den": 14,
+     "answerable_false_reject_rate": 0.05555555555555555,
+     "answerable_false_reject_num": 1,
+     "answerable_false_reject_den": 18,
+     "citation_accuracy": 0.5294117647058824,
+     "citation_accuracy_num": 9,
+     "citation_accuracy_den": 17,
+     "overall_completion_rate": 0.14285714285714285,
+     "overall_completion_num": 2,
+     "overall_completion_den": 14
+    },
+    "none": {
+     "n_samples": 9,
+     "n_annotated_subs": 21,
+     "n_answerable_subs": 0,
+     "n_no_answer_subs": 21,
+     "sub_detection_precision": 1.0,
+     "sub_detection_num": 21,
+     "sub_detection_den": 21,
+     "sub_recall": 1.0,
+     "sub_recall_num": 21,
+     "sub_recall_den": 21,
+     "answerable_correct_rate": 0.0,
+     "answerable_correct_num": 0,
+     "answerable_correct_den": 0,
+     "noanswer_false_answer_rate": 0.5238095238095238,
+     "noanswer_false_answer_num": 11,
+     "noanswer_false_answer_den": 21,
+     "answerable_false_reject_rate": 0.0,
+     "answerable_false_reject_num": 0,
+     "answerable_false_reject_den": 0,
+     "citation_accuracy": 0.0,
+     "citation_accuracy_num": 0,
+     "citation_accuracy_den": 0,
+     "overall_completion_rate": 0.2222222222222222,
+     "overall_completion_num": 2,
+     "overall_completion_den": 9
+    }
+   }
+  }
+ },
+ "per_sample": {
+  "baseline_no_split": [
+   {
+    "id": "R20-D-001",
+    "query": "我想弄明白时序电路分析一般要先写出哪几种方程，另外用集成计数器做任意进制计数器时同步级联有哪两种接法，还有就是简易频率计数码管不显示的时候应该按什么顺序逐级排查？",
+    "course_code": "RAG-V1",
+    "case": "all",
+    "n_subs": 3,
+    "n_detected": 1,
+    "detected": [
+     "我想弄明白时序电路分析一般要先写出哪几种方程，另外用集成计数器做任意进制计数器时同步级联有哪两种接法，还有就是简易频率计数码管不显示的时候应该按什么顺序逐级排查？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2",
+     "S3"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 847.5181999999996
+   },
+   {
+    "id": "R20-D-002",
+    "query": "用万用表怎么区分双向晶闸管的门极和主端子，另外双向可控硅的四种触发方式分别落在哪个象限？",
+    "course_code": "RAG-V1",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "用万用表怎么区分双向晶闸管的门极和主端子，另外双向可控硅的四种触发方式分别落在哪个象限？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 330.53819999999945
+   },
+   {
+    "id": "R20-D-003",
+    "query": "电力安全工作规程里哪些工作应该填用第二种工作票，还有雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？",
+    "course_code": "RAG-V1",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "电力安全工作规程里哪些工作应该填用第二种工作票，还有雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S2",
+      "similarity": 0.5106
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 457.62649999999996
+   },
+   {
+    "id": "R20-D-004",
+    "query": "逻辑代数里的变量能取哪些值、0 和 1 是不是表示数值大小，同时二极管的单向导电性在正偏和反偏时分别是什么表现？",
+    "course_code": "RAG-V1",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "逻辑代数里的变量能取哪些值、0 和 1 是不是表示数值大小，同时二极管的单向导电性在正偏和反偏时分别是什么表现？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 829.1406999999999
+   },
+   {
+    "id": "R20-D-005",
+    "query": "发光二极管正向导通电压大概多少、正常工作电流范围是多少，另外理想运放的几个理想化参数分别趋向什么值？",
+    "course_code": "RAG-V1",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "发光二极管正向导通电压大概多少、正常工作电流范围是多少，另外理想运放的几个理想化参数分别趋向什么值？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.5208
+     }
+    ],
+    "unmatched_annotated": [
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 594.7753000000002
+   },
+   {
+    "id": "R20-D-006",
+    "query": "工业机器人手动运行这一章建议多少课时、授课地点在哪，同时 I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板？",
+    "course_code": "RAG-V1",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "工业机器人手动运行这一章建议多少课时、授课地点在哪，同时 I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S2",
+      "similarity": 0.5778
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 674.6756000000005
+   },
+   {
+    "id": "R20-D-007",
+    "query": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么，还有用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+    "course_code": "ELEC",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么，还有用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 650.9976999999996
+   },
+   {
+    "id": "R20-D-008",
+    "query": "直流稳压电源一般由哪几个环节组成、每个环节把电压变成什么样，另外往硅或锗里掺五价元素和掺三价元素时多数载流子分别是什么？",
+    "course_code": "ELEC",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "直流稳压电源一般由哪几个环节组成、每个环节把电压变成什么样，另外往硅或锗里掺五价元素和掺三价元素时多数载流子分别是什么？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 468.0409000000001
+   },
+   {
+    "id": "R20-D-009",
+    "query": "共射放大电路里集电极电阻和基极电阻各自起什么作用，同时什么叫反馈、正反馈和负反馈分别让输出量怎么变？",
+    "course_code": "ELEC",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "共射放大电路里集电极电阻和基极电阻各自起什么作用，同时什么叫反馈、正反馈和负反馈分别让输出量怎么变？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 506.44560000000104
+   },
+   {
+    "id": "R20-D-010",
+    "query": "工作点过低引起的失真叫什么、NPN 和 PNP 管分别在哪一侧失真，还有测得三极管三个电极电位后怎么判断它工作在放大、饱和还是截止？",
+    "course_code": "ELEC",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "工作点过低引起的失真叫什么、NPN 和 PNP 管分别在哪一侧失真，还有测得三极管三个电极电位后怎么判断它工作在放大、饱和还是截止？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 510.0610999999997
+   },
+   {
+    "id": "R20-D-011",
+    "query": "画放大电路交流通路有哪两条原则，另外滞回比较器靠什么产生回差、改变什么可以调整门限电平？",
+    "course_code": "ELEC",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "画放大电路交流通路有哪两条原则，另外滞回比较器靠什么产生回差、改变什么可以调整门限电平？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S2",
+      "similarity": 0.5
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 490.7547999999995
+   },
+   {
+    "id": "R20-D-012",
+    "query": "三极管内部三块半导体的结构特点是什么、基区为什么要做得很薄，同时电容滤波时电容什么时候充电、什么时候放电？",
+    "course_code": "ELEC",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "三极管内部三块半导体的结构特点是什么、基区为什么要做得很薄，同时电容滤波时电容什么时候充电、什么时候放电？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.5208
+     }
+    ],
+    "unmatched_annotated": [
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 374.9813
+   },
+   {
+    "id": "R20-D-013",
+    "query": "产线上直接拿真机调程序会付出哪几类代价，还有仿真通过和真机能干活之间差哪几步？",
+    "course_code": "ROB-OFL",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "产线上直接拿真机调程序会付出哪几类代价，还有仿真通过和真机能干活之间差哪几步？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 352.4111999999988
+   },
+   {
+    "id": "R20-D-014",
+    "query": "六轴机器人为什么正好六根轴、自由度和位置姿态怎么对应，另外机器人描述一个目标位姿要给出几个数、分别是哪几个？",
+    "course_code": "ROB-OFL",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "六轴机器人为什么正好六根轴、自由度和位置姿态怎么对应，另外机器人描述一个目标位姿要给出几个数、分别是哪几个？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 425.64029999999775
+   },
+   {
+    "id": "R20-D-015",
+    "query": "MoveJ 走什么路径、适合什么场合、有什么风险，同时 MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+    "course_code": "ROB-OFL",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "MoveJ 走什么路径、适合什么场合、有什么风险，同时 MoveL 走什么路径、适合什么工艺、前提条件是什么？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S2",
+      "similarity": 0.6389
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 317.50900000000115
+   },
+   {
+    "id": "R20-D-016",
+    "query": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能，还有安川那款仿真软件能在电脑上做哪些事、配什么软件可以少润色载入控制器？",
+    "course_code": "ROB-OFL",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能，还有安川那款仿真软件能在电脑上做哪些事、配什么软件可以少润色载入控制器？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S2",
+      "similarity": 0.5172
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 429.1447999999996
+   },
+   {
+    "id": "R20-D-017",
+    "query": "吸盘模块由哪四个子组件构成、各自起什么作用，另外吸盘有吸取命令但检测输出仍为 0 时应优先检查哪些位置？",
+    "course_code": "ROB-OFL",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "吸盘模块由哪四个子组件构成、各自起什么作用，另外吸盘有吸取命令但检测输出仍为 0 时应优先检查哪些位置？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 537.5587999999993
+   },
+   {
+    "id": "R20-D-018",
+    "query": "把队首件移出队列和暂停队列线性运动对集合里其余工件影响有什么不同，同时第九周基础供料和本节定时供料在触发方式上有什么不同？",
+    "course_code": "ROB-OFL",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "把队首件移出队列和暂停队列线性运动对集合里其余工件影响有什么不同，同时第九周基础供料和本节定时供料在触发方式上有什么不同？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.5357
+     }
+    ],
+    "unmatched_annotated": [
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     }
+    ],
+    "latency_ms": 451.69740000000047
+   },
+   {
+    "id": "R20-D-019",
+    "query": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别，另外本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+    "course_code": "ROB-OP",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别，另外本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.5758
+     }
+    ],
+    "unmatched_annotated": [
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 478.8909000000032
+   },
+   {
+    "id": "R20-D-020",
+    "query": "RAPID 程序架构由哪几部分组成、为什么只能有一个主程序，还有程序调不通时应该按什么顺序排查、原则是什么？",
+    "course_code": "ROB-OP",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "RAPID 程序架构由哪几部分组成、为什么只能有一个主程序，还有程序调不通时应该按什么顺序排查、原则是什么？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 367.277099999999
+   },
+   {
+    "id": "R20-D-021",
+    "query": "只判断一次、多分支、条件重复、次数已知、按值分多路分别该选哪条逻辑指令，同时每个逻辑程序都要回答哪三个问题？",
+    "course_code": "ROB-OP",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "只判断一次、多分支、条件重复、次数已知、按值分多路分别该选哪条逻辑指令，同时每个逻辑程序都要回答哪三个问题？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.6
+     }
+    ],
+    "unmatched_annotated": [
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 532.4521000000004
+   },
+   {
+    "id": "R20-D-022",
+    "query": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景，另外新建例行程序并调试有哪 5 个步骤？",
+    "course_code": "ROB-OP",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "给数据赋初值和在程序里用赋值符号改值分别适合什么场景，另外新建例行程序并调试有哪 5 个步骤？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.5682
+     }
+    ],
+    "unmatched_annotated": [
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 486.2544
+   },
+   {
+    "id": "R20-D-023",
+    "query": "开机恢复这 20 分钟怎么分四段、每段做什么，同时开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+    "course_code": "ROB-OP",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "开机恢复这 20 分钟怎么分四段、每段做什么，同时开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S2",
+      "similarity": 0.5455
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 393.6263000000011
+   },
+   {
+    "id": "R20-D-024",
+    "query": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性，还有项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？",
+    "course_code": "PLAN-918",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性，还有项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.6296
+     }
+    ],
+    "unmatched_annotated": [
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 722.2779000000016
+   },
+   {
+    "id": "R20-D-025",
+    "query": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容，另外项目八数码显示器的知识目标里要掌握哪几类编解码器件？",
+    "course_code": "PLAN-918",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "项目五正弦波振荡器要掌握哪两种振荡电路相关内容，另外项目八数码显示器的知识目标里要掌握哪几类编解码器件？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S2",
+      "similarity": 0.5435
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 646.5703000000005
+   },
+   {
+    "id": "R20-D-026",
+    "query": "时序电路分析一般要先写出哪几种方程，顺便问一下这套设备的谐波减速器设计寿命是多少小时？",
+    "course_code": "RAG-V1",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "时序电路分析一般要先写出哪几种方程，顺便问一下这套设备的谐波减速器设计寿命是多少小时？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 367.60489999999993
+   },
+   {
+    "id": "R20-D-027",
+    "query": "双向可控硅的四种触发方式分别落在哪个象限，还有这台机器人控制柜的 EtherCAT 从站数量上限是多少，另外用万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+    "course_code": "RAG-V1",
+    "case": "part",
+    "n_subs": 3,
+    "n_detected": 1,
+    "detected": [
+     "双向可控硅的四种触发方式分别落在哪个象限，还有这台机器人控制柜的 EtherCAT 从站数量上限是多少，另外用万用表区分双向晶闸管门极和主端子的具体步骤是什么？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2",
+     "S3"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 603.2077999999999
+   },
+   {
+    "id": "R20-D-028",
+    "query": "雷雨天巡视室外高压设备要穿什么，同时 GB/T 12345 规定的接地电阻上限是多少欧？",
+    "course_code": "RAG-V1",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "雷雨天巡视室外高压设备要穿什么，同时 GB/T 12345 规定的接地电阻上限是多少欧？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S2",
+      "similarity": 0.55
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     }
+    ],
+    "latency_ms": 310.32200000000284
+   },
+   {
+    "id": "R20-D-029",
+    "query": "直流稳压电源由哪几个环节组成，另外实验室那台示波器的带宽和采样率是多少，还有电容滤波时电容什么时候充电？",
+    "course_code": "ELEC",
+    "case": "part",
+    "n_subs": 3,
+    "n_detected": 1,
+    "detected": [
+     "直流稳压电源由哪几个环节组成，另外实验室那台示波器的带宽和采样率是多少，还有电容滤波时电容什么时候充电？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2",
+     "S3"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 426.80319999999836
+   },
+   {
+    "id": "R20-D-030",
+    "query": "共射放大电路里集电极电阻起什么作用，顺便问这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？",
+    "course_code": "ELEC",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "共射放大电路里集电极电阻起什么作用，顺便问这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S2",
+      "similarity": 0.5556
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 447.6629999999986
+   },
+   {
+    "id": "R20-D-031",
+    "query": "工作点过低引起的失真叫什么，另外用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？",
+    "course_code": "ELEC",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "工作点过低引起的失真叫什么，另外用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S2",
+      "similarity": 0.6279
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 342.1766999999995
+   },
+   {
+    "id": "R20-D-032",
+    "query": "产线上直接拿真机调程序会付出哪几类代价，还有仿真里测出的这条轨迹节拍是多少秒？",
+    "course_code": "ROB-OFL",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "产线上直接拿真机调程序会付出哪几类代价，还有仿真里测出的这条轨迹节拍是多少秒？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 342.8840000000015
+   },
+   {
+    "id": "R20-D-033",
+    "query": "MoveL 走什么路径、适合什么工艺，另外 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置，还有 MoveJ 适合什么场合、有什么风险？",
+    "course_code": "ROB-OFL",
+    "case": "part",
+    "n_subs": 3,
+    "n_detected": 1,
+    "detected": [
+     "MoveL 走什么路径、适合什么工艺，另外 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置，还有 MoveJ 适合什么场合、有什么风险？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2",
+     "S3"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 299.9970999999988
+   },
+   {
+    "id": "R20-D-034",
+    "query": "吸盘模块由哪四个子组件构成，同时 Delmia 里做焊枪碰撞检测要打开哪个许可模块？",
+    "course_code": "ROB-OFL",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "吸盘模块由哪四个子组件构成，同时 Delmia 里做焊枪碰撞检测要打开哪个许可模块？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S2",
+      "similarity": 0.6053
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 247.22889999999964
+   },
+   {
+    "id": "R20-D-035",
+    "query": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+    "course_code": "ROB-OP",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.5085
+     }
+    ],
+    "unmatched_annotated": [
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 258.1118999999994
+   },
+   {
+    "id": "R20-D-036",
+    "query": "程序调不通时应该按什么顺序排查，还有控制柜报 ALM 7742 是哪个轴的伺服报警？",
+    "course_code": "ROB-OP",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "程序调不通时应该按什么顺序排查，还有控制柜报 ALM 7742 是哪个轴的伺服报警？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     }
+    ],
+    "latency_ms": 287.25730000000027
+   },
+   {
+    "id": "R20-D-037",
+    "query": "本次课要掌握的 5 种常用数据分别是什么，同时这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+    "course_code": "ROB-OP",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "本次课要掌握的 5 种常用数据分别是什么，同时这套机器人用 Profinet 通信时设备名和 IP 怎么分配？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S2",
+      "similarity": 0.5625
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 522.9192000000005
+   },
+   {
+    "id": "R20-D-038",
+    "query": "项目二单管音频放大电路这个教案安排几课时，另外这份教学计划里教学督导的听课评价结论写了什么？",
+    "course_code": "PLAN-918",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "项目二单管音频放大电路这个教案安排几课时，另外这份教学计划里教学督导的听课评价结论写了什么？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 509.9493000000024
+   },
+   {
+    "id": "R20-D-039",
+    "query": "项目八数码显示器的知识目标里要掌握哪几类器件，还有这门课要求配套机房有多少个工位，另外项目五正弦波振荡器要掌握哪两种振荡电路？",
+    "course_code": "PLAN-918",
+    "case": "part",
+    "n_subs": 3,
+    "n_detected": 1,
+    "detected": [
+     "项目八数码显示器的知识目标里要掌握哪几类器件，还有这门课要求配套机房有多少个工位，另外项目五正弦波振荡器要掌握哪两种振荡电路？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2",
+     "S3"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 597.3891000000009
+   },
+   {
+    "id": "R20-D-040",
+    "query": "IRB6700 作为七轴机器人它的第七轴减速比是多少，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少？",
+    "course_code": "RAG-V1",
+    "case": "none",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "IRB6700 作为七轴机器人它的第七轴减速比是多少，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.5106
+     }
+    ],
+    "unmatched_annotated": [
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     }
+    ],
+    "latency_ms": 264.77139999999724
+   },
+   {
+    "id": "R20-D-041",
+    "query": "示教器报出报警码 E9001 时按哪个步骤复位，还有控制柜报 ALM 4471 对应的故障原因是什么，另外液氮杜瓦瓶真空度低于多少必须重新抽真空？",
+    "course_code": "RAG-V1",
+    "case": "none",
+    "n_subs": 3,
+    "n_detected": 1,
+    "detected": [
+     "示教器报出报警码 E9001 时按哪个步骤复位，还有控制柜报 ALM 4471 对应的故障原因是什么，另外液氮杜瓦瓶真空度低于多少必须重新抽真空？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2",
+     "S3"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     }
+    ],
+    "latency_ms": 485.8582000000027
+   },
+   {
+    "id": "R20-D-042",
+    "query": "LM317 这只三端稳压器最大能输出多大电流，同时按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？",
+    "course_code": "ELEC",
+    "case": "none",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "LM317 这只三端稳压器最大能输出多大电流，同时按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S2",
+      "similarity": 0.5385
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     }
+    ],
+    "latency_ms": 533.2754999999985
+   },
+   {
+    "id": "R20-D-043",
+    "query": "STM32F407 的 ADC 采样时钟最高能配到多少兆，另外画这块板 PCB 时走线线宽按多少 mil 设计，还有这只 NTC 热敏电阻的 B 值是多少？",
+    "course_code": "ELEC",
+    "case": "none",
+    "n_subs": 3,
+    "n_detected": 1,
+    "detected": [
+     "STM32F407 的 ADC 采样时钟最高能配到多少兆，另外画这块板 PCB 时走线线宽按多少 mil 设计，还有这只 NTC 热敏电阻的 B 值是多少？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2",
+     "S3"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     }
+    ],
+    "latency_ms": 317.7179000000017
+   },
+   {
+    "id": "R20-D-044",
+    "query": "Delmia 里做焊枪碰撞检测要打开哪个许可模块，还有 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？",
+    "course_code": "ROB-OFL",
+    "case": "none",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "Delmia 里做焊枪碰撞检测要打开哪个许可模块，还有 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S2",
+      "similarity": 0.5208
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 184.02090000000015
+   },
+   {
+    "id": "R20-D-045",
+    "query": "仿真里测出的这条轨迹节拍是多少秒，另外涂装机器人雾化器的转速一般设到多少？",
+    "course_code": "ROB-OFL",
+    "case": "none",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "仿真里测出的这条轨迹节拍是多少秒，另外涂装机器人雾化器的转速一般设到多少？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 356.80130000000077
+   },
+   {
+    "id": "R20-D-046",
+    "query": "KRL 语言里声明全局变量要用哪个关键字，同时 KUKA KRC4 控制柜蓄电池组更换周期是多少？",
+    "course_code": "ROB-OP",
+    "case": "none",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "KRL 语言里声明全局变量要用哪个关键字，同时 KUKA KRC4 控制柜蓄电池组更换周期是多少？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S2",
+      "similarity": 0.5116
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     }
+    ],
+    "latency_ms": 278.00940000000196
+   },
+   {
+    "id": "R20-D-047",
+    "query": "这套机器人用 Profinet 通信时设备名怎么分配，还有控制柜报 ALM 7742 是哪个轴的伺服报警？",
+    "course_code": "ROB-OP",
+    "case": "none",
+    "n_subs": 2,
+    "n_detected": 1,
+    "detected": [
+     "这套机器人用 Profinet 通信时设备名怎么分配，还有控制柜报 ALM 7742 是哪个轴的伺服报警？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0
+     }
+    ],
+    "latency_ms": 323.59080000000165
+   },
+   {
+    "id": "R20-D-048",
+    "query": "这份教学计划里教学督导的听课评价结论写了什么，另外这门课要求配套机房有多少个工位，还有这门课指定教材的 ISBN 号是多少？",
+    "course_code": "PLAN-918",
+    "case": "none",
+    "n_subs": 3,
+    "n_detected": 1,
+    "detected": [
+     "这份教学计划里教学督导的听课评价结论写了什么，另外这门课要求配套机房有多少个工位，还有这门课指定教材的 ISBN 号是多少？"
+    ],
+    "matched_pairs": [],
+    "unmatched_annotated": [
+     "S1",
+     "S2",
+     "S3"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5
+     }
+    ],
+    "latency_ms": 462.2563999999976
+   }
+  ],
+  "with_split": [
+   {
+    "id": "R20-D-001",
+    "query": "我想弄明白时序电路分析一般要先写出哪几种方程，另外用集成计数器做任意进制计数器时同步级联有哪两种接法，还有就是简易频率计数码管不显示的时候应该按什么顺序逐级排查？",
+    "course_code": "RAG-V1",
+    "case": "all",
+    "n_subs": 3,
+    "n_detected": 3,
+    "detected": [
+     "我想弄明白时序电路分析一般要先写出哪几种方程",
+     "用集成计数器做任意进制计数器时同步级联有哪两种接法",
+     "简易频率计数码管不显示的时候应该按什么顺序逐级排查"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.84
+     },
+     {
+      "detected_idx": 2,
+      "sub_id": "S3",
+      "similarity": 0.7407
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.625
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 612.6435999999984
+   },
+   {
+    "id": "R20-D-002",
+    "query": "用万用表怎么区分双向晶闸管的门极和主端子，另外双向可控硅的四种触发方式分别落在哪个象限？",
+    "course_code": "RAG-V1",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "用万用表怎么区分双向晶闸管的门极和主端子",
+     "双向可控硅的四种触发方式分别落在哪个象限"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.95
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.95
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 260.0969999999983
+   },
+   {
+    "id": "R20-D-003",
+    "query": "电力安全工作规程里哪些工作应该填用第二种工作票，还有雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？",
+    "course_code": "RAG-V1",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "电力安全工作规程里哪些工作应该填用第二种工作票",
+     "雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9583
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9524
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 429.86539999999707
+   },
+   {
+    "id": "R20-D-004",
+    "query": "逻辑代数里的变量能取哪些值、0 和 1 是不是表示数值大小，同时二极管的单向导电性在正偏和反偏时分别是什么表现？",
+    "course_code": "RAG-V1",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "逻辑代数里的变量能取哪些值、0 和 1 是不是表示数值大小",
+     "二极管的单向导电性在正偏和反偏时分别是什么表现"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9565
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.6333
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 722.1880999999968
+   },
+   {
+    "id": "R20-D-005",
+    "query": "发光二极管正向导通电压大概多少、正常工作电流范围是多少，另外理想运放的几个理想化参数分别趋向什么值？",
+    "course_code": "RAG-V1",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "发光二极管正向导通电压大概多少、正常工作电流范围是多少",
+     "理想运放的几个理想化参数分别趋向什么值"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9615
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9444
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 734.7699999999975
+   },
+   {
+    "id": "R20-D-006",
+    "query": "工业机器人手动运行这一章建议多少课时、授课地点在哪，同时 I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板？",
+    "course_code": "RAG-V1",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "工业机器人手动运行这一章建议多少课时、授课地点在哪",
+     "I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9615
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.96
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 873.5186000000042
+   },
+   {
+    "id": "R20-D-007",
+    "query": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么，还有用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+    "course_code": "ELEC",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么",
+     "用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9677
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9667
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 704.0317999999957
+   },
+   {
+    "id": "R20-D-008",
+    "query": "直流稳压电源一般由哪几个环节组成、每个环节把电压变成什么样，另外往硅或锗里掺五价元素和掺三价元素时多数载流子分别是什么？",
+    "course_code": "ELEC",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "直流稳压电源一般由哪几个环节组成、每个环节把电压变成什么样",
+     "往硅或锗里掺五价元素和掺三价元素时多数载流子分别是什么"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.8276
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.8148
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 471.48510000000243
+   },
+   {
+    "id": "R20-D-009",
+    "query": "共射放大电路里集电极电阻和基极电阻各自起什么作用，同时什么叫反馈、正反馈和负反馈分别让输出量怎么变？",
+    "course_code": "ELEC",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "共射放大电路里集电极电阻和基极电阻各自起什么作用",
+     "什么叫反馈、正反馈和负反馈分别让输出量怎么变"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9545
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.7727
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 535.3345999999988
+   },
+   {
+    "id": "R20-D-010",
+    "query": "工作点过低引起的失真叫什么、NPN 和 PNP 管分别在哪一侧失真，还有测得三极管三个电极电位后怎么判断它工作在放大、饱和还是截止？",
+    "course_code": "ELEC",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "工作点过低引起的失真叫什么、NPN 和 PNP 管分别在哪一侧失真",
+     "测得三极管三个电极电位后怎么判断它工作在放大、饱和还是截止"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.871
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.8276
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 550.9063000000012
+   },
+   {
+    "id": "R20-D-011",
+    "query": "画放大电路交流通路有哪两条原则，另外滞回比较器靠什么产生回差、改变什么可以调整门限电平？",
+    "course_code": "ELEC",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "画放大电路交流通路有哪两条原则",
+     "滞回比较器靠什么产生回差、改变什么可以调整门限电平"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9333
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.8077
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 531.0206999999991
+   },
+   {
+    "id": "R20-D-012",
+    "query": "三极管内部三块半导体的结构特点是什么、基区为什么要做得很薄，同时电容滤波时电容什么时候充电、什么时候放电？",
+    "course_code": "ELEC",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "三极管内部三块半导体的结构特点是什么、基区为什么要做得很薄",
+     "电容滤波时电容什么时候充电、什么时候放电"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9375
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.8333
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 385.2180999999959
+   },
+   {
+    "id": "R20-D-013",
+    "query": "产线上直接拿真机调程序会付出哪几类代价，还有仿真通过和真机能干活之间差哪几步？",
+    "course_code": "ROB-OFL",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "产线上直接拿真机调程序会付出哪几类代价",
+     "仿真通过和真机能干活之间差哪几步"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9474
+     }
+    ],
+    "unmatched_annotated": [
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": true
+     }
+    ],
+    "latency_ms": 403.73459999999994
+   },
+   {
+    "id": "R20-D-014",
+    "query": "六轴机器人为什么正好六根轴、自由度和位置姿态怎么对应，另外机器人描述一个目标位姿要给出几个数、分别是哪几个？",
+    "course_code": "ROB-OFL",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "六轴机器人为什么正好六根轴、自由度和位置姿态怎么对应",
+     "机器人描述一个目标位姿要给出几个数、分别是哪几个"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9565
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.8214
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 705.5951999999977
+   },
+   {
+    "id": "R20-D-015",
+    "query": "MoveJ 走什么路径、适合什么场合、有什么风险，同时 MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+    "course_code": "ROB-OFL",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "MoveJ 走什么路径、适合什么场合、有什么风险",
+     "MoveL 走什么路径、适合什么工艺、前提条件是什么"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9565
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9524
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 429.05760000000015
+   },
+   {
+    "id": "R20-D-016",
+    "query": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能，还有安川那款仿真软件能在电脑上做哪些事、配什么软件可以少润色载入控制器？",
+    "course_code": "ROB-OFL",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能",
+     "安川那款仿真软件能在电脑上做哪些事、配什么软件可以少润色载入控制器"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9615
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.8529
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 562.0163000000034
+   },
+   {
+    "id": "R20-D-017",
+    "query": "吸盘模块由哪四个子组件构成、各自起什么作用，另外吸盘有吸取命令但检测输出仍为 0 时应优先检查哪些位置？",
+    "course_code": "ROB-OFL",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "吸盘模块由哪四个子组件构成、各自起什么作用",
+     "吸盘有吸取命令但检测输出仍为 0 时应优先检查哪些位置"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.8148
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.7826
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 616.0009999999971
+   },
+   {
+    "id": "R20-D-018",
+    "query": "把队首件移出队列和暂停队列线性运动对集合里其余工件影响有什么不同，同时第九周基础供料和本节定时供料在触发方式上有什么不同？",
+    "course_code": "ROB-OFL",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "把队首件移出队列和暂停队列线性运动对集合里其余工件影响有什么不同",
+     "第九周基础供料和本节定时供料在触发方式上有什么不同"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9583
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.8788
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 499.82510000000246
+   },
+   {
+    "id": "R20-D-019",
+    "query": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别，另外本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+    "course_code": "ROB-OP",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别",
+     "本次课要掌握的 5 种常用数据分别是什么、各自范围是什么"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9744
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9583
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 562.2550000000003
+   },
+   {
+    "id": "R20-D-020",
+    "query": "RAPID 程序架构由哪几部分组成、为什么只能有一个主程序，还有程序调不通时应该按什么顺序排查、原则是什么？",
+    "course_code": "ROB-OP",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "RAPID 程序架构由哪几部分组成、为什么只能有一个主程序",
+     "程序调不通时应该按什么顺序排查、原则是什么"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.8276
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.7727
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 512.683200000005
+   },
+   {
+    "id": "R20-D-021",
+    "query": "只判断一次、多分支、条件重复、次数已知、按值分多路分别该选哪条逻辑指令，同时每个逻辑程序都要回答哪三个问题？",
+    "course_code": "ROB-OP",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "只判断一次、多分支、条件重复、次数已知、按值分多路分别该选哪条逻辑指令",
+     "每个逻辑程序都要回答哪三个问题"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9333
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.8919
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 562.1843999999996
+   },
+   {
+    "id": "R20-D-022",
+    "query": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景，另外新建例行程序并调试有哪 5 个步骤？",
+    "course_code": "ROB-OP",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "给数据赋初值和在程序里用赋值符号改值分别适合什么场景",
+     "新建例行程序并调试有哪 5 个步骤"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9615
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9333
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 581.7930999999987
+   },
+   {
+    "id": "R20-D-023",
+    "query": "开机恢复这 20 分钟怎么分四段、每段做什么，同时开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+    "course_code": "ROB-OP",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "开机恢复这 20 分钟怎么分四段、每段做什么",
+     "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9583
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": true
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 417.6792999999961
+   },
+   {
+    "id": "R20-D-024",
+    "query": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性，还有项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？",
+    "course_code": "PLAN-918",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性",
+     "项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9714
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9655
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 1016.2216000000014
+   },
+   {
+    "id": "R20-D-025",
+    "query": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容，另外项目八数码显示器的知识目标里要掌握哪几类编解码器件？",
+    "course_code": "PLAN-918",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "项目五正弦波振荡器要掌握哪两种振荡电路相关内容",
+     "项目八数码显示器的知识目标里要掌握哪几类编解码器件"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.96
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9545
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 717.996399999997
+   },
+   {
+    "id": "R20-D-026",
+    "query": "时序电路分析一般要先写出哪几种方程，顺便问一下这套设备的谐波减速器设计寿命是多少小时？",
+    "course_code": "RAG-V1",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "时序电路分析一般要先写出哪几种方程",
+     "这套设备的谐波减速器设计寿命是多少小时"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9474
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9412
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 425.3864000000007
+   },
+   {
+    "id": "R20-D-027",
+    "query": "双向可控硅的四种触发方式分别落在哪个象限，还有这台机器人控制柜的 EtherCAT 从站数量上限是多少，另外用万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+    "course_code": "RAG-V1",
+    "case": "part",
+    "n_subs": 3,
+    "n_detected": 3,
+    "detected": [
+     "双向可控硅的四种触发方式分别落在哪个象限",
+     "这台机器人控制柜的 EtherCAT 从站数量上限是多少",
+     "用万用表区分双向晶闸管门极和主端子的具体步骤是什么"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9615
+     },
+     {
+      "detected_idx": 2,
+      "sub_id": "S3",
+      "similarity": 0.92
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": true
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 696.469999999998
+   },
+   {
+    "id": "R20-D-028",
+    "query": "雷雨天巡视室外高压设备要穿什么，同时 GB/T 12345 规定的接地电阻上限是多少欧？",
+    "course_code": "RAG-V1",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "雷雨天巡视室外高压设备要穿什么",
+     "GB/T 12345 规定的接地电阻上限是多少欧"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9545
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9333
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 300.93949999999836
+   },
+   {
+    "id": "R20-D-029",
+    "query": "直流稳压电源由哪几个环节组成，另外实验室那台示波器的带宽和采样率是多少，还有电容滤波时电容什么时候充电？",
+    "course_code": "ELEC",
+    "case": "part",
+    "n_subs": 3,
+    "n_detected": 3,
+    "detected": [
+     "直流稳压电源由哪几个环节组成",
+     "实验室那台示波器的带宽和采样率是多少",
+     "电容滤波时电容什么时候充电"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9444
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9286
+     },
+     {
+      "detected_idx": 2,
+      "sub_id": "S3",
+      "similarity": 0.9167
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 487.0167000000052
+   },
+   {
+    "id": "R20-D-030",
+    "query": "共射放大电路里集电极电阻起什么作用，顺便问这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？",
+    "course_code": "ELEC",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "共射放大电路里集电极电阻起什么作用",
+     "问这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9412
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9231
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 453.52749999999986
+   },
+   {
+    "id": "R20-D-031",
+    "query": "工作点过低引起的失真叫什么，另外用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？",
+    "course_code": "ELEC",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "工作点过低引起的失真叫什么",
+     "用 SiC MOSFET 做 Buck 电路时开关频率一般取多少"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.963
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9231
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 358.8948000000016
+   },
+   {
+    "id": "R20-D-032",
+    "query": "产线上直接拿真机调程序会付出哪几类代价，还有仿真里测出的这条轨迹节拍是多少秒？",
+    "course_code": "ROB-OFL",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "产线上直接拿真机调程序会付出哪几类代价",
+     "仿真里测出的这条轨迹节拍是多少秒"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9375
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": true
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 375.6383999999997
+   },
+   {
+    "id": "R20-D-033",
+    "query": "MoveL 走什么路径、适合什么工艺，另外 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置，还有 MoveJ 适合什么场合、有什么风险？",
+    "course_code": "ROB-OFL",
+    "case": "part",
+    "n_subs": 3,
+    "n_detected": 3,
+    "detected": [
+     "MoveL 走什么路径、适合什么工艺",
+     "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置",
+     "MoveJ 适合什么场合、有什么风险"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.963
+     },
+     {
+      "detected_idx": 2,
+      "sub_id": "S3",
+      "similarity": 0.9375
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9375
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 408.6129000000014
+   },
+   {
+    "id": "R20-D-034",
+    "query": "吸盘模块由哪四个子组件构成，同时 Delmia 里做焊枪碰撞检测要打开哪个许可模块？",
+    "course_code": "ROB-OFL",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "吸盘模块由哪四个子组件构成",
+     "Delmia 里做焊枪碰撞检测要打开哪个许可模块"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9565
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9231
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 250.47110000000572
+   },
+   {
+    "id": "R20-D-035",
+    "query": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+    "course_code": "ROB-OP",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别",
+     "KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9677
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9583
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 219.04690000000215
+   },
+   {
+    "id": "R20-D-036",
+    "query": "程序调不通时应该按什么顺序排查，还有控制柜报 ALM 7742 是哪个轴的伺服报警？",
+    "course_code": "ROB-OP",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "程序调不通时应该按什么顺序排查",
+     "控制柜报 ALM 7742 是哪个轴的伺服报警"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9333
+     }
+    ],
+    "unmatched_annotated": [
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": true
+     }
+    ],
+    "latency_ms": 282.0569999999947
+   },
+   {
+    "id": "R20-D-037",
+    "query": "本次课要掌握的 5 种常用数据分别是什么，同时这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+    "course_code": "ROB-OP",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "本次课要掌握的 5 种常用数据分别是什么",
+     "这套机器人用 Profinet 通信时设备名和 IP 怎么分配"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.963
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9444
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 499.15610000000044
+   },
+   {
+    "id": "R20-D-038",
+    "query": "项目二单管音频放大电路这个教案安排几课时，另外这份教学计划里教学督导的听课评价结论写了什么？",
+    "course_code": "PLAN-918",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "项目二单管音频放大电路这个教案安排几课时",
+     "这份教学计划里教学督导的听课评价结论写了什么"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.95
+     }
+    ],
+    "unmatched_annotated": [
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": true
+     }
+    ],
+    "latency_ms": 670.4067000000009
+   },
+   {
+    "id": "R20-D-039",
+    "query": "项目八数码显示器的知识目标里要掌握哪几类器件，还有这门课要求配套机房有多少个工位，另外项目五正弦波振荡器要掌握哪两种振荡电路？",
+    "course_code": "PLAN-918",
+    "case": "part",
+    "n_subs": 3,
+    "n_detected": 3,
+    "detected": [
+     "项目八数码显示器的知识目标里要掌握哪几类器件",
+     "这门课要求配套机房有多少个工位",
+     "项目五正弦波振荡器要掌握哪两种振荡电路"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9545
+     },
+     {
+      "detected_idx": 2,
+      "sub_id": "S3",
+      "similarity": 0.9444
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9333
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 771.6785999999943
+   },
+   {
+    "id": "R20-D-040",
+    "query": "IRB6700 作为七轴机器人它的第七轴减速比是多少，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少？",
+    "course_code": "RAG-V1",
+    "case": "none",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "IRB6700 作为七轴机器人它的第七轴减速比是多少",
+     "KUKA 的 KR HX 系列手腕允许最大扭矩是多少"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9583
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9545
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 307.87009999999526
+   },
+   {
+    "id": "R20-D-041",
+    "query": "示教器报出报警码 E9001 时按哪个步骤复位，还有控制柜报 ALM 4471 对应的故障原因是什么，另外液氮杜瓦瓶真空度低于多少必须重新抽真空？",
+    "course_code": "RAG-V1",
+    "case": "none",
+    "n_subs": 3,
+    "n_detected": 3,
+    "detected": [
+     "示教器报出报警码 E9001 时按哪个步骤复位",
+     "控制柜报 ALM 4471 对应的故障原因是什么",
+     "液氮杜瓦瓶真空度低于多少必须重新抽真空"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9524
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9524
+     },
+     {
+      "detected_idx": 2,
+      "sub_id": "S3",
+      "similarity": 0.9444
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 547.7609000000001
+   },
+   {
+    "id": "R20-D-042",
+    "query": "LM317 这只三端稳压器最大能输出多大电流，同时按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？",
+    "course_code": "ELEC",
+    "case": "none",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "LM317 这只三端稳压器最大能输出多大电流",
+     "按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9643
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9524
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 524.5093000000054
+   },
+   {
+    "id": "R20-D-043",
+    "query": "STM32F407 的 ADC 采样时钟最高能配到多少兆，另外画这块板 PCB 时走线线宽按多少 mil 设计，还有这只 NTC 热敏电阻的 B 值是多少？",
+    "course_code": "ELEC",
+    "case": "none",
+    "n_subs": 3,
+    "n_detected": 3,
+    "detected": [
+     "STM32F407 的 ADC 采样时钟最高能配到多少兆",
+     "画这块板 PCB 时走线线宽按多少 mil 设计",
+     "这只 NTC 热敏电阻的 B 值是多少"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.96
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.95
+     },
+     {
+      "detected_idx": 2,
+      "sub_id": "S3",
+      "similarity": 0.9333
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 299.0338000000037
+   },
+   {
+    "id": "R20-D-044",
+    "query": "Delmia 里做焊枪碰撞检测要打开哪个许可模块，还有 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？",
+    "course_code": "ROB-OFL",
+    "case": "none",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "Delmia 里做焊枪碰撞检测要打开哪个许可模块",
+     "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.96
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.76
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 240.95549999999832
+   },
+   {
+    "id": "R20-D-045",
+    "query": "仿真里测出的这条轨迹节拍是多少秒，另外涂装机器人雾化器的转速一般设到多少？",
+    "course_code": "ROB-OFL",
+    "case": "none",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "仿真里测出的这条轨迹节拍是多少秒",
+     "涂装机器人雾化器的转速一般设到多少"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9412
+     }
+    ],
+    "unmatched_annotated": [
+     "S1"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": true
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 434.728199999995
+   },
+   {
+    "id": "R20-D-046",
+    "query": "KRL 语言里声明全局变量要用哪个关键字，同时 KUKA KRC4 控制柜蓄电池组更换周期是多少？",
+    "course_code": "ROB-OP",
+    "case": "none",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "KRL 语言里声明全局变量要用哪个关键字",
+     "KUKA KRC4 控制柜蓄电池组更换周期是多少"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.9545
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9474
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 289.7953999999956
+   },
+   {
+    "id": "R20-D-047",
+    "query": "这套机器人用 Profinet 通信时设备名怎么分配，还有控制柜报 ALM 7742 是哪个轴的伺服报警？",
+    "course_code": "ROB-OP",
+    "case": "none",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "这套机器人用 Profinet 通信时设备名怎么分配",
+     "控制柜报 ALM 7742 是哪个轴的伺服报警"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9583
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 0.64
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 421.62739999999843
+   },
+   {
+    "id": "R20-D-048",
+    "query": "这份教学计划里教学督导的听课评价结论写了什么，另外这门课要求配套机房有多少个工位，还有这门课指定教材的 ISBN 号是多少？",
+    "course_code": "PLAN-918",
+    "case": "none",
+    "n_subs": 3,
+    "n_detected": 3,
+    "detected": [
+     "这份教学计划里教学督导的听课评价结论写了什么",
+     "这门课要求配套机房有多少个工位",
+     "这门课指定教材的 ISBN 号是多少"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 0.9524
+     },
+     {
+      "detected_idx": 2,
+      "sub_id": "S3",
+      "similarity": 0.9375
+     }
+    ],
+    "unmatched_annotated": [
+     "S2"
+    ],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": true
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 932.9150000000013
+   }
+  ],
+  "oracle_split": [
+   {
+    "id": "R20-D-001",
+    "query": "我想弄明白时序电路分析一般要先写出哪几种方程，另外用集成计数器做任意进制计数器时同步级联有哪两种接法，还有就是简易频率计数码管不显示的时候应该按什么顺序逐级排查？",
+    "course_code": "RAG-V1",
+    "case": "all",
+    "n_subs": 3,
+    "n_detected": 3,
+    "detected": [
+     "时序电路分析时一般要先写出哪几种方程？",
+     "用集成计数器做任意进制计数器时，同步级联有哪两种接法？",
+     "简易频率计数码管不显示时应该按什么顺序逐级排查？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 2,
+      "sub_id": "S3",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 858.0617000000004
+   },
+   {
+    "id": "R20-D-002",
+    "query": "用万用表怎么区分双向晶闸管的门极和主端子，另外双向可控硅的四种触发方式分别落在哪个象限？",
+    "course_code": "RAG-V1",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "用万用表怎么区分双向晶闸管的门极和主端子？",
+     "双向可控硅的四种触发方式分别落在哪个象限？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 341.2421000000023
+   },
+   {
+    "id": "R20-D-003",
+    "query": "电力安全工作规程里哪些工作应该填用第二种工作票，还有雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？",
+    "course_code": "RAG-V1",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "电力安全工作规程里哪些工作应该填用第二种工作票？",
+     "雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 539.9031999999977
+   },
+   {
+    "id": "R20-D-004",
+    "query": "逻辑代数里的变量能取哪些值、0 和 1 是不是表示数值大小，同时二极管的单向导电性在正偏和反偏时分别是什么表现？",
+    "course_code": "RAG-V1",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "逻辑代数里的变量能取哪些值，0 和 1 表示数值大小吗？",
+     "二极管的单向导电性在正偏和反偏时分别是什么表现？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 885.1517999999955
+   },
+   {
+    "id": "R20-D-005",
+    "query": "发光二极管正向导通电压大概多少、正常工作电流范围是多少，另外理想运放的几个理想化参数分别趋向什么值？",
+    "course_code": "RAG-V1",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "发光二极管正向导通电压大概多少、正常工作电流范围是多少？",
+     "理想运放的几个理想化参数分别趋向什么值？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 859.7730000000041
+   },
+   {
+    "id": "R20-D-006",
+    "query": "工业机器人手动运行这一章建议多少课时、授课地点在哪，同时 I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板？",
+    "course_code": "RAG-V1",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "工业机器人手动运行这一章建议多少课时、授课地点在哪？",
+     "I/O 通信设置这一章建议多少课时、要掌握哪块标准 I/O 板？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 1044.0015000000003
+   },
+   {
+    "id": "R20-D-007",
+    "query": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么，还有用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+    "course_code": "ELEC",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么？",
+     "用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 885.6481000000044
+   },
+   {
+    "id": "R20-D-008",
+    "query": "直流稳压电源一般由哪几个环节组成、每个环节把电压变成什么样，另外往硅或锗里掺五价元素和掺三价元素时多数载流子分别是什么？",
+    "course_code": "ELEC",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "直流稳压电源一般由哪几个环节组成，每个环节把电压变成什么样？",
+     "往硅或锗里掺五价元素和掺三价元素，多数载流子分别是什么？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 658.794399999998
+   },
+   {
+    "id": "R20-D-009",
+    "query": "共射放大电路里集电极电阻和基极电阻各自起什么作用，同时什么叫反馈、正反馈和负反馈分别让输出量怎么变？",
+    "course_code": "ELEC",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "共射放大电路里集电极电阻和基极电阻各自起什么作用？",
+     "什么叫反馈，正反馈和负反馈分别让输出量怎么变？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 726.245200000001
+   },
+   {
+    "id": "R20-D-010",
+    "query": "工作点过低引起的失真叫什么、NPN 和 PNP 管分别在哪一侧失真，还有测得三极管三个电极电位后怎么判断它工作在放大、饱和还是截止？",
+    "course_code": "ELEC",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "工作点过低引起的失真叫什么，NPN 和 PNP 管分别在哪一侧失真？",
+     "测得三极管三个电极电位后，怎么判断它工作在放大、饱和还是截止？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 766.573600000001
+   },
+   {
+    "id": "R20-D-011",
+    "query": "画放大电路交流通路有哪两条原则，另外滞回比较器靠什么产生回差、改变什么可以调整门限电平？",
+    "course_code": "ELEC",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "画放大电路交流通路有哪两条原则？",
+     "滞回比较器靠什么产生回差，改变什么可以调整门限电平？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 615.862000000007
+   },
+   {
+    "id": "R20-D-012",
+    "query": "三极管内部三块半导体的结构特点是什么、基区为什么要做得很薄，同时电容滤波时电容什么时候充电、什么时候放电？",
+    "course_code": "ELEC",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "三极管内部三块半导体的结构特点是什么，基区为什么要做得很薄？",
+     "电容滤波时电容什么时候充电、什么时候放电？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 545.8798000000087
+   },
+   {
+    "id": "R20-D-013",
+    "query": "产线上直接拿真机调程序会付出哪几类代价，还有仿真通过和真机能干活之间差哪几步？",
+    "course_code": "ROB-OFL",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "产线上直接拿真机调程序会付出哪几类代价？",
+     "RobotStudio 能提前回答哪几个工程问题？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 574.9324000000087
+   },
+   {
+    "id": "R20-D-014",
+    "query": "六轴机器人为什么正好六根轴、自由度和位置姿态怎么对应，另外机器人描述一个目标位姿要给出几个数、分别是哪几个？",
+    "course_code": "ROB-OFL",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "六轴机器人为什么正好六根轴，自由度和位置姿态怎么对应？",
+     "机器人描述一个目标位姿要给出几个数、分别是哪几个？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 897.8567000000055
+   },
+   {
+    "id": "R20-D-015",
+    "query": "MoveJ 走什么路径、适合什么场合、有什么风险，同时 MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+    "course_code": "ROB-OFL",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "MoveJ 走什么路径、适合什么场合、有什么风险？",
+     "MoveL 走什么路径、适合什么工艺、前提条件是什么？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 536.9998999999979
+   },
+   {
+    "id": "R20-D-016",
+    "query": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能，还有安川那款仿真软件能在电脑上做哪些事、配什么软件可以少润色载入控制器？",
+    "course_code": "ROB-OFL",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能？",
+     "安川那款仿真软件能在电脑上做哪些事，配什么软件可以少润色载入控制器？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 808.6798999999871
+   },
+   {
+    "id": "R20-D-017",
+    "query": "吸盘模块由哪四个子组件构成、各自起什么作用，另外吸盘有吸取命令但检测输出仍为 0 时应优先检查哪些位置？",
+    "course_code": "ROB-OFL",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "吸盘模块由哪四个子组件构成，各自起什么作用？",
+     "吸盘有吸取命令但检测输出仍为 0，应优先检查哪些位置？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 908.9670000000041
+   },
+   {
+    "id": "R20-D-018",
+    "query": "把队首件移出队列和暂停队列线性运动对集合里其余工件影响有什么不同，同时第九周基础供料和本节定时供料在触发方式上有什么不同？",
+    "course_code": "ROB-OFL",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "把队首件移出队列和暂停队列线性运动，对集合里其余工件影响有什么不同？",
+     "第九周基础供料和本节定时供料在触发方式上有什么不同？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 772.69849999999
+   },
+   {
+    "id": "R20-D-019",
+    "query": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别，另外本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+    "course_code": "ROB-OP",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别？",
+     "本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 821.7424999999992
+   },
+   {
+    "id": "R20-D-020",
+    "query": "RAPID 程序架构由哪几部分组成、为什么只能有一个主程序，还有程序调不通时应该按什么顺序排查、原则是什么？",
+    "course_code": "ROB-OP",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "RAPID 程序架构由哪几部分组成，为什么只能有一个主程序？",
+     "程序调不通时应该按什么顺序排查，原则是什么？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 777.6204999999976
+   },
+   {
+    "id": "R20-D-021",
+    "query": "只判断一次、多分支、条件重复、次数已知、按值分多路分别该选哪条逻辑指令，同时每个逻辑程序都要回答哪三个问题？",
+    "course_code": "ROB-OP",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "只判断一次、多分支、条件重复、次数已知、按值分多路，分别该选哪条逻辑指令？",
+     "每个逻辑程序都要回答哪三个问题？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 893.7954000000019
+   },
+   {
+    "id": "R20-D-022",
+    "query": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景，另外新建例行程序并调试有哪 5 个步骤？",
+    "course_code": "ROB-OP",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "给数据赋初值和在程序里用赋值符号改值分别适合什么场景？",
+     "新建例行程序并调试有哪 5 个步骤？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 983.1168999999989
+   },
+   {
+    "id": "R20-D-023",
+    "query": "开机恢复这 20 分钟怎么分四段、每段做什么，同时开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+    "course_code": "ROB-OP",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "验收标准里安全规范、程序结构、逻辑正确各占多少分？",
+     "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 956.7824000000087
+   },
+   {
+    "id": "R20-D-024",
+    "query": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性，还有项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？",
+    "course_code": "PLAN-918",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性？",
+     "项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 1546.0274
+   },
+   {
+    "id": "R20-D-025",
+    "query": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容，另外项目八数码显示器的知识目标里要掌握哪几类编解码器件？",
+    "course_code": "PLAN-918",
+    "case": "all",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "项目五正弦波振荡器要掌握哪两种振荡电路相关内容？",
+     "项目八数码显示器的知识目标里要掌握哪几类编解码器件？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 1130.5071999999968
+   },
+   {
+    "id": "R20-D-026",
+    "query": "时序电路分析一般要先写出哪几种方程，顺便问一下这套设备的谐波减速器设计寿命是多少小时？",
+    "course_code": "RAG-V1",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "时序电路分析一般要先写出哪几种方程？",
+     "这套设备的谐波减速器设计寿命是多少小时？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 583.6549999999932
+   },
+   {
+    "id": "R20-D-027",
+    "query": "双向可控硅的四种触发方式分别落在哪个象限，还有这台机器人控制柜的 EtherCAT 从站数量上限是多少，另外用万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+    "course_code": "RAG-V1",
+    "case": "part",
+    "n_subs": 3,
+    "n_detected": 3,
+    "detected": [
+     "双向可控硅的四种触发方式各对应什么主端子和门极极性？",
+     "这台机器人控制柜的 EtherCAT 从站数量上限是多少？",
+     "万用表区分双向晶闸管门极和主端子的具体步骤是什么？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 2,
+      "sub_id": "S3",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 971.0816999999992
+   },
+   {
+    "id": "R20-D-028",
+    "query": "雷雨天巡视室外高压设备要穿什么，同时 GB/T 12345 规定的接地电阻上限是多少欧？",
+    "course_code": "RAG-V1",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "雷雨天巡视室外高压设备要穿什么？",
+     "GB/T 12345 规定的接地电阻上限是多少欧？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 426.50670000000446
+   },
+   {
+    "id": "R20-D-029",
+    "query": "直流稳压电源由哪几个环节组成，另外实验室那台示波器的带宽和采样率是多少，还有电容滤波时电容什么时候充电？",
+    "course_code": "ELEC",
+    "case": "part",
+    "n_subs": 3,
+    "n_detected": 3,
+    "detected": [
+     "直流稳压电源由哪几个环节组成？",
+     "实验室那台示波器的带宽和采样率是多少？",
+     "电容滤波时电容什么时候充电？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 2,
+      "sub_id": "S3",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 668.2612000000034
+   },
+   {
+    "id": "R20-D-030",
+    "query": "共射放大电路里集电极电阻起什么作用，顺便问这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？",
+    "course_code": "ELEC",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "共射放大电路里集电极电阻起什么作用？",
+     "这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 614.8443000000015
+   },
+   {
+    "id": "R20-D-031",
+    "query": "工作点过低引起的失真叫什么，另外用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？",
+    "course_code": "ELEC",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "工作点过低引起的失真叫什么？",
+     "用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 543.0521000000113
+   },
+   {
+    "id": "R20-D-032",
+    "query": "产线上直接拿真机调程序会付出哪几类代价，还有仿真里测出的这条轨迹节拍是多少秒？",
+    "course_code": "ROB-OFL",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "为什么不能一直拿真机器人试程序，停机撞机这些代价指什么？",
+     "仿真里测出的这条轨迹节拍是多少秒？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 670.5538000000075
+   },
+   {
+    "id": "R20-D-033",
+    "query": "MoveL 走什么路径、适合什么工艺，另外 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置，还有 MoveJ 适合什么场合、有什么风险？",
+    "course_code": "ROB-OFL",
+    "case": "part",
+    "n_subs": 3,
+    "n_detected": 3,
+    "detected": [
+     "MoveL 走什么路径、适合什么工艺？",
+     "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置？",
+     "MoveJ 适合什么场合、有什么风险？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 2,
+      "sub_id": "S3",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 548.0041
+   },
+   {
+    "id": "R20-D-034",
+    "query": "吸盘模块由哪四个子组件构成，同时 Delmia 里做焊枪碰撞检测要打开哪个许可模块？",
+    "course_code": "ROB-OFL",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "吸盘模块由哪四个子组件构成？",
+     "Delmia 里做焊枪碰撞检测要打开哪个许可模块？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 304.16879999999935
+   },
+   {
+    "id": "R20-D-035",
+    "query": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+    "course_code": "ROB-OP",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别？",
+     "KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 313.4908999999908
+   },
+   {
+    "id": "R20-D-036",
+    "query": "程序调不通时应该按什么顺序排查，还有控制柜报 ALM 7742 是哪个轴的伺服报警？",
+    "course_code": "ROB-OP",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "程序调不通时应该按什么顺序排查？",
+     "ALM 7742 这个报警指向哪一根伺服轴？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 305.02500000000055
+   },
+   {
+    "id": "R20-D-037",
+    "query": "本次课要掌握的 5 种常用数据分别是什么，同时这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+    "course_code": "ROB-OP",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "本次课要掌握的 5 种常用数据分别是什么？",
+     "这套机器人用 Profinet 通信时设备名和 IP 怎么分配？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 521.7819000000077
+   },
+   {
+    "id": "R20-D-038",
+    "query": "项目二单管音频放大电路这个教案安排几课时，另外这份教学计划里教学督导的听课评价结论写了什么？",
+    "course_code": "PLAN-918",
+    "case": "part",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "项目二单管音频放大电路这个教案安排几课时？",
+     "教学督导对这门课的听课评价结论是什么？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 589.6697000000017
+   },
+   {
+    "id": "R20-D-039",
+    "query": "项目八数码显示器的知识目标里要掌握哪几类器件，还有这门课要求配套机房有多少个工位，另外项目五正弦波振荡器要掌握哪两种振荡电路？",
+    "course_code": "PLAN-918",
+    "case": "part",
+    "n_subs": 3,
+    "n_detected": 3,
+    "detected": [
+     "项目八数码显示器的知识目标里要掌握哪几类器件？",
+     "这门课要求配套机房有多少个工位？",
+     "项目五正弦波振荡器要掌握哪两种振荡电路？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 2,
+      "sub_id": "S3",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": true,
+      "answered": true,
+      "evidence_hit": true,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 889.4524999999902
+   },
+   {
+    "id": "R20-D-040",
+    "query": "IRB6700 作为七轴机器人它的第七轴减速比是多少，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少？",
+    "course_code": "RAG-V1",
+    "case": "none",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "IRB6700 作为七轴机器人它的第七轴减速比是多少？",
+     "KUKA 的 KR HX 系列手腕允许最大扭矩是多少？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 330.18110000000434
+   },
+   {
+    "id": "R20-D-041",
+    "query": "示教器报出报警码 E9001 时按哪个步骤复位，还有控制柜报 ALM 4471 对应的故障原因是什么，另外液氮杜瓦瓶真空度低于多少必须重新抽真空？",
+    "course_code": "RAG-V1",
+    "case": "none",
+    "n_subs": 3,
+    "n_detected": 3,
+    "detected": [
+     "示教器报出报警码 E9001 时按哪个步骤复位？",
+     "控制柜报 ALM 4471 对应的故障原因是什么？",
+     "液氮杜瓦瓶真空度低于多少必须重新抽真空？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 2,
+      "sub_id": "S3",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 688.0420999999899
+   },
+   {
+    "id": "R20-D-042",
+    "query": "LM317 这只三端稳压器最大能输出多大电流，同时按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？",
+    "course_code": "ELEC",
+    "case": "none",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "LM317 这只三端稳压器最大能输出多大电流？",
+     "按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 605.1349000000101
+   },
+   {
+    "id": "R20-D-043",
+    "query": "STM32F407 的 ADC 采样时钟最高能配到多少兆，另外画这块板 PCB 时走线线宽按多少 mil 设计，还有这只 NTC 热敏电阻的 B 值是多少？",
+    "course_code": "ELEC",
+    "case": "none",
+    "n_subs": 3,
+    "n_detected": 3,
+    "detected": [
+     "STM32F407 的 ADC 采样时钟最高能配到多少兆？",
+     "画这块板 PCB 时走线线宽按多少 mil 设计？",
+     "这只 NTC 热敏电阻的 B 值是多少？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 2,
+      "sub_id": "S3",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 375.18879999998944
+   },
+   {
+    "id": "R20-D-044",
+    "query": "Delmia 里做焊枪碰撞检测要打开哪个许可模块，还有 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？",
+    "course_code": "ROB-OFL",
+    "case": "none",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "Delmia 里做焊枪碰撞检测要用哪个许可模块？",
+     "RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 253.9345999999938
+   },
+   {
+    "id": "R20-D-045",
+    "query": "仿真里测出的这条轨迹节拍是多少秒，另外涂装机器人雾化器的转速一般设到多少？",
+    "course_code": "ROB-OFL",
+    "case": "none",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "这条轨迹在仿真里跑出来的节拍是多少秒？",
+     "涂装机器人雾化器的转速一般设到多少？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 463.90580000000625
+   },
+   {
+    "id": "R20-D-046",
+    "query": "KRL 语言里声明全局变量要用哪个关键字，同时 KUKA KRC4 控制柜蓄电池组更换周期是多少？",
+    "course_code": "ROB-OP",
+    "case": "none",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "KRL 语言里声明全局变量要用哪个关键字？",
+     "KUKA KRC4 控制柜蓄电池组更换周期是多少？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 328.4189000000026
+   },
+   {
+    "id": "R20-D-047",
+    "query": "这套机器人用 Profinet 通信时设备名怎么分配，还有控制柜报 ALM 7742 是哪个轴的伺服报警？",
+    "course_code": "ROB-OP",
+    "case": "none",
+    "n_subs": 2,
+    "n_detected": 2,
+    "detected": [
+     "这套机器人用 Profinet 通信时设备名怎么分配？",
+     "控制柜报 ALM 7742 时是哪一根轴的伺服报警？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": false,
+      "evidence_hit": false,
+      "n_citations": 0,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 394.5587000000046
+   },
+   {
+    "id": "R20-D-048",
+    "query": "这份教学计划里教学督导的听课评价结论写了什么，另外这门课要求配套机房有多少个工位，还有这门课指定教材的 ISBN 号是多少？",
+    "course_code": "PLAN-918",
+    "case": "none",
+    "n_subs": 3,
+    "n_detected": 3,
+    "detected": [
+     "这份教学计划里教学督导的听课评价结论写了什么？",
+     "配套机房一共要配多少个工位？",
+     "这门课指定教材的 ISBN 号是多少？"
+    ],
+    "matched_pairs": [
+     {
+      "detected_idx": 2,
+      "sub_id": "S3",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 1,
+      "sub_id": "S2",
+      "similarity": 1.0
+     },
+     {
+      "detected_idx": 0,
+      "sub_id": "S1",
+      "similarity": 1.0
+     }
+    ],
+    "unmatched_annotated": [],
+    "sub_results": [
+     {
+      "sub_id": "S1",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S2",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     },
+     {
+      "sub_id": "S3",
+      "expected_answerable": false,
+      "answered": true,
+      "evidence_hit": false,
+      "n_citations": 5,
+      "not_detected": false
+     }
+    ],
+    "latency_ms": 534.1985999999963
+   }
+  ]
+ },
+ "failures": {
+  "baseline_no_split": [
+   {
+    "id": "R20-D-001",
+    "case": "all",
+    "course_code": "RAG-V1",
+    "query": "我想弄明白时序电路分析一般要先写出哪几种方程，另外用集成计数器做任意进制计数器时同步级联有哪两种接法，还有就是简易频率计数码管不显示的时候应该按什么顺序逐级排查？",
+    "bad_subs": [
+     "S1",
+     "S3"
+    ]
+   },
+   {
+    "id": "R20-D-002",
+    "case": "all",
+    "course_code": "RAG-V1",
+    "query": "用万用表怎么区分双向晶闸管的门极和主端子，另外双向可控硅的四种触发方式分别落在哪个象限？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-004",
+    "case": "all",
+    "course_code": "RAG-V1",
+    "query": "逻辑代数里的变量能取哪些值、0 和 1 是不是表示数值大小，同时二极管的单向导电性在正偏和反偏时分别是什么表现？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-005",
+    "case": "all",
+    "course_code": "RAG-V1",
+    "query": "发光二极管正向导通电压大概多少、正常工作电流范围是多少，另外理想运放的几个理想化参数分别趋向什么值？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-007",
+    "case": "all",
+    "course_code": "ELEC",
+    "query": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么，还有用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-008",
+    "case": "all",
+    "course_code": "ELEC",
+    "query": "直流稳压电源一般由哪几个环节组成、每个环节把电压变成什么样，另外往硅或锗里掺五价元素和掺三价元素时多数载流子分别是什么？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-009",
+    "case": "all",
+    "course_code": "ELEC",
+    "query": "共射放大电路里集电极电阻和基极电阻各自起什么作用，同时什么叫反馈、正反馈和负反馈分别让输出量怎么变？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-010",
+    "case": "all",
+    "course_code": "ELEC",
+    "query": "工作点过低引起的失真叫什么、NPN 和 PNP 管分别在哪一侧失真，还有测得三极管三个电极电位后怎么判断它工作在放大、饱和还是截止？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-012",
+    "case": "all",
+    "course_code": "ELEC",
+    "query": "三极管内部三块半导体的结构特点是什么、基区为什么要做得很薄，同时电容滤波时电容什么时候充电、什么时候放电？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-013",
+    "case": "all",
+    "course_code": "ROB-OFL",
+    "query": "产线上直接拿真机调程序会付出哪几类代价，还有仿真通过和真机能干活之间差哪几步？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-014",
+    "case": "all",
+    "course_code": "ROB-OFL",
+    "query": "六轴机器人为什么正好六根轴、自由度和位置姿态怎么对应，另外机器人描述一个目标位姿要给出几个数、分别是哪几个？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-015",
+    "case": "all",
+    "course_code": "ROB-OFL",
+    "query": "MoveJ 走什么路径、适合什么场合、有什么风险，同时 MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-016",
+    "case": "all",
+    "course_code": "ROB-OFL",
+    "query": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能，还有安川那款仿真软件能在电脑上做哪些事、配什么软件可以少润色载入控制器？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-018",
+    "case": "all",
+    "course_code": "ROB-OFL",
+    "query": "把队首件移出队列和暂停队列线性运动对集合里其余工件影响有什么不同，同时第九周基础供料和本节定时供料在触发方式上有什么不同？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-022",
+    "case": "all",
+    "course_code": "ROB-OP",
+    "query": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景，另外新建例行程序并调试有哪 5 个步骤？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-023",
+    "case": "all",
+    "course_code": "ROB-OP",
+    "query": "开机恢复这 20 分钟怎么分四段、每段做什么，同时开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-024",
+    "case": "all",
+    "course_code": "PLAN-918",
+    "query": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性，还有项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-025",
+    "case": "all",
+    "course_code": "PLAN-918",
+    "query": "项目五正弦波振荡器要掌握哪两种振荡电路相关内容，另外项目八数码显示器的知识目标里要掌握哪几类编解码器件？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-026",
+    "case": "part",
+    "course_code": "RAG-V1",
+    "query": "时序电路分析一般要先写出哪几种方程，顺便问一下这套设备的谐波减速器设计寿命是多少小时？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-027",
+    "case": "part",
+    "course_code": "RAG-V1",
+    "query": "双向可控硅的四种触发方式分别落在哪个象限，还有这台机器人控制柜的 EtherCAT 从站数量上限是多少，另外用万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+    "bad_subs": [
+     "S2",
+     "S3"
+    ]
+   },
+   {
+    "id": "R20-D-028",
+    "case": "part",
+    "course_code": "RAG-V1",
+    "query": "雷雨天巡视室外高压设备要穿什么，同时 GB/T 12345 规定的接地电阻上限是多少欧？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-029",
+    "case": "part",
+    "course_code": "ELEC",
+    "query": "直流稳压电源由哪几个环节组成，另外实验室那台示波器的带宽和采样率是多少，还有电容滤波时电容什么时候充电？",
+    "bad_subs": [
+     "S1",
+     "S2",
+     "S3"
+    ]
+   },
+   {
+    "id": "R20-D-030",
+    "case": "part",
+    "course_code": "ELEC",
+    "query": "共射放大电路里集电极电阻起什么作用，顺便问这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-031",
+    "case": "part",
+    "course_code": "ELEC",
+    "query": "工作点过低引起的失真叫什么，另外用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-032",
+    "case": "part",
+    "course_code": "ROB-OFL",
+    "query": "产线上直接拿真机调程序会付出哪几类代价，还有仿真里测出的这条轨迹节拍是多少秒？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-033",
+    "case": "part",
+    "course_code": "ROB-OFL",
+    "query": "MoveL 走什么路径、适合什么工艺，另外 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置，还有 MoveJ 适合什么场合、有什么风险？",
+    "bad_subs": [
+     "S1",
+     "S2",
+     "S3"
+    ]
+   },
+   {
+    "id": "R20-D-034",
+    "case": "part",
+    "course_code": "ROB-OFL",
+    "query": "吸盘模块由哪四个子组件构成，同时 Delmia 里做焊枪碰撞检测要打开哪个许可模块？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-035",
+    "case": "part",
+    "course_code": "ROB-OP",
+    "query": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-036",
+    "case": "part",
+    "course_code": "ROB-OP",
+    "query": "程序调不通时应该按什么顺序排查，还有控制柜报 ALM 7742 是哪个轴的伺服报警？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-037",
+    "case": "part",
+    "course_code": "ROB-OP",
+    "query": "本次课要掌握的 5 种常用数据分别是什么，同时这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-038",
+    "case": "part",
+    "course_code": "PLAN-918",
+    "query": "项目二单管音频放大电路这个教案安排几课时，另外这份教学计划里教学督导的听课评价结论写了什么？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-039",
+    "case": "part",
+    "course_code": "PLAN-918",
+    "query": "项目八数码显示器的知识目标里要掌握哪几类器件，还有这门课要求配套机房有多少个工位，另外项目五正弦波振荡器要掌握哪两种振荡电路？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-044",
+    "case": "none",
+    "course_code": "ROB-OFL",
+    "query": "Delmia 里做焊枪碰撞检测要打开哪个许可模块，还有 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-045",
+    "case": "none",
+    "course_code": "ROB-OFL",
+    "query": "仿真里测出的这条轨迹节拍是多少秒，另外涂装机器人雾化器的转速一般设到多少？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-048",
+    "case": "none",
+    "course_code": "PLAN-918",
+    "query": "这份教学计划里教学督导的听课评价结论写了什么，另外这门课要求配套机房有多少个工位，还有这门课指定教材的 ISBN 号是多少？",
+    "bad_subs": [
+     "S1",
+     "S2",
+     "S3"
+    ]
+   }
+  ],
+  "with_split": [
+   {
+    "id": "R20-D-002",
+    "case": "all",
+    "course_code": "RAG-V1",
+    "query": "用万用表怎么区分双向晶闸管的门极和主端子，另外双向可控硅的四种触发方式分别落在哪个象限？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-003",
+    "case": "all",
+    "course_code": "RAG-V1",
+    "query": "电力安全工作规程里哪些工作应该填用第二种工作票，还有雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-004",
+    "case": "all",
+    "course_code": "RAG-V1",
+    "query": "逻辑代数里的变量能取哪些值、0 和 1 是不是表示数值大小，同时二极管的单向导电性在正偏和反偏时分别是什么表现？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-007",
+    "case": "all",
+    "course_code": "ELEC",
+    "query": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么，还有用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-008",
+    "case": "all",
+    "course_code": "ELEC",
+    "query": "直流稳压电源一般由哪几个环节组成、每个环节把电压变成什么样，另外往硅或锗里掺五价元素和掺三价元素时多数载流子分别是什么？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-009",
+    "case": "all",
+    "course_code": "ELEC",
+    "query": "共射放大电路里集电极电阻和基极电阻各自起什么作用，同时什么叫反馈、正反馈和负反馈分别让输出量怎么变？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-010",
+    "case": "all",
+    "course_code": "ELEC",
+    "query": "工作点过低引起的失真叫什么、NPN 和 PNP 管分别在哪一侧失真，还有测得三极管三个电极电位后怎么判断它工作在放大、饱和还是截止？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-012",
+    "case": "all",
+    "course_code": "ELEC",
+    "query": "三极管内部三块半导体的结构特点是什么、基区为什么要做得很薄，同时电容滤波时电容什么时候充电、什么时候放电？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-013",
+    "case": "all",
+    "course_code": "ROB-OFL",
+    "query": "产线上直接拿真机调程序会付出哪几类代价，还有仿真通过和真机能干活之间差哪几步？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-014",
+    "case": "all",
+    "course_code": "ROB-OFL",
+    "query": "六轴机器人为什么正好六根轴、自由度和位置姿态怎么对应，另外机器人描述一个目标位姿要给出几个数、分别是哪几个？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-015",
+    "case": "all",
+    "course_code": "ROB-OFL",
+    "query": "MoveJ 走什么路径、适合什么场合、有什么风险，同时 MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-016",
+    "case": "all",
+    "course_code": "ROB-OFL",
+    "query": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能，还有安川那款仿真软件能在电脑上做哪些事、配什么软件可以少润色载入控制器？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-018",
+    "case": "all",
+    "course_code": "ROB-OFL",
+    "query": "把队首件移出队列和暂停队列线性运动对集合里其余工件影响有什么不同，同时第九周基础供料和本节定时供料在触发方式上有什么不同？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-022",
+    "case": "all",
+    "course_code": "ROB-OP",
+    "query": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景，另外新建例行程序并调试有哪 5 个步骤？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-023",
+    "case": "all",
+    "course_code": "ROB-OP",
+    "query": "开机恢复这 20 分钟怎么分四段、每段做什么，同时开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-024",
+    "case": "all",
+    "course_code": "PLAN-918",
+    "query": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性，还有项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-027",
+    "case": "part",
+    "course_code": "RAG-V1",
+    "query": "双向可控硅的四种触发方式分别落在哪个象限，还有这台机器人控制柜的 EtherCAT 从站数量上限是多少，另外用万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+    "bad_subs": [
+     "S1",
+     "S2",
+     "S3"
+    ]
+   },
+   {
+    "id": "R20-D-028",
+    "case": "part",
+    "course_code": "RAG-V1",
+    "query": "雷雨天巡视室外高压设备要穿什么，同时 GB/T 12345 规定的接地电阻上限是多少欧？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-029",
+    "case": "part",
+    "course_code": "ELEC",
+    "query": "直流稳压电源由哪几个环节组成，另外实验室那台示波器的带宽和采样率是多少，还有电容滤波时电容什么时候充电？",
+    "bad_subs": [
+     "S1",
+     "S2",
+     "S3"
+    ]
+   },
+   {
+    "id": "R20-D-030",
+    "case": "part",
+    "course_code": "ELEC",
+    "query": "共射放大电路里集电极电阻起什么作用，顺便问这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-031",
+    "case": "part",
+    "course_code": "ELEC",
+    "query": "工作点过低引起的失真叫什么，另外用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-032",
+    "case": "part",
+    "course_code": "ROB-OFL",
+    "query": "产线上直接拿真机调程序会付出哪几类代价，还有仿真里测出的这条轨迹节拍是多少秒？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-033",
+    "case": "part",
+    "course_code": "ROB-OFL",
+    "query": "MoveL 走什么路径、适合什么工艺，另外 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置，还有 MoveJ 适合什么场合、有什么风险？",
+    "bad_subs": [
+     "S2",
+     "S3"
+    ]
+   },
+   {
+    "id": "R20-D-034",
+    "case": "part",
+    "course_code": "ROB-OFL",
+    "query": "吸盘模块由哪四个子组件构成，同时 Delmia 里做焊枪碰撞检测要打开哪个许可模块？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-035",
+    "case": "part",
+    "course_code": "ROB-OP",
+    "query": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-037",
+    "case": "part",
+    "course_code": "ROB-OP",
+    "query": "本次课要掌握的 5 种常用数据分别是什么，同时这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-038",
+    "case": "part",
+    "course_code": "PLAN-918",
+    "query": "项目二单管音频放大电路这个教案安排几课时，另外这份教学计划里教学督导的听课评价结论写了什么？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-039",
+    "case": "part",
+    "course_code": "PLAN-918",
+    "query": "项目八数码显示器的知识目标里要掌握哪几类器件，还有这门课要求配套机房有多少个工位，另外项目五正弦波振荡器要掌握哪两种振荡电路？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-040",
+    "case": "none",
+    "course_code": "RAG-V1",
+    "query": "IRB6700 作为七轴机器人它的第七轴减速比是多少，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-042",
+    "case": "none",
+    "course_code": "ELEC",
+    "query": "LM317 这只三端稳压器最大能输出多大电流，同时按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-043",
+    "case": "none",
+    "course_code": "ELEC",
+    "query": "STM32F407 的 ADC 采样时钟最高能配到多少兆，另外画这块板 PCB 时走线线宽按多少 mil 设计，还有这只 NTC 热敏电阻的 B 值是多少？",
+    "bad_subs": [
+     "S2",
+     "S3"
+    ]
+   },
+   {
+    "id": "R20-D-044",
+    "case": "none",
+    "course_code": "ROB-OFL",
+    "query": "Delmia 里做焊枪碰撞检测要打开哪个许可模块，还有 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-047",
+    "case": "none",
+    "course_code": "ROB-OP",
+    "query": "这套机器人用 Profinet 通信时设备名怎么分配，还有控制柜报 ALM 7742 是哪个轴的伺服报警？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-048",
+    "case": "none",
+    "course_code": "PLAN-918",
+    "query": "这份教学计划里教学督导的听课评价结论写了什么，另外这门课要求配套机房有多少个工位，还有这门课指定教材的 ISBN 号是多少？",
+    "bad_subs": [
+     "S1",
+     "S3"
+    ]
+   }
+  ],
+  "oracle_split": [
+   {
+    "id": "R20-D-002",
+    "case": "all",
+    "course_code": "RAG-V1",
+    "query": "用万用表怎么区分双向晶闸管的门极和主端子，另外双向可控硅的四种触发方式分别落在哪个象限？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-003",
+    "case": "all",
+    "course_code": "RAG-V1",
+    "query": "电力安全工作规程里哪些工作应该填用第二种工作票，还有雷雨天巡视室外高压设备要穿什么、要离哪些设备远一点？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-004",
+    "case": "all",
+    "course_code": "RAG-V1",
+    "query": "逻辑代数里的变量能取哪些值、0 和 1 是不是表示数值大小，同时二极管的单向导电性在正偏和反偏时分别是什么表现？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-007",
+    "case": "all",
+    "course_code": "ELEC",
+    "query": "做实验时电源输出、电压、限流、接线这几步的正确先后顺序是什么，还有用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-008",
+    "case": "all",
+    "course_code": "ELEC",
+    "query": "直流稳压电源一般由哪几个环节组成、每个环节把电压变成什么样，另外往硅或锗里掺五价元素和掺三价元素时多数载流子分别是什么？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-009",
+    "case": "all",
+    "course_code": "ELEC",
+    "query": "共射放大电路里集电极电阻和基极电阻各自起什么作用，同时什么叫反馈、正反馈和负反馈分别让输出量怎么变？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-010",
+    "case": "all",
+    "course_code": "ELEC",
+    "query": "工作点过低引起的失真叫什么、NPN 和 PNP 管分别在哪一侧失真，还有测得三极管三个电极电位后怎么判断它工作在放大、饱和还是截止？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-012",
+    "case": "all",
+    "course_code": "ELEC",
+    "query": "三极管内部三块半导体的结构特点是什么、基区为什么要做得很薄，同时电容滤波时电容什么时候充电、什么时候放电？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-013",
+    "case": "all",
+    "course_code": "ROB-OFL",
+    "query": "产线上直接拿真机调程序会付出哪几类代价，还有仿真通过和真机能干活之间差哪几步？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-014",
+    "case": "all",
+    "course_code": "ROB-OFL",
+    "query": "六轴机器人为什么正好六根轴、自由度和位置姿态怎么对应，另外机器人描述一个目标位姿要给出几个数、分别是哪几个？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-015",
+    "case": "all",
+    "course_code": "ROB-OFL",
+    "query": "MoveJ 走什么路径、适合什么场合、有什么风险，同时 MoveL 走什么路径、适合什么工艺、前提条件是什么？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-016",
+    "case": "all",
+    "course_code": "ROB-OFL",
+    "query": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能，还有安川那款仿真软件能在电脑上做哪些事、配什么软件可以少润色载入控制器？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-022",
+    "case": "all",
+    "course_code": "ROB-OP",
+    "query": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景，另外新建例行程序并调试有哪 5 个步骤？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-023",
+    "case": "all",
+    "course_code": "ROB-OP",
+    "query": "开机恢复这 20 分钟怎么分四段、每段做什么，同时开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-024",
+    "case": "all",
+    "course_code": "PLAN-918",
+    "query": "项目二单管音频放大电路这个教案安排几课时、知识目标里要掌握哪些器件特性，还有项目三单级集成音频放大电路的知识目标里要掌握运放的哪些内容？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-027",
+    "case": "part",
+    "course_code": "RAG-V1",
+    "query": "双向可控硅的四种触发方式分别落在哪个象限，还有这台机器人控制柜的 EtherCAT 从站数量上限是多少，另外用万用表区分双向晶闸管门极和主端子的具体步骤是什么？",
+    "bad_subs": [
+     "S2",
+     "S3"
+    ]
+   },
+   {
+    "id": "R20-D-028",
+    "case": "part",
+    "course_code": "RAG-V1",
+    "query": "雷雨天巡视室外高压设备要穿什么，同时 GB/T 12345 规定的接地电阻上限是多少欧？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-029",
+    "case": "part",
+    "course_code": "ELEC",
+    "query": "直流稳压电源由哪几个环节组成，另外实验室那台示波器的带宽和采样率是多少，还有电容滤波时电容什么时候充电？",
+    "bad_subs": [
+     "S1",
+     "S2",
+     "S3"
+    ]
+   },
+   {
+    "id": "R20-D-030",
+    "case": "part",
+    "course_code": "ELEC",
+    "query": "共射放大电路里集电极电阻起什么作用，顺便问这只 NTC 热敏电阻的 B 值是多少、怎么代入公式算温度？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-031",
+    "case": "part",
+    "course_code": "ELEC",
+    "query": "工作点过低引起的失真叫什么，另外用 SiC MOSFET 做 Buck 电路时开关频率一般取多少？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-032",
+    "case": "part",
+    "course_code": "ROB-OFL",
+    "query": "产线上直接拿真机调程序会付出哪几类代价，还有仿真里测出的这条轨迹节拍是多少秒？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-033",
+    "case": "part",
+    "course_code": "ROB-OFL",
+    "query": "MoveL 走什么路径、适合什么工艺，另外 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单设置，还有 MoveJ 适合什么场合、有什么风险？",
+    "bad_subs": [
+     "S2",
+     "S3"
+    ]
+   },
+   {
+    "id": "R20-D-034",
+    "case": "part",
+    "course_code": "ROB-OFL",
+    "query": "吸盘模块由哪四个子组件构成，同时 Delmia 里做焊枪碰撞检测要打开哪个许可模块？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-035",
+    "case": "part",
+    "course_code": "ROB-OP",
+    "query": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少牛米？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-037",
+    "case": "part",
+    "course_code": "ROB-OP",
+    "query": "本次课要掌握的 5 种常用数据分别是什么，同时这套机器人用 Profinet 通信时设备名和 IP 怎么分配？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-038",
+    "case": "part",
+    "course_code": "PLAN-918",
+    "query": "项目二单管音频放大电路这个教案安排几课时，另外这份教学计划里教学督导的听课评价结论写了什么？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-039",
+    "case": "part",
+    "course_code": "PLAN-918",
+    "query": "项目八数码显示器的知识目标里要掌握哪几类器件，还有这门课要求配套机房有多少个工位，另外项目五正弦波振荡器要掌握哪两种振荡电路？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-040",
+    "case": "none",
+    "course_code": "RAG-V1",
+    "query": "IRB6700 作为七轴机器人它的第七轴减速比是多少，另外 KUKA 的 KR HX 系列手腕允许最大扭矩是多少？",
+    "bad_subs": [
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-042",
+    "case": "none",
+    "course_code": "ELEC",
+    "query": "LM317 这只三端稳压器最大能输出多大电流，同时按 GB/T 12345 要求这套实训台接地电阻不能超过多少欧？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-043",
+    "case": "none",
+    "course_code": "ELEC",
+    "query": "STM32F407 的 ADC 采样时钟最高能配到多少兆，另外画这块板 PCB 时走线线宽按多少 mil 设计，还有这只 NTC 热敏电阻的 B 值是多少？",
+    "bad_subs": [
+     "S2",
+     "S3"
+    ]
+   },
+   {
+    "id": "R20-D-044",
+    "case": "none",
+    "course_code": "ROB-OFL",
+    "query": "Delmia 里做焊枪碰撞检测要打开哪个许可模块，还有 RoboGuide 喷涂模块里喷枪扇形宽度在哪个菜单？",
+    "bad_subs": [
+     "S1",
+     "S2"
+    ]
+   },
+   {
+    "id": "R20-D-045",
+    "case": "none",
+    "course_code": "ROB-OFL",
+    "query": "仿真里测出的这条轨迹节拍是多少秒，另外涂装机器人雾化器的转速一般设到多少？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-047",
+    "case": "none",
+    "course_code": "ROB-OP",
+    "query": "这套机器人用 Profinet 通信时设备名怎么分配，还有控制柜报 ALM 7742 是哪个轴的伺服报警？",
+    "bad_subs": [
+     "S1"
+    ]
+   },
+   {
+    "id": "R20-D-048",
+    "case": "none",
+    "course_code": "PLAN-918",
+    "query": "这份教学计划里教学督导的听课评价结论写了什么，另外这门课要求配套机房有多少个工位，还有这门课指定教材的 ISBN 号是多少？",
+    "bad_subs": [
+     "S1",
+     "S2",
+     "S3"
+    ]
+   }
+  ]
+ },
+ "single_question_regression": {
+  "available": true,
+  "source": "evaluations\\phase-05\\rag_round07_dev.jsonl",
+  "n_samples": 58,
+  "positive_recall": 0.7021276595744681,
+  "positive_n": 47,
+  "negative_abstain_rate": 0.2727272727272727,
+  "negative_n": 11
+ },
+ "notes": [
+  "v2 修复 v1 缺陷：v1 直接 svc.search(整句) 绕过拆分器，测不到拆分效果。",
+  "baseline_no_split = 对照组（整句检索，citations 顺延给所有子问题）",
+  "with_split = 实验组（调真实 split_questions()，逐子问题独立检索）",
+  "oracle_split = 天花板（用标注 sub_query 逐条检索，分离\"识别\"与\"检索\"责任）",
+  "所有题面/证据均从数据文件读取，脚本内无硬编码答案。"
+ ]
+}

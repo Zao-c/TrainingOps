@@ -1,0 +1,107 @@
+sssssssssssssssssssssssssssssssss....................................... [  6%]
+........................................................................ [ 13%]
+........................................................................ [ 20%]
+........s............................................................... [ 27%]
+...........................................................FFFFFF.FF.... [ 34%]
+........................................................................ [ 41%]
+........................................................................ [ 48%]
+........................................................................ [ 55%]
+........................................................................ [ 62%]
+...................................................s.................... [ 69%]
+........................................................................ [ 76%]
+........................................................................ [ 83%]
+........................................................................ [ 90%]
+........................................................................ [ 97%]
+...............................                                          [100%]
+================================== FAILURES ===================================
+______________________ test_all_correct_sample_completes ______________________
+
+    def test_all_correct_sample_completes():
+        ps = [_ps('A', 'all', [('S1', True, True, True), ('S2', True, True, True)])]
+>       m = M.compute_metrics(ps, None)
+E       TypeError: compute_metrics() takes 1 positional argument but 2 were given
+
+tests\unit\test_eval_round20_metrics.py:49: TypeError
+_____________________ test_false_reject_breaks_completion _____________________
+
+    def test_false_reject_breaks_completion():
+        """回归 Bug 1：误拒的样本不能被算作整体完成。"""
+        ps = [_ps('B', 'all', [('S1', True, True, True), ('S2', True, False, False)])]
+>       m = M.compute_metrics(ps, None)
+E       TypeError: compute_metrics() takes 1 positional argument but 2 were given
+
+tests\unit\test_eval_round20_metrics.py:58: TypeError
+__________________ test_citation_accuracy_not_trivially_one ___________________
+
+    def test_citation_accuracy_not_trivially_one():
+        """回归 Bug 2：answered 与 evidence_hit 必须独立，引用准确率不得恒为 1。"""
+        ps = [_ps('C', 'all', [('S1', True, True, True), ('S2', True, True, False)])]
+>       m = M.compute_metrics(ps, None)
+E       TypeError: compute_metrics() takes 1 positional argument but 2 were given
+
+tests\unit\test_eval_round20_metrics.py:66: TypeError
+_____________________ test_noanswer_false_answer_counted ______________________
+
+    def test_noanswer_false_answer_counted():
+        ps = [_ps('D', 'none', [('S1', False, True, False), ('S2', False, False, False)])]
+>       m = M.compute_metrics(ps, None)
+E       TypeError: compute_metrics() takes 1 positional argument but 2 were given
+
+tests\unit\test_eval_round20_metrics.py:74: TypeError
+___________________________ test_partial_case_mixed ___________________________
+
+    def test_partial_case_mixed():
+        """part 类：一个答对一个该拒拒答 -> 整体完成。"""
+        ps = [_ps('E', 'part', [('S1', True, True, True), ('S2', False, False, False)])]
+>       m = M.compute_metrics(ps, None)
+E       TypeError: compute_metrics() takes 1 positional argument but 2 were given
+
+tests\unit\test_eval_round20_metrics.py:84: TypeError
+__________________ test_denominators_differ_between_metrics ___________________
+
+    def test_denominators_differ_between_metrics():
+        """指标 3 与指标 6 的分母不同，必须分别正确。"""
+        ps = [_ps('F', 'part', [
+            ('S1', True, True, True),    # 应答且答对
+            ('S2', True, False, False),  # 应答却拒答
+            ('S3', False, True, False),  # 该拒答却作答
+        ])]
+>       m = M.compute_metrics(ps, None)
+E       TypeError: compute_metrics() takes 1 positional argument but 2 were given
+
+tests\unit\test_eval_round20_metrics.py:97: TypeError
+_______________________ test_jaccard_and_match_detected _______________________
+
+    def test_jaccard_and_match_detected():
+        assert M.jaccard('时序电路分析', '时序电路分析') == 1.0
+        assert M.jaccard('', 'x') == 0.0
+        annotated = [{'sub_id': 'S1', 'sub_query': '时序电路分析要写哪几种方程'},
+                     {'sub_id': 'S2', 'sub_query': '同步级联有哪两种接法'}]
+        detected = ['时序电路分析要写哪几种方程']
+>       pairs, un_d, un_a = M.match_detected(detected, annotated)
+E       ValueError: not enough values to unpack (expected 3, got 2)
+
+tests\unit\test_eval_round20_metrics.py:124: ValueError
+__________________ test_split_capability_probe_returns_dict ___________________
+
+    def test_split_capability_probe_returns_dict():
+>       cap = M.detect_split_capability()
+E       AttributeError: module 'eval_round20' has no attribute 'detect_split_capability'
+
+tests\unit\test_eval_round20_metrics.py:131: AttributeError
+============================== warnings summary ===============================
+.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18
+  <ASSET_BASE>\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/test_eval_round20_metrics.py::test_all_correct_sample_completes
+FAILED tests/unit/test_eval_round20_metrics.py::test_false_reject_breaks_completion
+FAILED tests/unit/test_eval_round20_metrics.py::test_citation_accuracy_not_trivially_one
+FAILED tests/unit/test_eval_round20_metrics.py::test_noanswer_false_answer_counted
+FAILED tests/unit/test_eval_round20_metrics.py::test_partial_case_mixed - Typ...
+FAILED tests/unit/test_eval_round20_metrics.py::test_denominators_differ_between_metrics
+FAILED tests/unit/test_eval_round20_metrics.py::test_jaccard_and_match_detected
+FAILED tests/unit/test_eval_round20_metrics.py::test_split_capability_probe_returns_dict
+8 failed, 996 passed, 35 skipped, 1 warning in 428.91s (0:07:08)

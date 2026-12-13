@@ -1,0 +1,6 @@
+baseline | C1: {'status': 'OK', 'task_version_id': 'TV-SYN-001'} | C2: {'status': 'DENIED', 'fail_code': 'FAIL_AUTHZ', 'message': 'task class not in class_scope_ids'}
+c2_v1 | C1: {'status': 'OK', 'task_version_id': 'TV-SYN-001'} | C2: {'status': 'DENIED', 'fail_code': 'FAIL_AUTHZ', 'message': 'task class not in class_scope_ids'}
+c2_v2 | C1: {'status': 'DENIED', 'fail_code': 'FAIL_AUTHZ', 'message': 'task class not in class_scope_ids'} | C2: {'status': 'OK', 'task_version_id': 'TV-C2-001'}
+c1_v2 | C1: {'status': 'OK', 'task_version_id': 'TV-C1-002'} | C2: {'status': 'DENIED', 'fail_code': 'FAIL_AUTHZ', 'message': 'task class not in class_scope_ids'}
+
+WROTE <ASSET_BASE>\training-ai-platform-v2\reports\phase-05\round21h-c-review-evidence\15-get-lesson-task-global-first.json

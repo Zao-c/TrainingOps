@@ -1,0 +1,6 @@
+{"step": "PG0_isolated_utf8_db_created", "ok": true, "detail": "v2_d05_c_core (UTF8/template0)", "ts": "2026-11-12T18:36:00.003061+00:00"}
+{"step": "PG1_instance_A_login", "ok": true, "detail": "instance A issued token for synthetic account", "ts": "2026-11-12T18:36:00.778023+00:00"}
+{"step": "PG2_instance_B_validates_same_identity", "ok": true, "detail": "A's token -> B sees user_id=U-D05-PG-A role=teacher session=SES-1aac4bfbcc5749c7", "ts": "2026-11-12T18:36:00.840377+00:00"}
+{"step": "PG3_disable_propagates_across_instances", "ok": true, "detail": "disabled on B -> A and B both reject the token (shared DB, no in-process cache)", "ts": "2026-11-12T18:36:00.858308+00:00"}
+{"step": "PG4_single_session_row_shared", "ok": true, "detail": "auth_sessions rows for the account = 1 (one shared source of truth)", "ts": "2026-11-12T18:36:00.865752+00:00"}
+{"step": "PG5_restart_reads_shared_state", "ok": true, "detail": "fresh engine C sees status=disabled from shared PG", "ts": "2026-11-12T18:36:00.911304+00:00"}

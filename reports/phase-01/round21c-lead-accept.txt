@@ -1,0 +1,17 @@
+<ASSET_BASE>\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+{"step": "HEALTH_DEFAULT", "rag_source": "library", "query_mode": "baseline"}
+{"step": "CHECK", "name": "默认真实库 rag_source=library", "ok": true, "detail": ""}
+{"step": "CHECK", "name": "默认检索模式仍是 baseline（不擅自升级）", "ok": true, "detail": "baseline"}
+{"step": "CHECK", "name": "默认态知识问句全部 HIT（3/3）", "ok": true, "detail": "{'hit': 3}"}
+{"step": "CHECK", "name": "默认态写意图全部 REQUEST_DIFFICULTY（2/2）", "ok": true, "detail": "{'ok': 2}"}
+{"step": "MULTI_DEFAULT", "n_subs": 3, "n_citations": 3}
+{"step": "CHECK", "name": "默认态多问题能拆分并分段回答", "ok": true, "detail": "{'n_subs': 3}"}
+{"step": "HEALTH_GRAY", "rag_source": "library"}
+{"step": "CHECK", "name": "灰度态知识问句仍全部 HIT（3/3）", "ok": true, "detail": "{'hit': 3}"}
+{"step": "GRAY_CITATIONS", "n_citations": 3}
+{"step": "CHECK", "name": "灰度态引用数可超过 3（answer_k=10 生效）", "ok": true, "detail": "{'n_citations': 3}"}
+{"step": "CHECK", "name": "灰度态写意图不受影响（2/2）", "ok": true, "detail": "{'ok': 2}"}
+{"step": "CHECK", "name": "灰度态引用逐条可回查", "ok": true, "detail": "{'REAL-doc_1b2417ca19390b41-59': 'RESOLVED', 'REAL-doc_1b2417ca19390b41-22': 'RESOLVED', 'REAL-doc_043a6e5bd8d51274-241': 'RESOLVED'}"}
+{"SUMMARY": {"checks": 9, "passed": 9, "failed": 0, "failed_names": []}}
+{"step": "OUT", "path": "<ASSET_BASE>/training-ai-platform-v2/reports/phase-01/test-evidence/accept-round21c-1794332201.json"}

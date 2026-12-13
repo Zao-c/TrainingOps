@@ -1,0 +1,6 @@
+有答案子问题 69（分母）
+k=3   selected_evidence_recall = 48/69 = 0.6957   误删GT = 8/69 = 0.1159
+k=5   selected_evidence_recall = 54/69 = 0.7826   误删GT = 2/69 = 0.0290
+k=10  selected_evidence_recall = 56/69 = 0.8116   误删GT = 0/69 = 0.0000
+
+写入 D:\work\2026第一学期\training-ai-platform-v2\reports\phase-05\round21d-a-ksweep.json

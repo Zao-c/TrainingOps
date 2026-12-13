@@ -1,0 +1,198 @@
+{
+ "generated_for": "V2-DELIVERY-01 / Lead E2E",
+ "generated_at": "2026-11-11T23:34:32+0800",
+ "total_steps": 12,
+ "ok": 11,
+ "partial": 1,
+ "fail": 0,
+ "frontend": {
+  "main_page_has_agent_turn": true,
+  "main_page_has_lesson": true,
+  "main_page_has_teacher_difficulties": true,
+  "student_page_has_agent_turn": true,
+  "student_page_has_progress": false,
+  "has_publish_task_ui": false
+ },
+ "steps": [
+  {
+   "step": 1,
+   "name": "教师发布课次训练任务",
+   "entry": "无 HTTP 接口；走 seed/ORM 发布路径（src/persistence/seed.py 同款）",
+   "status": "PARTIAL",
+   "detail": "已通过 ORM 在隔离库发布 C2 合法任务；缺教师侧 HTTP 发布入口",
+   "persisted": {
+    "db": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\d01_e2e_ums190zb\\biz.db",
+    "created": true,
+    "reason": "published",
+    "row": {
+     "task_version_id": "TV-SYN-C2-001",
+     "published_task_id": "PT-SYN-C2-001",
+     "class_id": "C2-SYN",
+     "version": 1
+    },
+    "wrong_version_published_rows": 0,
+    "wrong_version_semantics": "TV-SYN-OTHER-CLASS 仍保持未发布 / 错误课次语义，仅作 EV-SYN-WRONG 负例宿主"
+   },
+   "blocker": "缺少 POST /api/teacher/publish_task 之类的正式接口"
+  },
+  {
+   "step": 2,
+   "name": "学生登录（服务端注入身份）",
+   "entry": "GET /api/session",
+   "http": 200,
+   "latency_ms": 4.8,
+   "status": "OK",
+   "detail": {
+    "user_hash": "ccec4bcbb4a2",
+    "tenant_id": "TEN-SYN",
+    "class_scope_ids": [
+     "C1-SYN"
+    ],
+    "role": "student"
+   },
+   "blocker": null
+  },
+  {
+   "step": 3,
+   "name": "C1 学生领取本班任务",
+   "entry": "GET /api/lesson",
+   "http": 200,
+   "latency_ms": 9.2,
+   "status": "OK",
+   "detail": {
+    "task_version_id": "TV-SYN-001",
+    "goal": "完成工业机器人离线编程的第二步轨迹规划练习"
+   },
+   "blocker": null
+  },
+  {
+   "step": "3b",
+   "name": "C2 学生领取本班任务（D5 验证点）",
+   "entry": "GET /api/lesson",
+   "http": 200,
+   "latency_ms": 6.8,
+   "status": "OK",
+   "detail": {
+    "task_version_id": "TV-SYN-C2-001"
+   },
+   "blocker": null
+  },
+  {
+   "step": 4,
+   "name": "学生针对任务提问",
+   "entry": "POST /api/agent/turn",
+   "http": 200,
+   "latency_ms": 321.6,
+   "status": "OK",
+   "detail": {
+    "intent": "ASK_STEP_KNOWLEDGE",
+    "retrieval_status": "HIT",
+    "data_source": "authorized_course_material"
+   },
+   "blocker": null
+  },
+  {
+   "step": 5,
+   "name": "Agent 检索授权教学资料",
+   "entry": "（内部 RAG）",
+   "http": 200,
+   "status": "OK",
+   "detail": {
+    "n_citations": 3,
+    "chunk_ids": [
+     "REAL-doc_8b84ae6496d6b54e-3",
+     "REAL-doc_043a6e5bd8d51274-258",
+     "REAL-doc_69f2358167e0f774-4"
+    ]
+   },
+   "blocker": null
+  },
+  {
+   "step": 6,
+   "name": "Agent 返回有来源的答案",
+   "entry": "（内部 RAG）",
+   "http": 200,
+   "status": "OK",
+   "detail": {
+    "answer_preview": "依据当前课次已授权资料：上课用/工业机器人离线控制PQartppt/离线编程-CH6.pptx · 轨迹导入与生成方法（第3张幻灯片（unit_index=3））；robot-teaching-assistant/data/active/core_docs/工业机器人操作与编程-整体课件整理版.docx（第258段（W",
+    "n_cit": 3
+   },
+   "blocker": null
+  },
+  {
+   "step": 7,
+   "name": "学生记录训练困难（提案 + 中断等待确认）",
+   "entry": "POST /api/agent/turn",
+   "http": 200,
+   "latency_ms": 113.6,
+   "status": "OK",
+   "detail": {
+    "interrupted": true,
+    "operation_id": "OP-SYN-37b1b4dd41d1",
+    "write_kind": "difficulty"
+   },
+   "blocker": null
+  },
+  {
+   "step": 8,
+   "name": "人工确认后单事务写入",
+   "entry": "POST /api/agent/turn (mode=resume, CONFIRM)",
+   "http": 200,
+   "latency_ms": 115.2,
+   "status": "OK",
+   "detail": {
+    "created": true,
+    "readback_found": true,
+    "records_before_confirm": 0
+   },
+   "blocker": null
+  },
+  {
+   "step": "8b",
+   "name": "确认前后持久化对比",
+   "entry": "GET /api/my/records",
+   "http": 200,
+   "status": "OK",
+   "detail": {
+    "before": 0,
+    "after": 1,
+    "no_write_before_confirm": true
+   },
+   "blocker": null
+  },
+  {
+   "step": 9,
+   "name": "教师查看本班困难记录",
+   "entry": "GET /api/teacher/difficulties?class_id=C1-SYN",
+   "http": 200,
+   "latency_ms": 7.6,
+   "status": "OK",
+   "detail": {
+    "n_rows": 1
+   },
+   "blocker": null
+  },
+  {
+   "step": 10,
+   "name": "学生查看训练进度",
+   "entry": "GET /api/progress",
+   "http": 200,
+   "latency_ms": 6.2,
+   "status": "OK",
+   "detail": {
+    "training_run_id": "TR-SYN-A",
+    "self_reported_progress": "合成进度：已完成第 1 步",
+    "verified_achievements": [],
+    "unresolved_difficulties": [
+     {
+      "record_id": "DR-26e24746098a",
+      "summary": "第二步还不会，帮我记录",
+      "status": "student_reported",
+      "operation_id": "OP-SYN-37b1b4dd41d1"
+     }
+    ]
+   },
+   "blocker": null
+  }
+ ]
+}

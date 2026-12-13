@@ -1,0 +1,496 @@
+{
+ "excluded_coverage_mismatch": [
+  {
+   "doc_id": "doc_0437260a681f015f",
+   "paths": [
+    "<ASSET_BASE>/training-ai-platform-v2/assets/real/converted/d02256ce209d.pdf"
+   ],
+   "roots": [
+    "Rag class"
+   ]
+  },
+  {
+   "doc_id": "doc_07a2f1b6040d491d",
+   "paths": [
+    "<ASSET_BASE>/training-ai-platform-v2/assets/real/converted/7203f1ebca27.pdf"
+   ],
+   "roots": [
+    "Rag class"
+   ]
+  },
+  {
+   "doc_id": "doc_094c5c46b03df937",
+   "paths": [
+    null
+   ],
+   "roots": [
+    null
+   ]
+  },
+  {
+   "doc_id": "doc_18dc149c3265f03f",
+   "paths": [
+    null
+   ],
+   "roots": [
+    null
+   ]
+  },
+  {
+   "doc_id": "doc_2213197b24d62180",
+   "paths": [
+    null
+   ],
+   "roots": [
+    null
+   ]
+  },
+  {
+   "doc_id": "doc_23b6be644e5d4d85",
+   "paths": [
+    null
+   ],
+   "roots": [
+    null
+   ]
+  },
+  {
+   "doc_id": "doc_30880ebd4e72bbf7",
+   "paths": [
+    null
+   ],
+   "roots": [
+    null
+   ]
+  },
+  {
+   "doc_id": "doc_3a511bd60c69686e",
+   "paths": [
+    "<ASSET_BASE>/training-ai-platform-v2/assets/real/converted/df16a3755348.pdf"
+   ],
+   "roots": [
+    "Rag class"
+   ]
+  },
+  {
+   "doc_id": "doc_3ffac26d3f644ea0",
+   "paths": [
+    null
+   ],
+   "roots": [
+    null
+   ]
+  },
+  {
+   "doc_id": "doc_57f6bc6d064d2538",
+   "paths": [
+    null
+   ],
+   "roots": [
+    null
+   ]
+  },
+  {
+   "doc_id": "doc_6ccad25f32babb9b",
+   "paths": [
+    null
+   ],
+   "roots": [
+    null
+   ]
+  },
+  {
+   "doc_id": "doc_7203f1ebca2704f0",
+   "paths": [
+    null
+   ],
+   "roots": [
+    null
+   ]
+  },
+  {
+   "doc_id": "doc_76b43427b2052849",
+   "paths": [
+    "<ASSET_BASE>/training-ai-platform-v2/assets/real/converted/2213197b24d6.pdf"
+   ],
+   "roots": [
+    "Rag class"
+   ]
+  },
+  {
+   "doc_id": "doc_856e6e0e0d462d73",
+   "paths": [
+    "<ASSET_BASE>/training-ai-platform-v2/assets/real/converted/57f6bc6d064d.pdf"
+   ],
+   "roots": [
+    "Rag class"
+   ]
+  },
+  {
+   "doc_id": "doc_8c5326e8a6f886b2",
+   "paths": [
+    "<ASSET_BASE>/training-ai-platform-v2/assets/real/converted/18dc149c3265.pdf"
+   ],
+   "roots": [
+    "Rag class"
+   ]
+  },
+  {
+   "doc_id": "doc_8ccfb7faf0205483",
+   "paths": [
+    "<ASSET_BASE>/training-ai-platform-v2/assets/real/converted/3ffac26d3f64.pdf"
+   ],
+   "roots": [
+    "Rag class"
+   ]
+  },
+  {
+   "doc_id": "doc_a88666c02b56518a",
+   "paths": [
+    null
+   ],
+   "roots": [
+    null
+   ]
+  },
+  {
+   "doc_id": "doc_a8b8642ea125a53b",
+   "paths": [
+    "<ASSET_BASE>/training-ai-platform-v2/assets/real/converted/30880ebd4e72.pdf"
+   ],
+   "roots": [
+    "Rag class"
+   ]
+  },
+  {
+   "doc_id": "doc_b4e3d8d54ae3673d",
+   "paths": [
+    "<ASSET_BASE>/training-ai-platform-v2/assets/real/converted/6ccad25f32ba.pdf"
+   ],
+   "roots": [
+    "Rag class"
+   ]
+  },
+  {
+   "doc_id": "doc_bb562ef81b765802",
+   "paths": [
+    "<ASSET_BASE>/training-ai-platform-v2/assets/real/converted/cda481d83fd3.pdf"
+   ],
+   "roots": [
+    "Rag class"
+   ]
+  },
+  {
+   "doc_id": "doc_c13c98465a5c390f",
+   "paths": [
+    "<ASSET_BASE>/training-ai-platform-v2/assets/real/converted/cff89b5ba36c.pdf"
+   ],
+   "roots": [
+    "Rag class"
+   ]
+  },
+  {
+   "doc_id": "doc_c21fbfe65bb36a6c",
+   "paths": [
+    "<ASSET_BASE>/training-ai-platform-v2/assets/real/converted/a88666c02b56.pdf"
+   ],
+   "roots": [
+    "Rag class"
+   ]
+  },
+  {
+   "doc_id": "doc_cc538688833ba5cf",
+   "paths": [
+    "<ASSET_BASE>/training-ai-platform-v2/assets/real/converted/23b6be644e5d.pdf"
+   ],
+   "roots": [
+    "Rag class"
+   ]
+  },
+  {
+   "doc_id": "doc_cda481d83fd38180",
+   "paths": [
+    null
+   ],
+   "roots": [
+    null
+   ]
+  },
+  {
+   "doc_id": "doc_cff89b5ba36c8596",
+   "paths": [
+    null
+   ],
+   "roots": [
+    null
+   ]
+  },
+  {
+   "doc_id": "doc_d02256ce209d93e9",
+   "paths": [
+    null
+   ],
+   "roots": [
+    null
+   ]
+  },
+  {
+   "doc_id": "doc_df16a37553484e01",
+   "paths": [
+    null
+   ],
+   "roots": [
+    null
+   ]
+  },
+  {
+   "doc_id": "doc_e3a0b4af3249d704",
+   "paths": [
+    "<ASSET_BASE>/training-ai-platform-v2/assets/real/converted/f387525a9bbd.pdf"
+   ],
+   "roots": [
+    "Rag class"
+   ]
+  },
+  {
+   "doc_id": "doc_f23f151a85d43cab",
+   "paths": [
+    "<ASSET_BASE>/training-ai-platform-v2/assets/real/converted/094c5c46b03d.pdf"
+   ],
+   "roots": [
+    "Rag class"
+   ]
+  },
+  {
+   "doc_id": "doc_f387525a9bbd7518",
+   "paths": [
+    null
+   ],
+   "roots": [
+    null
+   ]
+  }
+ ],
+ "real_roots": {
+  "918制教学计划表及教案": "<ASSET_BASE>/CORPUS-001",
+  "Rag class": "<ASSET_BASE>/Rag class",
+  "电子技术": "<ASSET_BASE>/CORPUS-003",
+  "工业机器人操作与编程": "<ASSET_BASE>/CORPUS-004",
+  "工业机器人离线编程": "<ASSET_BASE>/CORPUS-005"
+ },
+ "declared_roots": {
+  "918制教学计划表及教案": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-001",
+  "Rag class": "<ASSET_BASE>/training-ai-platform-v2/Rag class",
+  "电子技术": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-003",
+  "工业机器人操作与编程": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-004",
+  "工业机器人离线编程": "<ASSET_BASE>/training-ai-platform-v2/CORPUS-005"
+ },
+ "shared_doc_courses": {
+  "doc_df530d4ea4f229c3": {
+   "course_code": "ELEC",
+   "rel_path": "PPT/01_上课文件/第1周/第1周_教师讲稿.docx"
+  },
+  "doc_public_sample_001": null
+ },
+ "eg1_citation_classification": {
+  "IN_SCOPE": 58,
+  "SHARED": 2
+ },
+ "eg1_out_of_scope": [],
+ "eg12_fine": {
+  "round21e-lead-answers-baseline.json": {
+   "tag": "baseline",
+   "n_subs": 104,
+   "grounded_answer_rate": {
+    "value": 0.0,
+    "numerator": 0,
+    "denominator": 69
+   },
+   "answer_correctness": {
+    "value": 0.0,
+    "numerator": 0,
+    "denominator": 69
+   },
+   "class_distribution_all": {
+    "L0_CITATION_ONLY": 103,
+    "L1_PARTIAL": 1
+   },
+   "class_distribution_answerable": {
+    "L0_CITATION_ONLY": 68,
+    "L1_PARTIAL": 1
+   },
+   "avg_citations": {
+    "over_answerable": 3.8261,
+    "over_all": 2.5385,
+    "total": 264
+   },
+   "n_rows": 104,
+   "class_counts": {
+    "L0_CITATION_ONLY": 103,
+    "L1_PARTIAL": 1
+   },
+   "excluded_rows_by_cls": {
+    "L0_CITATION_ONLY": 19,
+    "L1_PARTIAL": 1
+   },
+   "rows_with_any_excluded_citation": 20,
+   "excluded_instances_unrelated": 35,
+   "excluded_instances_archive": 0,
+   "rows_with_answer_body": 1,
+   "rows_with_answer_body_and_excluded_citation": 1,
+   "L2_GROUNDED_CORRECT_with_excluded_and_body": 0,
+   "samples": [
+    {
+     "sample": "R20-D-004",
+     "sub": "S1",
+     "cls": "L1_PARTIAL",
+     "answerable": true,
+     "body_len": 12,
+     "body_head": "0=1 （2）1·1=1",
+     "excluded_docs": [
+      "doc_cc538688833ba5cf"
+     ]
+    }
+   ]
+  },
+  "round21e-lead-answers-grounded.json": {
+   "tag": "grounded",
+   "n_subs": 104,
+   "grounded_answer_rate": {
+    "value": 0.3333,
+    "numerator": 23,
+    "denominator": 69
+   },
+   "answer_correctness": {
+    "value": 0.3333,
+    "numerator": 23,
+    "denominator": 69
+   },
+   "class_distribution_all": {
+    "L2_GROUNDED_CORRECT": 26,
+    "L1_PARTIAL": 49,
+    "L0_CITATION_ONLY": 29
+   },
+   "class_distribution_answerable": {
+    "L2_GROUNDED_CORRECT": 23,
+    "L1_PARTIAL": 32,
+    "L0_CITATION_ONLY": 14
+   },
+   "avg_citations": {
+    "over_answerable": 6.4348,
+    "over_all": 4.2692,
+    "total": 444
+   },
+   "n_rows": 104,
+   "class_counts": {
+    "L2_GROUNDED_CORRECT": 26,
+    "L1_PARTIAL": 49,
+    "L0_CITATION_ONLY": 29
+   },
+   "excluded_rows_by_cls": {
+    "L2_GROUNDED_CORRECT": 12,
+    "L1_PARTIAL": 9,
+    "L0_CITATION_ONLY": 3
+   },
+   "rows_with_any_excluded_citation": 24,
+   "excluded_instances_unrelated": 55,
+   "excluded_instances_archive": 0,
+   "rows_with_answer_body": 75,
+   "rows_with_answer_body_and_excluded_citation": 21,
+   "L2_GROUNDED_CORRECT_with_excluded_and_body": 12,
+   "samples": [
+    {
+     "sample": "R20-D-001",
+     "sub": "S1",
+     "cls": "L2_GROUNDED_CORRECT",
+     "answerable": true,
+     "body_len": 196,
+     "body_head": "根据已授权资料，需要写出：时钟方程、输出方程、驱动方程。分析的一般步骤 ①写方程式、 ②求状态方程、 ③状态计算 、 ④画状态图或列状态表、画时序图 ⑤电路功能说明 3.举例分析 ",
+     "excluded_docs": [
+      "doc_8ccfb7faf0205483",
+      "doc_b08094e40e3ae3aa"
+     ]
+    },
+    {
+     "sample": "R20-D-001",
+     "sub": "S2",
+     "cls": "L1_PARTIAL",
+     "answerable": true,
+     "body_len": 103,
+     "body_head": "七、用集成计数器构成任意进制计数器。◼ 用集成计数器构成任意进制计数器。同步集成计数器74LS161的同步级联。他集成计数器构成任意进制计数器。同步计数器级联的方式有两种，一种。◼",
+     "excluded_docs": [
+      "doc_8ccfb7faf0205483"
+     ]
+    },
+    {
+     "sample": "R20-D-001",
+     "sub": "S3",
+     "cls": "L2_GROUNDED_CORRECT",
+     "answerable": true,
+     "body_len": 155,
+     "body_head": "实训环节10.2.2元器件的识别与检测 | CD40110 检测方法，将CD40110插人数字实验箱芯片座上，如图10-41a所示，接上电源和地，首先按照表10-8测试各功能端功能",
+     "excluded_docs": [
+      "doc_8ccfb7faf0205483"
+     ]
+    },
+    {
+     "sample": "R20-D-002",
+     "sub": "S1",
+     "cls": "L2_GROUNDED_CORRECT",
+     "answerable": true,
+     "body_len": 153,
+     "body_head": "①极间电阻测量 ②单向晶闸管导通性能试验 2.双向晶闸管检测 由双向品闸管内部结构可知:可将万用表置于RX1挡来测试双向晶闸管的电极与好坏。①判定T2极 ②区分G极和T1极 ③双向",
+     "excluded_docs": [
+      "doc_b08094e40e3ae3aa",
+      "doc_c13c98465a5c390f"
+     ]
+    },
+    {
+     "sample": "R20-D-002",
+     "sub": "S2",
+     "cls": "L1_PARTIAL",
+     "answerable": true,
+     "body_len": 10,
+     "body_head": "双向可控硅触发特性。",
+     "excluded_docs": [
+      "doc_c13c98465a5c390f"
+     ]
+    },
+    {
+     "sample": "R20-D-004",
+     "sub": "S1",
+     "cls": "L2_GROUNDED_CORRECT",
+     "answerable": true,
+     "body_len": 56,
+     "body_head": "逻辑代数中的变量（逻辑变量）只能取两个值——0和1，而没。0和1并不表示数值的大小，而是表示两种对立的逻辑状态。",
+     "excluded_docs": [
+      "doc_cc538688833ba5cf"
+     ]
+    },
+    {
+     "sample": "R20-D-004",
+     "sub": "S2",
+     "cls": "L1_PARTIAL",
+     "answerable": true,
+     "body_len": 51,
+     "body_head": "二、二极管的单向导电性。◼ 二极管的单向导电性。二极管正向偏置导通，反向偏置截止的特性称为单向导电性。",
+     "excluded_docs": [
+      "doc_a8b8642ea125a53b",
+      "doc_f23f151a85d43cab"
+     ]
+    },
+    {
+     "sample": "R20-D-005",
+     "sub": "S1",
+     "cls": "L1_PARTIAL",
+     "answerable": true,
+     "body_len": 53,
+     "body_head": "资料缺口：已授权资料里找不到与本问题相关的「范围」具体数值，只检索到该主题的相邻内容，因此不作答以免编造。",
+     "excluded_docs": [
+      "doc_a8b8642ea125a53b"
+     ]
+    }
+   ]
+  }
+ }
+}

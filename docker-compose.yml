@@ -1,0 +1,155 @@
+# V2-D05 / Agent B — docker-compose.yml
+# Target: a host WITH Docker Engine + Compose v2 (NOT AVAILABLE on the authoring
+# workstation; see docs/D-05-DEPLOYMENT-GUIDE.md "NOT PERFORMED"). Static config
+# check is covered by CI step "compose config".
+#
+# Services:
+#   db       postgres:16-alpine, named volume, pg_isready healthcheck
+#   migrate  one-shot: create v2biz/v2ckpt databases, then Alembic upgrade core+business
+#   init     one-shot (profile=demo, EXPLICIT switch): synthetic accounts + PostgresSaver.setup()
+#   api      real HTTP service (scripts/run_demo.py), waits for db healthy + migrate success
+#
+# Secrets: .env on the deploy host (gitignored). All values in .env.example are
+# SYNTHETIC placeholders. Real passwords must come from the host environment /
+# a secret manager, never from the repository.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-v2user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (synthetic placeholder in .env.example, real value from secret manager)}
+      POSTGRES_DB: ${POSTGRES_DB:-v2core}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    volumes:
+      - v2_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # pg_isready ships with the official postgres image. $$ escapes Compose
+      # interpolation so the container shell expands the env var itself.
+      test: ["CMD-SHELL", "pg_isready -U '$${POSTGRES_USER}' -d '$${POSTGRES_DB}' -h 127.0.0.1 -p 5432"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    # DB is internal-only; publish 5432 to the host ONLY for local debugging.
+    # ports:
+    #   - "5432:5432"
+    networks: [v2net]
+
+  migrate:
+    build: &api_build
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
+    image: ${V2_API_IMAGE:-v2-api:local}
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment: &api_env
+      # ---- security defaults (real auth + production posture) ----
+      V2_AUTH_MODE: ${V2_AUTH_MODE:-real}
+      V2_ENV: ${V2_ENV:-production}
+      V2_REVISION: ${V2_REVISION:-unknown}
+      V2_LOG_FORMAT: ${V2_LOG_FORMAT:-json}
+      V2_LOG_LEVEL: ${V2_LOG_LEVEL:-INFO}
+      # ---- PostgreSQL targets (synthetic placeholders in .env.example) ----
+      # postgres:16-alpine is UTF8 by default. On a SQL_ASCII host, append
+      # ?client_encoding=utf8 to the +psycopg DSNs (see .env.example / guide).
+      V2_PG_CORE_DSN: ${V2_PG_CORE_DSN:?set V2_PG_CORE_DSN}
+      V2_PG_BIZ_DSN: ${V2_PG_BIZ_DSN:?set V2_PG_BIZ_DSN}
+      V2_PG_CKPT_DSN: ${V2_PG_CKPT_DSN:?set V2_PG_CKPT_DSN}
+      V2_PG_MIG_DSN: ${V2_PG_MIG_DSN:?set V2_PG_MIG_DSN (maintenance DB)}
+      # ---- RAG / model / demo safety defaults ----
+      V2_RAG_ANSWER_MODE: ${V2_RAG_ANSWER_MODE:-citation_only}
+      V2_RAG_SOURCE: ${V2_RAG_SOURCE:-library}
+      V2_LIBRARY_DB: ${V2_LIBRARY_DB:-/app/var/teaching-library/library.db}
+      V2_AUTHZ_SEED: ${V2_AUTHZ_SEED:-0}
+      V2_ALLOW_TEST_IDENTITY_SEED: ${V2_ALLOW_TEST_IDENTITY_SEED:-0}
+      V2_DEMO_DATA: ${V2_DEMO_DATA:-0}
+      # ---- auth tuning (NOT secrets; safe in the template) ----
+      V2_AUTH_SESSION_TTL_SECONDS: ${V2_AUTH_SESSION_TTL_SECONDS:-28800}
+      V2_AUTH_MAX_FAILED_ATTEMPTS: ${V2_AUTH_MAX_FAILED_ATTEMPTS:-5}
+      V2_AUTH_LOCK_WINDOW_SECONDS: ${V2_AUTH_LOCK_WINDOW_SECONDS:-300}
+      V2_AUTH_GLOBAL_FAILED_THRESHOLD: ${V2_AUTH_GLOBAL_FAILED_THRESHOLD:-20}
+      V2_AUTH_GLOBAL_COOLDOWN_SECONDS: ${V2_AUTH_GLOBAL_COOLDOWN_SECONDS:-60}
+      V2_AUTH_THROTTLE_LOG_SOURCES: ${V2_AUTH_THROTTLE_LOG_SOURCES:-ip,account,global}
+    # One-shot: create auxiliary DBs (idempotent), Alembic upgrade BOTH contexts,
+    # then print non-secret status. Real logs + real exit code are preserved.
+    command: ["python", "scripts/d05_deploy_migrate.py"]
+    networks: [v2net]
+
+  init:
+    # OPTIONAL one-shot demo bootstrap. It CANNOT run accidentally:
+    #   * profile "demo" => only via: docker compose --profile demo up init
+    #   * V2_DEMO_DATA=1 AND V2_ALLOW_TEST_IDENTITY_SEED=1 must BOTH be set
+    #   * V2_ENV must NOT be production (seed_test_identities() fails closed)
+    # In production posture this service is never part of a plain `up`.
+    profiles: ["demo"]
+    build: *api_build
+    image: ${V2_API_IMAGE:-v2-api:local}
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      <<: *api_env
+      V2_ENV: ${V2_DEMO_ENV:-staging}
+      V2_AUTHZ_SEED: ${V2_AUTHZ_SEED:-1}
+      V2_DEMO_DATA: ${V2_DEMO_DATA:-0}
+      V2_ALLOW_TEST_IDENTITY_SEED: ${V2_ALLOW_TEST_IDENTITY_SEED:-0}
+    # d05_deploy_init.py enforces the gates itself (defence in depth), then:
+    #   seed_learning_demo()    -> synthetic accounts, classes, courseware and tasks
+    #   seed_synthetic_p01()    -> synthetic class/task/material rows
+    #   PostgresSaver.setup()   -> checkpoint tables in PostgreSQL
+    command: ["python", "scripts/d05_deploy_init.py"]
+    networks: [v2net]
+
+  api:
+    build: *api_build
+    image: ${V2_API_IMAGE:-v2-api:local}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment: *api_env
+    ports:
+      - "${V2_API_BIND:-127.0.0.1}:${V2_API_PORT:-8765}:8765"
+    volumes:
+      # 只挂 /app/var（运行时状态）与 /app/var/teaching-library（只读）。
+      # 绝不挂 /app/assets：评分细则 /app/assets/competition/scoring_rubric.json
+      # 由镜像内 COPY 提供，挂载覆盖会让 competition_inspector 启动即失败、
+      # 健康检查永远不通过。新增挂载时请确认不覆盖 /app/assets 的任何子路径。
+      # Runtime state (trace / sqlite fallback) persists across restarts.
+      - v2_appvar:/app/var
+      # REAL teaching library: READ-ONLY bind mount. Deployer MUST verify the
+      # material is authorised / SAFE before starting (d05_deploy_preflight.py).
+      - ${V2_TEACHING_LIBRARY_HOST_PATH:-./var/teaching-library}:/app/var/teaching-library:ro
+    healthcheck:
+      # Reuse the ops probe (URL + JSON parse, no nested quotes in YAML).
+      test: ["CMD", "python", "scripts/d05_deploy_log.py", "http://127.0.0.1:8765"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    # stdout/stderr = structured JSON lines; docker log driver keeps real logs.
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+    networks: [v2net]
+
+volumes:
+  v2_pgdata:
+  v2_appvar:
+
+networks:
+  v2net:
+    driver: bridge

@@ -1,0 +1,6 @@
+子问题: 104 有答案: 69
+k3    cand=10  ans=3   sel=True  | recall=0.7391(51/69) avg69=3.7101 avg104=2.4615 误拒=3
+k4    cand=10  ans=4   sel=True  | recall=0.7971(55/69) avg69=4.9275 avg104=3.2692 误拒=3
+k5    cand=10  ans=5   sel=True  | recall=0.7971(55/69) avg69=6.1304 avg104=4.0673 误拒=3
+k10   cand=10  ans=10  sel=False | recall=0.8116(56/69) avg69=12.7536 avg104=8.4615 误拒=3
+saved reports/phase-05/round21e-lead-ksweep.json

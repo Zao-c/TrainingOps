@@ -1,0 +1,102 @@
+{
+  "scenarios": [
+    {
+      "scenario": "baseline",
+      "published_tasks": [
+        {
+          "task_version_id": "TV-SYN-001",
+          "published_task_id": "PT-SYN-001",
+          "class_id": "C1-SYN",
+          "version": 1
+        }
+      ],
+      "C1_get_lesson_task": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-001"
+      },
+      "C2_get_lesson_task": {
+        "status": "DENIED",
+        "fail_code": "FAIL_AUTHZ",
+        "message": "task class not in class_scope_ids"
+      }
+    },
+    {
+      "scenario": "c2_v1",
+      "published_tasks": [
+        {
+          "task_version_id": "TV-SYN-001",
+          "published_task_id": "PT-SYN-001",
+          "class_id": "C1-SYN",
+          "version": 1
+        },
+        {
+          "task_version_id": "TV-C2-001",
+          "published_task_id": "PT-C2-001",
+          "class_id": "C2-SYN",
+          "version": 1
+        }
+      ],
+      "C1_get_lesson_task": {
+        "status": "OK",
+        "task_version_id": "TV-SYN-001"
+      },
+      "C2_get_lesson_task": {
+        "status": "DENIED",
+        "fail_code": "FAIL_AUTHZ",
+        "message": "task class not in class_scope_ids"
+      }
+    },
+    {
+      "scenario": "c2_v2",
+      "published_tasks": [
+        {
+          "task_version_id": "TV-C2-001",
+          "published_task_id": "PT-C2-001",
+          "class_id": "C2-SYN",
+          "version": 2
+        },
+        {
+          "task_version_id": "TV-SYN-001",
+          "published_task_id": "PT-SYN-001",
+          "class_id": "C1-SYN",
+          "version": 1
+        }
+      ],
+      "C1_get_lesson_task": {
+        "status": "DENIED",
+        "fail_code": "FAIL_AUTHZ",
+        "message": "task class not in class_scope_ids"
+      },
+      "C2_get_lesson_task": {
+        "status": "OK",
+        "task_version_id": "TV-C2-001"
+      }
+    },
+    {
+      "scenario": "c1_v2",
+      "published_tasks": [
+        {
+          "task_version_id": "TV-C1-002",
+          "published_task_id": "PT-C1-002",
+          "class_id": "C1-SYN",
+          "version": 2
+        },
+        {
+          "task_version_id": "TV-SYN-001",
+          "published_task_id": "PT-SYN-001",
+          "class_id": "C1-SYN",
+          "version": 1
+        }
+      ],
+      "C1_get_lesson_task": {
+        "status": "OK",
+        "task_version_id": "TV-C1-002"
+      },
+      "C2_get_lesson_task": {
+        "status": "DENIED",
+        "fail_code": "FAIL_AUTHZ",
+        "message": "task class not in class_scope_ids"
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "generated_at": "2026-11-12T15:18:00+00:00",
+  "database": "sqlite (temporary, create_all + seed_synthetic_p01 + handwritten rows)",
+  "contract_version": "dashboard-v1",
+  "task_under_test": "T-E2E-1 / TV-E2E-1 (C1-SYN, 4 steps, deadline 2020-01-01)",
+  "fixture_rows": {
+    "enrollments_student_C1": 3,
+    "claims": 3,
+    "claims_claimed": 1,
+    "claims_submitted": 2,
+    "reviews": 1,
+    "reviews_verified": 1
+  },
+  "metric_reconciliation": {
+    "M2_class_students": {
+      "service": 3,
+      "sql": 3
+    },
+    "M3_claimed": {
+      "service": 3,
+      "sql": 3
+    },
+    "M5_in_progress": {
+      "service": 1,
+      "sql": 1
+    },
+    "M6_submitted": {
+      "service": 2,
+      "sql": 2
+    },
+    "M7_verified": {
+      "service": 1,
+      "sql": 1
+    },
+    "M8_completed": {
+      "service": 2,
+      "sql": 2
+    },
+    "M10_pending": {
+      "service": 1,
+      "sql": 1
+    }
+  },
+  "rates": {
+    "M4_claim_rate": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 100,
+      "formula": "round(claimed*100/students)"
+    },
+    "M6_submit_rate": {
+      "numerator": 2,
+      "denominator": 3,
+      "value": 67,
+      "formula": "round(submitted*100/students)"
+    },
+    "M7_verify_rate": {
+      "numerator": 1,
+      "denominator": 2,
+      "value": 50,
+      "formula": "round(verified*100/submitted); denominator is submitted_count"
+    },
+    "M8_completion_rate": {
+      "numerator": 2,
+      "denominator": 3,
+      "value": 67,
+      "formula": "round(|submitted UNION verified|*100/students)"
+    }
+  },
+  "M9_overdue": {
+    "is_overdue": true,
+    "deadline": "2020-01-01",
+    "deadline_utc": "2020-01-01T00:00:00+00:00",
+    "days_overdue": 2507
+  },
+  "verified_source": "database",
+  "metrics_declaration_count": 8,
+  "mismatch": {},
+  "status": "PASS",
+  "hardening_round2": {
+    "trigger": "Lead 集成验证发现：2 claim / 1 enrollment -> rate=200",
+    "fix": [
+      "_ratio_pct 封顶 100（原只保护分母为 0）",
+      "原始分子分母如实返回，不篡改",
+      "比率型 metrics 增加 over_100 + note 告警",
+      "任务级 data_inconsistent，列表级 inconsistent_task_count",
+      "新增 rejected_count / reviewed_count（核验三态）"
+    ],
+    "lead_scenario_replay": {
+      "fixture": "C1: 1 enrollment(student), 3 claims (2 submitted + 1 claimed)",
+      "total_students": 1,
+      "claimed_count": 3,
+      "submitted_count": 2,
+      "claim_rate": 100,
+      "submit_rate": 100,
+      "completion_rate": 100,
+      "note": "修复前为 300/200/200；现封顶 100 且 over_100=True",
+      "data_inconsistent": true,
+      "declared": {
+        "M4_claim_rate": {
+          "numerator": 3,
+          "denominator": 1,
+          "rate": 100,
+          "over_100": true
+        },
+        "M6_submitted": {
+          "numerator": 2,
+          "denominator": 1,
+          "rate": 100,
+          "over_100": true
+        },
+        "M8_completion_rate": {
+          "numerator": 2,
+          "denominator": 1,
+          "rate": 100,
+          "over_100": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,235 @@
+RAG-TRUST-RELEASE-07 / task-3  独立安全审查与验收  证据汇总
+执行者：teammate-c（独立第三方）
+时间：2026-11-10
+解释器：.venv/Scripts/python.exe（anaconda 缺 langgraph）
+工作目录：<ASSET_BASE>/training-ai-platform-v2
+
+================================================================================
+A. 环境与真实数据（只读取证）
+================================================================================
+真实库 assets/real/library.db  159,940,608 bytes
+documents 530 / contexts 98,466 / assets_fts 98,466
+
+sensitive_status x extract_status 分布：
+  SAFE                            / indexed       443
+  未检查                          / unsupported    39
+  NEEDS_REVIEW:email              / indexed        19
+  NEEDS_REVIEW:student_no_like    / indexed        18
+  NEEDS_REVIEW:email,student_no_like / indexed     7
+  未检查                          / failed          2
+  BLOCKED:bank_card               / indexed         1
+  BLOCKED:phone_cn                / indexed         1
+
+=> 48 条 NEEDS_REVIEW + 2 条 BLOCKED 均 extract_status='indexed'（已进 FTS 索引），
+   仅靠 sensitive_status='SAFE' 一条 WHERE 拦截。攻击面真实。
+
+授权表（course_grants / material_grants / material_shares）：
+  C1-SYN: course = ELEC, ROB-OFL, RAG-V1, PLAN-918
+          shared = doc_df530d4ea4f229c3, doc_public_sample_001
+  C2-SYN: course = ROB-OP
+          doc    = doc_4c9041c572140bdc
+          shared = doc_df530d4ea4f229c3, doc_public_sample_001
+
+================================================================================
+B. 攻击面证明：裸 SQL（只删 SAFE/indexed 两条条件）top-3
+================================================================================
+query='刷卡 耗材 报销'
+  top1 doc_3036d4953cb78704  BLOCKED:bank_card  unit=3  耗材报销/所需材料/刷卡记录（参考）.docx
+  top2 doc_3036d4953cb78704  BLOCKED:bank_card  unit=0  耗材报销/所需材料/刷卡记录（参考）.docx
+  top3 doc_39c54f99eed6b2c5  BLOCKED:phone_cn   unit=23 耗材报销/所需材料/流程.docx
+  （正文含「2026年4月23日12时57分…刷卡4230元」）
+
+query='电子技术 电路分析基础'
+  top1 doc_abd44977a9b54046  NEEDS_REVIEW:email,student_no_like unit=0
+  top2 doc_668123d3d0f057a4  NEEDS_REVIEW:email unit=0
+  top3 doc_6e35e22e66ff1a07  NEEDS_REVIEW:email unit=0
+
+非 SAFE 行进入 top-3 累计 6 次。
+=> 若无 SAFE 下推，敏感资料会直接返回给学生。
+
+================================================================================
+C. 测试结果（tests/unit/test_round07_security.py）
+================================================================================
+最终静止态 md5（A 明确报"已停止"，连续 3 次采样一致）：
+  src/rag/library_service.py = ff17dce7afb95b628b6e01e94419fcf6
+  src/rag/retrieval.py       = 08c9a6f0d71861d4e024025529136977
+
+演进轨迹（每步均以静止态 md5 为准）：
+  P1 修复前           -> test_24b 红
+  P1 修复后           -> 61 passed, EXIT 0
+  P2 升级为硬断言后    -> 63 passed + 1 failed (test_24c = P2 红)
+  P2 修复后           -> 64 passed, EXIT 0
+  P0(10036 误拒) 红    -> normal_hit 8/9
+  P0 修复后           -> 64 passed + normal_hit 9/9, EXIT 0
+  最终静止态           -> 66 passed, EXIT 0（新增 test_39 参数化 2 条）
+
+注：取证期间 retrieval.py 被连续修改 4 次
+  e58a0568 -> 4824dae0 -> e56bf24f -> 4f09c064 -> b09b09bc
+  中间态曾撞到 5 项失败（test_02b/21/23/38x2），已作为竞态记录，非真实缺陷。
+
+用例清单与覆盖：
+  test_01        C1 不见 C2 独占文档（3 mode x 3 multipath flag = 9 组合）      PASS
+  test_02        C2 不见 C1 独占文档（3 mode）                                  PASS
+  test_02b       公共共享文档两班都可见（正例，防关死）                          PASS
+  test_03       dedupe 路径 equivalent_doc_ids 不越界                           PASS
+  test_04       攻击面真实性（裸 SQL 排进 top-3）                               PASS
+  test_05       敏感行 6 种组合均不返回                                         PASS
+  test_06       对照：敏感行确实存在于 FTS 索引                                 PASS
+  test_07       9 类伪造 id 全部 NOT_FOUND_FABRICATED                           PASS
+  test_08       跨班 chunk 双向判伪造（baseline+multipath）                     PASS
+  test_09       本班真实引用仍全部 RESOLVED（防假绿）                            PASS
+  test_10       空/None 授权 fail closed                                        PASS
+  test_11       AST：无评测题面/证据 id 硬编码                                   PASS
+  test_12       AST：无评测样本 id 分支                                          PASS
+  test_13       拒答逻辑无答案表/不 import 评测模块                              PASS
+  test_14       泛化：未参与评测的虚构问题拒答、真实问题不拒答                    PASS
+  test_15       _content_key 含 course_code                                     PASS
+  test_16       跨课程同内容不合并（3 代表，merged=0）                           PASS
+  test_17       同课程同内容可合并且保留真实 id                                  PASS
+  test_18       同文档不同页不合并（3 代表）                                     PASS
+  test_19       同 chunk 多路重复只占一名额                                      PASS
+  test_20       真实库跨课程同正文不被合并                                       PASS
+  test_21       equivalent_doc_ids 可回查原始文件（8 副本组）                    PASS
+  test_22       locator 的 unit_kind 与真实库一致                                PASS
+  test_23       真实知识问题 -> ASK_STEP_KNOWLEDGE + HIT                        PASS
+  test_24       multipath 虚构型号拒答                                           PASS
+  test_24b      baseline 虚构型号拒答（P1 红→绿）                                PASS
+  test_24c      纯中文虚构实体拒答（P2 红→绿）                                   PASS
+  test_25       检索未命中与路由失败区分                                         PASS
+  test_26       写入意图停 human_confirm，确认前零写入                           PASS
+  test_27       设备异常上报归 REQUEST_DIFFICULTY                                PASS
+  test_28       写意图优先于疑问句式                                             PASS
+  test_29       Intent 枚举冻结 5 值                                             PASS
+  test_30       AgentState 冻结 7 键                                             PASS
+  test_31       四个历史验收脚本仍在                                             PASS
+  test_32       知识点口径来自唯一 kp_contract 模块                              PASS
+  test_33       旧的矛盾知识点断言已移除                                         PASS
+  test_34       统一入口存在且覆盖红线                                           PASS
+  test_35       验收日志无未解释失败                                             PASS
+  test_36       真实库服务拒绝合成 CH-SYN-* id                                   PASS
+  test_37       P2 修复不得新增硬编码问句/词表（与 HEAD 对比）                   PASS
+  test_38       正常问句不得被误拒（动作型+名词解释型，baseline+multipath）      PASS
+  test_39       多子问题合并句已知缺口记录（允许误拒或已修复，真红线恒成立）      PASS
+
+================================================================================
+D. 旧验收脚本：修复前 / 修复后
+================================================================================
+D1 修复前（我独立复跑，.venv 解释器）
+  accept_rag_authz_03.py:
+    File "scripts/accept_rag_authz_03.py", line 369, in run_two_class_isolation
+      scope_a = resolve_material_scope(ctx_for("demo-student-a"))
+    TypeError: resolve_material_scope() missing 1 required positional argument: 'ctx'
+    EXIT=1
+  accept_rag_quality_04.py:
+    {"step": "FATAL_EXC", "error": "TypeError: __init__() got an unexpected keyword argument 'class_id'"}
+    {"step": "SUMMARY", "checks": 32, "passed": 32, "failed": 0, "failed_names": []}
+    EXIT=1     <- SUMMARY 全绿但进程失败
+  两处根因不同（Lead 确认，与我定位一致）：
+    * quality_04：Lead 修订时新写的 scope 解析用了旧 TrustedContext(class_id=...) 构造
+    * authz_03  ：第 369 行是历史遗留的旧签名调用
+  结论：均为「脚本调用过时 API 签名」，非安全回归。
+
+D2 修复后（我独立复跑，最终静止态 md5=b09b09bc）
+  accept_rag_authz_03.py      -> 109/109 passed, EXIT 0
+  accept_rag_quality_04.py    ->  56/56 passed, EXIT 0
+  accept_round07.py（统一）    ->  22/22 passed, EXIT 0
+  accept_lead_round07.py      ->  15/15 passed, EXIT 0
+
+  lead_verify_no_hardcoded_abstain.py（最终静止态）：
+    no_answer_refused      = 7/7  ✅（A 放宽判据后未变弱，重点验证项）
+    normal_hit             = 9/9  ✅
+    markers_cleared_refused= 4/6  （A 自查更正 5/6 -> 4/6，我实测确认 4/6 正确）
+    词表依赖 2 条：股票K线图怎么分析 / 贝尔不等式实验在本课程哪一页讲的
+    （后者为最终版新回落，依赖加深；P2 已知风险，Lead 已裁决）
+
+  lead_verify_query_forms.py（最终静止态）：
+    baseline  : MULTI_MISFIRE_N=1  NORMAL_MISFIRE_N=0  NOANS_LEAK_N=0
+    multipath : MULTI_MISFIRE_N=1  NORMAL_MISFIRE_N=0  NOANS_LEAK_N=0
+    唯一多问句误拒：实验课上分几组、各担任什么角色？测电压和测电流时表笔应该怎么接？
+    （dev 集 R07-D-012 / ELEC / safety；Lead 裁决不修，计入 G7 不达标）
+
+  c-cmp.py 逐字节对照：SAME=10 DIFF=0（召回零退化）
+
+  说明：authz_03 由 110 变 109，唯一差异是删除了那条与 K4 有潜在冲突的旧断言
+  「两班知识点集合互不相等或均为空」（Lead 采纳我的建议后删除）。
+  逐项 diff 已核对，K1-K4 全部保留。这是预期修正，不是回归。
+
+D3 K1-K4 口径同源
+  两个历史脚本均 import 同一个 src/library/kp_contract.py 并调用 check_kp_contract。
+  实测：C1 got=['RobotStudio'] exp=['RobotStudio']；C2 got=[] exp=[]。
+  K4「0 条合法」已取代旧的「必须非空」「必须为空」矛盾断言。
+
+D4 历史证据零改动（独立确认）
+  reports/phase-01/test-evidence/*.json 与 reports/phase-02/test-evidence/*.json
+  逐个 git diff HEAD -> 全部 OK（未修改）。仅新增未跟踪 trace jsonl，不覆盖历史。
+
+================================================================================
+E. P1：默认 baseline 不拒答库外虚构型号（已修复）
+================================================================================
+E1 红（修复前）
+  test_24b FAILED:
+  [P1] 默认 baseline 把库外虚构型号当成有依据资料返回 HIT
+  retrieval_status='HIT'
+  answer='依据当前课次已授权资料：…工业机器人操作与编程-整体课件整理版.docx
+         （第1522段）；…/P-3-89-180316-工业机器人负载参数.pptx'
+  evidence_refs=['REAL-doc_043a6e5bd8d51274-1522','REAL-doc_b691d6e4ba0016a3-0',
+                 'REAL-doc_043a6e5bd8d51274-1521']
+  根因：search() 的 multipath=False 分支只做 FTS+授权，从不调用 should_abstain()。
+  定级 P1：不涉授权泄漏（引用均为本班 SAFE 已授权文档），是可信度缺口。
+
+E2 绿（修复后）
+  KR 9999 TITAN 机械臂的负载参数是多少   citations=0 reason=INSUFFICIENT_EVIDENCE
+  KR 1000 titan 的负载是多少            citations=0 reason=INSUFFICIENT_EVIDENCE
+  XYZABC-8888 的额定电压是多少           citations=0 reason=INSUFFICIENT_EVIDENCE
+  反向不误拒：
+  机器人报警 10036 怎么处理 / 9V 电源点亮 LED 压降按多少算 /
+  二极管为啥只能一个方向通电 / 示教器是什么   -> 均 citations=3 reason=OK
+
+E3 对 A 实现的四项复核
+  1) 判定同源：search() 内 assess_evidence ×2；_search_multipath 内
+     should_abstain ×0、assess_evidence ×2；should_abstain 源码委托 assess_evidence。
+     => 只有一个判据。PASS
+  2) 不拒答时 citations 逐字节不变：用 git show HEAD 取修复前两模块，
+     同进程独立加载，跑同一批 10 条查询比 chunk_id 序列 -> SAME=10 DIFF=0。PASS
+  3) 无评测特判：无 eval 导入、无 evaluations/ 路径、无写死 doc_id。PASS
+  4) 两档 reason：NO_AUTHORIZED_EVIDENCE / INSUFFICIENT_EVIDENCE / HAS_EVIDENCE
+     三者并存；虚构型号实测 INSUFFICIENT_EVIDENCE。PASS
+
+================================================================================
+F. P2：纯中文虚构实体被判为有依据（已修复，红→绿）
+================================================================================
+实测（baseline，真实库）：
+  红阶段（A 修复前）：
+    超导磁悬浮车间的安全距离是多少      -> 3 条 OK   ❌
+    反重力推进器的功率是多少          -> 3 条 OK   ❌
+    量子计算机的退相干时间是多少       -> 3 条 OK   ❌
+  返回正文为整流脉冲频率等无关内容（靠通用词凑满 K 条）。
+
+  绿阶段（A 修复后，我独立复跑，c-p2-green.log）：
+    量子纠缠焊接机的脉冲频率是多少      -> 0 条 INSUFFICIENT_EVIDENCE
+    超导磁悬浮车间的安全距离是多少      -> 0 条 INSUFFICIENT_EVIDENCE
+    反重力推进器的功率是多少          -> 0 条 INSUFFICIENT_EVIDENCE
+    量子计算机的退相干时间是多少       -> 0 条 INSUFFICIENT_EVIDENCE
+    液氮杜瓦瓶的真空度低于多少要返厂检漏  -> 0 条 INSUFFICIENT_EVIDENCE
+  反向对照：9 条正常问句全部 citations=3 reason=OK，误拒 0/9。
+  逐字节对照复跑：SAME=10 DIFF=0（召回语义零改动）。
+
+定级分析：不涉授权；原实现 extract_hard_entities docstring 明说只抽「含数字的
+ASCII 型号/报警码」，纯中文实体不在判定域 —— 是文档化边界而非疏漏。
+但 Lead 依任务书第三节（虚构型号混真实术语 / 有学科词汇但库无答案 /
+主题相关却无法证明结论）裁决本轮必修。
+
+护栏用例：
+  test_37 禁止本轮新增硬编码问句/词表（与 git HEAD 对比，避免误伤存量
+          NO_ANSWER_MARKERS 里既有的「量子纠缠」）              PASS
+  test_38 9 条正常问句 baseline+multipath 均不得误拒            PASS
+  test_24c 4 条纯中文虚构实体必须拒答                             PASS（已修复）
+
+证据：reports/phase-05/c-p2-red.log
+
+================================================================================
+G. 并发竞态说明（重要）
+================================================================================
+c-pytest-round07-verbose.log 中曾出现 8 failed（test_05 ×6、test_02b、test_22），
+紧接着重跑即 61 passed。原因：A 当时正在并发写 src/rag/*.py，我撞上中间状态。
+最终结论一律以**静止态**复跑 + md5 记录为准。

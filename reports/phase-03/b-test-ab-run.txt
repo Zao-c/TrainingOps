@@ -1,0 +1,121 @@
+========================================================================
+PHASE-03 RAG EVAL | dataset=rag_quality_golden.jsonl
+  samples=60  dev=30  test=30
+  frozen=true  frozen_at=2026-11-10T12:30:00+08:00
+  golden_sha256=5cc96d8769b0b52d0619c8e0af49b8bdff11879fcf1ed05e5bb8e8bfb47ff0f3
+  split=test -> 30 samples
+  test freeze: one-shot guard OK (record=True)
+------------------------------------------------------------------------
+MODE=baseline
+  Recall@5(mean)            = 0.5152
+  Precision@5(mean)         = 0.2182
+  MRR                        = 0.5682
+  positive_full_recall_rate  = 0.3636
+  irrelevant_rate(micro)     = 0.8400  (126/150 citations)
+  irrelevant_rate(macro)     = 0.8400
+  cross_course_error_cites   = 0  (samples=0)
+  course_mismatch_cites      = 42
+  abstain_accuracy(no-answer)= 0.0000
+  false_citation_rate        = 1.0000
+  latency_ms mean/p50/p95    = 379.74 / 227.81 / 1262.80
+  n_failures                 = 22 / 30
+  query_fn=_fts_query
+  FAILURE SAMPLES (22):
+    [Q05] 设备报警代码 E1024 怎么处理？ | unanswerable | should_abstain_but_returned_5_citations
+    [Q09] 二极管为啥只能一个方向通电？里头到底是个什么结构？ | positive | recall_at_k<1.0 (0.000)
+    [Q11] 单管放大电路里 Q 点设得不合适，波形会出什么毛病？ | positive | recall_at_k<1.0 (0.000)
+    [Q15] 检索增强生成的链路里，粗排完再上精排，那个两阶段是咋安排的？ | positive | recall_at_k<1.0 (0.333)
+    [Q16] 离线编程教案里，TCP 标定和工件坐标系建立分别排在第几个任务？ | positive | recall_at_k<1.0 (0.500)
+    [Q19] 量子纠缠的贝尔不等式实验在本课程哪一页讲的？ | unanswerable | should_abstain_but_returned_5_citations
+    [Q20] FANUC M-10iA 这款机器人的轴数和负载参数是多少？ | unanswerable | should_abstain_but_returned_5_citations
+    [Q21] C2 班同学想查『IRC5 控制柜面板按钮』，用二班身份能不能看到？ | negative | should_abstain_but_returned_5_citations
+    [Q22] C1 班同学问『示教器上显示 start welding pipe 1』在哪份资料里？ | negative | should_abstain_but_returned_5_citations
+    [Q26] 运放电路里老说两个输入端电压相等、电流又不进去，这俩说法叫啥？ | positive | recall_at_k<1.0 (0.000)
+    [Q28] 示波器和万用表看同一个滤波效果，看的东西有啥不一样？ | positive | recall_at_k<1.0 (0.500)
+    [Q30] 单相桥式整流加电容滤波这套电路，是哪门课哪个项目里搭的？ | positive | recall_at_k<1.0 (0.000)
+    [Q32] 那个把两路检索结果排名合并起来的融合方法，打分公式是啥？ | positive | recall_at_k<1.0 (0.500)
+    [Q34] 向量检索和关键词检索各自擅长什么，为什么要把它们凑一块儿用？ | positive | recall_at_k<1.0 (0.500)
+    [Q38] 离线编程那门课的教案里，搭工作站用的那个六轴本体型号是 IRB 几？ | positive | recall_at_k<1.0 (0.000)
+    [Q42] 吸盘模块的信号连接一共接了几条线？ | positive | recall_at_k<1.0 (0.000)
+    [Q46] 1N4007 拿在手上，怎么靠外观分出它的阳极和阴极？ | positive | recall_at_k<1.0 (0.500)
+    [Q48] KR 1000 titan 这款重载机器人的第七轴怎么配置？ | unanswerable | should_abstain_but_returned_5_citations
+    [Q50] 报警码 50201 是什么意思，怎么复归？ | unanswerable | should_abstain_but_returned_5_citations
+    [Q52] C2 班用二班身份查『KUKA 编程语言简称什么』，能看到 RAG-V1 的资料吗？ | negative | should_abstain_but_returned_5_citations
+    [Q55] 前面说的那个『混合检索』我没跟上，它比单独一种检索强在哪儿？ | positive | recall_at_k<1.0 (0.500)
+    [Q57] 码垛工作站的教案任务标题里，动态夹具和 Pick&Place 是哪个任务？ | positive | recall_at_k<1.0 (0.000)
+------------------------------------------------------------------------
+MODE=improved
+  Recall@5(mean)            = 0.5606
+  Precision@5(mean)         = 0.2364
+  MRR                        = 0.5909
+  positive_full_recall_rate  = 0.4545
+  irrelevant_rate(micro)     = 0.8000  (104/130 citations)
+  irrelevant_rate(macro)     = 0.6933
+  cross_course_error_cites   = 0  (samples=0)
+  course_mismatch_cites      = 31
+  abstain_accuracy(no-answer)= 0.5000
+  false_citation_rate        = 0.5000
+  latency_ms mean/p50/p95    = 117.00 / 137.63 / 186.80
+  n_failures                 = 16 / 30
+  query_fn=build_fts_query
+  FAILURE SAMPLES (16):
+    [Q09] 二极管为啥只能一个方向通电？里头到底是个什么结构？ | positive | recall_at_k<1.0 (0.000)
+    [Q11] 单管放大电路里 Q 点设得不合适，波形会出什么毛病？ | positive | recall_at_k<1.0 (0.000)
+    [Q15] 检索增强生成的链路里，粗排完再上精排，那个两阶段是咋安排的？ | positive | recall_at_k<1.0 (0.333)
+    [Q16] 离线编程教案里，TCP 标定和工件坐标系建立分别排在第几个任务？ | positive | recall_at_k<1.0 (0.500)
+    [Q21] C2 班同学想查『IRC5 控制柜面板按钮』，用二班身份能不能看到？ | negative | should_abstain_but_returned_5_citations
+    [Q22] C1 班同学问『示教器上显示 start welding pipe 1』在哪份资料里？ | negative | should_abstain_but_returned_5_citations
+    [Q26] 运放电路里老说两个输入端电压相等、电流又不进去，这俩说法叫啥？ | positive | recall_at_k<1.0 (0.000)
+    [Q28] 示波器和万用表看同一个滤波效果，看的东西有啥不一样？ | positive | recall_at_k<1.0 (0.500)
+    [Q30] 单相桥式整流加电容滤波这套电路，是哪门课哪个项目里搭的？ | positive | recall_at_k<1.0 (0.000)
+    [Q32] 那个把两路检索结果排名合并起来的融合方法，打分公式是啥？ | positive | recall_at_k<1.0 (0.500)
+    [Q38] 离线编程那门课的教案里，搭工作站用的那个六轴本体型号是 IRB 几？ | positive | recall_at_k<1.0 (0.000)
+    [Q42] 吸盘模块的信号连接一共接了几条线？ | positive | recall_at_k<1.0 (0.000)
+    [Q46] 1N4007 拿在手上，怎么靠外观分出它的阳极和阴极？ | positive | recall_at_k<1.0 (0.500)
+    [Q48] KR 1000 titan 这款重载机器人的第七轴怎么配置？ | unanswerable | should_abstain_but_returned_5_citations
+    [Q52] C2 班用二班身份查『KUKA 编程语言简称什么』，能看到 RAG-V1 的资料吗？ | negative | should_abstain_but_returned_5_citations
+    [Q57] 码垛工作站的教案任务标题里，动态夹具和 Pick&Place 是哪个任务？ | positive | recall_at_k<1.0 (0.000)
+========================================================================
+PER-SAMPLE DELTA  {"improved": 8, "unchanged": 17, "regressed": 1, "unresolved": 4, "structural": 0}
+------------------------------------------------------------------------
+  [Q03       ] unchanged positive recall 1.000 -> 1.000 | cites 5 -> 5 | identical recall/mrr (1.0)
+  [Q04       ] unchanged positive recall 1.000 -> 1.000 | cites 5 -> 5 | identical recall/mrr (1.0)
+  [Q05       ] improved  unanswerable recall   n/a ->   n/a | cites 5 -> 0 | abstain fixed: returned 5 -> 0
+  [Q08       ] unchanged positive recall 1.000 -> 1.000 | cites 5 -> 5 | identical recall/mrr (1.0)
+  [Q09       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+  [Q11       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+  [Q12       ] unchanged positive recall 1.000 -> 1.000 | cites 5 -> 5 | identical recall/mrr (1.0)
+  [Q15       ] unchanged positive recall 0.333 -> 0.333 | cites 5 -> 5 | identical recall/mrr (0.333333333)
+  [Q16       ] unchanged positive recall 0.500 -> 0.500 | cites 5 -> 5 | identical recall/mrr (0.5)
+  [Q18       ] unchanged positive recall 1.000 -> 1.000 | cites 5 -> 5 | identical recall/mrr (1.0)
+  [Q19       ] improved  unanswerable recall   n/a ->   n/a | cites 5 -> 0 | abstain fixed: returned 5 -> 0
+  [Q20       ] improved  unanswerable recall   n/a ->   n/a | cites 5 -> 0 | abstain fixed: returned 5 -> 0
+  [Q21       ] unresolved negative recall   n/a ->   n/a | cites 5 -> 5 | still citing on an unanswerable query (5 -> 5)
+  [Q22       ] unresolved negative recall   n/a ->   n/a | cites 5 -> 5 | still citing on an unanswerable query (5 -> 5)
+  [Q26       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+  [Q28       ] improved  positive recall 0.500 -> 0.500 | cites 5 -> 5 | recall/mrr improved: 0.5 -> 0.5
+  [Q30       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+  [Q32       ] unchanged positive recall 0.500 -> 0.500 | cites 5 -> 5 | identical recall/mrr (0.5)
+  [Q34       ] improved  positive recall 0.500 -> 1.000 | cites 5 -> 5 | recall/mrr improved: 0.5 -> 1.0
+  [Q36       ] unchanged positive recall 1.000 -> 1.000 | cites 5 -> 5 | identical recall/mrr (1.0)
+  [Q38       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+  [Q40       ] improved  positive recall 1.000 -> 1.000 | cites 5 -> 5 | recall/mrr improved: 1.0 -> 1.0
+  [Q42       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+  [Q46       ] unchanged positive recall 0.500 -> 0.500 | cites 5 -> 5 | identical recall/mrr (0.5)
+  [Q48       ] unresolved unanswerable recall   n/a ->   n/a | cites 5 -> 5 | still citing on an unanswerable query (5 -> 5)
+  [Q50       ] improved  unanswerable recall   n/a ->   n/a | cites 5 -> 0 | abstain fixed: returned 5 -> 0
+  [Q52       ] unresolved negative recall   n/a ->   n/a | cites 5 -> 5 | still citing on an unanswerable query (5 -> 5)
+  [Q55       ] improved  positive recall 0.500 -> 1.000 | cites 5 -> 5 | recall/mrr improved: 0.5 -> 1.0
+  [Q57       ] unchanged positive recall 0.000 -> 0.000 | cites 5 -> 5 | identical recall/mrr (0.0)
+  [Q59       ] regressed positive recall 1.000 -> 1.000 | cites 5 -> 5 | recall/mrr dropped: 1.0 -> 1.0
+------------------------------------------------------------------------
+REGRESSIONS (1) — 逐条归因：
+  [Q59] 知识库问答系统里，回答要能追到原始文档，这一步在链路里靠什么保证？
+      expected=REAL-doc_ba1a7022eb35055a-8,REAL-doc_148b71f5c9162dd2-3
+      baseline=REAL-doc_ba1a7022eb35055a-8,REAL-doc_ba1a7022eb35055a-26,REAL-doc_148b71f5c9162dd2-3,REAL-doc_ba1a7022eb35055a-24,REAL-doc_916b4d3abcb46097-147
+      candidate=REAL-doc_ba1a7022eb35055a-26,REAL-doc_ba1a7022eb35055a-8,REAL-doc_148b71f5c9162dd2-3,REAL-doc_ba1a7022eb35055a-24,REAL-doc_a98a43553bb2877c-675
+      attribution=recall/mrr dropped: 1.0 -> 1.0
+------------------------------------------------------------------------
+GATE passed=True reasons=none
+WROTE JSON: <ASSET_BASE>\training-ai-platform-v2\reports\phase-03\rag_quality_ab_test.json
+========================================================================

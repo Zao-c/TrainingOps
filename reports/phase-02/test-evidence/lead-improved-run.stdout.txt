@@ -1,0 +1,57 @@
+========================================================================
+RAG QUALITY EVAL | mode=improved | k=5 | db=library.db
+query_fn=build_fts_query | samples=24 (positive=17, negative=3, unanswerable=4)
+------------------------------------------------------------------------
+Recall@5(mean)            = 0.6176
+Precision@5(mean)         = 0.2706
+MRR                        = 0.6667
+positive_full_recall_rate  = 0.5294
+irrelevant_rate(micro)     = 0.7810  (82/105 citations)
+irrelevant_rate(macro)     = 0.6833
+cross_course_error_cites   = 0  (samples=0)
+course_mismatch_cites      = 24
+abstain_accuracy(no-answer)= 0.4286
+false_citation_rate        = 0.5714
+latency_ms mean/p50/p95/max = 43.87 / 50.83 / 87.13 / 92.10
+n_failures                 = 12
+------------------------------------------------------------------------
+FAILURE SAMPLES (12):
+  [Q01] 工业机器人离线编程这门课里，要搭的那个 ABB 六轴工作站，用的是哪款本体型号？ | positive | reasons=recall_at_k<1.0 (0.000)
+      expected=REAL-doc_bd506e64b35848ed-51,REAL-doc_bd506e64b35848ed-30,REAL-doc_e4a9d1212052c452-30
+      retrieved=REAL-doc_7081c780839604e3-0,REAL-doc_8d2651292f6f753e-13,REAL-doc_56f3827a521d8f4a-13,REAL-doc_96d698b9bb8eede0-13,REAL-doc_2e1308a146051655-13
+  [Q06] 咱上课讲的那个报警电话是多少来着？ | negative | reasons=should_abstain_but_returned_5_citations
+      expected=
+      retrieved=REAL-doc_f4913014bc4ea356-70,REAL-doc_f4913014bc4ea356-71,REAL-doc_f4913014bc4ea356-69,REAL-doc_f4913014bc4ea356-72,REAL-doc_f4913014bc4ea356-73
+  [Q09] 二极管为啥只能一个方向通电？里头到底是个什么结构？ | positive | reasons=recall_at_k<1.0 (0.000)
+      expected=REAL-doc_d0f8765903d39e76-5,REAL-doc_6a9c027b235df9c5-5,REAL-doc_d0f8765903d39e76-1
+      retrieved=REAL-doc_a98a43553bb2877c-17,REAL-doc_b59259be0a35d0df-57,REAL-doc_caebd8beb40c8b40-20,REAL-doc_6a5ff70f5a655c07-29,REAL-doc_caebd8beb40c8b40-19
+  [Q10] 9V 电源点亮一颗 LED，串进去的那个电阻是干嘛用的、压降该按多少算？ | positive | reasons=recall_at_k<1.0 (0.000)
+      expected=REAL-doc_99a8bc2667be009b-5
+      retrieved=REAL-doc_2a77730c69476f88-4,REAL-doc_75d4b130195e64e9-4,REAL-doc_77ed120683737cdd-16,REAL-doc_8c2696c3537b489c-16,REAL-doc_40286cefbd4a467b-4
+  [Q11] 单管放大电路里 Q 点设得不合适，波形会出什么毛病？ | positive | reasons=recall_at_k<1.0 (0.333)
+      expected=REAL-doc_a7ee85a866cc0dc0-11,REAL-doc_db387a70b7da3fd3-12,REAL-doc_f4000956e749bee7-58
+      retrieved=REAL-doc_a7ee85a866cc0dc0-11,REAL-doc_3c5123a9c513fe6b-11,REAL-doc_f4000956e749bee7-57,REAL-doc_f4000956e749bee7-33,REAL-doc_07a2f1b6040d491d-22
+  [Q15] 检索增强生成的链路里，粗排完再上精排，那个两阶段是咋安排的？ | positive | reasons=recall_at_k<1.0 (0.667)
+      expected=REAL-doc_ba1a7022eb35055a-8,REAL-doc_ba1a7022eb35055a-12,REAL-doc_ba1a7022eb35055a-3
+      retrieved=REAL-doc_ba1a7022eb35055a-8,REAL-doc_148b71f5c9162dd2-3,REAL-doc_148b71f5c9162dd2-6,REAL-doc_148b71f5c9162dd2-1,REAL-doc_ba1a7022eb35055a-12
+  [Q16] 离线编程教案里，TCP 标定和工件坐标系建立分别排在第几个任务？ | positive | reasons=recall_at_k<1.0 (0.500)
+      expected=REAL-doc_b40567a9c82f94c1-34,REAL-doc_b40567a9c82f94c1-35,REAL-doc_b40567a9c82f94c1-61,REAL-doc_b40567a9c82f94c1-64
+      retrieved=REAL-doc_b40567a9c82f94c1-64,REAL-doc_b40567a9c82f94c1-35,REAL-doc_9d21aa85d8aac73c-225,REAL-doc_5b26694b4fe60964-186,REAL-doc_9d21aa85d8aac73c-217
+  [Q17] RobotStudio 里让吸盘工具继承工具属性，得把它设成什么角色？ | positive | reasons=recall_at_k<1.0 (0.000)
+      expected=REAL-doc_059e14092b603600-5
+      retrieved=REAL-doc_aa5e44091909db96-5,REAL-doc_e0414e40e64f5336-5,REAL-doc_d72ec31b6eb24941-23,REAL-doc_aa5e44091909db96-13,REAL-doc_e0414e40e64f5336-13
+  [Q20] FANUC M-10iA 这款机器人的轴数和负载参数是多少？ | unanswerable | reasons=should_abstain_but_returned_5_citations
+      expected=
+      retrieved=REAL-doc_b691d6e4ba0016a3-0,REAL-doc_c7a0b23a32eb8076-22,REAL-doc_064b2bf9ae012096-9,REAL-doc_faba7ea118f8dd86-11,REAL-doc_b691d6e4ba0016a3-2
+  [Q21] C2 班同学想查『IRC5 控制柜面板按钮』，用二班身份能不能看到？ | negative | reasons=should_abstain_but_returned_5_citations
+      expected=
+      retrieved=REAL-doc_4c9041c572140bdc-61,REAL-doc_df530d4ea4f229c3-70,REAL-doc_df530d4ea4f229c3-94,REAL-doc_df530d4ea4f229c3-256,REAL-doc_4c9041c572140bdc-311
+  [Q22] C1 班同学问『示教器上显示 start welding pipe 1』在哪份资料里？ | negative | reasons=should_abstain_but_returned_5_citations
+      expected=
+      retrieved=REAL-doc_043a6e5bd8d51274-1483,REAL-doc_043a6e5bd8d51274-1482,REAL-doc_ae59923e38eb1671-3,REAL-doc_043a6e5bd8d51274-318,REAL-doc_1b2417ca19390b41-49
+  [Q23] 老师，第二步那个『工件坐标系』我还没搞懂，能再用大白话说说它跟工具坐标系差在哪吗？ | positive | reasons=recall_at_k<1.0 (0.000)
+      expected=REAL-doc_b40567a9c82f94c1-34,REAL-doc_b40567a9c82f94c1-35,REAL-doc_bd506e64b35848ed-54
+      retrieved=REAL-doc_f8daf1742e3d1993-10,REAL-doc_9897b5624ea36694-10,REAL-doc_cc0eb65be89954b2-302,REAL-doc_cc0eb65be89954b2-303,REAL-doc_5752eb885ca585f4-20
+========================================================================
+WROTE JSON: <ASSET_BASE>\training-ai-platform-v2\reports\phase-02\test-evidence\lead-improved-check.json
+EXIT=0

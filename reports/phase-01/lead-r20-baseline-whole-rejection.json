@@ -1,0 +1,53 @@
+[
+ {
+  "whole": "整流滤波稳压电路的作用是什么？反重力推进器的功率是多少？",
+  "whole_n": 0,
+  "whole_reason": "INSUFFICIENT_EVIDENCE",
+  "subs": [
+   {
+    "sub": "整流滤波稳压电路的作用是什么？",
+    "n": 3,
+    "reason": "HAS_EVIDENCE"
+   },
+   {
+    "sub": "反重力推进器的功率是多少？",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE"
+   }
+  ]
+ },
+ {
+  "whole": "工件坐标系如何标定？报警码 7A3F 对应的伺服驱动器故障怎么复位？",
+  "whole_n": 0,
+  "whole_reason": "INSUFFICIENT_EVIDENCE",
+  "subs": [
+   {
+    "sub": "工件坐标系如何标定？",
+    "n": 3,
+    "reason": "HAS_EVIDENCE"
+   },
+   {
+    "sub": "报警码 7A3F 对应的伺服驱动器故障怎么复位？",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE"
+   }
+  ]
+ },
+ {
+  "whole": "急停按钮的作用是什么？液氮杜瓦瓶的真空度低于多少要返厂检漏？",
+  "whole_n": 0,
+  "whole_reason": "INSUFFICIENT_EVIDENCE",
+  "subs": [
+   {
+    "sub": "急停按钮的作用是什么？",
+    "n": 3,
+    "reason": "HAS_EVIDENCE"
+   },
+   {
+    "sub": "液氮杜瓦瓶的真空度低于多少要返厂检漏？",
+    "n": 0,
+    "reason": "INSUFFICIENT_EVIDENCE"
+   }
+  ]
+ }
+]

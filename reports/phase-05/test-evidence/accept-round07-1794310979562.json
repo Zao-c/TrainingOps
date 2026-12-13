@@ -1,0 +1,130 @@
+{
+ "task": "RAG-TRUST-RELEASE-07",
+ "base": "http://127.0.0.1:9031",
+ "real_db": "<ASSET_BASE>/training-ai-platform-v2/assets/real/library.db",
+ "checks": [
+  {
+   "name": "默认真实库 rag_source=library",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "授权已装配",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C1 知识点逐条可回查可信文档与 unit（K1/K2）",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "C1 未回显无 VERIFIED 来源的知识点（K1）",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "C2 知识点逐条可回查可信文档与 unit（K1/K2）",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "C2 未回显无 VERIFIED 来源的知识点（K1）",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "两班知识点互不跨班泄露（K3）",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "C1 知识点集合与库内 VERIFIED+授权口径一致（K4，0 条合法）",
+   "ok": true,
+   "detail": "{'got': ['RobotStudio'], 'exp': ['RobotStudio']}"
+  },
+  {
+   "name": "C2 知识点集合与库内 VERIFIED+授权口径一致（K4，0 条合法）",
+   "ok": true,
+   "detail": "{'got': [], 'exp': []}"
+  },
+  {
+   "name": "stats.knowledge_points 与 VERIFIED+scope 的 distinct point 数一致",
+   "ok": true,
+   "detail": "{'got': 1, 'expected': 1}"
+  },
+  {
+   "name": "一班能看到本班 ELEC 资料（正例）",
+   "ok": true,
+   "detail": "['doc_a418fea4ab78483f', 'doc_a98a43553bb2877c', 'doc_84449c892b24ebf6']"
+  },
+  {
+   "name": "二班看不到一班独占文档（反例）",
+   "ok": true,
+   "detail": "['doc_22031321e278a830', 'doc_22031321e278a830', 'doc_c4dd3a786f8e201d']"
+  },
+  {
+   "name": "二班命中课程不越界",
+   "ok": true,
+   "detail": "['ROB-OP']"
+  },
+  {
+   "name": "二班仍能查到自己 ROB-OP 资料（不是把库关死）",
+   "ok": true,
+   "detail": "['ROB-OP']"
+  },
+  {
+   "name": "敏感检查列存在（门控可实现）",
+   "ok": true,
+   "detail": "['doc_id', 'source_root', 'rel_path', 'abs_path', 'file_class', 'ext', 'size_bytes', 'mtime']"
+  },
+  {
+   "name": "学生读敏感清单被拒绝（403）",
+   "ok": true,
+   "detail": "403"
+  },
+  {
+   "name": "教师读敏感清单为 scope 内视图（200）",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "真实引用可回查（正例）",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "name": "伪造引用全部 NOT_FOUND_FABRICATED",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "二班回查一班引用不得全部 RESOLVED（跨班不通过）",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "name": "四个历史验收脚本均存在（未被删除）",
+   "ok": true,
+   "detail": "[{'script': 'accept_rag_authz_03.py', 'exists': True}, {'script': 'accept_rag_quality_04.py', 'exists': True}, {'script': 'accept_rag_gate_05.py', 'exists': True}, {'script': 'accept_round06.py', 'exists': True}]"
+  },
+  {
+   "name": "现行知识点契约模块可导入",
+   "ok": true,
+   "detail": "VERIFIED"
+  }
+ ],
+ "kp": {
+  "verified_rows": 3,
+  "distinct_points": 1
+ },
+ "summary": {
+  "checks": 22,
+  "passed": 20,
+  "failed": 2,
+  "failed_names": [
+   "真实引用可回查（正例）",
+   "二班回查一班引用不得全部 RESOLVED（跨班不通过）"
+  ]
+ }
+}

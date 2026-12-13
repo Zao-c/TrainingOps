@@ -1,0 +1,876 @@
+{
+ "task": "RAG-AUTHZ-HARDEN-03",
+ "base": "http://127.0.0.1:11234",
+ "real_db": "<ASSET_BASE>/training-ai-platform-v2/assets/real/library.db",
+ "real_db_bytes": 159940608,
+ "checks": [
+  {
+   "name": "默认真实库",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "授权已装配",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "授权契约版本",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "矩阵 search x demo-student-a = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"query\": \"示教器\",\n  \"counts\": {\n    \"contexts\": 5,\n    \"assets\": 3\n  },\n  \"contexts\": [\n    {\n      \"doc_id\": \"doc_bd3ea35344812dfb\",\n      \"unit_index\": 3,\n      \"unit"
+  },
+  {
+   "name": "矩阵 search x demo-student-b = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"query\": \"示教器\",\n  \"counts\": {\n    \"contexts\": 5,\n    \"assets\": 1\n  },\n  \"contexts\": [\n    {\n      \"doc_id\": \"doc_b547e37f061dfb56\",\n      \"unit_index\": 61,\n      \"uni"
+  },
+  {
+   "name": "矩阵 search x demo-teacher-1 = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"query\": \"示教器\",\n  \"counts\": {\n    \"contexts\": 5,\n    \"assets\": 3\n  },\n  \"contexts\": [\n    {\n      \"doc_id\": \"doc_bd3ea35344812dfb\",\n      \"unit_index\": 3,\n      \"unit"
+  },
+  {
+   "name": "矩阵 search x demo-admin-1 = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"query\": \"示教器\",\n  \"counts\": {\n    \"contexts\": 5,\n    \"assets\": 3\n  },\n  \"contexts\": [\n    {\n      \"doc_id\": \"doc_bd3ea35344812dfb\",\n      \"unit_index\": 3,\n      \"unit"
+  },
+  {
+   "name": "矩阵 documents x demo-student-a = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"total\": 483,\n  \"shown\": 5,\n  \"documents\": [\n    {\n      \"doc_id\": \"doc_b40567a9c82f94c1\",\n      \"source_root\": \"918制教学计划表及教案\",\n      \"rel_path\": \"2025汽车制造与试验技术专业《工业机"
+  },
+  {
+   "name": "矩阵 documents x demo-student-b = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"total\": 48,\n  \"shown\": 5,\n  \"documents\": [\n    {\n      \"doc_id\": \"doc_563e12932fda074f\",\n      \"source_root\": \"工业机器人操作与编程\",\n      \"rel_path\": \"PPT/projects/工业机器人操作与编"
+  },
+  {
+   "name": "矩阵 documents x demo-teacher-1 = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"total\": 483,\n  \"shown\": 5,\n  \"documents\": [\n    {\n      \"doc_id\": \"doc_b40567a9c82f94c1\",\n      \"source_root\": \"918制教学计划表及教案\",\n      \"rel_path\": \"2025汽车制造与试验技术专业《工业机"
+  },
+  {
+   "name": "矩阵 documents x demo-admin-1 = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"total\": 483,\n  \"shown\": 5,\n  \"documents\": [\n    {\n      \"doc_id\": \"doc_b40567a9c82f94c1\",\n      \"source_root\": \"918制教学计划表及教案\",\n      \"rel_path\": \"2025汽车制造与试验技术专业《工业机"
+  },
+  {
+   "name": "矩阵 asset x demo-student-a = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"asset\": {\n    \"asset_id\": \"img_fb0d36a022d5cd31\",\n    \"sha256\": \"fb0d36a022d5cd317c603b814daa01f69ae3428f2244ec850dc583c86e931159\",\n    \"ext\": \".png\",\n    \"content_t"
+  },
+  {
+   "name": "矩阵 asset x demo-student-b = 404",
+   "ok": true,
+   "detail": "got=404 body={\n  \"authz_enforced\": true,\n  \"authz_scope\": {\n    \"contract_version\": \"material-scope-v1\",\n    \"class_ids\": [\n      \"C2-SYN\"\n    ],\n    \"course_codes\": [\n      \"ROB-OP\"\n    ],\n    \"doc_ids\": [\n      "
+  },
+  {
+   "name": "矩阵 asset x demo-teacher-1 = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"asset\": {\n    \"asset_id\": \"img_fb0d36a022d5cd31\",\n    \"sha256\": \"fb0d36a022d5cd317c603b814daa01f69ae3428f2244ec850dc583c86e931159\",\n    \"ext\": \".png\",\n    \"content_t"
+  },
+  {
+   "name": "矩阵 asset x demo-admin-1 = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"asset\": {\n    \"asset_id\": \"img_fb0d36a022d5cd31\",\n    \"sha256\": \"fb0d36a022d5cd317c603b814daa01f69ae3428f2244ec850dc583c86e931159\",\n    \"ext\": \".png\",\n    \"content_t"
+  },
+  {
+   "name": "矩阵 image x demo-student-a = 200",
+   "ok": true,
+   "detail": "got=200 body=�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0001Y\u0000\u0000\u0001\b\b\u0006\u0000\u0000\u0000� ��\u0000\u0001\u0000\u0000IDATx���w�$�u�\u000b�\"2�|U����\u000e3�\u0019\f<@\u0010\u0000A��\t\u0010I�;I\\�Zy��wW��~�kEI{�]�N�\u0014�(��H� @\u0011\u00188�\u000e�`\u0000������I\u0013��\u0011��{<8�^��駺��2###N�8�=�\u0011Zk�����s���\\^\u0016�\u0017�\u0001?��������\\��\\~.?����(�����^�s\u0013"
+  },
+  {
+   "name": "矩阵 image x demo-student-b = 404",
+   "ok": true,
+   "detail": "got=404 body={\n  \"authz_enforced\": true,\n  \"authz_scope\": {\n    \"contract_version\": \"material-scope-v1\",\n    \"class_ids\": [\n      \"C2-SYN\"\n    ],\n    \"course_codes\": [\n      \"ROB-OP\"\n    ],\n    \"doc_ids\": [\n      "
+  },
+  {
+   "name": "矩阵 image x demo-teacher-1 = 200",
+   "ok": true,
+   "detail": "got=200 body=�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0001Y\u0000\u0000\u0001\b\b\u0006\u0000\u0000\u0000� ��\u0000\u0001\u0000\u0000IDATx���w�$�u�\u000b�\"2�|U����\u000e3�\u0019\f<@\u0010\u0000A��\t\u0010I�;I\\�Zy��wW��~�kEI{�]�N�\u0014�(��H� @\u0011\u00188�\u000e�`\u0000������I\u0013��\u0011��{<8�^��駺��2###N�8�=�\u0011Zk�����s���\\^\u0016�\u0017�\u0001?��������\\��\\~.?����(�����^�s\u0013"
+  },
+  {
+   "name": "矩阵 image x demo-admin-1 = 200",
+   "ok": true,
+   "detail": "got=200 body=�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0001Y\u0000\u0000\u0001\b\b\u0006\u0000\u0000\u0000� ��\u0000\u0001\u0000\u0000IDATx���w�$�u�\u000b�\"2�|U����\u000e3�\u0019\f<@\u0010\u0000A��\t\u0010I�;I\\�Zy��wW��~�kEI{�]�N�\u0014�(��H� @\u0011\u00188�\u000e�`\u0000������I\u0013��\u0011��{<8�^��駺��2###N�8�=�\u0011Zk�����s���\\^\u0016�\u0017�\u0001?��������\\��\\~.?����(�����^�s\u0013"
+  },
+  {
+   "name": "矩阵 sensitive x demo-student-a = 403",
+   "ok": true,
+   "detail": "got=403 body={\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"敏感检查清单只对教师开放（可能包含个人信息的文件定位）\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 sensitive demo-student-a (整流)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"敏感检查清单只对教师开放（可能包含个人信息的文件定位）\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 sensitive demo-student-a (电子技术)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"敏感检查清单只对教师开放（可能包含个人信息的文件定位）\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 sensitive demo-student-a (ROB-OP)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"敏感检查清单只对教师开放（可能包含个人信息的文件定位）\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 sensitive demo-student-a (ELEC)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"敏感检查清单只对教师开放（可能包含个人信息的文件定位）\"\n  }\n}"
+  },
+  {
+   "name": "矩阵 sensitive x demo-student-b = 403",
+   "ok": true,
+   "detail": "got=403 body={\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"敏感检查清单只对教师开放（可能包含个人信息的文件定位）\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 sensitive demo-student-b (整流)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"敏感检查清单只对教师开放（可能包含个人信息的文件定位）\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 sensitive demo-student-b (电子技术)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"敏感检查清单只对教师开放（可能包含个人信息的文件定位）\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 sensitive demo-student-b (ROB-OP)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"敏感检查清单只对教师开放（可能包含个人信息的文件定位）\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 sensitive demo-student-b (ELEC)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"敏感检查清单只对教师开放（可能包含个人信息的文件定位）\"\n  }\n}"
+  },
+  {
+   "name": "矩阵 sensitive x demo-teacher-1 = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"counts\": {\n    \"BLOCKED\": 2,\n    \"NEEDS_REVIEW\": 43,\n    \"未检查\": 39\n  },\n  \"documents\": [\n    {\n      \"doc_id\": \"doc_3036d4953cb78704\",\n      \"source_root\": \"电子技术\",\n "
+  },
+  {
+   "name": "矩阵 sensitive x demo-admin-1 = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"counts\": {\n    \"BLOCKED\": 2,\n    \"NEEDS_REVIEW\": 43,\n    \"未检查\": 39\n  },\n  \"documents\": [\n    {\n      \"doc_id\": \"doc_3036d4953cb78704\",\n      \"source_root\": \"电子技术\",\n "
+  },
+  {
+   "name": "矩阵 knowledge_points x demo-student-a = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"knowledge_points\": [\n    {\n      \"point\": \"RobotStudio\",\n      \"n\": 2\n    }\n  ],\n  \"authz_enforced\": true,\n  \"authz_scope\": {\n    \"contract_version\": \"material-scope"
+  },
+  {
+   "name": "矩阵 knowledge_points x demo-student-b = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"knowledge_points\": [],\n  \"authz_enforced\": true,\n  \"authz_scope\": {\n    \"contract_version\": \"material-scope-v1\",\n    \"class_ids\": [\n      \"C2-SYN\"\n    ],\n    \"course"
+  },
+  {
+   "name": "矩阵 knowledge_points x demo-teacher-1 = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"knowledge_points\": [\n    {\n      \"point\": \"RobotStudio\",\n      \"n\": 2\n    }\n  ],\n  \"authz_enforced\": true,\n  \"authz_scope\": {\n    \"contract_version\": \"material-scope"
+  },
+  {
+   "name": "矩阵 knowledge_points x demo-admin-1 = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"knowledge_points\": [\n    {\n      \"point\": \"RobotStudio\",\n      \"n\": 2\n    }\n  ],\n  \"authz_enforced\": true,\n  \"authz_scope\": {\n    \"contract_version\": \"material-scope"
+  },
+  {
+   "name": "矩阵 stats x demo-student-a = 403",
+   "ok": true,
+   "detail": "got=403 body={\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"库规模统计只对管理员开放；教师可用 /api/library/documents 查看本班范围\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 stats demo-student-a (整流)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"库规模统计只对管理员开放；教师可用 /api/library/documents 查看本班范围\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 stats demo-student-a (电子技术)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"库规模统计只对管理员开放；教师可用 /api/library/documents 查看本班范围\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 stats demo-student-a (ROB-OP)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"库规模统计只对管理员开放；教师可用 /api/library/documents 查看本班范围\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 stats demo-student-a (ELEC)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"库规模统计只对管理员开放；教师可用 /api/library/documents 查看本班范围\"\n  }\n}"
+  },
+  {
+   "name": "矩阵 stats x demo-student-b = 403",
+   "ok": true,
+   "detail": "got=403 body={\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"库规模统计只对管理员开放；教师可用 /api/library/documents 查看本班范围\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 stats demo-student-b (整流)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"库规模统计只对管理员开放；教师可用 /api/library/documents 查看本班范围\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 stats demo-student-b (电子技术)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"库规模统计只对管理员开放；教师可用 /api/library/documents 查看本班范围\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 stats demo-student-b (ROB-OP)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"库规模统计只对管理员开放；教师可用 /api/library/documents 查看本班范围\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 stats demo-student-b (ELEC)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"库规模统计只对管理员开放；教师可用 /api/library/documents 查看本班范围\"\n  }\n}"
+  },
+  {
+   "name": "矩阵 stats x demo-teacher-1 = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"stats\": {\n    \"documents\": 483,\n    \"documents_indexed\": 444,\n    \"documents_unsupported\": 37,\n    \"documents_failed\": 2,\n    \"sensitive_blocked\": 2,\n    \"sensitive_"
+  },
+  {
+   "name": "矩阵 stats x demo-admin-1 = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"db\": \"<ASSET_BASE>/training-ai-platform-v2/assets/real/library.db/",\n  \"stats\": {\n    \"documents\": 530,\n    \"documents_indexed\": 489,\n    \"documents_unsuppo"
+  },
+  {
+   "name": "矩阵 authorization x demo-student-a = 403",
+   "ok": true,
+   "detail": "got=403 body={\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"授权登记只对管理员开放\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 authorization demo-student-a (整流)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"授权登记只对管理员开放\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 authorization demo-student-a (电子技术)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"授权登记只对管理员开放\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 authorization demo-student-a (ROB-OP)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"授权登记只对管理员开放\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 authorization demo-student-a (ELEC)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"授权登记只对管理员开放\"\n  }\n}"
+  },
+  {
+   "name": "矩阵 authorization x demo-student-b = 403",
+   "ok": true,
+   "detail": "got=403 body={\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"授权登记只对管理员开放\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 authorization demo-student-b (整流)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"授权登记只对管理员开放\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 authorization demo-student-b (电子技术)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"授权登记只对管理员开放\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 authorization demo-student-b (ROB-OP)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"授权登记只对管理员开放\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 authorization demo-student-b (ELEC)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"授权登记只对管理员开放\"\n  }\n}"
+  },
+  {
+   "name": "矩阵 authorization x demo-teacher-1 = 403",
+   "ok": true,
+   "detail": "got=403 body={\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"授权登记只对管理员开放\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 authorization demo-teacher-1 (整流)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"授权登记只对管理员开放\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 authorization demo-teacher-1 (电子技术)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"授权登记只对管理员开放\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 authorization demo-teacher-1 (ROB-OP)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"授权登记只对管理员开放\"\n  }\n}"
+  },
+  {
+   "name": "403 不泄漏数据 authorization demo-teacher-1 (ELEC)",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"授权登记只对管理员开放\"\n  }\n}"
+  },
+  {
+   "name": "矩阵 authorization x demo-admin-1 = 200",
+   "ok": true,
+   "detail": "got=200 body={\n  \"ok\": true,\n  \"real\": true,\n  \"live\": [\n    {\n      \"root_name\": \"918制教学计划表及教案\",\n      \"root_path\": \"<ASSET_BASE>/training-ai-platform-v2/CORPUS-001/",\n      \"school_year\": \"2026-2027-1\","
+  },
+  {
+   "name": "矩阵 download x demo-student-a = 404",
+   "ok": true,
+   "detail": "got=404 body={\n  \"ok\": false,\n  \"error\": {\n    \"code\": \"FAIL_NOT_FOUND\",\n    \"message\": \"导出文件不存在: nope.pptx\"\n  }\n}"
+  },
+  {
+   "name": "矩阵 download x demo-student-b = 404",
+   "ok": true,
+   "detail": "got=404 body={\n  \"ok\": false,\n  \"error\": {\n    \"code\": \"FAIL_NOT_FOUND\",\n    \"message\": \"导出文件不存在: nope.pptx\"\n  }\n}"
+  },
+  {
+   "name": "矩阵 download x demo-teacher-1 = 404",
+   "ok": true,
+   "detail": "got=404 body={\n  \"ok\": false,\n  \"error\": {\n    \"code\": \"FAIL_NOT_FOUND\",\n    \"message\": \"导出文件不存在: nope.pptx\"\n  }\n}"
+  },
+  {
+   "name": "矩阵 download x demo-admin-1 = 404",
+   "ok": true,
+   "detail": "got=404 body={\n  \"ok\": false,\n  \"error\": {\n    \"code\": \"FAIL_NOT_FOUND\",\n    \"message\": \"导出文件不存在: nope.pptx\"\n  }\n}"
+  },
+  {
+   "name": "一班能看到本班 ELEC 资料（正例）",
+   "ok": true,
+   "detail": "['doc_a418fea4ab78483f', 'doc_a98a43553bb2877c', 'doc_84449c892b24ebf6', 'doc_f9510ae5ad0e26cb', 'doc_1f9e1d31cf6df4a6']"
+  },
+  {
+   "name": "一班命中课程只有 ELEC",
+   "ok": true,
+   "detail": "['ELEC']"
+  },
+  {
+   "name": "二班看不到一班独占文档（反例）",
+   "ok": true,
+   "detail": "['doc_22031321e278a830', 'doc_22031321e278a830', 'doc_c4dd3a786f8e201d', 'doc_c4dd3a786f8e201d', 'doc_22031321e278a830']"
+  },
+  {
+   "name": "二班命中课程不越界",
+   "ok": true,
+   "detail": "['ROB-OP']"
+  },
+  {
+   "name": "二班仍能查到自己 ROB-OP 的资料（不是把库关死）",
+   "ok": true,
+   "detail": "['ROB-OP']"
+  },
+  {
+   "name": "C1 知识点逐条可回查可信文档与单元（K1/K2）",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "C1 未回显无 VERIFIED 来源的知识点（K1）",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "C2 知识点逐条可回查可信文档与单元（K1/K2）",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "C2 未回显无 VERIFIED 来源的知识点（K1）",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "两班知识点互不跨班泄露（K3）",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "知识点可见集合与库内 VERIFIED+授权口径一致（K4，0 条合法）",
+   "ok": true,
+   "detail": {
+    "got_a": [
+     "RobotStudio"
+    ],
+    "exp_a": [
+     "RobotStudio"
+    ],
+    "got_b": [],
+    "exp_b": []
+   }
+  },
+  {
+   "name": "teacher stats 显式标注非全库",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "admin stats 显式标注全库",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "teacher 统计严格小于全库（真的按 scope 聚合）",
+   "ok": true,
+   "detail": "teacher=483 admin=530"
+  },
+  {
+   "name": "teacher 统计不为 0（不是把入口关死）",
+   "ok": true,
+   "detail": "483"
+  },
+  {
+   "name": "teacher sources 是 admin 的子集（不越界）",
+   "ok": true,
+   "detail": "(['918制教学计划表及教案', 'Rag class', '工业机器人离线编程', '电子技术'], ['918制教学计划表及教案', 'Rag class', '工业机器人操作与编程', '工业机器人离线编程', '电子技术'])"
+  },
+  {
+   "name": "teacher sources 少于全库根数（确实收敛）",
+   "ok": true,
+   "detail": "teacher=4 admin=5"
+  },
+  {
+   "name": "teacher by_course 是 admin 的子集",
+   "ok": true,
+   "detail": "(['ELEC', 'PLAN-918', 'RAG-V1', 'ROB-OFL'], ['ELEC', 'PLAN-918', 'RAG-V1', 'ROB-OFL', 'ROB-OP'])"
+  },
+  {
+   "name": "教师下载他人导出件被拒（404）",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "name": "越权与不存在 status 同形",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "越权与不存在 error.code 同形",
+   "ok": true,
+   "detail": "({'code': 'FAIL_NOT_FOUND', 'message': '导出文件不存在: 19b3cb787ac6-20260101000000-secret.pptx'}, {'code': 'FAIL_NOT_FOUND', 'message': '导出文件不存在: deadbeef0000-20260101000000-nope.pptx'})"
+  },
+  {
+   "name": "越权与不存在 message 同形（归一 name 后逐字一致）",
+   "ok": true,
+   "detail": "('导出文件不存在: <NAME>', '导出文件不存在: <NAME>')"
+  },
+  {
+   "name": "路径穿越被拒",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "name": "scope_conditions(None) 渲染为 and 0（失败关闭）",
+   "ok": true,
+   "detail": "('and 0 ', [])"
+  },
+  {
+   "name": "search_contexts(None) 零命中",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "search_assets(None) 零命中",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "provenance(None) 为 None",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "asset(None) 为 None",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "top_knowledge_points(None) 为 0 行",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "内部凭据仍可读全库（对照组）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "撤销前二班不含 ELEC",
+   "ok": true,
+   "detail": "('ROB-OP',)"
+  },
+  {
+   "name": "admin 授予课程授权 200",
+   "ok": true,
+   "detail": "{\n  \"ok\": true,\n  \"real\": true,\n  \"created\": true,\n  \"removed\": false,\n  \"outcome\": {\n    \"ok\": true,\n    \"action\": \"grant\",\n    \"kind\": \"course\",\n    \"grant_id\": \"GRC-7078cbc2b35a\",\n    \"operation_id\": \"ACC03-1794315060711-G1\",\n    \"reason\": \"created\",\n    \"actor_hash\": \"3f18feff95eb\",\n    \"class_i"
+  },
+  {
+   "name": "首次授予 created=True",
+   "ok": true,
+   "detail": "{'ok': True, 'real': True, 'created': True, 'removed': False, 'outcome': {'ok': True, 'action': 'grant', 'kind': 'course', 'grant_id': 'GRC-7078cbc2b35a', 'operation_id': 'ACC03-1794315060711-G1', 'reason': 'created', 'actor_hash': '3f18feff95eb', 'class_id': 'C2-SYN', 'class_outcome': 'created'}, 'action': 'grant', 'kind': 'course', 'grant_id': 'GRC-7078cbc2b35a', 'operation_id': 'ACC03-1794315060711-G1', 'reason': 'created', 'actor_hash': '3f18feff95eb', 'class_id': 'C2-SYN', 'class_outcome': 'created'}"
+  },
+  {
+   "name": "授予后二班立即含 ELEC（同进程实时生效）",
+   "ok": true,
+   "detail": "('ROB-OP', 'ELEC')"
+  },
+  {
+   "name": "重复授予幂等 200",
+   "ok": true,
+   "detail": "{\n  \"ok\": true,\n  \"real\": true,\n  \"created\": false,\n  \"removed\": false,\n  \"outcome\": {\n    \"ok\": true,\n    \"action\": \"grant\",\n    \"kind\": \"course\",\n    \"grant_id\": \"GRC-7078cbc2b35a\",\n    \"operation_id\": \"ACC03-1794315060711-G1\",\n    \"reason\": \"operation_replay\",\n    \"actor_hash\": \"3f18feff95eb\",\n  "
+  },
+  {
+   "name": "重放不重复创建",
+   "ok": true,
+   "detail": "{\n  \"ok\": true,\n  \"real\": true,\n  \"created\": false,\n  \"removed\": false,\n  \"outcome\": {\n    \"ok\": true,\n    \"action\": \"grant\",\n    \"kind\": \"course\",\n    \"grant_id\": \"GRC-7078cbc2b35a\",\n    \"operation_id\": \"ACC03-1794315060711-G1\",\n    \"reason\": \"operation_replay\",\n    \"actor_hash\": \"3f18feff95eb\",\n  "
+  },
+  {
+   "name": "学生自行授权被拒 403",
+   "ok": true,
+   "detail": "{\n  \"ok\": false,\n  \"real\": true,\n  \"error\": {\n    \"code\": \"FAIL_AUTHZ\",\n    \"message\": \"无权管理资料授权\"\n  }\n}"
+  },
+  {
+   "name": "admin 撤销 200",
+   "ok": true,
+   "detail": "{\n  \"ok\": true,\n  \"real\": true,\n  \"created\": false,\n  \"removed\": true,\n  \"outcome\": {\n    \"ok\": true,\n    \"action\": \"revoke\",\n    \"kind\": \"course\",\n    \"grant_id\": \"GRC-7078cbc2b35a\",\n    \"operation_id\": \"ACC03-1794315060711-R1\",\n    \"reason\": \"removed\",\n    \"actor_hash\": \"3f18feff95eb\",\n    \"class_"
+  },
+  {
+   "name": "撤销 removed=True",
+   "ok": true,
+   "detail": "{\n  \"ok\": true,\n  \"real\": true,\n  \"created\": false,\n  \"removed\": true,\n  \"outcome\": {\n    \"ok\": true,\n    \"action\": \"revoke\",\n    \"kind\": \"course\",\n    \"grant_id\": \"GRC-7078cbc2b35a\",\n    \"operation_id\": \"ACC03-1794315060711-R1\",\n    \"reason\": \"removed\",\n    \"actor_hash\": \"3f18feff95eb\",\n    \"class_"
+  },
+  {
+   "name": "撤销后二班立即不含 ELEC（同进程实时生效）",
+   "ok": true,
+   "detail": "('ROB-OP',)"
+  },
+  {
+   "name": "撤销后二班检索不到一班独占文档",
+   "ok": true,
+   "detail": "['doc_22031321e278a830', 'doc_22031321e278a830', 'doc_c4dd3a786f8e201d', 'doc_c4dd3a786f8e201d', 'doc_22031321e278a830']"
+  },
+  {
+   "name": "真实授权操作留下审计记录（>=2）",
+   "ok": true,
+   "detail": "audit_rows=2"
+  }
+ ],
+ "steps": {
+  "health": {
+   "ok": true,
+   "service": "V2 local demo",
+   "db": "SQLite (core, LOCAL SUBSTITUTE - not a real PostgreSQL run)",
+   "checkpointer": "SqliteSaver (checkpoint, LOCAL SUBSTITUTE - not a real PostgreSQL run)",
+   "persistence": {
+    "core": {
+     "backend": "sqlite"
+    },
+    "business": {
+     "backend": "sqlite"
+    },
+    "checkpoint": {
+     "backend": "sqlite"
+    },
+    "postgres_configured": false,
+    "env_names": [
+     "V2_PG_CORE_DSN",
+     "V2_PG_BIZ_DSN",
+     "V2_PG_CKPT_DSN"
+    ]
+   },
+   "router": "deterministic keyword router (local substitute)",
+   "router_mode": "local_substitute",
+   "router_is_local_substitute": true,
+   "model_role": "intent_routing_only",
+   "model_role_note": "The real model only classifies the student's intent and may choose a whitelisted read-only tool. Answers come from the authorized task book / course materials, and every write still needs a human confirmation plus a DB transaction.",
+   "rag_enabled": true,
+   "rag_source": "library",
+   "rag_default": "library",
+   "rag_query_mode": "baseline",
+   "rag_library_available": true,
+   "authz_contract_version": "material-scope-v1",
+   "authz_enforced": true,
+   "authz_provisioned": true,
+   "vision": "not_configured",
+   "vision_role": "observation_only",
+   "vision_role_note": "The vision model only reports what is visible in the picture. The category and severity are derived server-side by explainable rules, every write still needs the student's own confirmation, and no model may ever mark equipment as verified safe.",
+   "class_aliases": "class-aliases-v2",
+   "halt_4_open": true,
+   "halt_4_note": "Kept for compatibility. A real PostgreSQL 16 instance and the real deepseek-flash model are already exercised; the real teaching asset library is now the default RAG source (SAFE-only, provenance kept). Still open are production auth and frontend, the per-class course authorization mapping, the real image asset index and Phase 04.",
+   "open_items": [
+    "production_auth_and_frontend",
+    "per_class_real_course_authorization",
+    "real_image_asset_index",
+    "image_asset_library_phase04"
+   ]
+  },
+  "matrix": [
+   {
+    "endpoint": "search",
+    "token": "demo-student-a",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "search",
+    "token": "demo-student-b",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "search",
+    "token": "demo-teacher-1",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "search",
+    "token": "demo-admin-1",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "documents",
+    "token": "demo-student-a",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "documents",
+    "token": "demo-student-b",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "documents",
+    "token": "demo-teacher-1",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "documents",
+    "token": "demo-admin-1",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "asset",
+    "token": "demo-student-a",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "asset",
+    "token": "demo-student-b",
+    "status": 404,
+    "want": 404,
+    "ok": true
+   },
+   {
+    "endpoint": "asset",
+    "token": "demo-teacher-1",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "asset",
+    "token": "demo-admin-1",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "image",
+    "token": "demo-student-a",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "image",
+    "token": "demo-student-b",
+    "status": 404,
+    "want": 404,
+    "ok": true
+   },
+   {
+    "endpoint": "image",
+    "token": "demo-teacher-1",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "image",
+    "token": "demo-admin-1",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "sensitive",
+    "token": "demo-student-a",
+    "status": 403,
+    "want": 403,
+    "ok": true
+   },
+   {
+    "endpoint": "sensitive",
+    "token": "demo-student-b",
+    "status": 403,
+    "want": 403,
+    "ok": true
+   },
+   {
+    "endpoint": "sensitive",
+    "token": "demo-teacher-1",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "sensitive",
+    "token": "demo-admin-1",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "knowledge_points",
+    "token": "demo-student-a",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "knowledge_points",
+    "token": "demo-student-b",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "knowledge_points",
+    "token": "demo-teacher-1",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "knowledge_points",
+    "token": "demo-admin-1",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "stats",
+    "token": "demo-student-a",
+    "status": 403,
+    "want": 403,
+    "ok": true
+   },
+   {
+    "endpoint": "stats",
+    "token": "demo-student-b",
+    "status": 403,
+    "want": 403,
+    "ok": true
+   },
+   {
+    "endpoint": "stats",
+    "token": "demo-teacher-1",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "stats",
+    "token": "demo-admin-1",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "authorization",
+    "token": "demo-student-a",
+    "status": 403,
+    "want": 403,
+    "ok": true
+   },
+   {
+    "endpoint": "authorization",
+    "token": "demo-student-b",
+    "status": 403,
+    "want": 403,
+    "ok": true
+   },
+   {
+    "endpoint": "authorization",
+    "token": "demo-teacher-1",
+    "status": 403,
+    "want": 403,
+    "ok": true
+   },
+   {
+    "endpoint": "authorization",
+    "token": "demo-admin-1",
+    "status": 200,
+    "want": 200,
+    "ok": true
+   },
+   {
+    "endpoint": "download",
+    "token": "demo-student-a",
+    "status": 404,
+    "want": 404,
+    "ok": true
+   },
+   {
+    "endpoint": "download",
+    "token": "demo-student-b",
+    "status": 404,
+    "want": 404,
+    "ok": true
+   },
+   {
+    "endpoint": "download",
+    "token": "demo-teacher-1",
+    "status": 404,
+    "want": 404,
+    "ok": true
+   },
+   {
+    "endpoint": "download",
+    "token": "demo-admin-1",
+    "status": 404,
+    "want": 404,
+    "ok": true
+   }
+  ],
+  "pg": {
+   "performed": false,
+   "env_present": [],
+   "note": "real PostgreSQL material-authorization integration: NOT PERFORMED (no V2_PG_* DSN available in this environment; credentials were never provided and the blocked credential file was not read). SQLite results are NOT real-PG evidence."
+  }
+ },
+ "summary": {
+  "checks": 109,
+  "passed": 109,
+  "failed": 0
+ }
+}

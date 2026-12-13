@@ -1,0 +1,89 @@
+# Agent A / task-5 static inventory (baseline = git HEAD 3c74c9f)
+# Generated 2026-11-13. All line numbers refer to the committed HEAD, NOT to
+# Agent B's in-flight working-tree edits (see audit_concurrent_edit_observation.txt).
+
+## 1. Booking / equipment / repair HTTP API (src/api/extended.py L255-278)
+GET  /api/booking/equipment  -> list in-scope synthetic equipment + DB status
+POST /api/booking/create     -> BookingService.create_booking (pending)
+POST /api/booking/approve    -> BookingService.approve_booking (approved|rejected)
+POST /api/booking/repair     -> BookingService.report_repair (equipment in_repair + ticket)
+POST /api/booking/close      -> BookingService.close_repair (ticket closed + equipment available)
+MISSING at HEAD: GET /api/booking/list (404), POST /api/booking/cancel (404),
+  any /api/booking/slots, /start, /finish, /release, /impact query.
+Dispatch chain: app.py L725 self.extended.dispatch(...) -> ExtendedHandlers.dispatch
+  (L132) -> _inner (L139) -> booking routes above. Auth via DEMO_SESSIONS / real
+  auth mode; TrustedContext injected server-side (app.py L500-543).
+
+## 2. Agent tools (src/contracts/enums.py L46-60) - FROZEN
+ToolName = 5: get_lesson_task, get_training_progress,
+  search_lesson_materials, propose_difficulty_record, save_difficulty_record.
+READ_ONLY_TOOLS = 3 (first three). NO booking/equipment/repair tool exists.
+FailCode = 10 values (L21-31). AgentState = 7 fields. tests/unit/test_contracts.py
+  L25-29 asserts these counts. Lead ruling: keep frozen; booking read queries go
+  via independent HTTP GET endpoints (no new ToolName); writes must be server-side
+  deterministic service + human confirm + single tx + idempotency + audit.
+
+## 3. Database models (src/business/models.py at HEAD)
+EquipmentRow L102-108: 4 columns (equipment_id, class_id, name, status).
+  No capacity/type/location/maintenance metadata. 3 synthetic rows seeded
+  (src/business/seed.py L41-48).
+BookingRow L111-125: time_slot is a FREE String(64) on the booking itself;
+  NO independent TimeSlot entity. Index ix_booking_slot(equipment_id,time_slot).
+  Status default pending; only pending/approved/rejected reachable via service.
+RepairTicketRow L128-136: open|closed, no assignment/priority/parts.
+BookingAuditRow L139-148: no UNIQUE(operation_id); actor_hash only.
+NO task_version_id / training_run_id on BookingRow -> zero linkage to
+  PublishedLessonTask / TrainingRun (cross-context only string mirrors elsewhere).
+
+## 4. Unit tests (tests/unit/test_business_domain.py) - SQLite LOCAL SUBSTITUTE only
+C1 L281 conflict (same equipment+slot pending/approved -> FAIL_BUSINESS_VALIDATION)
+C2 L299 teacher-only approval + cross-class denied
+C3 L317 illegal transition (double approval / approved->rejected)
+C4 L332 repair open + equipment in_repair atomic; booking on in_repair blocked
+C5 L345 repair rollback on before_commit fault
+C6 L355 teacher-only close_repair restores available
+C7 L370 audit never leaks plaintext user_id (actor_hash)
+NO threading / ThreadPoolExecutor / concurrent test in this file; NO real-PG
+  concurrency evidence. D-05 Agent A proved general PG concurrency for claims,
+  but NOT for booking double-booking under concurrent requests.
+
+## 5. Real HTTP audit (this round, reports/core_business/audit_http_booking.log)
+13 requests against V2Application+make_server loopback, demo auth, synthetic data.
+Statuses: 200 x9, 400 x2 (duplicate slot, in_repair), 403 x1 (student approve),
+  404 x2 (list/cancel). EXIT_CODE=0. Full JSON in
+  reports/core_business/audit_http_booking_responses.json.
+
+## 6. Multimodal / skills inventory
+assets/real/library.db EXISTS (159,940,608 bytes). docs/real-library.md L37-48:
+  491 courseware files, 3744 dedup images, 98466 contexts, 3756 annotations
+  (3744 local_rule + 12 vision), FTS5 bigram index (NOT vector).
+src/assets/annotate.py: deterministic rules, LOCAL SUBSTITUTE, no ML.
+src/library/annotate.py: local_rule first; vision path gated by 3 checks
+  (SAFE doc text, skin heuristic, explicit allow_external=True).
+src/generation/service.py L6: "deterministic-rule-v0.1 (LOCAL SUBSTITUTE, not LLM)";
+  only task_book/lesson_plan/ppt_outline drafts, needs_human_review=True always.
+assets/templates/ contains ONLY .gitkeep -> NO real school template, NO format validator.
+NO progress-driven teaching adjustment found (grep src/ = 0 hits).
+src/agent/model_router.py L74 DEFAULT_MODEL="deepseek-flash" (real HTTP chat/completions).
+src/vision/client.py: VisionClient real HTTP POST, base64 image, key fingerprint
+  sha256[:8], never stores key; L11 "tests and demo ONLY use synthetic PNGs".
+tests/unit/test_vision_module.py L2-10: "A stub is always labelled: no test in
+  this file claims a real model ran" (fake_http + synthetic PNG).
+reports/phase-02/test-evidence/vision-real-observations.json: real HTTP 200 to
+  deepseek-flash with 5 scenes, ALL synthetic (alarm_panel/warning_sign/
+  blank_white/smoke_scene/solid) - NOT authorized real photos.
+reports/phase-05/V2-PRODUCT-STATUS.md L111-114 &
+  delivery01-c-product-audit.md L107-110/L211 & V2-DELIVERY-01-FINAL.md L181:
+  "真实图片语义索引未建", "当前只有合成 PNG", "多模态真实端到端 38/38 降级".
+  (The "38/38" string elsewhere refers to authorized ROOT coverage of 38 excluded
+   documents, NOT to 38 real-image vision acceptances.)
+
+## 7. Original requirement docs (NOT implementation evidence)
+docs/00-project-overview.md L18-26: 5 directions all "候选，未实现";
+  L42-50 explicit unimplemented checklist.
+docs/01-business-requirements.md L3-4: all real school rules 待人工确认;
+  directions 3/4/5 (L44-89) are questions, not rules.
+V2 总体方案 V1.0.md (actually V1.1 review draft) L8: "本文是计划文档，不含已执行
+  的代码、模型实验、测试或部署结果"; L99 "仅用 Mock 跑通接口只能算契约完成，
+  不算模型能力验收"; L93 Phase 03 = booking/approval/device limits/repair linkage,
+  "真实 PostgreSQL 并发和幂等测试、授权矩阵与 Trace".

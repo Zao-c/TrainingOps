@@ -1,0 +1,12 @@
+scope.empty = False
+scope_conditions = ('and (d.course_code in (?,?,?,?) or d.doc_id in (?)) ', ['ELEC', 'ROB-OFL', 'RAG-V1', 'PLAN-918', 'doc_df530d4ea4f229c3'])
+svc._scope_empty() = False
+n_citations = 5
+reason = OK
+authz_reason = material scope material-scope-v1: 4 course_code(s), 0 doc grant(s), 1 shared doc
+--- forged objects still fail closed ---
+forged scope_conditions = ('and 0 ', [])
+forged scope_admits = False
+forged svc._scope_empty = True
+namespace scope_admits = False
+namespace svc._scope_empty = True

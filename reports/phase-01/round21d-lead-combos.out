@@ -1,0 +1,7 @@
+子问题总数: 104  有答案: 69
+A0     cand=3   ans=3   sel=False | raw=0.5797(40) sel_recall=0.5362(37) avg69=3.8261 avg104=2.5385 误拒=3 err=0
+A1     cand=10  ans=10  sel=False | raw=0.8551(59) sel_recall=0.8116(56) avg69=12.7536 avg104=8.4615 误拒=3 err=0
+A2     cand=10  ans=3   sel=False | raw=0.8551(59) sel_recall=0.5362(37) avg69=3.8261 avg104=2.5385 误拒=3 err=0
+A3     cand=10  ans=3   sel=True  | raw=0.8551(59) sel_recall=0.7391(51) avg69=3.7101 avg104=2.4615 误拒=3 err=0
+A4     cand=10  ans=5   sel=True  | raw=0.8551(59) sel_recall=0.7971(55) avg69=6.1304 avg104=4.0673 误拒=3 err=0
+saved reports/phase-05/round21d-lead-combos.json

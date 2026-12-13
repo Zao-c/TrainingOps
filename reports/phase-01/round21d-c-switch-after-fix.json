@@ -1,0 +1,82 @@
+{
+ "R1_default": {
+  "env": {
+   "V2_RAG_CANDIDATE_K": null,
+   "V2_RAG_ANSWER_CITATION_K": null
+  },
+  "svc_candidate_k": 3,
+  "svc_answer_citation_k": 3,
+  "last_search_n_candidates": 3,
+  "last_search_n_citations": 3,
+  "n_evidences": 3,
+  "evidence_ids": [
+   "REAL-doc_7081c780839604e3-0",
+   "REAL-doc_8d2651292f6f753e-13",
+   "REAL-doc_56f3827a521d8f4a-13"
+  ],
+  "answer": "依据当前课次已授权资料：PPT/working/ppt-master/projects/week01_first_move_20260908/sources/工业机器人离线编程与仿真PPT.pptx · 工业机器人离线编程与仿真（第0张幻灯片（unit_index=0））；PPT/第九周课PPT参考/任务1-1、1-2.docx · 《工业机器人离线编程与仿真》（第13段（Word 段落 unit_index=13））；PPT/第九周课PPT参考/任务1-3、1-4.docx · 《工业机器人离线编程与仿真》（第13段（Word 段落 unit_index=13））",
+  "answer_sha256": "1b8a29562060380a3eeab80bbb390c0e036938dcbe662597995409f74f2e7b2d",
+  "evidence_ids_sha256": "25bd8203fad50b34bda98294f9961ebd4c8b7b76e0419a41c38ca07ee6ca151f",
+  "retrieval_status": "HIT"
+ },
+ "R2_cand10": {
+  "env": {
+   "V2_RAG_CANDIDATE_K": "10",
+   "V2_RAG_ANSWER_CITATION_K": null
+  },
+  "svc_candidate_k": 10,
+  "svc_answer_citation_k": 3,
+  "last_search_n_candidates": 10,
+  "last_search_n_citations": 3,
+  "n_evidences": 3,
+  "evidence_ids": [
+   "REAL-doc_7081c780839604e3-0",
+   "REAL-doc_8d2651292f6f753e-13",
+   "REAL-doc_56f3827a521d8f4a-13"
+  ],
+  "answer": "依据当前课次已授权资料：PPT/working/ppt-master/projects/week01_first_move_20260908/sources/工业机器人离线编程与仿真PPT.pptx · 工业机器人离线编程与仿真（第0张幻灯片（unit_index=0））；PPT/第九周课PPT参考/任务1-1、1-2.docx · 《工业机器人离线编程与仿真》（第13段（Word 段落 unit_index=13））；PPT/第九周课PPT参考/任务1-3、1-4.docx · 《工业机器人离线编程与仿真》（第13段（Word 段落 unit_index=13））",
+  "answer_sha256": "1b8a29562060380a3eeab80bbb390c0e036938dcbe662597995409f74f2e7b2d",
+  "evidence_ids_sha256": "25bd8203fad50b34bda98294f9961ebd4c8b7b76e0419a41c38ca07ee6ca151f",
+  "retrieval_status": "HIT"
+ },
+ "R3_cand10_ans10": {
+  "env": {
+   "V2_RAG_CANDIDATE_K": "10",
+   "V2_RAG_ANSWER_CITATION_K": "10"
+  },
+  "svc_candidate_k": 10,
+  "svc_answer_citation_k": 10,
+  "last_search_n_candidates": 10,
+  "last_search_n_citations": 10,
+  "n_evidences": 10,
+  "evidence_ids": [
+   "REAL-doc_7081c780839604e3-0",
+   "REAL-doc_8d2651292f6f753e-13",
+   "REAL-doc_56f3827a521d8f4a-13",
+   "REAL-doc_96d698b9bb8eede0-13",
+   "REAL-doc_2e1308a146051655-13",
+   "REAL-doc_47763d0b8a3f17ae-13",
+   "REAL-doc_46db8a9aa61bcee6-13",
+   "REAL-doc_54129d6694f0f90c-14",
+   "REAL-doc_f54917208231154e-13",
+   "REAL-doc_e55c9d1fcdd403c7-13"
+  ],
+  "answer": "依据当前课次已授权资料：PPT/working/ppt-master/projects/week01_first_move_20260908/sources/工业机器人离线编程与仿真PPT.pptx · 工业机器人离线编程与仿真（第0张幻灯片（unit_index=0））；PPT/第九周课PPT参考/任务1-1、1-2.docx · 《工业机器人离线编程与仿真》（第13段（Word 段落 unit_index=13））；PPT/第九周课PPT参考/任务1-3、1-4.docx · 《工业机器人离线编程与仿真》（第13段（Word 段落 unit_index=13））；PPT/第九周课PPT参考/任务1-5、1-6.docx · 《工业机器人离线编程与仿真》（第13段（Word 段落 unit_index=13））；PPT/第九周课PPT参考/任务2-1.docx · 《工业机器人离线编程与仿真》（第13段（Word 段落 unit_index=13））；PPT/第九周课PPT参考/任务2-2.docx · 《工业机器人离线编程与仿真》（第13段（Word 段落 unit_index=13））；PPT/第九周课PPT参考/任务2-3.docx · 《工业机器人离线编程与仿真》（第13段（Word 段落 unit_index=13））；PPT/第九周课PPT参考/任务2-4、2-5.docx · 《工业机器人离线编程与仿真》（第14段（Word 段落 unit_index=14））；PPT/第九周课PPT参考/任务2-6.docx · 《工业机器人离线编程与仿真》（第13段（Word 段落 unit_index=13））；PPT/第九周课PPT参考/任务三.docx · 《工业机器人离线编程与仿真》（第13段（Word 段落 unit_index=13））",
+  "answer_sha256": "fd6a96839014bf60640b23acaa6db23e47ab17b06bb0f00611ef9a7d1f5c3e80",
+  "evidence_ids_sha256": "80914fbf9a797ed842fd3417777fcf553c8c08a26ccb6ee80a7db3d217a73e87",
+  "retrieval_status": "HIT"
+ },
+ "R4_explicit_topk": {
+  "explicit_top_k_3": {
+   "n_candidates": 3,
+   "n_citations": 3
+  },
+  "top_k_None": {
+   "n_candidates": 10,
+   "n_citations": 10
+  },
+  "svc_candidate_k": 10,
+  "svc_answer_citation_k": 10
+ },
+ "query": "工业机器人离线编程的第二步是什么？"
+}

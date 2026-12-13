@@ -1,0 +1,384 @@
+# V2-D05 / Agent B — GitHub Actions CI
+# Trigger: push / PR / manual. Every step preserves the REAL exit code and the
+# REAL stdout/stderr (no `|| true` on a check that must pass). Tests that need
+# an external paid visual model or proprietary teaching material are NEVER
+# reported as passed: they are listed under "EXTERNAL / NOT PERFORMED" with an
+# explicit independent run procedure (see docs/D-05-CI-REPORT.md).
+name: V2-D05 CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: v2-d05-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUNBUFFERED: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  V2_LOG_FORMAT: "json"
+  # Synthetic CI-only credentials. Real deployments MUST inject real values
+  # from GitHub Actions secrets / a secret manager, never from this file.
+  POSTGRES_USER: v2user
+  POSTGRES_PASSWORD: v2_ci_synthetic_not_a_secret
+  POSTGRES_DB: v2core
+  PGHOST: localhost
+  PGPORT: "5432"
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1) Static checks: dependency install + byte-compile + optional lint.
+  # ---------------------------------------------------------------------------
+  static:
+    name: deps / compileall / ruff-or-py_compile
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+          cache: "pip"
+      - name: Install pinned Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -c "import sqlalchemy,alembic,psycopg,pydantic,langgraph; print('deps OK')"
+      - name: Byte-compile ALL Python sources (real failure = real exit 1)
+        run: |
+          python -m compileall -q src scripts tests
+          echo "compileall exit=$?"
+      - name: Static check (ruff if available, else py_compile)
+        run: |
+          if python -c "import ruff" 2>/dev/null; then
+            python -m ruff check src scripts tests || exit $?
+            echo "ruff check passed"
+          else
+            echo "ruff not installed -> falling back to py_compile (NOT claiming lint passed)"
+            python -m compileall -q src scripts tests || exit $?
+            python - <<'PY'
+          import pathlib, py_compile, sys
+          files = sorted(pathlib.Path(".").glob("**/*.py"))
+          bad = []
+          for f in files:
+              if any(p in f.parts for p in (".venv", "__pycache__", ".git")):
+                  continue
+              try:
+                  py_compile.compile(str(f), doraise=True)
+              except py_compile.PyCompileError as e:
+                  bad.append(str(e))
+          if bad:
+              print("py_compile FAILURES:\n" + "\n".join(bad))
+              sys.exit(1)
+          print("py_compile checked %d files" % len(files))
+          PY
+          fi
+      - name: Static check of CI / Compose YAML
+        run: |
+          python -m pip install pyyaml==6.0.3
+          python - <<'PY'
+          import yaml
+          for p in ("docker-compose.yml", ".github/workflows/ci.yml"):
+              with open(p, encoding="utf-8") as fh:
+                  yaml.safe_load(fh)
+              print("YAML OK:", p)
+          PY
+
+  # ---------------------------------------------------------------------------
+  # 2) Unit + SQLite integration (self-contained, NO external services).
+  # ---------------------------------------------------------------------------
+  unit_sqlite:
+    name: unit / SQLite integration
+    runs-on: ubuntu-22.04
+    needs: static
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.9", cache: "pip" }
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - name: Fast unit tests (pure in-memory, seconds-level feedback)
+        run: |
+          python -m pytest tests/unit -m "not integration" -q
+      - name: SQLite & HTTP integration tests (parallel workers)
+        run: |
+          # conftest.py fixes V2_AUTH_MODE=demo for the test process only.
+          python -m pytest tests/sqlite_integration -m "not integration" -n auto --dist loadscope -q
+          python scripts/run_t3_memory_ab.py
+      - name: SQLite migration & LangGraph compat (self-contained)
+        run: |
+          python -m pytest tests/sqlite_integration/test_migrations.py tests/unit/test_langgraph_compat.py -q
+          python scripts/migrate.py status
+          python scripts/migrate.py upgrade --kind core
+          python scripts/migrate.py upgrade --kind business
+          python scripts/migrate.py status
+      - name: Alembic history sanity (both bounded contexts)
+        run: |
+          python scripts/migrate.py history --kind core
+          python scripts/migrate.py history --kind business
+
+  # ---------------------------------------------------------------------------
+  # 3) REAL PostgreSQL integration: services: postgres:16 (standard GitHub
+  #    Actions service container, independent of any local 5433 instance).
+  # ---------------------------------------------------------------------------
+  postgres_integration:
+    name: PostgreSQL 16 service integration (V2_PG_ITEST=1)
+    runs-on: ubuntu-22.04
+    needs: static
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: v2user
+          POSTGRES_PASSWORD: v2_ci_synthetic_not_a_secret
+          POSTGRES_DB: v2core
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U v2user -d v2core -h 127.0.0.1 -p 5432"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+          --health-start-period 10s
+    env:
+      V2_PG_ITEST: "1"
+      V2_PG_CORE_DSN: postgresql+psycopg://v2user:v2_ci_synthetic_not_a_secret@localhost:5432/v2core
+      V2_PG_BIZ_DSN: postgresql+psycopg://v2user:v2_ci_synthetic_not_a_secret@localhost:5432/v2biz
+      V2_PG_CKPT_DSN: postgresql://v2user:v2_ci_synthetic_not_a_secret@localhost:5432/v2ckpt
+      V2_PG_MIG_DSN: postgresql+psycopg://v2user:v2_ci_synthetic_not_a_secret@localhost:5432/postgres
+      V2_PG_AUTHZ_DSN: postgresql://v2user:v2_ci_synthetic_not_a_secret@localhost:5432/postgres
+      V2_PG_AUTHZ_TEMPLATE: v2_pg_authz_ci
+      V2_PG_WEB_TEMPLATE: v2_pg_web_ci
+      V2_PG_MIG_TEMPLATE: v2_pg_mig_ci
+      V2_AUTH_MODE: demo
+      V2_D05_PG: "1"
+      TRAININGOPS_COURSEWARE_PG_FRESH: postgresql+psycopg://v2user:v2_ci_synthetic_not_a_secret@localhost:5432/v2cw_fresh
+      TRAININGOPS_COURSEWARE_PG_UPGRADE: postgresql+psycopg://v2user:v2_ci_synthetic_not_a_secret@localhost:5432/v2cw_upgrade
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.9", cache: "pip" }
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - name: Wait for postgres + create auxiliary databases (psycopg, real)
+        run: |
+          python - <<'PY'
+          import psycopg, time
+          d = "postgresql://v2user:v2_ci_synthetic_not_a_secret@localhost:5432/postgres"
+          for i in range(30):
+              try:
+                  c = psycopg.connect(d, autocommit=True); break
+              except Exception as e:
+                  print("waiting for postgres:", type(e).__name__); time.sleep(1)
+          else:
+              raise SystemExit("postgres service never became ready")
+          with c.cursor() as cur:
+              for name in ("v2biz", "v2ckpt", "v2cw_fresh", "v2cw_upgrade"):
+                  cur.execute("SELECT 1 FROM pg_database WHERE datname=%s", (name,))
+                  if not cur.fetchone():
+                      cur.execute('CREATE DATABASE "%s"' % name)
+                      print("created", name)
+          c.close()
+          print("postgres 16 reachable + auxiliary DBs ready")
+          PY
+      - name: Alembic migration against REAL PostgreSQL (core + business)
+        run: |
+          python scripts/d05_deploy_migrate.py
+          python scripts/migrate.py status
+      - name: "REAL PostgreSQL integration tests (single run -> JUnit XML)"
+        run: |
+          # 单次运行、统一落一份 JUnit XML：跳过与否只能从 XML 读，
+          # 不再靠 grep 终端文本（grep 匹配不到就等于放行，是假门禁）。
+          python -m pytest tests/integration/test_pg_real.py tests/integration/test_pg_web_flow.py tests/integration/test_migrations_pg.py tests/integration/test_authz_pg.py tests/integration/test_courseware_pg.py tests/integration/test_d05_pg_checkpoint.py tests/integration/test_ta03_publish_pg.py -q -o addopts="" --junitxml=/tmp/pg_itest.xml
+      - name: "Anti-skip gate: JUnit XML must show tests>0 and skipped==0"
+        env:
+          V2_PG_JUNIT_XML: /tmp/pg_itest.xml
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+          import xml.etree.ElementTree as ET
+
+          path = os.environ.get("V2_PG_JUNIT_XML", "/tmp/pg_itest.xml")
+          # 门禁口径：XML 必须存在、可解析，且 tests>0 / failures==0 /
+          # errors==0 / skipped==0。任一条不满足即非零退出——
+          # 「所有 PG 用例被跳过」过去会被 grep 静默输出放过，这里堵死。
+          if not os.path.exists(path):
+              print("FAIL: JUnit XML 不存在，测试根本没跑: %s" % path)
+              sys.exit(1)
+          try:
+              root = ET.parse(path).getroot()
+          except ET.ParseError as exc:
+              print("FAIL: JUnit XML 无法解析: %s" % exc)
+              sys.exit(1)
+
+          suites = [root] if root.tag == "testsuite" else root.findall("testsuite")
+          totals = {}
+          for key in ("tests", "failures", "errors", "skipped"):
+              totals[key] = sum(int(s.get(key) or 0) for s in suites)
+
+          print("JUnit totals: tests=%(tests)d failures=%(failures)d "
+                "errors=%(errors)d skipped=%(skipped)d" % totals)
+
+          problems = []
+          if totals["tests"] <= 0:
+              problems.append("没有任何用例执行 (tests=0)")
+          if totals["failures"]:
+              problems.append("failures=%d" % totals["failures"])
+          if totals["errors"]:
+              problems.append("errors=%d" % totals["errors"])
+          if totals["skipped"]:
+              problems.append("skipped=%d（必跑用例被跳过，DSN 门禁没生效）"
+                              % totals["skipped"])
+          if problems:
+              print("FAIL: " + "; ".join(problems))
+              sys.exit(1)
+          print("PASS: 真实 PostgreSQL 集成测试已执行，零跳过/零失败/零错误")
+          PY
+      - name: Permission / security regression (explicit, real exit code)
+        run: |
+          python -m pytest tests/sqlite_integration/test_d04_rbac.py tests/sqlite_integration/test_d04_auth.py tests/sqlite_integration/test_authz_api.py tests/sqlite_integration/test_authz_hardening.py tests/sqlite_integration/test_kp_source_crossclass_attack.py tests/sqlite_integration/test_internal_scope_forgery.py tests/sqlite_integration/test_gate05_security.py -q
+      - name: Upload PG JUnit evidence (real per-test record)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pg-junit-evidence
+          path: /tmp/pg_itest.xml
+          if-no-files-found: warn
+
+  product_browser:
+    name: Production build and three-role Chrome checks
+    runs-on: ubuntu-22.04
+    needs: static
+    env:
+      V2_ENV: development
+      V2_AUTH_MODE: real
+      TRAININGOPS_BASE_URL: http://127.0.0.1:8765
+      TRAININGOPS_SCREENSHOT_DIR: ${{ github.workspace }}/var/browser-evidence
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.9", cache: "pip" }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: python -m pip install -r requirements.txt
+      - run: npm ci && npm run build && npx playwright install --with-deps chrome
+        working-directory: web
+      - name: Run product scenarios against clean disposable databases
+        run: |
+          set -eu
+          function run_suite() (
+            db="var/browser-$1/core.db"
+            shift
+            python scripts/seed_learning_demo.py --db "$db" "$@"
+            python scripts/run_demo.py --db "$db" --ckpt "$db-ckpt" --trace "$db-trace" --rag-source none &
+            server=$!
+            trap 'kill "$server"; wait "$server" || :' EXIT
+            curl --retry 30 --retry-connrefused --retry-delay 1 --fail --silent "$TRAININGOPS_BASE_URL/api/health" >/dev/null
+            if [ "$#" -eq 0 ]; then
+              # Learning-home asserts the pristine seed before other suites save progress.
+              for suite in learner-home classroom course-assistant student-practice teacher-workbench t35-hint-escalation; do
+                npm --prefix web run test:e2e -- "$suite"
+              done
+            else
+              npm --prefix web run test:e2e -- operations-and-access
+            fi
+          )
+          run_suite learning
+          run_suite operations --with-operations
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trainingops-browser-evidence
+          path: |
+            var/browser-evidence/
+            web/test-results/
+
+  # ---------------------------------------------------------------------------
+  # 4) Build / config checks: compose config, and docker build when available.
+  # ---------------------------------------------------------------------------
+  build_config:
+    name: compose config / docker build
+    runs-on: ubuntu-22.04
+    needs: [unit_sqlite, postgres_integration]
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker compose config (static, real exit code)
+        env:
+          POSTGRES_PASSWORD: v2_ci_synthetic_not_a_secret
+          V2_PG_CORE_DSN: postgresql+psycopg://v2user:v2_ci_synthetic_not_a_secret@db:5432/v2core
+          V2_PG_BIZ_DSN: postgresql+psycopg://v2user:v2_ci_synthetic_not_a_secret@db:5432/v2biz
+          V2_PG_CKPT_DSN: postgresql://v2user:v2_ci_synthetic_not_a_secret@db:5432/v2ckpt
+          V2_PG_MIG_DSN: postgresql+psycopg://v2user:v2_ci_synthetic_not_a_secret@db:5432/postgres
+        run: |
+          docker compose -f docker-compose.yml config > /tmp/compose-resolved.yml
+          echo "compose config exit=$?"
+          grep -q "postgres:16-alpine" /tmp/compose-resolved.yml
+          grep -q "condition: service_healthy" /tmp/compose-resolved.yml
+      - name: docker build (real image build when a daemon is available)
+        run: |
+          if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+            docker build --build-arg PIP_INDEX_URL=https://pypi.org/simple -t v2-api:ci .
+            echo "docker build OK"
+          else
+            echo "NO DOCKER DAEMON in this runner -> docker build NOT PERFORMED"
+            echo "Prerequisite: a Linux/Windows host with Docker Engine + Compose v2."
+            echo "Static Dockerfile validation below still runs."
+          fi
+      - name: Static Dockerfile validation (always, no daemon needed)
+        run: |
+          python - <<'PY'
+          import pathlib
+          t = pathlib.Path("Dockerfile").read_text(encoding="utf-8")
+          checks = {
+              "FROM python:3.9-slim": "FROM python:3.9-slim" in t,
+              "pip install -r requirements.txt": "pip install" in t and "requirements.txt" in t,
+              "USER (non-root)": any(l.startswith("USER ") and l.split()[-1] != "root" for l in t.splitlines()),
+              "COPY src": "COPY src" in t,
+              "COPY migrations": "COPY migrations" in t,
+              "COPY alembic.ini": "COPY alembic.ini" in t,
+              "COPY docs": "COPY docs" in t,
+              "COPY assets/competition/scoring_rubric.json":
+                  "assets/competition/scoring_rubric.json" in t,
+              "HEALTHCHECK /api/health": "HEALTHCHECK" in t and "/api/health" in t,
+              "CMD run_demo.py": "CMD" in t and "run_demo.py" in t,
+              "0.0.0.0": "0.0.0.0" in t,
+          }
+          for k, v in checks.items():
+              print(("PASS " if v else "FAIL ") + k)
+          if not all(checks.values()):
+              raise SystemExit("Dockerfile static validation FAILED")
+          print("Dockerfile static validation PASSED")
+          PY
+
+  # ---------------------------------------------------------------------------
+  # 5) EXTERNAL / NOT PERFORMED — transparent gate, NEVER marked as passed.
+  #    These need a paid external visual/LLM model or proprietary, rights-cleared
+  #    teaching material. They are NOT part of the pass/fail gate above.
+  # ---------------------------------------------------------------------------
+  external_not_performed:
+    name: EXTERNAL / NOT PERFORMED (dependency conditions)
+    runs-on: ubuntu-22.04
+    needs: [static]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Document external-only tests (no false PASS)
+        run: |
+          echo "::group::External-dependency tests (intentionally NOT run here)"
+          echo "1) Real visual model E2E  -> needs V2_REAL_MODEL_CREDENTIAL_FILE + a paid vision API."
+          echo "   Independent run: python scripts/demo_phase02_multimodal.py (operator supplies credential file)."
+          echo "2) Real deepseek-flash router E2E -> needs a real credential file (backend-only)."
+          echo "   Independent run: python scripts/run_demo.py --credential-file <local-secret> --model deepseek-flash"
+          echo "3) Proprietary teaching-library RAG E2E -> needs rights-cleared assets/real/library.db"
+          echo "   mounted READ-ONLY + authorization.json; never bundled in CI."
+          echo "4) Real PostgreSQL + real model combined flow -> scripts/demo_round10_pg_flow.py"
+          echo "   (paid API + disposable PG; run only by an operator with both)."
+          echo "::endgroup::"
+          echo "RESULT: NOT PERFORMED (missing external prerequisites). Not marked as passed."
+          echo "This job does NOT gate the build; it exists so the report is honest."

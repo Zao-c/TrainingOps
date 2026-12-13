@@ -1,0 +1,21 @@
+golden_sha256 = 5cc96d8769b0b52d0619c8e0af49b8bdff11879fcf1ed05e5bb8e8bfb47ff0f3
+frozen_sha256 = 5cc96d8769b0b52d0619c8e0af49b8bdff11879fcf1ed05e5bb8e8bfb47ff0f3
+SHA_MATCH     = True
+
+======================================================================
+SPLIT DEV n= 30 k= 5 purpose= None sha_ok= True
+  baseline  Recall@5(recomputed by C) = 0.395833  [B reported = 0.395833]
+  improved  Recall@5(recomputed by C) = 0.312500  [B reported = 0.312500]
+  paired n=24 mean_delta=-0.083333 t=-1.282 p=0.1999 95%CI=[-0.2179,+0.0512] includes0=True
+  changed positive samples: 4 -> [('Q10', 1.0, 0.0), ('Q25', 0.5, 0.0), ('Q27', 0.0, 0.5), ('Q35', 1.0, 0.0)]
+  sign test wins=1 losses=3 p=0.6250
+  VERDICT: baseline wins
+
+======================================================================
+SPLIT TEST n= 30 k= 5 purpose= final_evaluation sha_ok= True
+  baseline  Recall@5(recomputed by C) = 0.515152  [B reported = 0.515152]
+  improved  Recall@5(recomputed by C) = 0.560606  [B reported = 0.560606]
+  paired n=22 mean_delta=+0.045455 t=1.449 p=0.1473 95%CI=[-0.0198,+0.1107] includes0=True
+  changed positive samples: 2 -> [('Q34', 0.5, 1.0), ('Q55', 0.5, 1.0)]
+  sign test wins=2 losses=0 p=0.5000
+  VERDICT: improved wins

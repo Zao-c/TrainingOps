@@ -1,0 +1,134 @@
+{
+ "gt_chunk": "REAL-doc_418d45c42eab58c6-48",
+ "variants": [
+  {
+   "query": "雷雨天巡视室外高压设备要穿什么？",
+   "len": 16,
+   "gt_in_candidates": true,
+   "gt_rank": 1,
+   "abstain": true,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS",
+   "detail": [
+    "雷雨天巡视室外高压设备要穿什"
+   ],
+   "n_citations": 0
+  },
+  {
+   "query": "巡视室外高压设备要穿什么？",
+   "len": 13,
+   "gt_in_candidates": true,
+   "gt_rank": 1,
+   "abstain": false,
+   "code": "HAS_EVIDENCE",
+   "detail": null,
+   "n_citations": 10
+  },
+  {
+   "query": "雷雨天巡视室外高压设备穿什么？",
+   "len": 15,
+   "gt_in_candidates": true,
+   "gt_rank": 1,
+   "abstain": true,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS",
+   "detail": [
+    "雷雨天巡视室外高压设备穿什"
+   ],
+   "n_citations": 0
+  },
+  {
+   "query": "雷雨天巡视高压设备要穿什么？",
+   "len": 14,
+   "gt_in_candidates": true,
+   "gt_rank": 1,
+   "abstain": true,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS",
+   "detail": [
+    "雷雨天巡视高压设备要穿什"
+   ],
+   "n_citations": 0
+  },
+  {
+   "query": "巡视室外高压设备穿什么？",
+   "len": 12,
+   "gt_in_candidates": true,
+   "gt_rank": 1,
+   "abstain": false,
+   "code": "HAS_EVIDENCE",
+   "detail": null,
+   "n_citations": 10
+  },
+  {
+   "query": "雷雨天巡视要穿什么？",
+   "len": 10,
+   "gt_in_candidates": true,
+   "gt_rank": 1,
+   "abstain": true,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS",
+   "detail": [
+    "雷雨天巡视要穿什"
+   ],
+   "n_citations": 0
+  },
+  {
+   "query": "雷雨天巡视高压设备穿什么？",
+   "len": 13,
+   "gt_in_candidates": true,
+   "gt_rank": 1,
+   "abstain": true,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS",
+   "detail": [
+    "雷雨天巡视高压设备穿什"
+   ],
+   "n_citations": 0
+  },
+  {
+   "query": "室外高压设备巡视穿什么？",
+   "len": 12,
+   "gt_in_candidates": true,
+   "gt_rank": 1,
+   "abstain": true,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS",
+   "detail": [
+    "室外高压设备巡视穿什"
+   ],
+   "n_citations": 0
+  },
+  {
+   "query": "雷雨天要穿绝缘靴吗？",
+   "len": 10,
+   "gt_in_candidates": true,
+   "gt_rank": 1,
+   "abstain": false,
+   "code": "HAS_EVIDENCE",
+   "detail": null,
+   "n_citations": 10
+  },
+  {
+   "query": "雷雨天巡视穿什么？",
+   "len": 9,
+   "gt_in_candidates": true,
+   "gt_rank": 1,
+   "abstain": true,
+   "code": "NOVEL_TERM_NOT_IN_CORPUS",
+   "detail": [
+    "雷雨天巡视穿什"
+   ],
+   "n_citations": 0
+  },
+  {
+   "query": "巡视高压设备穿什么？",
+   "len": 10,
+   "gt_in_candidates": true,
+   "gt_rank": 1,
+   "abstain": false,
+   "code": "HAS_EVIDENCE",
+   "detail": null,
+   "n_citations": 10
+  }
+ ],
+ "judge_decomposition": {
+  "雷雨天巡视室外高压设备要穿什么？": {
+   "find_unknown_terms": []
+  }
+ }
+}

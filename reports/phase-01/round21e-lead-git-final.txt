@@ -1,0 +1,13 @@
+=== Round 21-E Git Final State ===
+HEAD: f81cde81f5fc07a2c3511cafd4b7e00db5dc44bc
+HEAD short: f81cde8
+Branch: master
+Status (empty = clean):
+ M docs/HANDOFF.md
+?? reports/phase-01/round21e-lead-git-final.txt
+--- last 3 commits ---
+f81cde8 RAG-ANSWER-TRUST-05: add standalone handoff note
+8362051 RAG-ANSWER-TRUST-05 (lead closeout): unify final report to two-scope answer metrics, add E-G12 recheck, untrack 159MB db backup
+bafb86f RAG-ANSWER-TRUST-05: grounded answer generation, intent routing fix, and material eligibility
+--- frozen blind sha ---
+efcf01d7228b69650bf596bb948af088f7c4b88926501cd8c15480e30cfe78b1  evaluations/phase-05/rag_round07_blind.jsonl

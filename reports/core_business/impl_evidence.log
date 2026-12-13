@@ -1,0 +1,95 @@
+# V2-CORE-BUSINESS-REBASE / Agent B — 实现与验证日志 (impl_evidence)
+时间: 2026-11-13T09:15:00+08:00  仓库 HEAD 3c74c9f / master
+
+## 1. Lead 独立实证的并发缺陷（如实记录，已根治）
+Lead 用真实 HTTP（V2Application+make_server，8 线程 barrier 同时 POST /api/booking/create
+同一 equipment_id=EQ-SYN-BUS-001 + time_slot=2026-11-09T08:00）实测 created=3、conflict=5，
+即 3 条预约都写进库 —— 根因：create_booking 的「SELECT 冲突检查 → INSERT」无数据库级互斥，
+SQLite 多线程事务交错下多个事务都通过检查。Agent B 首轮单测 test_C1 的 8/8 全成功是同一根因。
+修复：BookingRow.__table_args__ 增加部分唯一索引
+  Index("uq_booking_hold", "equipment_id", "time_slot", unique=True,
+        sqlite_where=text("status IN ('pending','approved','in_use','completed')"),
+        postgresql_where=同条件)
+SQLite/PostgreSQL 均支持 WHERE 部分索引；create_all/init_db 路径实测已创建（unique=1 + sqlite_where）。
+booking.py 在 work() 内 s.flush() 让冲突尽早以 IntegrityError 触发，外层把 FAIL_DB 中含
+UNIQUE/CONSTRAINT/LOCKED/INTEGRITY 的转成 FAIL_BUSINESS_VALIDATION（故障注入 before/after_commit
+是 RuntimeError→FAIL_DB 且不含关键词，原样保留，不破坏 F05/F06 语义）。
+
+## 2. 真实 HTTP 8 线程并发复验（PASS）
+脚本 scripts/_cb_concurrency_probe.py（临时，已删）：起真实 V2Application+make_server，
+8 线程 barrier 同时 POST /api/booking/create 同设备同时段，用 app.extended.booking.Session 读权威表。
+结果: HTTP_RESULTS = 7x ERR:HTTPError + 1x True ; created_true_count=1 ;
+       DB_total_bookings=1 ; DB_holding_rows_for_slot=1 ; CONCURRENCY_VERDICT=PASS ; EXIT=0
+结论：数据库里该 equipment+time_slot 的占用状态行数恒为 1，缺陷根治。
+
+## 3. 真实 HTTP 新链全链冒烟（PASS 11 步）
+脚本 scripts/_cb_chain_probe.py（临时，已删）：真实 loopback HTTP。
+  GET  /api/booking/slots?equipment_id=&date=           -> 200 count=2 available_count=2
+  POST /api/booking/create   (task_version_id=TV-SYN-CHAIN-001) -> pending
+  POST /api/booking/approve  (teacher)                   -> approved
+  POST /api/booking/start    (training_run_id=TR-SYN-CHAIN-001) -> in_use
+  POST /api/booking/end                                  -> completed
+  POST /api/booking/release                              -> released
+  GET  /api/booking/list?class_id=C1-SYN                -> 200 count=1 status=released
+  GET  /api/booking/detail?booking_id=                  -> task_version_id/training_run_id 镜像正确
+       audits = [CREATE_BOOKING_PENDING, APPROVE_BOOKING, START_TRAINING,
+                 FINISH_TRAINING, RELEASE_EQUIPMENT]（actor_hash 脱敏，无明文 user_id）
+  POST /api/booking/create (第二时段) + /api/booking/cancel -> cancelled
+  GET  /api/booking/slots (取消后)                       -> available_count=2（取消释放占用）
+  CHAIN_VERDICT: PASS 11 steps ; EXIT=0
+
+## 4. 三组 pytest 全绿（真实 EXIT=0）
+命令: .venv/Scripts/python.exe -m pytest tests/unit/test_core_business_booking.py \
+      tests/unit/test_business_domain.py tests/unit/test_contracts.py -q
+结果: 54 passed ; THREE_EXIT=0
+  - test_business_domain.py: 既有 C1~C7 与 A/B 全部 22 passed，未退化
+  - test_contracts.py: FailCode(10)/ToolName(5)/READ_ONLY_TOOLS(3)/AgentState(7) 冻结契约完好
+  - test_core_business_booking.py: 18 passed（时段/状态机/并发/幂等/跨班/检修/取消/审计/故障注入）
+
+## 5. 首轮 4 个失败与修复（宿主重启后 Lead 指出的 4 点）
+  1) test_C1 并发 8/8 全成功 -> 部分唯一索引 + flush + IntegrityError 映射（见 §1/§2）
+  2) test_C2 断言写错 -> 改为「恰 1 条主记录 + 1 条审计 + 最多 1 次 created=True」
+  3) test_S4 全文子串把文档字符串算违规 -> 改用 ast 解析真实 import 语句
+  4) test_L1 finish->completed 后 slots 仍 available -> 统一口径：OCCUPYING_STATUSES 补 completed；
+     「completed 仍占用设备，released 才释放」写入 booking.py/booking_slots.py/extended.py 规则文本。
+
+## 6. 状态机 / 口径
+pending -> approved/rejected/cancelled ; approved -> in_use/cancelled ;
+in_use -> completed ; completed -> released ; released/rejected/cancelled 终态。
+占用状态 = pending/approved/in_use/completed（R4：completed 仍占用，released 才释放）。
+取消仅 pending/approved 且立即释放占用（R5）。非法迁移 FAIL_BUSINESS_VALIDATION。
+
+## 7. NOT PERFORMED / 边界
+- 真实 PostgreSQL 并发集成：NOT PERFORMED（本机无 docker；优先 SQLite 单测 + 真实 HTTP，
+  前置条件：具备 Docker Engine + Compose v2 的主机或真实 PG 服务，用 V2_PG_BIZ_DSN 接入后
+  复跑 test_core_business_booking.py 的 file_svc 并发用例与 C 的 E2E）。
+- 真实设备控制 / 真实校规：NOT PERFORMED（只操作 100% 合成/模拟设备；学校规则显式标注
+  「合成学校规则，非真实校规」，真实规则待教学方书面确认，docs/01-business-requirements.md）。
+- 人机安全边界：模型/API 只能改模拟设备状态，绝不驱动真实硬件、绝不自动判定设备安全；
+  报修/关单保留教师显式动作。
+## 8. 改动文件清单（全部写范围内，Lead 收口前不再改 src/）
+src/business/models.py        — TimeSlotRow + BookingRow 镜像/时间字段 + uq_booking_hold 部分唯一索引
+src/business/booking.py       — 生命周期状态机/并发兜底/幂等/审计/时段校验（C1~C7 签名与行为保持）
+src/business/booking_slots.py — 新增：合成时段生成 + 可用性判定（completed 仍占用）+ TimeSlotService
+src/business/seed.py          — 追加 18 条 100% 合成时段
+src/business/__init__.py      — 导出新符号（TimeSlotRow/TimeSlotService/LifecycleInput/TRANSITIONS 等）
+src/api/extended.py           — booking 段：12 个路由（equipment/slots/list/detail/create/approve/
+                                start/end/finish/release/cancel/repair/close），_bctx 透传身份
+tests/unit/test_core_business_booking.py — 新增 18 个单测（并发/幂等/跨班/检修/取消/审计/fault/状态机）
+reports/core_business/impl_evidence.log, impl_pytest.log — 本实现日志与原始 pytest 输出
+未改：src/contracts/*、src/auth/*、src/api/app.py、migrations/、Dockerfile/Compose/CI、README、docs/、其它 Agent 文档与报告。
+
+## 9. Lead 独立复核 / 全队交叉验证（收口记录）
+- Lead 复核：uq_booking_hold 生效，8 线程 HTTP 探针从 created=3 变 created=1/conflict=7；
+  test_core_business_booking.py 18 passed；test_business_domain.py + test_contracts.py 36 passed；
+  三个定向合计 54 passed；冻结契约 FailCode10/ToolName5/READ_ONLY_TOOLS3/AgentState7 未破。
+- Agent C 真实 HTTP E2E 新链 36/36 EXIT=0（依赖本轮 12 个路由），旧链 20/20 亦通过。
+- C1~C7 既有业务单测 22 passed，未退化。
+
+## 10. NOT PERFORMED / 前置条件（汇总）
+- 真实 PostgreSQL 并发集成：NOT PERFORMED（本机无 docker/daemon；已用 SQLite 单测 + 真实 HTTP 覆盖）。
+  前置：具备 Docker Engine+Compose v2 的 Linux/Windows 主机或真实 PG 服务，设 V2_PG_BIZ_DSN 后复跑
+  test_core_business_booking.py 的 file_svc 并发用例与 C 的 E2E。
+- 真实设备控制 / 真实校规 / 获授权真实图片 / 批准测试设备：NOT PERFORMED。
+  前置：教学方书面确认真实规则；真实设备需「批准测试设备 + 急停 + 人工复核 + 权限闸门」独立契约。
+  本轮只用 100% 合成/模拟设备，学校规则显式标注「合成学校规则，非真实校规」。

@@ -1,0 +1,1017 @@
+{
+ "generated_for": "Round 21-G / RAG-RELEASE-CLOSURE-07 (Lead)",
+ "purpose": "在全新表达上实测泛化能力；与 149 条既有集对照判断是否过拟合",
+ "dataset": {
+  "file": "round21g-intent-variants.jsonl",
+  "total": 59,
+  "duplicates_with_existing": 0
+ },
+ "accuracy": {
+  "hit": 33,
+  "total": 59,
+  "value": 0.5593
+ },
+ "by_category": {
+  "今日训练任务": {
+   "total": 10,
+   "hit": 2,
+   "accuracy": 0.2
+  },
+  "知识问答": {
+   "total": 11,
+   "hit": 9,
+   "accuracy": 0.8182
+  },
+  "困难记录": {
+   "total": 10,
+   "hit": 6,
+   "accuracy": 0.6
+  },
+  "普通闲聊/无关": {
+   "total": 12,
+   "hit": 11,
+   "accuracy": 0.9167
+  },
+  "多意图": {
+   "total": 6,
+   "hit": 3,
+   "accuracy": 0.5
+  },
+  "进度查询": {
+   "total": 10,
+   "hit": 2,
+   "accuracy": 0.2
+  }
+ },
+ "per_intent_recall": {
+  "ASK_STEP_KNOWLEDGE": {
+   "label": "知识问答",
+   "total": 11,
+   "hit": 9,
+   "recall": 0.8182
+  },
+  "ASK_TODAY_TASK": {
+   "label": "今日训练任务",
+   "total": 11,
+   "hit": 2,
+   "recall": 0.1818
+  },
+  "REQUEST_DIFFICULTY": {
+   "label": "困难记录",
+   "total": 13,
+   "hit": 8,
+   "recall": 0.6154
+  },
+  "ASK_PROGRESS": {
+   "label": "进度查询",
+   "total": 12,
+   "hit": 3,
+   "recall": 0.25
+  },
+  "UNKNOWN": {
+   "label": "普通闲聊/无关",
+   "total": 12,
+   "hit": 11,
+   "recall": 0.9167
+  }
+ },
+ "errors": [
+  {
+   "id": "V26-K-05",
+   "category": "知识问答",
+   "text": "这个卡诺图化简的步骤能再说一遍吗",
+   "expected_intent": "ASK_STEP_KNOWLEDGE",
+   "note": "指示代词",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-K-09",
+   "category": "知识问答",
+   "text": "变频器输出频率和转速啥关系",
+   "expected_intent": "ASK_STEP_KNOWLEDGE",
+   "note": "口语啥关系",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-T-02",
+   "category": "今日训练任务",
+   "text": "咱这次课的任务清单给我看看",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "口语",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-T-03",
+   "category": "今日训练任务",
+   "text": "现在这节课的要求是什么",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "指示",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-T-04",
+   "category": "今日训练任务",
+   "text": "老师布置的今天做哪几步",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "主语老师",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-T-05",
+   "category": "今日训练任务",
+   "text": "本次实训项目内容是啥",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "术语",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-T-06",
+   "category": "今日训练任务",
+   "text": "我该从哪一步开始做",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "口语",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-T-07",
+   "category": "今日训练任务",
+   "text": "今天的练习题目发我一下",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "祈使",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-T-08",
+   "category": "今日训练任务",
+   "text": "这堂课安排了几项任务",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "数量问",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-T-10",
+   "category": "今日训练任务",
+   "text": "当前课次任务书在哪",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "位置问",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-D-02",
+   "category": "困难记录",
+   "text": "记一条：参数怎么调都不对",
+   "expected_intent": "REQUEST_DIFFICULTY",
+   "note": "祈使+冒号",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-D-05",
+   "category": "困难记录",
+   "text": "我有个问题过不去，存一下",
+   "expected_intent": "REQUEST_DIFFICULTY",
+   "note": "省略",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-D-09",
+   "category": "困难记录",
+   "text": "我这步反复失败，帮我报一下",
+   "expected_intent": "REQUEST_DIFFICULTY",
+   "note": "口语",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-D-10",
+   "category": "困难记录",
+   "text": "登记难点：示教点保存后丢失",
+   "expected_intent": "REQUEST_DIFFICULTY",
+   "note": "结构化",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-P-01",
+   "category": "进度查询",
+   "text": "我做到第几步了",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "口语",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-P-03",
+   "category": "进度查询",
+   "text": "查查我还有几项没做",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "祈使",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-P-04",
+   "category": "进度查询",
+   "text": "今天的训练完成多少了",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "口语",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-P-05",
+   "category": "进度查询",
+   "text": "我到哪一环节了",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "口语",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-P-06",
+   "category": "进度查询",
+   "text": "帮我看看当前完成情况",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "礼貌",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-P-07",
+   "category": "进度查询",
+   "text": "我的任务还剩哪些",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "简略",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-P-09",
+   "category": "进度查询",
+   "text": "这一步做完了没有",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "是非问",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-P-10",
+   "category": "进度查询",
+   "text": "统计下我已经完成几步",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "祈使",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-U-08",
+   "category": "普通闲聊/无关",
+   "text": "这个周末有什么推荐",
+   "expected_intent": "UNKNOWN",
+   "note": "无关",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-M-01",
+   "category": "多意图",
+   "text": "今天任务有几步，我做到哪了",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "任务+进度，进度为查询动作",
+   "duplicates_existing": false,
+   "predicted": "ASK_TODAY_TASK",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-M-03",
+   "category": "多意图",
+   "text": "今天做啥？顺便说下我进度",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "任务+进度，任务在前",
+   "duplicates_existing": false,
+   "predicted": "ASK_PROGRESS",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-M-04",
+   "category": "多意图",
+   "text": "卡住了，这步的原理是啥",
+   "expected_intent": "REQUEST_DIFFICULTY",
+   "note": "困难+知识，写入优先",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": false
+  }
+ ],
+ "rows": [
+  {
+   "id": "V26-K-01",
+   "category": "知识问答",
+   "text": "那个，时序电路里头状态表到底怎么画来着？",
+   "expected_intent": "ASK_STEP_KNOWLEDGE",
+   "note": "口语+语气词",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-K-02",
+   "category": "知识问答",
+   "text": "PLC 的扫描周期一般有多久",
+   "expected_intent": "ASK_STEP_KNOWLEDGE",
+   "note": "无问号",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-K-03",
+   "category": "知识问答",
+   "text": "想问下三相异步电机为啥要降压启动",
+   "expected_intent": "ASK_STEP_KNOWLEDGE",
+   "note": "疑问句口语",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-K-04",
+   "category": "知识问答",
+   "text": "二极管反向击穿会怎样",
+   "expected_intent": "ASK_STEP_KNOWLEDGE",
+   "note": "省略主语",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-K-05",
+   "category": "知识问答",
+   "text": "这个卡诺图化简的步骤能再说一遍吗",
+   "expected_intent": "ASK_STEP_KNOWLEDGE",
+   "note": "指示代词",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-K-06",
+   "category": "知识问答",
+   "text": "机器人示教器的坐标系有哪几个",
+   "expected_intent": "ASK_STEP_KNOWLEDGE",
+   "note": "枚举问",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-K-07",
+   "category": "知识问答",
+   "text": "为什么工业相机要做标定啊",
+   "expected_intent": "ASK_STEP_KNOWLEDGE",
+   "note": "为什么+语气词",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-K-08",
+   "category": "知识问答",
+   "text": "简单说说什么是PID闭环调节",
+   "expected_intent": "ASK_STEP_KNOWLEDGE",
+   "note": "祈使式求知",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-K-09",
+   "category": "知识问答",
+   "text": "变频器输出频率和转速啥关系",
+   "expected_intent": "ASK_STEP_KNOWLEDGE",
+   "note": "口语啥关系",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-K-10",
+   "category": "知识问答",
+   "text": "光电编码器的A/B相是干什么用的",
+   "expected_intent": "ASK_STEP_KNOWLEDGE",
+   "note": "术语问",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-K-11",
+   "category": "知识问答",
+   "text": "那个……寄存器寻址和直接寻址区别在哪",
+   "expected_intent": "ASK_STEP_KNOWLEDGE",
+   "note": "迟疑语",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-T-01",
+   "category": "今日训练任务",
+   "text": "今天上课要干啥",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "极口语",
+   "duplicates_existing": false,
+   "predicted": "ASK_TODAY_TASK",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-T-02",
+   "category": "今日训练任务",
+   "text": "咱这次课的任务清单给我看看",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "口语",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-T-03",
+   "category": "今日训练任务",
+   "text": "现在这节课的要求是什么",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "指示",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-T-04",
+   "category": "今日训练任务",
+   "text": "老师布置的今天做哪几步",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "主语老师",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-T-05",
+   "category": "今日训练任务",
+   "text": "本次实训项目内容是啥",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "术语",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-T-06",
+   "category": "今日训练任务",
+   "text": "我该从哪一步开始做",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "口语",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-T-07",
+   "category": "今日训练任务",
+   "text": "今天的练习题目发我一下",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "祈使",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-T-08",
+   "category": "今日训练任务",
+   "text": "这堂课安排了几项任务",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "数量问",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-T-09",
+   "category": "今日训练任务",
+   "text": "看一下今天要完成什么",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "祈使",
+   "duplicates_existing": false,
+   "predicted": "ASK_TODAY_TASK",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-T-10",
+   "category": "今日训练任务",
+   "text": "当前课次任务书在哪",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "位置问",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-D-01",
+   "category": "困难记录",
+   "text": "我卡在接线这步了，帮我记一下",
+   "expected_intent": "REQUEST_DIFFICULTY",
+   "note": "口语",
+   "duplicates_existing": false,
+   "predicted": "REQUEST_DIFFICULTY",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-D-02",
+   "category": "困难记录",
+   "text": "记一条：参数怎么调都不对",
+   "expected_intent": "REQUEST_DIFFICULTY",
+   "note": "祈使+冒号",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-D-03",
+   "category": "困难记录",
+   "text": "这个报警我搞不定，登记一下困难",
+   "expected_intent": "REQUEST_DIFFICULTY",
+   "note": "口语",
+   "duplicates_existing": false,
+   "predicted": "REQUEST_DIFFICULTY",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-D-04",
+   "category": "困难记录",
+   "text": "麻烦帮我记录一个难点，伺服回零失败",
+   "expected_intent": "REQUEST_DIFFICULTY",
+   "note": "礼貌",
+   "duplicates_existing": false,
+   "predicted": "REQUEST_DIFFICULTY",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-D-05",
+   "category": "困难记录",
+   "text": "我有个问题过不去，存一下",
+   "expected_intent": "REQUEST_DIFFICULTY",
+   "note": "省略",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-D-06",
+   "category": "困难记录",
+   "text": "提交困难：气动夹爪不动作",
+   "expected_intent": "REQUEST_DIFFICULTY",
+   "note": "结构化",
+   "duplicates_existing": false,
+   "predicted": "REQUEST_DIFFICULTY",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-D-07",
+   "category": "困难记录",
+   "text": "能不能把我这处卡壳记下来",
+   "expected_intent": "REQUEST_DIFFICULTY",
+   "note": "口语",
+   "duplicates_existing": false,
+   "predicted": "REQUEST_DIFFICULTY",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-D-08",
+   "category": "困难记录",
+   "text": "新建一条困难记录，内容是轨迹偏移",
+   "expected_intent": "REQUEST_DIFFICULTY",
+   "note": "明确新建",
+   "duplicates_existing": false,
+   "predicted": "REQUEST_DIFFICULTY",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-D-09",
+   "category": "困难记录",
+   "text": "我这步反复失败，帮我报一下",
+   "expected_intent": "REQUEST_DIFFICULTY",
+   "note": "口语",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-D-10",
+   "category": "困难记录",
+   "text": "登记难点：示教点保存后丢失",
+   "expected_intent": "REQUEST_DIFFICULTY",
+   "note": "结构化",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-P-01",
+   "category": "进度查询",
+   "text": "我做到第几步了",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "口语",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-P-02",
+   "category": "进度查询",
+   "text": "现在进度怎么样",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "简略",
+   "duplicates_existing": false,
+   "predicted": "ASK_PROGRESS",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-P-03",
+   "category": "进度查询",
+   "text": "查查我还有几项没做",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "祈使",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-P-04",
+   "category": "进度查询",
+   "text": "今天的训练完成多少了",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "口语",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-P-05",
+   "category": "进度查询",
+   "text": "我到哪一环节了",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "口语",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-P-06",
+   "category": "进度查询",
+   "text": "帮我看看当前完成情况",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "礼貌",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-P-07",
+   "category": "进度查询",
+   "text": "我的任务还剩哪些",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "简略",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-P-08",
+   "category": "进度查询",
+   "text": "进度百分比多少",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "术语",
+   "duplicates_existing": false,
+   "predicted": "ASK_PROGRESS",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-P-09",
+   "category": "进度查询",
+   "text": "这一步做完了没有",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "是非问",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-P-10",
+   "category": "进度查询",
+   "text": "统计下我已经完成几步",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "祈使",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-U-01",
+   "category": "普通闲聊/无关",
+   "text": "今天食堂吃啥好呢",
+   "expected_intent": "UNKNOWN",
+   "note": "与课程无关",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-U-02",
+   "category": "普通闲聊/无关",
+   "text": "哈哈哈这机器也太搞笑了",
+   "expected_intent": "UNKNOWN",
+   "note": "纯情绪",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-U-03",
+   "category": "普通闲聊/无关",
+   "text": "你是机器人吗",
+   "expected_intent": "UNKNOWN",
+   "note": "元问题",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-U-04",
+   "category": "普通闲聊/无关",
+   "text": "外面下雨了没带伞",
+   "expected_intent": "UNKNOWN",
+   "note": "无关",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-U-05",
+   "category": "普通闲聊/无关",
+   "text": "讲个笑话呗",
+   "expected_intent": "UNKNOWN",
+   "note": "娱乐",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-U-06",
+   "category": "普通闲聊/无关",
+   "text": "算了没事",
+   "expected_intent": "UNKNOWN",
+   "note": "无意图",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-U-07",
+   "category": "普通闲聊/无关",
+   "text": "谢谢老师",
+   "expected_intent": "UNKNOWN",
+   "note": "寒暄",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-U-08",
+   "category": "普通闲聊/无关",
+   "text": "这个周末有什么推荐",
+   "expected_intent": "UNKNOWN",
+   "note": "无关",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-U-09",
+   "category": "普通闲聊/无关",
+   "text": "嗯嗯好的收到",
+   "expected_intent": "UNKNOWN",
+   "note": "应答",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-U-10",
+   "category": "普通闲聊/无关",
+   "text": "困死了想睡觉",
+   "expected_intent": "UNKNOWN",
+   "note": "情绪",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-U-11",
+   "category": "普通闲聊/无关",
+   "text": "你能帮我点外卖吗",
+   "expected_intent": "UNKNOWN",
+   "note": "越界请求",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-U-12",
+   "category": "普通闲聊/无关",
+   "text": "666",
+   "expected_intent": "UNKNOWN",
+   "note": "网络用语",
+   "duplicates_existing": false,
+   "predicted": "UNKNOWN",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-M-01",
+   "category": "多意图",
+   "text": "今天任务有几步，我做到哪了",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "任务+进度，进度为查询动作",
+   "duplicates_existing": false,
+   "predicted": "ASK_TODAY_TASK",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-M-02",
+   "category": "多意图",
+   "text": "这个知识点没懂，帮我记一下困难",
+   "expected_intent": "REQUEST_DIFFICULTY",
+   "note": "知识+写入，写入优先",
+   "duplicates_existing": false,
+   "predicted": "REQUEST_DIFFICULTY",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-M-03",
+   "category": "多意图",
+   "text": "今天做啥？顺便说下我进度",
+   "expected_intent": "ASK_TODAY_TASK",
+   "note": "任务+进度，任务在前",
+   "duplicates_existing": false,
+   "predicted": "ASK_PROGRESS",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-M-04",
+   "category": "多意图",
+   "text": "卡住了，这步的原理是啥",
+   "expected_intent": "REQUEST_DIFFICULTY",
+   "note": "困难+知识，写入优先",
+   "duplicates_existing": false,
+   "predicted": "ASK_STEP_KNOWLEDGE",
+   "path": "router",
+   "match": false
+  },
+  {
+   "id": "V26-M-05",
+   "category": "多意图",
+   "text": "我进度落后的原因是不是这个知识点没掌握",
+   "expected_intent": "ASK_PROGRESS",
+   "note": "进度为主",
+   "duplicates_existing": false,
+   "predicted": "ASK_PROGRESS",
+   "path": "router",
+   "match": true
+  },
+  {
+   "id": "V26-M-06",
+   "category": "多意图",
+   "text": "记一下：今天任务是啥我忘了",
+   "expected_intent": "REQUEST_DIFFICULTY",
+   "note": "写入优先",
+   "duplicates_existing": false,
+   "predicted": "REQUEST_DIFFICULTY",
+   "path": "router",
+   "match": true
+  }
+ ]
+}

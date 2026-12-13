@@ -1,0 +1,78 @@
+=== D-05 REAL PostgreSQL backup/restore drill ===
+server: postgresql://postgres:***@127.0.0.1:8887/postgres
+pg_dump: D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\pgserver\pginstall\bin\pg_dump.exe / pg_restore: D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\pgserver\pginstall\bin\pg_restore.exe
+D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+[EVIDENCE] source_db_encoding = UTF8
+
+[EVIDENCE] source_table_counts = {"alembic_version_business": 1, "alembic_version_core": 1, "anomaly_reports": 0, "anomaly_verifications": 0, "audit_anomalies": 0, "audit_bookings": 0, "audit_records": 6, "audit_verifications": 0, "auth_login_attempts": 0, "auth_sessions": 0, "bookings": 0, "checkpoint_blobs": 0, "checkpoint_migrations": 10, "checkpoint_writes": 0, "checkpoints": 1, "course_grants": 0, "difficulty_records": 0, "enrollments": 4, "equipment": 0, "material_grants": 0, "material_refs": 0, "material_shares": 0, "published_tasks": 1, "repair_tickets": 0, "task_claims": 1, "task_review_records": 1, "training_progress_events": 1, "training_runs": 1, "users": 5, "verification_records": 0}
+
+[EVIDENCE] source_fingerprints = {"audit_records": {"columns": ["id", "record_id", "operation_id", "actor_hash", "action", "trace_id", "created_at"], "rows": 6, "sha256": "50456828b309d105"}, "auth_sessions": {"columns": ["id", "session_id", "token_hash", "user_id", "tenant_id", "role", "created_at", "expires_at", "revoked_at", "last_seen_at", "client_hint"], "rows": 0, "sha256": "e3b0c44298fc1c14"}, "checkpoints": {"columns": ["thread_id", "checkpoint_ns", "checkpoint_id", "parent_checkpoint_id", "type", "checkpoint", "metadata"], "rows": 1, "sha256": "0443d4a0f9efdec1"}, "enrollments": {"columns": ["id", "user_id", "class_id", "role", "tenant_id"], "rows": 4, "sha256": "8ad21cfc8b8550e5"}, "published_tasks": {"columns": ["id", "task_version_id", "published_task_id", "class_id", "goal", "steps_json", "material_refs_json", "version", "task_id", "title", "course_code", "requirements", "deadline", "status", "created_by", "tenant_id", "created_at", "published_at"], "rows": 1, "sha256": "21fe5b2319992fd1"}, "task_claims": {"columns": ["id", "claim_id", "operation_id", "user_id", "tenant_id", "class_id", "task_version_id", "published_task_id", "training_run_id", "status", "claimed_at", "submitted_at"], "rows": 1, "sha256": "4e4e63a0fbfccf19"}, "task_review_records": {"columns": ["id", "review_id", "operation_id", "batch_id", "claim_id", "class_id", "task_version_id", "user_id", "verdict", "comment", "reviewer_user_id", "reviewer_hash", "created_at"], "rows": 1, "sha256": "0a6d2ab963e39587"}, "training_progress_events": {"columns": ["id", "event_id", "operation_id", "training_run_id", "user_id", "task_version_id", "step_no", "event", "note", "created_at"], "rows": 1, "sha256": "54b17fe2bd6809d6"}, "users": {"columns": ["id", "user_id", "username", "password_hash", "role", "tenant_id", "status", "display_name", "created_at", "updated_at", "password_changed_at"], "rows": 5, "sha256": "5bbb84ce66fbc26f"}}
+
+[CMD] D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\pgserver\pginstall\bin\pg_dump.exe -h 127.0.0.1 -p 8887 -U postgres -d v2_d05_bak_src -Fc -f C:\Users\Lenovo\AppData\Local\Temp\d05_pg_isolated\d05_backup.dump
+[EXIT] 0
+
+[EVIDENCE] dump_file_bytes = 89505
+
+[CMD] D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\pgserver\pginstall\bin\pg_restore.exe -l C:\Users\Lenovo\AppData\Local\Temp\d05_pg_isolated\d05_backup.dump
+[EXIT] 0
+[OUTPUT] _op postgres
+2693; 1259 21179 INDEX public ix_auth_attempt_time postgres
+2694; 1259 21178 INDEX public ix_auth_attempt_user_time postgres
+2685; 1259 21166 INDEX public ix_auth_session_expires postgres
+2686; 1259 21165 INDEX public ix_auth_session_user postgres
+2728; 1259 21248 INDEX public ix_booking_class postgres
+2729; 1259 21249 INDEX public ix_booking_slot postgres
+2648; 1259 21100 INDEX public ix_claim_task postgres
+2627; 1259 21046 INDEX public ix_course_grant_class postgres
+2630; 1259 21063 INDEX public ix_material_grant_class postgres
+2631; 1259 21064 INDEX public ix_material_grant_doc postgres
+2607; 1259 21009 INDEX public ix_material_task postgres
+2657; 1259 21115 INDEX public ix_progress_run postgres
+2612; 1259 21083 INDEX public ix_published_task_class postgres
+2664; 1259 21134 INDEX public ix_review_claim postgres
+2665; 1259 21132 INDEX public ix_review_class postgres
+2666; 1259 21133 INDEX public ix_review_task postgres
+2675; 1259 21151 INDEX public ix_user_status postgres
+2676; 1259 21150 INDEX public ix_user_tenant postgres
+2738; 1259 21283 INDEX public ix_verification_class postgres
+2739; 1259 21284 INDEX public ix_verification_record postgres
+
+
+[EVIDENCE] restore_target = brand-new isolated database v2_d05_bak_dst (ENCODING UTF8 TEMPLATE template0)
+
+[CMD] D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\pgserver\pginstall\bin\pg_restore.exe -h 127.0.0.1 -p 8887 -U postgres -d v2_d05_bak_dst --no-owner --no-privileges C:\Users\Lenovo\AppData\Local\Temp\d05_pg_isolated\d05_backup.dump
+[EXIT] 0
+
+[EVIDENCE] restored_table_counts = {"alembic_version_business": 1, "alembic_version_core": 1, "anomaly_reports": 0, "anomaly_verifications": 0, "audit_anomalies": 0, "audit_bookings": 0, "audit_records": 6, "audit_verifications": 0, "auth_login_attempts": 0, "auth_sessions": 0, "bookings": 0, "checkpoint_blobs": 0, "checkpoint_migrations": 10, "checkpoint_writes": 0, "checkpoints": 1, "course_grants": 0, "difficulty_records": 0, "enrollments": 4, "equipment": 0, "material_grants": 0, "material_refs": 0, "material_shares": 0, "published_tasks": 1, "repair_tickets": 0, "task_claims": 1, "task_review_records": 1, "training_progress_events": 1, "training_runs": 1, "users": 5, "verification_records": 0}
+
+[EVIDENCE] table_sets_equal = True
+
+[EVIDENCE] row_counts_equal = True
+
+[EVIDENCE] fingerprints_equal = True
+
+[EVIDENCE] restored_fingerprints = {"audit_records": {"columns": ["id", "record_id", "operation_id", "actor_hash", "action", "trace_id", "created_at"], "rows": 6, "sha256": "50456828b309d105"}, "auth_sessions": {"columns": ["id", "session_id", "token_hash", "user_id", "tenant_id", "role", "created_at", "expires_at", "revoked_at", "last_seen_at", "client_hint"], "rows": 0, "sha256": "e3b0c44298fc1c14"}, "checkpoints": {"columns": ["thread_id", "checkpoint_ns", "checkpoint_id", "parent_checkpoint_id", "type", "checkpoint", "metadata"], "rows": 1, "sha256": "0443d4a0f9efdec1"}, "enrollments": {"columns": ["id", "user_id", "class_id", "role", "tenant_id"], "rows": 4, "sha256": "8ad21cfc8b8550e5"}, "published_tasks": {"columns": ["id", "task_version_id", "published_task_id", "class_id", "goal", "steps_json", "material_refs_json", "version", "task_id", "title", "course_code", "requirements", "deadline", "status", "created_by", "tenant_id", "created_at", "published_at"], "rows": 1, "sha256": "21fe5b2319992fd1"}, "task_claims": {"columns": ["id", "claim_id", "operation_id", "user_id", "tenant_id", "class_id", "task_version_id", "published_task_id", "training_run_id", "status", "claimed_at", "submitted_at"], "rows": 1, "sha256": "4e4e63a0fbfccf19"}, "task_review_records": {"columns": ["id", "review_id", "operation_id", "batch_id", "claim_id", "class_id", "task_version_id", "user_id", "verdict", "comment", "reviewer_user_id", "reviewer_hash", "created_at"], "rows": 1, "sha256": "0a6d2ab963e39587"}, "training_progress_events": {"columns": ["id", "event_id", "operation_id", "training_run_id", "user_id", "task_version_id", "step_no", "event", "note", "created_at"], "rows": 1, "sha256": "54b17fe2bd6809d6"}, "users": {"columns": ["id", "user_id", "username", "password_hash", "role", "tenant_id", "status", "display_name", "created_at", "updated_at", "password_changed_at"], "rows": 5, "sha256": "5bbb84ce66fbc26f"}}
+
+[EVIDENCE] restored_alembic_versions = ('c9d1e5f2a3b4', '92c3f41da314')
+
+[EVIDENCE] restored_unique_constraints = ['task_claims_claim_id_key', 'task_claims_operation_id_key', 'uq_claim_user_task']
+
+[EVIDENCE] restored_login_ok = True
+
+[EVIDENCE] restored_principal = {'user_hash': 'c7821712b076', 'role': 'student', 'tenant_id': 'TEN-SYN', 'class_scope_ids': ['C1-SYN'], 'session_id': 'SES-c51d71b69c4244e4', 'display_name': '', 'expires_at': '2026-11-13T02:24:54+00:00'}
+
+[EVIDENCE] restored_teacher_scope = ['C1-SYN']
+
+[EVIDENCE] restored_business_state = (1, 1, 1, 7)
+
+[EVIDENCE] checkpoint_rows_restored = 1
+
+[EVIDENCE] CHECKPOINT_POLICY = use pg_dump -Fc while the API is quiesced;
+  PostgresSaver.setup() is idempotent (CREATE TABLE IF NOT EXISTS), so a
+  restored DB can always re-init its checkpoint schema. For a HOT backup
+  use --exclude-table-data=checkpoints plus saver.setup() after restore.
+
+=== DRILL RESULT: PASS (all assertions green) ===
+EXIT_CODE=0

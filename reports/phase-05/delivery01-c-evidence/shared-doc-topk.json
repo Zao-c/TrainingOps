@@ -1,0 +1,41 @@
+{
+  "shared_doc_course": "ELEC",
+  "elec_safe_indexed_docs_C1": 122,
+  "elec_safe_indexed_docs_total": 158,
+  "shared_fts_hits_for_jiangao": 3,
+  "C1_jiangao_limit_20": {
+    "n": 20,
+    "shared_present": false,
+    "shared_positions": []
+  },
+  "C1_jiangao_limit_200": {
+    "n": 163,
+    "shared_present": true,
+    "shared_positions": [
+      79,
+      161,
+      162
+    ]
+  },
+  "C1_jiangao_limit_2000": {
+    "n": 163,
+    "shared_present": true,
+    "shared_positions": [
+      79,
+      161,
+      162
+    ]
+  },
+  "C1_precise_Week01_电子技术_电子专业_V2.2": {
+    "n": 20,
+    "shared_present": true
+  },
+  "C1_precise_KCL_KVL": {
+    "n": 2,
+    "shared_present": true
+  },
+  "C1_precise_教师自己预习": {
+    "n": 20,
+    "shared_present": true
+  }
+}

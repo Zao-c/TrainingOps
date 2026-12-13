@@ -1,0 +1,15 @@
+{
+  "total": 25,
+  "passed": 20,
+  "failed": 5,
+  "failed_steps": [
+    "E03_probe_new_route_slots",
+    "E03_probe_new_route_list",
+    "E03_probe_new_route_detail",
+    "E04_new_chain_ready",
+    "N00_NEW_CHAIN_NOT_READY"
+  ],
+  "new_chain_ready": false,
+  "backend": "real loopback HTTP + SQLite business DB (LOCAL SUBSTITUTE)",
+  "ts": "2026-11-12T23:41:34.760655+00:00"
+}

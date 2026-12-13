@@ -1,0 +1,11 @@
+=== V2_PG env NAMES only ===
+(no V2_PG_* variables present)
+=== pg_isready ===
+niu: line 1: pg_isready: command not found
+pg_isready unavailable/not-ready
+=== 5432 listener ===
+NO 5432 LISTENER
+=== DSN presence (names only) ===
+NO_DSN_NOT_PERFORMED
+
+CONCLUSION: PostgreSQL integration NOT PERFORMED (no V2_PG_* DSN; no credential file read; no pg_hba.conf edit; no fake DSN).

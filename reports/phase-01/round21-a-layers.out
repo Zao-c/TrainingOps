@@ -1,0 +1,38 @@
+{
+ "n_answerable": 69,
+ "classification": {
+  "OK_top3": 37,
+  "E04_RANK_BEYOND_K": 23,
+  "E03b_ABSTAIN_KILLED": 3,
+  "E03a_RETRIEVAL_MISS": 6
+ },
+ "by_course": {
+  "ELEC": {
+   "n": 16,
+   "ok_top3": 6,
+   "recall3": 0.375
+  },
+  "RAG-V1": {
+   "n": 17,
+   "ok_top3": 11,
+   "recall3": 0.6471
+  },
+  "ROB-OP": {
+   "n": 13,
+   "ok_top3": 11,
+   "recall3": 0.8462
+  },
+  "PLAN-918": {
+   "n": 7,
+   "ok_top3": 2,
+   "recall3": 0.2857
+  },
+  "ROB-OFL": {
+   "n": 16,
+   "ok_top3": 7,
+   "recall3": 0.4375
+  }
+ },
+ "n_no_answer": 35,
+ "no_answer_false_answer": 23
+}

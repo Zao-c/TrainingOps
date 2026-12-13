@@ -1,0 +1,7 @@
+# Integrity checks hash these files as bytes. Preserve the committed form on checkout.
+/docs/handoff/_snapshot/HANDOFF.original.md -text
+/docs/handoff/rounds/*.md -text
+/evaluations/phase-02/rag_quality_golden.jsonl -text
+/evaluations/phase-03/rag_quality_golden.jsonl -text
+/evaluations/phase-04/rag_round06_blind.jsonl -text
+/evaluations/phase-05/rag_round07_blind.jsonl -text

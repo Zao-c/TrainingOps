@@ -1,0 +1,9 @@
+<ASSET_BASE>\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+HTTP_EVIDENCE base=http://127.0.0.1:5923 real_db_bytes=159940608
+{"query": "示教器是什么", "expected_intent": "ASK_STEP_KNOWLEDGE", "http_status": 200, "intent": "ASK_STEP_KNOWLEDGE", "retrieval_status": "HIT", "n_rag_citations": 3, "first_chunk_id": "REAL-doc_1b2417ca19390b41-59", "check": "PASS"}
+{"query": "9V 电源点亮 LED 压降按多少算", "expected_intent": "ASK_STEP_KNOWLEDGE", "http_status": 200, "intent": "ASK_STEP_KNOWLEDGE", "retrieval_status": "HIT", "n_rag_citations": 3, "first_chunk_id": "REAL-doc_40286cefbd4a467b-4", "check": "PASS"}
+{"query": "二极管为啥只能一个方向通电", "expected_intent": "ASK_STEP_KNOWLEDGE", "http_status": 200, "intent": "ASK_STEP_KNOWLEDGE", "retrieval_status": "HIT", "n_rag_citations": 3, "first_chunk_id": "REAL-doc_6b9589eccd42a953-14", "check": "PASS"}
+{"query": "整流滤波稳压如何理解", "expected_intent": "ASK_STEP_KNOWLEDGE", "http_status": 200, "intent": "ASK_STEP_KNOWLEDGE", "retrieval_status": "HIT", "n_rag_citations": 3, "first_chunk_id": "REAL-doc_a418fea4ab78483f-1", "check": "PASS"}
+{"query": "我今天训练遇到困难帮我记录", "expected_intent": "REQUEST_DIFFICULTY", "http_status": 200, "intent": "REQUEST_DIFFICULTY", "retrieval_status": null, "n_rag_citations": 0, "first_chunk_id": null, "check": "PASS"}
+OVERALL=PASS

@@ -1,0 +1,1244 @@
+"""V2 学生端 / 教师端 HTTP 层（本地演示，零 Web 框架依赖）。
+
+真实业务范围：把「服务端注入身份 → LangGraph Agent → 5 工具 → SQLite 业务库
+→ 持久 Checkpoint → 脱敏 Trace」暴露成可点击的页面与 JSON 接口。
+
+本地替代声明：
+- Web 框架用 Python 标准库 http.server.ThreadingHTTPServer（未安装 FastAPI，
+  也不新增依赖），认证用「服务端预置的演示会话表」，绝不是生产鉴权。
+- 业务库默认是 SQLite 文件、Checkpointer 默认是 SqliteSaver；配好 V2_PG_* 后
+  两者都换成真实 PostgreSQL 16（第十轮 56/56 端到端已证明），路由可注入真实
+  deepseek-flash（第十/十一轮已跑）。没有配置时一律按本地替代口径表述。
+  知识检索默认接入真实教学资产库（仅 SAFE 内容、原件/转换副本显式标注来源）；
+  仍未闭环的是：生产级鉴权与前端、真实图片语义索引、逐班课程授权映射。
+- 身份绝对不接受请求体传入：请求体出现任何 IDENTITY_FIELDS 立即 FAIL_SCHEMA
+  + FAIL_AUTHZ（P01-F11），服务端按 X-Session-Token 查表注入 TrustedContext。
+"""
+from __future__ import annotations
+import json
+import os
+import threading
+import uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any, Dict, Optional, Tuple
+from urllib.parse import parse_qs, urlsplit
+
+from src.contracts import (
+    ContractError, FailCode, ConfirmAction, TrustedContext, IDENTITY_FIELDS,
+    JsonlTraceSink,
+)
+from src.persistence import (
+    make_engine, make_session_factory, init_db, seed_synthetic_p01,
+    TrainingRepository,
+)
+from src.persistence.seed import SYN
+from src.persistence import target as TGT
+from src.tools import dispatch
+from src.tools.runtime import ToolRuntime
+from src.agent.graph import build_graph
+from src.agent.checkpointer import make_checkpointer
+from src.agent.nodes import DeterministicRouter
+from langgraph.types import Command
+from src.api.main_page import MAIN_HTML
+from src.api.extended import ExtendedHandlers
+from src.api.library_api import LibraryHandlers
+from src.rag.source import (DEFAULT_RAG_SOURCE, build_rag_service,
+                            library_available, resolve_rag_source)
+from src.authz import (MATERIAL_SCOPE_CONTRACT_VERSION, material_scope_provisioned,
+                      resolve_material_scope)
+from src.api import classes as CLS
+
+# 演示会话：token -> (user_id, role, class_scope_ids, training_run_id, task_version_id, label)
+# 100% 合成，无凭据。服务端保存，客户端只能提交 token，不能提交身份字段。
+DEMO_SESSIONS: Dict[str, Dict[str, Any]] = {
+    "demo-student-a": {"user_id": SYN["student_a"], "role": "student",
+                       "class_scope_ids": [SYN["class_1"]],
+                       "training_run_id": SYN["run_a"], "task_version_id": SYN["task_version"],
+                       "label": "学生甲（C1-SYN，本班）"},
+    "demo-student-b": {"user_id": SYN["student_b"], "role": "student",
+                       "class_scope_ids": [SYN["class_2"]],
+                       "training_run_id": SYN["run_b"], "task_version_id": "TV-SYN-OTHER-CLASS",
+                       "label": "学生乙（C2-SYN，跨班）"},
+    "demo-teacher-1": {"user_id": SYN["teacher"], "role": "teacher",
+                       "class_scope_ids": [SYN["class_1"]],
+                       "training_run_id": "", "task_version_id": SYN["task_version"],
+                       "label": "负责教师（仅 C1-SYN）"},
+    # RAG-AUTHZ-HARDEN-03：唯一一个能看到全库聚合面（stats / authorization）并能
+    # 管理课程授权与单文档授权的角色。注意：admin **不是**检索旁路——它的
+    # /api/library/search 仍然受 class_scope_ids 约束（见契约 §1.2）。
+    "demo-admin-1": {"user_id": "U-SYN-ADMIN", "role": "admin",
+                     "class_scope_ids": [SYN["class_1"]],
+                     "training_run_id": "", "task_version_id": SYN["task_version"],
+                     "label": "管理员（授权管理 + 全库聚合，检索仍受班级约束）"},
+}
+
+STATUS_BY_FAIL: Dict[str, int] = {
+    "FAIL_AUTHZ": 403, "FAIL_PERMISSION_EXPIRED": 403,
+    "FAIL_SCHEMA": 400, "FAIL_NOT_FOUND": 404,
+    "FAIL_BUSINESS_VALIDATION": 400, "FAIL_VERSION_CONFLICT": 409,
+    "FAIL_DUPLICATE_OPERATION": 409, "FAIL_LLM_ROUTE": 422,
+    "FAIL_TIMEOUT": 504, "FAIL_DB": 500,
+}
+
+STUDENT_HTML = """<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>V2 学生端 · 本地演示</title>
+<style>
+body{font-family:system-ui,"Microsoft YaHei",sans-serif;max-width:980px;margin:24px auto;padding:0 16px;color:#1f2937}
+h1{font-size:22px} h3{font-size:15px;margin-top:22px}
+.note{background:#fff7ed;border-left:4px solid #f59e0b;padding:10px 14px;font-size:13px;line-height:1.7}
+label{display:inline-block;margin:8px 12px 8px 0;font-size:13px}
+select,input{padding:5px 8px;font-size:13px;border:1px solid #cbd5e1;border-radius:5px}
+button{margin:4px 6px 4px 0;padding:7px 12px;font-size:13px;border:1px solid #2563eb;background:#eff6ff;color:#1d4ed8;border-radius:6px;cursor:pointer}
+button.warn{border-color:#dc2626;background:#fef2f2;color:#b91c1c}
+button.ok{border-color:#16a34a;background:#f0fdf4;color:#15803d}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;max-height:340px;font-size:12px;line-height:1.5}
+.steps{font-size:13px;color:#475569;line-height:1.9}
+.flow{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #2563eb;padding:10px 16px;font-size:13px;line-height:1.9;color:#334155;margin:10px 0}
+.flow ol{margin:6px 0 0 18px;padding:0}
+.flow li{margin:3px 0}
+.feedback{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 14px;font-size:13px;line-height:1.8;white-space:pre-wrap;margin:10px 0}
+code{background:#e2e8f0;padding:1px 5px;border-radius:4px}
+.badge{margin:10px 0;padding:9px 13px;border-radius:7px;font-size:13px;line-height:1.7;border:1px solid #cbd5e1;background:#f8fafc}
+.badge.real{border-color:#16a34a;background:#f0fdf4;color:#15803d}
+.badge.local{border-color:#f59e0b;background:#fffbeb;color:#b45309}
+.badge.degraded{border-color:#dc2626;background:#fef2f2;color:#b91c1c}
+.answer{background:#f1f5f9;border-left:4px solid #2563eb;padding:10px 14px;font-size:13px;line-height:1.8;white-space:pre-wrap;margin:10px 0}
+.source{background:#f0f9ff;border-left:4px solid #0284c7;padding:10px 14px;font-size:13px;line-height:1.8;white-space:pre-wrap;margin:10px 0}
+.safety{background:#fef2f2;border-left:4px solid #dc2626;padding:10px 14px;font-size:13px;line-height:1.8;white-space:pre-wrap;margin:10px 0;font-weight:600}
+</style></head><body>
+<h1>V2 学生端 · 最小 Agent 闭环（本地演示）</h1>
+<div id="badge" class="badge">正在检测当前使用的大脑…</div>
+<p class="note"><b>本地演示，不是生产系统。</b> 会话由服务端预置的演示表注入，页面只能提交 token，
+不能提交 user_id / role 等身份字段（提交会被拒绝，P01-F11）。业务库是 SQLite、Checkpoint 是
+SqliteSaver —— 均为<b>本地替代</b>，不代表真实 PostgreSQL 验收。业务记录与身份仍是合成数据；
+<b>知识检索默认接入真实教学资产库</b>（只返回 SAFE 内容，原始来源路径、实际检索副本、页码与
+图片 ID 均可回查；Office 转换副本显式标注，不冒充原始 PPT/Word）。页面与响应不含任何学生信息、
+凭据或未经审核的原始图片。真实模型密钥只在后端读取，绝不出现在本页源码或响应里。</p>
+<div>
+<label>演示会话 <select id="token">
+<option value="demo-student-a">学生甲（C1-SYN，本班）</option>
+<option value="demo-student-b">学生乙（C2-SYN，跨班）</option>
+<option value="demo-teacher-1">负责教师（仅 C1-SYN）</option>
+</select></label>
+<label>线程 ID <input id="thread" value="TH-DEMO-001" size="22"></label>
+</div>
+<div class="flow">
+<b>课堂操作流程（按顺序）：</b>
+<ol>
+<li><b>看课堂任务</b>：点「1 今天要做什么」，拿到当前已发布课次的版本、目标与步骤（只读工具 get_lesson_task）。</li>
+<li><b>问 AI 求助</b>：点「2 查当前课次资料」或底部「6 继续追问」，回答正文只来自本课次<b>已授权</b>资料；
+下方会标注本轮数据来源（检索命中 / 未命中改任务书 / 无授权资料）。</li>
+<li><b>记录困难</b>：点「4 请求记录困难」→ 页面会先展示要保存的内容并<b>停下等你确认</b>（此时业务库没有任何新增）；
+只有你点「5a 确认保存」才会写入一条 student_reported 记录 + 一条审计行。</li>
+<li><b>上报设备异常</b>：点「7 设备异常上报」。涉及冒烟/焦味/异常运动等风险时，系统会先把安全提醒置顶，
+并要求你确认后才写入。系统只做文字提醒，<b>不会</b>自动停机、断电或通知任何人。</li>
+<li><b>看教师反馈</b>：点「8 查看我的困难与教师反馈」，看教师是否已在你这条记录上写入核验
+（你的自报状态永远是 student_reported，不会被自动改成已核验）。</li>
+</ol>
+换一个线程 ID 可重来；把会话换成「学生乙」再点 1，可看到跨班 FAIL_AUTHZ。</div>
+<div>
+<button onclick="startMsg('今天要做什么')">1 今天要做什么</button>
+<button onclick="startMsg('第二步如何理解')">2 查当前课次资料</button>
+<button onclick="startMsg('我的进度')">3 看进度</button>
+<button onclick="startMsg('第二步还不会，帮我记录')">4 请求记录困难</button>
+<button class="ok" onclick="resumeAct('CONFIRM')">5a 确认保存</button>
+<button class="warn" onclick="resumeAct('CANCEL')">5b 取消保存</button>
+<button onclick="resumeAct('MODIFY')">5c 修改（不写）</button>
+</div>
+<div>
+<label>追问（同一 thread，第七轮新增）<input id="followup" value="那第二步怎么理解" size="34"></label>
+<button onclick="turnMsg()">6 继续追问（mode=turn）</button>
+<button class="warn" onclick="startMsg('现在还有焦味，帮我上报')">7 设备异常上报（安全升格）</button>
+</div>
+<div>
+<button class="ok" onclick="loadFeedback()">8 查看我的困难与教师反馈</button>
+</div>
+<div id="feedback" class="feedback" style="display:none"></div>
+<h3>Agent 回答</h3>
+<div id="answer" class="answer">（尚未请求）</div>
+<div id="source" class="source" style="display:none"></div>
+<div id="safety" class="safety" style="display:none"></div>
+<h3>Agent 返回（真实 JSON）</h3><pre id="out">（尚未请求）</pre>
+<div>
+<button onclick="showTrace()">刷新脱敏 Trace（最近 10 条）</button>
+<a href="/teacher"><button>打开教师端</button></a>
+</div>
+<h3>脱敏 Trace</h3><pre id="trace">（尚未刷新）</pre>
+<script>
+function tok(){ return document.getElementById('token').value; }
+function tid(){ return document.getElementById('thread').value; }
+function show(j){ document.getElementById('out').textContent = JSON.stringify(j, null, 2); }
+
+/* Round-8: 明确显示「真实模型 / 本地模拟」，并且真实接口降级时必须说实话。
+   徽章来自服务端 /api/health 与每次 /api/agent/turn 的 router_mode 字段，
+   不是前端写死的文案。 */
+/* Round-9 req.4: 说清楚模型到底参与了多少。
+   模型只做「意图判断 / 工具选择」，回答正文来自已授权课次任务书与课程资料，
+   所有写入都必须经过学生明确确认 + 数据库事务。不能让人误以为整页内容是 AI 生成的。
+   另外：未登录的 /api/health 不再返回密钥指纹，页面也不显示。 */
+function paintBadge(mode, degraded, detail, reason){
+  var el = document.getElementById('badge');
+  var cls = 'badge', txt = '';
+  if (mode === 'real_model'){
+    var mid = (detail && detail.model_id) ? detail.model_id : 'deepseek-flash';
+    if (degraded){
+      cls += ' degraded';
+      txt = '真实模型接口本轮失败 → 已降级为本地规则，未伪造成功。' +
+            (reason ? ('原因：' + reason) : '');
+    } else {
+      cls += ' real';
+      txt = '真实模型已接入（' + mid + '）：模型只负责判断你的意图、选择只读工具；' +
+            '回答正文来自已授权的课次任务书与课程资料；任何写入都必须你本人确认后由后端事务完成。' +
+            '健康检查接口不返回密钥指纹。';
+    }
+  } else {
+    cls += ' local';
+    txt = '本地模拟：确定性关键词规则（未配置真实模型，所有回答都不是 AI 生成）';
+  }
+  el.className = cls;
+  el.textContent = txt;
+}
+
+async function loadHealth(){
+  try{
+    var r = await fetch('/api/health');
+    var h = await r.json();
+    paintBadge(h.router_mode, false, h.router_detail, null);
+  }catch(e){ /* 页面仍可用 */ }
+}
+
+/* Round-9 req.5: 「检索没命中」和「模型/路由失败」必须分开显示，
+   并且要说清这轮回答的数据来源到底是什么（已授权资料 / 当前任务书 / 无）。 */
+function paintSource(j){
+  var el = document.getElementById('source');
+  if (!el) { return; }
+  if (!j || (!j.retrieval_status && !j.failure_kind)){
+    el.style.display = 'none'; el.textContent = ''; return;
+  }
+  var statusMap = {
+    'HIT': '资料检索命中（引用来自当前课次已授权资料）',
+    'MISS_NO_MATCH': '资料检索未命中（没有匹配的已授权片段，未虚构来源）',
+    'MISS_TASKBOOK_FALLBACK': '资料检索未命中，改用当前课次任务书作答（已标注来源）',
+    'NO_AUTHORIZED_MATERIAL': '当前课次没有可用授权资料',
+    'REAL_LIBRARY_UNAVAILABLE': '真实教学资产库不可用：已明确报错，绝不退回合成资料'
+  };
+  var lines = [];
+  if (j.retrieval_status){
+    lines.push('数据来源：' + (statusMap[j.retrieval_status] || j.retrieval_status));
+  }
+  if (j.failure_kind === 'ROUTER_DEGRADED'){
+    lines.push('这一轮是「路由失败」：真实模型调用没有成功，系统降级为本地规则，没有猜测你的意图。'
+      + (j.failure_reason ? ('原因：' + j.failure_reason) : ''));
+  } else if (j.failure_kind === 'RETRIEVAL_MISS'){
+    lines.push('这一轮不是路由失败：模型/路由正常，只是当前课次没有匹配的已授权资料片段。');
+  }
+  el.style.display = 'block';
+  el.textContent = lines.join('\n');
+}
+
+function render(j){
+  if (j && j.answer !== undefined){
+    document.getElementById('answer').textContent = j.answer || '（无文本回答）';
+  }
+  paintSource(j);
+  var s = document.getElementById('safety');
+  if (j && j.safety_advisory){
+    s.style.display = 'block';
+    s.textContent = j.safety_advisory;
+  } else {
+    s.style.display = 'none';
+    s.textContent = '';
+  }
+  if (j && j.router_mode){
+    paintBadge(j.router_mode, j.router_degraded, null, j.router_reason);
+  }
+}
+
+async function call(pathname, opts){
+  var r = await fetch(pathname, opts);
+  var j = await r.json();
+  show(j);
+  render(j);
+  return j;
+}
+async function agent(extra){
+  var body = {thread_id: tid()};
+  for (var k in extra){ body[k] = extra[k]; }
+  return call('/api/agent/turn', {method:'POST',
+    headers:{'Content-Type':'application/json','X-Session-Token':tok()},
+    body: JSON.stringify(body)});
+}
+function startMsg(m){ return agent({mode:'start', message:m}); }
+function resumeAct(a){ return agent({mode:'resume', confirm_action:a}); }
+function turnMsg(){ return agent({mode:'turn', message: document.getElementById('followup').value}); }
+/* Round-9 req.3: 学生自己的闭环视图 —— 我提的困难，教师有没有反馈。
+   学生自报状态永远是 student_reported；teacher_feedback 是独立核验事实。
+   服务端按会话映射 training_run_id，页面不能指定别人的 run。 */
+async function loadFeedback(){
+  var el = document.getElementById('feedback');
+  var r = await fetch('/api/my/records', {headers:{'X-Session-Token':tok()}});
+  var j = await r.json();
+  show(j);
+  if (!j || j.ok === false){
+    el.style.display = 'block';
+    el.textContent = '读取失败：' + ((j && j.fail_code) || 'unknown') + ' — ' + ((j && j.message) || '');
+    return;
+  }
+  var recs = j.records || [];
+  if (!recs.length){
+    el.style.display = 'block';
+    el.textContent = '当前没有你提交的困难记录（点「4 请求记录困难」并确认保存后会出现在这里）。';
+    return;
+  }
+  var lines = ['我的困难记录（共 ' + recs.length + ' 条，教师已核验 ' + (j.verified_count || 0) + ' 条）'];
+  for (var i = 0; i < recs.length; i++){
+    var x = recs[i], fb = x.teacher_feedback;
+    lines.push('');
+    lines.push((i + 1) + '. ' + x.record_id + ' · 状态 ' + x.status);
+    lines.push('   ' + x.summary);
+    if (fb){
+      lines.push('   教师反馈：' + fb.verdict + (fb.comment ? ('（' + fb.comment + '）') : ''));
+    } else {
+      lines.push('   教师反馈：暂无（你的自报状态不会因此变成已核验）');
+    }
+  }
+  if (j.feedback_readable === false){
+    lines.push('');
+    lines.push('注意：本轮教师反馈读取失败，上面的「暂无」只代表没读到，不代表教师没反馈。');
+  }
+  el.style.display = 'block';
+  el.textContent = lines.join('\n');
+}
+
+async function showTrace(){
+  var r = await fetch('/api/trace?limit=10', {headers:{'X-Session-Token':tok()}});
+  document.getElementById('trace').textContent = JSON.stringify(await r.json(), null, 2);
+}
+loadHealth();
+</script></body></html>
+""";
+
+TEACHER_HTML = """<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>V2 教师端 · 本地演示</title>
+<style>
+body{font-family:system-ui,"Microsoft YaHei",sans-serif;max-width:980px;margin:24px auto;padding:0 16px;color:#1f2937}
+h1{font-size:22px} h3{font-size:15px;margin-top:22px}
+.note{background:#eff6ff;border-left:4px solid #2563eb;padding:10px 14px;font-size:13px;line-height:1.7}
+label{display:inline-block;margin:8px 12px 8px 0;font-size:13px}
+select{padding:5px 8px;font-size:13px;border:1px solid #cbd5e1;border-radius:5px}
+button{margin:4px 6px 4px 0;padding:7px 12px;font-size:13px;border:1px solid #2563eb;background:#eff6ff;color:#1d4ed8;border-radius:6px;cursor:pointer}
+button.warn{border-color:#dc2626;background:#fef2f2;color:#b91c1c}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;max-height:360px;font-size:12px;line-height:1.5}
+.badge{margin:10px 0;padding:9px 13px;border-radius:7px;font-size:13px;line-height:1.7;border:1px solid #cbd5e1;background:#f8fafc}
+.badge.real{border-color:#16a34a;background:#f0fdf4;color:#15803d}
+.badge.local{border-color:#f59e0b;background:#fffbeb;color:#b45309}
+.note.warnbox{background:#fef2f2;border-left-color:#dc2626;color:#7f1d1d}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f1f5f9}
+tr.safety td{background:#fef2f2}
+tr.verified td{background:#f0fdf4}
+.flow{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #2563eb;padding:10px 16px;font-size:13px;line-height:1.9;color:#334155;margin:10px 0}
+.flow ol{margin:6px 0 0 18px;padding:0}
+.flow li{margin:3px 0}
+</style></head><body>
+<h1>V2 教师端 · 班级困难视图（本地演示）</h1>
+<p class="note"><b>关键业务规则：</b>学生自报的困难状态是 <code>student_reported</code>，
+教师看到它<b>不等于</b>核验通过。<code>teacher_verified</code> 只能由教师在自己权限范围内
+显式写入。<b>Round-8 起教师端可以真的做核验</b>（写独立的核验表 + 审计行），
+但学生自报的原始状态<b>永远不会</b>被自动改写成已核验（F09）。
+越权查看别的班级必须返回 FAIL_AUTHZ，而不是悄悄返回空列表或伪造 404。</p>
+<div id="badge" class="badge">正在检测当前使用的大脑…</div>
+<div id="persist" class="note" style="background:#f0f9ff;border-left:4px solid #0284c7">（正在检测数据库后端…）</div>
+<p class="note warnbox"><b>安全说明：</b>本系统对冒烟、焦味、异常运动等描述只做<b>文字提醒</b>
+（提醒学生停止操作并联系现场教师）。系统<b>不会</b>自动通知教师、<b>不会</b>停机断电、
+<b>不会</b>完成任何安全处置；队列需要教师主动刷新才能看到新记录。</p>
+<div class="flow">
+<b>教师操作流程（按顺序）：</b>
+<ol>
+<li><b>看本班困难</b>：点「查看 C1-SYN 困难」，表格里会显示每条困难的学生自报状态，
+以及「是否有教师核验」这一独立事实。</li>
+<li><b>看安全队列</b>：点「安全优先队列」，SAFETY 类别永远排在最前；冒烟/焦味等记录会在这里出现。</li>
+<li><b>显式核验</b>：在队列里点「核验通过 / 需修改」，只写独立核验表 + 审计行；
+队列里的学生自报状态依旧是 student_reported，系统不会因此认为设备已排除风险。</li>
+<li><b>学生看到反馈</b>：学生端「8 查看我的困难与教师反馈」会显示你的处理结果，
+但学生的自报状态仍然不会被自动改成已核验（F09）。</li>
+</ol>
+越权查看别班必须返回 FAIL_AUTHZ，不是空列表、也不是伪造 404。</div>
+<label>演示会话 <select id="token">
+<option value="demo-teacher-1">负责教师（仅 C1-SYN）</option>
+<option value="demo-student-a">学生甲（C1-SYN）</option>
+<option value="demo-student-b">学生乙（C2-SYN）</option>
+</select></label>
+<div>
+<button onclick="loadDiff('C1-SYN')">查看 C1-SYN 困难（有权）</button>
+<button class="warn" onclick="loadDiff('C2-SYN')">尝试查看 C2-SYN（应 403）</button>
+<button onclick="loadQueue('C1-SYN')">安全优先队列 C1-SYN（SAFETY 在前）</button>
+<button class="warn" onclick="loadQueue('C2-SYN')">安全队列 C2-SYN（应 403）</button>
+<button onclick="showTrace()">刷新脱敏 Trace</button>
+<a href="/"><button>返回学生端</button></a>
+</div>
+<h3>本班困难视图（含「是否已有教师核验」）</h3>
+<div id="diffBox" style="font-size:13px;color:#475569;line-height:1.8">（尚未加载；点上面的「查看 C1-SYN 困难」。）</div>
+<h3>安全优先队列（可直接核验）</h3>
+<div id="queueBox" style="font-size:13px;color:#475569;line-height:1.8">（尚未加载；SAFETY 先、严重度降序、最新在后。
+核验只会写独立核验表 + 审计行，<b>不会</b>把学生自报改成已核验。）</div>
+<h3>查询结果（真实 JSON）</h3><pre id="out">（尚未请求）</pre>
+<h3>脱敏 Trace</h3><pre id="trace">（尚未刷新）</pre>
+<script>
+function tok(){ return document.getElementById('token').value; }
+function show(j){ document.getElementById('out').textContent = JSON.stringify(j, null, 2); }
+/* Round-9 req.3: 教师在困难视图里必须能直接看到「是否已有教师核验」，
+   同时明确学生自报状态不会被改写（F09）。越权必须红字说清是正确行为。 */
+function renderDiff(j, cls){
+  var box = document.getElementById('diffBox');
+  if (!box) { return; }
+  if (!j || j.ok === false){
+    box.innerHTML = '<b>请求失败：</b>' + esc((j && j.fail_code) || 'unknown') + ' — ' +
+      esc((j && j.message) || '') +
+      '<br><span style="color:#b91c1c">越权必须被拒绝（FAIL_AUTHZ），这是正确行为，不是 bug。</span>';
+    return;
+  }
+  var recs = j.records || [];
+  if (!recs.length){
+    box.innerHTML = '该班级当前没有困难记录。';
+    return;
+  }
+  var h = '<table><tr><th>记录</th><th>学生自报状态</th><th>困难描述</th><th>教师核验（独立事实）</th><th>操作</th></tr>';
+  for (var i = 0; i < recs.length; i++){
+    var r = recs[i], v = r.teacher_verification;
+    h += '<tr class="' + (v ? 'verified' : '') + '">';
+    h += '<td>' + esc(r.record_id) + '<br><span style="color:#64748b">' + esc(r.operation_id) + '</span></td>';
+    h += '<td>' + esc(r.status) + '<span style="color:#64748b">（恒为学生自报）</span></td>';
+    h += '<td>' + esc(r.summary) + '</td>';
+    if (v){
+      h += '<td>' + esc(v.verdict) + (v.comment ? ('<br><span style="color:#64748b">' + esc(v.comment) + '</span>') : '') + '</td>';
+    } else {
+      h += '<td style="color:#64748b">暂无</td>';
+    }
+    h += '<td><button onclick="verifyDiff(\'' + esc(r.record_id) + '\',\'' +
+         esc(r.training_run_id) + '\',\'' + esc(cls) + '\',\'teacher_verified\')">核验通过</button>' +
+         '<button class="warn" onclick="verifyDiff(\'' + esc(r.record_id) + '\',\'' +
+         esc(r.training_run_id) + '\',\'' + esc(cls) + '\',\'needs_revision\')">需修改</button></td>';
+    h += '</tr>';
+  }
+  h += '</table>';
+  h += '<div style="color:#b45309">共 ' + recs.length + ' 条；已有教师核验行 ' +
+       (j.verified_count || 0) + ' 条。' +
+       (j.verification_readable === false
+         ? '本轮核验读取失败，「暂无」只代表没读到。'
+         : '看「教师核验」列不会改变「学生自报状态」列。') + '</div>';
+  box.innerHTML = h;
+}
+
+/* Round-9 req.3: 学生端「查看我的困难与教师反馈」读的就是这张核验表，
+   所以教师必须在困难视图里就能核验，而不是只能去异常队列里核验另一种记录。
+   写入的仍然只有核验行 + 审计行；学生自报状态不会被改写（F09）。 */
+async function verifyDiff(recordId, runId, cls, verdict){
+  var op = 'OP-' + Math.random().toString(16).slice(2, 14);
+  var r = await fetch('/api/teacher/verify_difficulty', {method:'POST',
+    headers:{'Content-Type':'application/json','X-Session-Token':tok()},
+    body: JSON.stringify({operation_id: op, record_id: recordId,
+                          training_run_id: runId, class_id: cls,
+                          verdict: verdict, comment: ''})});
+  var j = await r.json();
+  show(j);
+  await loadDiff(cls);
+}
+async function loadDiff(c){
+  var r = await fetch('/api/teacher/difficulties?class_id=' + encodeURIComponent(c),
+    {headers:{'X-Session-Token':tok()}});
+  var j = await r.json();
+  show(j);
+  renderDiff(j, c);
+}
+async function loadQueue(c){
+  // Round-7: SAFETY 先、severity 降序；越权必须是 FAIL_AUTHZ，不是空列表。
+  var r = await fetch('/api/anomaly/queue?class_id=' + encodeURIComponent(c),
+    {headers:{'X-Session-Token':tok()}});
+  var j = await r.json();
+  show(j);
+  renderQueue(j, c);
+}
+
+function esc(s){
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* Round-8: 教师真正能做什么 —— 看队列 + 显式核验。
+   核验按钮调用 POST /api/anomaly/verify，落独立核验表；报告状态仍是
+   student_reported（F09），页面上必须同时显示这两件事，避免让人误以为
+   「核验 = 系统认定安全」或「系统已处置」。 */
+function renderQueue(j, cls){
+  var box = document.getElementById('queueBox');
+  if (!j || j.ok === false){
+    box.innerHTML = '<b>请求失败：</b>' + esc((j && j.fail_code) || 'unknown') +
+      ' — ' + esc((j && j.message) || '') +
+      '<br><span style="color:#b91c1c">越权必须被拒绝（FAIL_AUTHZ），这是正确行为，不是 bug。</span>';
+    return;
+  }
+  var q = j.queue || [];
+  if (!q.length){
+    box.innerHTML = '该班级当前没有异常记录。';
+    return;
+  }
+  var h = '<table><tr><th>记录</th><th>类别/严重度</th><th>学生自报状态</th><th>描述</th><th>教师核验</th></tr>';
+  for (var i = 0; i < q.length; i++){
+    var r = q[i];
+    var safe = r.category === 'SAFETY';
+    h += '<tr class="' + (safe ? 'safety' : '') + '">';
+    h += '<td>' + esc(r.record_id) + '<br><span style="color:#64748b">' + esc(r.created_at) + '</span></td>';
+    h += '<td>' + esc(r.category) + ' / ' + esc(r.severity_label) + ' (' + esc(r.severity) + ')</td>';
+    h += '<td>' + esc(r.claim_status || r.status) + '<br><span style="color:#64748b">核验行已存在=' + (r.verified ? '是' : '否') + '</span></td>';
+    h += '<td>' + esc(r.description) + '</td>';
+    h += '<td><button onclick="verify(\'' + esc(r.record_id) + '\',\'' + esc(cls) + '\',\'teacher_verified\')">核验通过</button>' +
+         '<button class="warn" onclick="verify(\'' + esc(r.record_id) + '\',\'' + esc(cls) + '\',\'needs_revision\')">需修改</button></td>';
+    h += '</tr>';
+  }
+  h += '</table>';
+  h += '<div style="color:#b45309">核验只写核验表与审计行；队列里的 status 依旧是 student_reported。' +
+       '本系统不会因此认为设备已排除风险，也不会通知任何人。</div>';
+  box.innerHTML = h;
+}
+
+async function verify(reportId, cls, verdict){
+  var op = 'OP-' + Math.random().toString(16).slice(2, 14);
+  var r = await fetch('/api/anomaly/verify', {method:'POST',
+    headers:{'Content-Type':'application/json','X-Session-Token':tok()},
+    body: JSON.stringify({operation_id: op, report_id: reportId,
+                          class_id: cls, verdict: verdict})});
+  var j = await r.json();
+  show(j);
+  await loadQueue(cls);
+}
+async function showTrace(){
+  var r = await fetch('/api/trace?limit=10', {headers:{'X-Session-Token':tok()}});
+  document.getElementById('trace').textContent = JSON.stringify(await r.json(), null, 2);
+}
+/* Round-9 req.4: 教师端同样说明「模型只做意图判断」，且不再显示密钥指纹。 */
+async function loadHealth(){
+  try{
+    var r = await fetch('/api/health'); var h = await r.json();
+    var el = document.getElementById('badge');
+    if (h.router_mode === 'real_model'){
+      var d = h.router_detail || {};
+      el.className = 'badge real';
+      el.textContent = '真实模型已接入（' + (d.model_id || 'deepseek-flash') + '）：' +
+        '模型只负责学生端的意图判断与只读工具选择；本页的困难记录与异常队列全部来自数据库，' +
+        '不是模型生成的。健康检查不返回密钥指纹。';
+    } else {
+      el.className = 'badge local';
+      el.textContent = '本地模拟：确定性关键词规则（未配置真实模型；本页显示的全部内容都不是 AI 生成）';
+    }
+    var pb = document.getElementById('persist');
+    if (pb){
+      pb.textContent = '当前数据库：核心域 ' + (h.db || '?') + '；Checkpoint：' +
+        (h.checkpointer || '?') + '。' +
+        (h.persistence && h.persistence.postgres_configured
+          ? '（已配置真实 PostgreSQL）'
+          : '（SQLite 本地替代，不等于真实 PostgreSQL 验收）');
+    }
+  }catch(e){}
+}
+loadHealth();
+</script></body></html>
+""";
+
+
+def _interrupt_value(st) -> Optional[Dict[str, Any]]:
+    for task in st.tasks:
+        for it in getattr(task, "interrupts", ()) or ():
+            return it.value
+    return None
+
+
+def _json(status: int, obj: Any) -> Tuple[int, Dict[str, str], bytes]:
+    body = json.dumps(obj, ensure_ascii=False, indent=2).encode("utf-8")
+    return status, {"Content-Type": "application/json; charset=utf-8",
+                    "Content-Length": str(len(body))}, body
+
+
+def _html(body: str) -> Tuple[int, Dict[str, str], bytes]:
+    data = body.encode("utf-8")
+    return 200, {"Content-Type": "text/html; charset=utf-8",
+                 "Content-Length": str(len(data))}, data
+
+
+def _backend_label(desc: Any, which: str) -> str:
+    """Plain-language label for /api/health: never claim PostgreSQL unless real.
+
+    Names the ACTUAL local backend (SQLAlchemy engine vs LangGraph saver) so the
+    label stays literally true, while keeping the "LOCAL SUBSTITUTE" warning
+    that forbids reading a SQLite run as real-PostgreSQL evidence.
+    """
+    d = desc if isinstance(desc, dict) else {}
+    if d.get("backend") == "postgresql":
+        return ("PostgreSQL " + str(d.get("host")) + ":" + str(d.get("port"))
+                + "/" + str(d.get("database")) + " (" + which + ", real server)")
+    engine = "SqliteSaver" if which == "checkpoint" else "SQLite"
+    return (engine + " (" + which + ", LOCAL SUBSTITUTE - not a real PostgreSQL run)")
+
+
+def _err(exc: ContractError) -> Tuple[int, Dict[str, str], bytes]:
+    code = exc.fail_code.value
+    return _json(STATUS_BY_FAIL.get(code, 400), {
+        "ok": False, "fail_code": code, "message": exc.message,
+        "detail": exc.detail,
+    })
+
+
+class V2Application:
+    """The whole V2 demo application. One instance = one SQLite business DB
+    + one persistent Checkpoint DB + one desensitised JSONL trace file."""
+
+    def __init__(self, db_path: str, ckpt_path: str, trace_path: str,
+                 router_factory=None, use_rag: Optional[bool] = None,
+                 vision_factory=None, rag_source: Optional[str] = None,
+                 rag_query_mode: Optional[str] = None):
+        self.db_path = db_path
+        self.ckpt_path = ckpt_path
+        self.trace_path = trace_path
+        # Round-9: the URL is resolved in ONE place (src/persistence/target.py).
+        # With no V2_PG_* environment variable this is byte-for-byte the old
+        # SQLite file URL, so every pre-existing test is unaffected.
+        url = TGT.core_url(db_path)
+        self.engine = make_engine(url)
+        self.Session = make_session_factory(self.engine)
+        init_db(self.engine, seed_synthetic_p01)
+        self.trace = JsonlTraceSink(trace_path)
+        # Round-7: optional real-model router factory. DEFAULT None -> the
+        # deterministic LOCAL SUBSTITUTE, i.e. no paid API behind HTTP unless a
+        # caller (a demo script, never the shipped server) explicitly injects one.
+        self.router_factory = router_factory
+        # Round-8 (m04212 task 1): the page must SAY which brain answered. This
+        # is configuration truth, not a guess: a factory is only ever passed by
+        # scripts/run_demo.py --credential-file, i.e. an explicit operator action.
+        self.router_mode = "real_model" if router_factory is not None else "local_substitute"
+        # RAG-REAL-DEFAULT-01: 真实教学资产库是 Agent 主图的**默认**知识来源。
+        # 检索来源是系统配置（构造参数 rag_source / 环境变量 V2_RAG_SOURCE），
+        # 绝不读 HTTP 请求体、query 或 header；未知取值 FAIL_SCHEMA 失败关闭。
+        # 历史开关 use_rag 只在显式传入时生效：True -> synthetic（旧 CH-SYN-*），
+        # False -> none（旧 EV-SYN-* 业务资料桩），未传 -> library。
+        self.rag_source = resolve_rag_source(rag_source=rag_source, use_rag=use_rag)
+        self.use_rag = (self.rag_source != "none")
+        # RAG-QUALITY-GATE-05：检索**查询处理**灰度开关（与 rag_source 正交）。
+        # 服务端配置（构造参数 > V2_RAG_QUERY_MODE），默认 baseline；
+        # 未知值 FAIL_SCHEMA 失败关闭。绝不读 HTTP 请求体。
+        from src.rag.library_service import resolve_query_mode
+        self.rag_query_mode = resolve_query_mode(rag_query_mode)
+        # Phase 02: optional REAL vision client factory. DEFAULT None means this
+        # deployment has no visual model wired: an image-bearing request is then
+        # answered with an explicit "vision_not_configured" degradation, never
+        # with a silent pretend-observation.
+        self.vision_factory = vision_factory
+        self.vision_mode = ("real_vision_model" if vision_factory is not None
+                            else "not_configured")
+        self._router_probe = None
+        # 四个辅助 bounded context 的集成层（各自独立实例，绝不与核心域共用 Base）。
+        self.extended = ExtendedHandlers(db_path)
+        # 真实教学资产库（assets/real/library.db）。路径可用 V2_LIBRARY_DB 覆盖；
+        # 库不存在时所有 /api/library/* 明确返回 503，绝不退回合成样例冒充真实数据。
+        #
+        # RAG-REAL-AUTHZ-02：把「班级 -> 课程 -> 资料」授权集合接到每一个真实库
+        # 入口（/api/library/*、/api/rag/library、/api/rag/search?scope=library）。
+        # resolver 由服务端装配，签名只有 ctx —— 客户端没有任何参数可以放宽范围。
+        # 解析失败/无授权行一律 fail closed 成空 scope（0 命中、404），
+        # 绝不从「数据缺失」推导出「放行」。
+        #
+        # RAG-AUTHZ-HARDEN-03：授权**写**入口（grant/revoke）需要 core 库 session。
+        # 注入 authz_session_factory 后两个写路由才可用；不注入时它们一律 503
+        # （fail closed），绝不假装成功。管理员身份在 src/authz/admin.py 里判定，
+        # 装配层只提供 session，不参与授权决策。
+        self.library = LibraryHandlers(scope_resolver=self.material_scope_for,
+                                       authz_session_factory=self.Session)
+
+    # ---------- 授权装配（RAG-REAL-AUTHZ-02） ----------
+    def material_scope_for(self, ctx: Any) -> Any:
+        """TrustedContext -> MaterialScope，唯一来源是 ctx.class_scope_ids。
+
+        这是**装配层**而不是业务层：真正的解析在 src/authz/scope.py 的
+        resolve_material_scope(session, ctx)，它不接收任何客户端参数。
+        这里只负责开一个 core 库 session 并调用它；异常由调用方（LibraryHandlers）
+        兜底成空 scope，本方法不吞异常、也不返回「不限」。
+        """
+        with self.Session() as s:
+            return resolve_material_scope(s, ctx)
+
+    def _authz_provisioned(self) -> bool:
+        """纯观测：授权表里到底有没有行（不参与放行判断，见 health 注释）。"""
+        try:
+            with self.Session() as s:
+                return bool(material_scope_provisioned(s))
+        except Exception:
+            return False
+
+    # ---------- health / brain badge ----------
+    def health(self) -> Dict[str, Any]:
+        """未鉴权健康检查 + **当前到底用哪个大脑**（m04212 任务一）。
+
+        router_mode 来自真实的构造参数，不是猜测：只有 scripts/run_demo.py
+        显式传 --credential-file 时才会是 real_model。页面必须能据此显示
+        「真实模型 / 本地模拟」，真实接口失败时也不能伪装成功。
+        """
+        # Round-9 (m04739 req.4): an UNAUTHENTICATED endpoint must not publish a
+        # key fingerprint - even a hash of a secret is attack surface for
+        # correlation. We expose only the boolean "a key is configured".
+        targets = TGT.describe()
+        h = {"ok": True, "service": "V2 local demo",
+             "db": _backend_label(targets.get("core"), "core"),
+             "checkpointer": _backend_label(targets.get("checkpoint"), "checkpoint"),
+             "persistence": targets,
+             "router": ("real DeepSeek flash model (explicitly configured)"
+                        if self.router_mode == "real_model"
+                        else "deterministic keyword router (local substitute)"),
+             "router_mode": self.router_mode,        # real_model | local_substitute
+             "router_is_local_substitute": self.router_mode != "real_model",
+             # Round-9 req.4: say WHAT the model actually does, so nobody reads a
+             # green "real model" badge as "the whole page is AI-generated".
+             "model_role": "intent_routing_only",
+             "model_role_note": (
+                 "The real model only classifies the student's intent and may "
+                 "choose a whitelisted read-only tool. Answers come from the "
+                 "authorized task book / course materials, and every write still "
+                 "needs a human confirmation plus a DB transaction."),
+             "rag_enabled": self.use_rag,
+             # RAG-REAL-DEFAULT-01: 「默认真实库 / 显式回退 / 库是否可用」在未鉴权
+             # 健康检查里也可观测，避免前端把合成资料误当真实引用。
+             "rag_source": self.rag_source,
+             "rag_default": DEFAULT_RAG_SOURCE,
+             # RAG-QUALITY-GATE-05：查询处理模式是**纯观测**字段（不参与放行）。
+             # 默认 baseline；只有显式配置才可能是 improved。
+             "rag_query_mode": self.rag_query_mode,
+             "rag_library_available": self.library.available(),
+             # RAG-REAL-AUTHZ-02：授权是**纯观测**字段。authz_provisioned 只说明
+             # 授权表里有没有行，绝不参与任何放行判断——零行时代码仍然 fail
+             # closed（0 命中 / 404），只是这里如实报告「没配置」，好让运维看见
+             # 一个没配授权的部署，而不是让页面假装一切正常。
+             "authz_contract_version": MATERIAL_SCOPE_CONTRACT_VERSION,
+             "authz_enforced": True,
+             "authz_provisioned": self._authz_provisioned(),
+             # Phase 02: tell the truth about the visual channel. "not_configured"
+             # means an image-bearing request degrades EXPLICITLY (the student is
+             # told nobody looked at the photo) - it never silently becomes a
+             # text-only turn, and it never becomes a safety verdict.
+             "vision": self.vision_mode,
+             "vision_role": "observation_only",
+             "vision_role_note": (
+                 "The vision model only reports what is visible in the picture. "
+                 "The category and severity are derived server-side by explainable "
+                 "rules, every write still needs the student's own confirmation, "
+                 "and no model may ever mark equipment as verified safe."),
+             "class_aliases": CLS.describe()["version"],
+             # Kept as a stable machine-readable key for existing clients. It no
+             # longer means "no PostgreSQL and no real model": both are exercised
+             # for real now (tests/integration + scripts/demo_*). It means the
+             # honest list in README still has open items.
+             "halt_4_open": True,
+             "halt_4_note": ("Kept for compatibility. A real PostgreSQL 16 instance and the real "
+                             "deepseek-flash model are already exercised; the real teaching asset "
+                             "library is now the default RAG source (SAFE-only, provenance kept). "
+                             "Still open are production auth and frontend, the per-class course "
+                             "authorization mapping, the real image asset index and Phase 04."),
+             "open_items": ["production_auth_and_frontend",
+                            "per_class_real_course_authorization",
+                            "real_image_asset_index",
+                            "image_asset_library_phase04"]}
+        probe = self._probe_router()
+        if probe is not None:
+            # Non-secret fields only. key_fingerprint is deliberately dropped
+            # from this anonymous endpoint; see test_A2.
+            h["router_detail"] = {
+                "router_id": probe.get("router_id"),
+                "model_id": probe.get("model_id"),
+                "is_local_substitute": probe.get("is_local_substitute"),
+                "key_configured": bool(probe.get("key_fingerprint")),
+                "note": probe.get("note"),
+            }
+        return h
+
+    def _probe_router(self):
+        """Construct the configured router ONCE to describe it. Never calls the API."""
+        if self.router_mode != "real_model":
+            return None
+        if self._router_probe is not None:
+            return self._router_probe
+        try:
+            r = self.router_factory()
+            self._router_probe = r.describe() if hasattr(r, "describe") else {"router_id": type(r).__name__}
+        except Exception as exc:  # noqa: BLE001 - health must not crash the page
+            self._router_probe = {"router_id": "unavailable",
+                                  "error": type(exc).__name__}
+        return self._router_probe
+
+    # ---------- identity ----------
+    def resolve(self, headers: Dict[str, str]) -> TrustedContext:
+        lower = {k.lower(): v for k, v in (headers or {}).items()}
+        token = str(lower.get("x-session-token") or "")
+        sess = DEMO_SESSIONS.get(token)
+        if sess is None:
+            raise ContractError(FailCode.FAIL_AUTHZ,
+                                "unknown or missing X-Session-Token (local demo session table)")
+        return TrustedContext.from_session(
+            sess["user_id"], sess["role"], SYN["tenant"], sess["class_scope_ids"],
+            "TRC-" + uuid.uuid4().hex[:12], "REQ-" + uuid.uuid4().hex[:12])
+
+    @staticmethod
+    def reject_identity(body: Dict[str, Any]) -> None:
+        """P01-F11 at the HTTP boundary. Identity is server-injected only."""
+        leaked = sorted(set(body or {}) & set(IDENTITY_FIELDS))
+        if leaked:
+            raise ContractError(
+                FailCode.FAIL_SCHEMA,
+                "identity fields are server-injected and cannot appear in a request body: "
+                + ", ".join(leaked),
+                detail={"leaked_identity_fields": leaked, "also": FailCode.FAIL_AUTHZ.value})
+
+    # ---------- dispatch ----------
+    def dispatch(self, method: str, raw_path: str,
+                 headers: Dict[str, str], body_bytes: bytes) -> Tuple[int, Dict[str, str], bytes]:
+        parts = urlsplit(raw_path or "/")
+        pathname = parts.path
+        query = {k: v[0] for k, v in parse_qs(parts.query).items()}
+        try:
+            if method == "GET" and pathname in ("/", "/index.html", "/student"):
+                return _html(STUDENT_HTML)
+            if method == "GET" and pathname == "/teacher":
+                return _html(TEACHER_HTML)
+            if method == "GET" and pathname == "/main":
+                return _html(MAIN_HTML)
+            if method == "GET" and pathname == "/api/health":
+                return _json(200, self.health())
+            ctx = self.resolve(headers)
+            body: Dict[str, Any] = {}
+            if body_bytes:
+                try:
+                    body = json.loads(body_bytes.decode("utf-8"))
+                except Exception:
+                    raise ContractError(FailCode.FAIL_SCHEMA, "request body is not valid JSON")
+            if not isinstance(body, dict):
+                raise ContractError(FailCode.FAIL_SCHEMA, "request body must be a JSON object")
+            self.reject_identity(body)
+
+            # 真实资产库：只读查询 + 教师复用导出。三元素返回是原始字节流
+            # （图片 / 导出的 pptx），不包 JSON，否则前端 <img> 无法显示。
+            lib = self.library.dispatch(method, pathname, query, ctx, body)
+            if lib is not None:
+                if len(lib) == 3 and lib[0] == "blob":
+                    return 200, {"Content-Type": lib[1],
+                                 "Content-Length": str(len(lib[2])),
+                                 "Cache-Control": "no-store"}, lib[2]
+                return _json(lib[0], lib[1])
+
+            # 集成层：课程 RAG / 教学图片资产 / 任务书教案 PPT 生成 / 业务域服务。
+            # 返回 None 表示交给下面的既有路由处理（如 /api/agent/turn）。
+            ext = self.extended.dispatch(method, pathname, query, ctx, body)
+            if ext is not None:
+                return _json(ext[0], ext[1])
+
+            if method == "GET" and pathname == "/api/session":
+                return _json(200, {"ok": True, "identity": ctx.masked(),
+                                   "demo_tokens": [{"token": k, "label": v["label"]}
+                                                   for k, v in DEMO_SESSIONS.items()]})
+            if method == "GET" and pathname == "/api/trace":
+                return _json(200, {"ok": True, "events": self.recent_trace(
+                    int(query.get("limit") or 10))})
+            if method == "GET" and pathname == "/api/lesson":
+                return self._readonly(ctx, "get_lesson_task", {})
+            if method == "GET" and pathname == "/api/progress":
+                return self._readonly(ctx, "get_training_progress", {
+                    "training_run_id": self._run_id(ctx)})
+            if method == "GET" and pathname == "/api/materials":
+                return self._readonly(ctx, "search_lesson_materials", {
+                    "task_version_id": self._task_version(ctx),
+                    "query": str(query.get("q") or "轨迹规划"),
+                    "top_k": min(max(int(query.get("top_k") or 3), 1), 10)})
+            if method == "GET" and pathname == "/api/my/records":
+                return self._student_feedback(ctx)
+            if method == "GET" and pathname == "/api/teacher/difficulties":
+                return self._teacher_difficulties(ctx, query.get("class_id") or "")
+            if method == "POST" and pathname == "/api/agent/turn":
+                return self._agent_turn(ctx, body)
+            return _json(404, {"ok": False, "fail_code": "FAIL_NOT_FOUND",
+                               "message": "no such route: " + method + " " + pathname})
+        except ContractError as exc:
+            return _err(exc)
+        except Exception as exc:  # never leak a stack trace to the client
+            return _json(500, {"ok": False, "fail_code": "FAIL_DB",
+                               "message": "unexpected server error: " + type(exc).__name__})
+
+    def _run_id(self, ctx: TrustedContext) -> str:
+        for s in DEMO_SESSIONS.values():
+            if s["user_id"] == ctx.user_id:
+                return s["training_run_id"] or SYN["run_a"]
+        return SYN["run_a"]
+
+    def _task_version(self, ctx: TrustedContext) -> str:
+        for s in DEMO_SESSIONS.values():
+            if s["user_id"] == ctx.user_id:
+                return s["task_version_id"]
+        return SYN["task_version"]
+
+    def _runtime(self, ctx: TrustedContext) -> ToolRuntime:
+        return ToolRuntime(ctx=ctx, repo=TrainingRepository(self.Session), trace=self.trace)
+
+    def _readonly(self, ctx: TrustedContext, tool: str, payload: Dict[str, Any]):
+        runtime = self._runtime(ctx)
+        data = dispatch(runtime, tool, payload, called_by_model=True)
+        return _json(200, {"ok": True, "tool": tool, "data": data})
+
+    def _teacher_difficulties(self, ctx: TrustedContext, class_id: str):
+        if not ctx.is_teacher():
+            raise ContractError(FailCode.FAIL_AUTHZ,
+                                "only a teacher/admin may use the teacher difficulty view")
+        cid = class_id or (list(ctx.class_scope_ids)[0] if ctx.class_scope_ids else "")
+        rows = self._runtime(ctx).repo.list_difficulties_for_teacher(ctx, cid)
+        # Round-9 req.3: 教师视图必须能一眼看到「这条困难是否已有教师核验」。
+        # 批量只读查询（一次 SELECT IN），且**只读**：绝不改写 records[*].status，
+        # 学生自报的状态永远是 student_reported（F09）。查不到核验行时保持 None
+        # （不是伪造一个 verified=False 的假行）。
+        try:
+            vmap = self.extended.verification.verifications_by_record_ids(
+                [str(r.get("record_id") or "") for r in rows])
+        except Exception:  # 读失败不能把「不知道」说成「没核验」
+            vmap = {}
+            verify_readable = False
+        else:
+            verify_readable = True
+        verified_count = 0
+        for r in rows:
+            v = vmap.get(str(r.get("record_id") or ""))
+            r["teacher_verification"] = ({"verdict": v.get("verdict"),
+                                          "comment": v.get("comment"),
+                                          "verification_id": v.get("verification_id")}
+                                         if v else None)
+            r["has_teacher_verification"] = bool(v)
+            if v and v.get("verdict") == "teacher_verified":
+                verified_count += 1
+        return _json(200, {"ok": True, "class_id": cid, "count": len(rows),
+                           "verified_count": verified_count,
+                           "verification_readable": verify_readable,
+                           "records": rows,
+                           "note": "student_reported 不等于 teacher_verified；核验需教师显式写入。"
+                                   "has_teacher_verification 只是「另有教师核验行」，"
+                                   "不改变 records[*].status。"})
+
+    def _student_feedback(self, ctx: TrustedContext):
+        """Round-9 req.3: 学生自己的「困难记录 → 教师反馈」闭环视图。
+
+        run_id 完全由服务端按会话映射得到（_run_id），页面不能指定别人的
+        TrainingRun；读取仍走 repository.get_training_progress，它的 owner/
+        teacher 校验照旧会拦住越权。教师核验是**独立事实**：这里只读出来展示，
+        绝不把学生自报的 student_reported 改写成已核验（F09）。
+        """
+        run_id = self._run_id(ctx)
+        out = dispatch(self._runtime(ctx), "get_training_progress",
+                       {"training_run_id": run_id}, called_by_model=True)
+        items = list(out.get("unresolved_difficulties") or [])
+        ids = [str(i.get("record_id") or "") for i in items]
+        try:
+            vmap = self.extended.verification.verifications_by_record_ids(ids)
+            readable = True
+        except Exception:
+            vmap = {}
+            readable = False
+        rows = []
+        for i in items:
+            rid = str(i.get("record_id") or "")
+            v = vmap.get(rid)
+            rows.append({
+                "record_id": rid,
+                "summary": i.get("summary"),
+                "status": i.get("status"),          # 恒为 student_reported（F09）
+                "operation_id": i.get("operation_id"),
+                "teacher_feedback": ({
+                    "verdict": v.get("verdict"),
+                    "comment": v.get("comment"),
+                } if v else None),
+            })
+        return _json(200, {
+            "ok": True, "training_run_id": run_id,
+            "count": len(rows),
+            "verified_count": sum(1 for r in rows
+                                  if (r["teacher_feedback"] or {}).get("verdict") == "teacher_verified"),
+            "feedback_readable": readable,
+            "records": rows,
+            "note": "学生自报状态永远是 student_reported；teacher_feedback 是教师另行写入的"
+                    "独立核验事实，不会把你的自报升级成已核验。",
+        })
+
+    def recent_trace(self, limit: int = 10):
+        try:
+            with open(self.trace_path, "r", encoding="utf-8") as fh:
+                lines = [l for l in fh if l.strip()]
+        except OSError:
+            return []
+        out = []
+        for line in lines[-max(1, min(limit, 100)):]:
+            try:
+                out.append(json.loads(line))
+            except Exception:
+                continue
+        return out
+
+    def _agent_turn(self, ctx: TrustedContext, body: Dict[str, Any]):
+        mode = str(body.get("mode") or "start")
+        if mode not in ("start", "turn", "resume"):
+            raise ContractError(FailCode.FAIL_SCHEMA,
+                                "mode must be start, turn or resume")
+        thread_id = str(body.get("thread_id") or "").strip()
+        if not thread_id:
+            raise ContractError(FailCode.FAIL_SCHEMA, "thread_id is required")
+        runtime = self._runtime(ctx)
+        cfg = {"configurable": {"thread_id": thread_id}}
+        # A fresh SqliteSaver per request, bound to the SAME persistent file:
+        # no cross-thread connection sharing, and the checkpoint survives
+        # both HTTP requests and a full server restart.
+        with make_checkpointer(TGT.checkpoint_ref(self.ckpt_path)) as cp:
+            # Round-6: the GUI now uses the SAME auto write-dispatch as the CLI,
+            # so a server-side safety escalation is visible here too. The router
+            # stays the deterministic LOCAL SUBSTITUTE (no paid API behind HTTP),
+            # and selected_write_kind() defaults to "difficulty" when route_intent
+            # never wrote a subtype -> behaviour of the previous rounds is intact.
+            from src.agent.runner import make_anomaly_service
+            router = (self.router_factory() if self.router_factory is not None
+                      else DeterministicRouter())
+            # RAG-REAL-DEFAULT-01: 真实教学资产库是默认知识来源。来源只能来自系统
+            # 配置（构造参数 / V2_RAG_SOURCE），绝不读请求体/query/header。真实库
+            # 未命中或不可用都**不会**静默改用合成语料冒充真实引用。
+            # RAG-REAL-AUTHZ-02：检索服务必须拿到**同一个**授权集合，
+            # 否则「SELECT 拉不到但引用能回查」「检索受限但 preview 直出」这类
+            # 缝隙就会出现。scope 只由服务端 ctx 推导，客户端无法注入。
+            material_scope = self.material_scope_for(ctx)
+            rag_service = build_rag_service(
+                self.rag_source, ctx, db_path=self.library.db_path,
+                material_scope=material_scope,
+                query_mode=self.rag_query_mode)
+            library_ok = library_available(self.library.db_path)
+            app = build_graph(runtime, checkpointer=cp, router=router,
+                              rag_service=rag_service,
+                              write_kind="auto",
+                              anomaly_service=make_anomaly_service(self.db_path))
+            # Round-7: mode="turn" is another user message on the SAME thread_id.
+            # The checkpoint (not Python memory) carries the context, so the GUI
+            # can demo a real multi-turn conversation across HTTP requests.
+            if mode in ("start", "turn"):
+                node_info = {"user_message": str(body.get("message") or "")}
+                # Phase 02: ONE real vision call per turn, BEFORE the graph runs.
+                # Doing it here (not inside a node) keeps the graph's node set,
+                # state shape and conditional edges byte-identical to Phase 01,
+                # so every existing checkpoint-recovery test keeps its meaning.
+                obs = self._observe_for_turn(body)
+                if obs is not None:
+                    from src.agent import write_router as WR
+                    node_info[WR.VISION_KEY] = obs
+                    # Phase 02: the image observation must be auditable too. The
+                    # trace whitelist is frozen (tests/unit/test_contracts.py),
+                    # so we do NOT add a field: the image fingerprint travels in
+                    # evidence_ids and the outcome in response_status. Raw bytes,
+                    # base64 and the file path never reach the trace.
+                    try:
+                        runtime.emit(
+                            tool_name="vision_observe",
+                            response_status=("ok" if obs.get("ok")
+                                             and not obs.get("degraded")
+                                             else "degraded"),
+                            validation_result=str(obs.get("reason") or "PASS"),
+                            evidence_ids=[x for x in [obs.get("image_sha256_12")] if x],
+                            model_id=str(obs.get("model_id") or ""),
+                            thread_id=thread_id,
+                            training_run_id=self._run_id(ctx))
+                    except Exception:
+                        pass
+                state = {
+                    "intent": "UNKNOWN",
+                    "training_run_id": self._run_id(ctx),       # SERVER INJECTED
+                    "task_version_id": self._task_version(ctx),  # SERVER INJECTED
+                    "evidence_refs": [], "pending_proposal": None, "error_code": None,
+                    "node_exec_info": node_info,
+                }
+                result = app.invoke(state, cfg)
+            else:
+                action = str(body.get("confirm_action") or ConfirmAction.CANCEL.value)
+                try:
+                    action = ConfirmAction(action).value
+                except ValueError:
+                    raise ContractError(FailCode.FAIL_SCHEMA, "invalid confirm_action")
+                result = app.invoke(Command(resume={"confirm_action": action}), cfg)
+            st = app.get_state(cfg)
+            info = result.get("node_exec_info") or {}
+            prop = st.values.get("pending_proposal") or {}
+            # RAG-REAL-DEFAULT-01: 有界真实引用清单，只来自本轮真实库检索的
+            # last_search（不是新的 AgentState 字段；每次请求构造独立服务实例）。
+            last = getattr(rag_service, "last_search", None)
+            rag_citations = list((last or {}).get("rag_provenance") or [])[:3]
+            # RAG-MULTI-QUESTION-20：多问句时 last_search 只是**最后一个**子问题
+            # 的检索结果，可能是「无证据」那条，直接用它会让有依据的子问题
+            # 引用丢失。这里改从节点的结构化披露里按子问题汇总。
+            multi_subs = info.get("sub_questions") if isinstance(info, dict) else None
+            if multi_subs:
+                merged = []
+                for s in multi_subs:
+                    for cid in (s.get("chunk_ids") or []):
+                        if cid not in merged:
+                            merged.append(cid)
+                if merged:
+                    # provenance 优先用 last_search（单子问题时它是对的）；
+                    # 多子问题时 last_search 只是**最后一个**子问题的检索，
+                    # 因此从节点输出的 rag_search_output.evidences 取，
+                    # 那里每条都带真实 title/locator/reason（不伪造来源）。
+                    prov = list((last or {}).get("rag_provenance") or [])
+                    by_id = {str(p.get("chunk_id")): p for p in prov}
+                    rag_out = info.get("rag_search_output") or {}
+                    for e in (rag_out.get("evidences") or []):
+                        cid = str(e.get("evidence_id"))
+                        if cid and cid not in by_id:
+                            by_id[cid] = {"chunk_id": cid,
+                                          "title": e.get("title"),
+                                          "locator": e.get("locator"),
+                                          "reason": e.get("reason")}
+                    agg = [by_id[c] for c in merged if c in by_id]
+                    if agg:
+                        rag_citations = agg[:3]
+            # 真实库不可用 + 知识类提问：给明确、可观测的错误，不伪装成合成引用。
+            # 非知识类提问（写困难/进度/异常）不经过 RAG 节点，保持原有答案。
+            lib_unavailable = (self.rag_source == "library" and not library_ok
+                               and result.get("intent") == "ASK_STEP_KNOWLEDGE")
+            if lib_unavailable:
+                answer = ("真实教学资产库不可用（未找到 %s）；已停止知识检索，"
+                          "不会改用合成资料冒充真实引用。" % self.library.db_path)
+                error_code = FailCode.FAIL_DB.value
+                retrieval_status = "REAL_LIBRARY_UNAVAILABLE"
+                data_source = "none"
+                failure_kind = "REAL_LIBRARY_UNAVAILABLE"
+                failure_reason = ("real library db missing: %s; explicit fail, "
+                                  "no synthetic fallback" % self.library.db_path)
+            else:
+                answer = info.get("answer", "")
+                error_code = result.get("error_code")
+                retrieval_status = info.get("retrieval_status")
+                data_source = info.get("data_source")
+                failure_kind = info.get("failure_kind")
+                failure_reason = info.get("failure_reason")
+            return _json(200, {
+                "ok": True, "mode": mode, "thread_id": thread_id,
+                "identity": ctx.masked(),
+                "intent": result.get("intent"),
+                "answer": answer,
+                "next": list(st.next),
+                "interrupt_value": _interrupt_value(st),
+                "operation_id": prop.get("operation_id"),
+                "proposal_id": prop.get("proposal_id"),
+                "confirm_action": info.get("confirm_action"),
+                "created": (info.get("write_output") or {}).get("created"),
+                "readback_found": info.get("readback_found"),
+                "difficulty_count": runtime.repo.count_difficulties(),
+                "audit_count": runtime.repo.count_audits(),
+                "error_code": error_code,
+                # Round-6: safety posture is part of the API contract, so a UI
+                # cannot drop the advisory while still showing the record.
+                "safety_level": (info.get("safety_notice") or {}).get("level"),
+                "safety_advisory": (info.get("safety_notice") or {}).get("advisory"),
+                # Round-7: which channel did the server actually take (difficulty
+                # vs anomaly) and how many anomaly rows exist. A UI must be able
+                # to show "this went to the safety channel" without guessing.
+                "write_kind": info.get("write_kind"),
+                "anomaly_report_count": self.extended.anomaly.count_reports(),
+                "anomaly_audit_count": self.extended.anomaly.count_audits(),
+                # Round-8 (m04212 task 1): the page must be able to say TRUTHFULLY
+                # which brain answered this turn, and whether the real model
+                # actually answered or silently degraded. A UI that shows a
+                # "real AI" badge on a degraded turn would be a lie.
+                "router_mode": self.router_mode,
+                "router_is_local_substitute": self.router_mode != "real_model",
+                "router_degraded": bool((info.get("route_meta") or {}).get("degraded"))
+                if isinstance(info.get("route_meta"), dict) else False,
+                "router_reason": (info.get("route_meta") or {}).get("reason")
+                if isinstance(info.get("route_meta"), dict) else None,
+                "route_meta": info.get("route_meta"),
+                "rag_enabled": self.use_rag,
+                # RAG-REAL-DEFAULT-01: 真实库默认 + 可控回退 + 真实引用可回查。
+                "rag_source": self.rag_source,
+                # RAG-QUALITY-GATE-05：本次 Agent 检索实际使用的查询处理模式（观测）。
+                "rag_query_mode": self.rag_query_mode,
+                "rag_library_available": library_ok,
+                "rag_citations": rag_citations,
+                # RAG-MULTI-QUESTION-20：多问句的结构化披露（程序可读）。
+                # 单问题/非知识路径为 None，保持向后兼容。
+                "sub_questions": (info.get("sub_questions")
+                                  if isinstance(info, dict) else None),
+                # Round-9 req.5: "the search found nothing" and "the model/route
+                # broke" are different answers. A UI must be able to say which.
+                "retrieval_status": retrieval_status,
+                "data_source": data_source,
+                "failure_kind": failure_kind,
+                "failure_reason": failure_reason,
+                # Phase 02: what the vision model ACTUALLY reported this turn.
+                # Only a bounded observation (no pixels, no bytes) is returned.
+                "vision": self._vision_public(info.get("vision_observation")),
+                "vision_mode": self.vision_mode,
+            })
+
+    # ---------- Phase 02: multi-modal helpers ----------
+    def _observe_for_turn(self, body: Dict[str, Any]):
+        """Observe the image supplied with this turn, or None for text-only turns.
+
+        Returns None (not a degraded dict) when no image was supplied so that
+        every pre-existing text-only request keeps its exact old behaviour.
+        """
+        scene = body.get("image_scene")
+        path = body.get("image_path")
+        b64 = body.get("image_base64")
+        if not (scene or path or b64):
+            return None
+        from src.vision.observe import observe_image
+        client = self.vision_factory() if self.vision_factory is not None else None
+        return observe_image(client, scene=scene, image_path=path,
+                             image_base64=b64)
+
+    @staticmethod
+    def _vision_public(obs: Any) -> Optional[Dict[str, Any]]:
+        """Bounded, PII-free projection of the observation for the HTTP response."""
+        if not isinstance(obs, dict) or not obs:
+            return None
+        return {
+            "ok": bool(obs.get("ok")),
+            "degraded": bool(obs.get("degraded")),
+            "reason": obs.get("reason"),
+            "image_ref": obs.get("image_ref"),
+            "image_sha256_12": obs.get("image_sha256_12"),
+            "model_id": obs.get("model_id"),
+            "visible_objects": list(obs.get("visible_objects") or [])[:8],
+            "hazard_signals": list(obs.get("hazard_signals") or [])[:8],
+            "confidence": obs.get("confidence"),
+            "is_clear": obs.get("is_clear"),
+            "uncertainty": obs.get("uncertainty"),
+            "latency_ms": obs.get("latency_ms"),
+        }
+
+
+def make_server(app: V2Application, host: str = "127.0.0.1", port: int = 0) -> ThreadingHTTPServer:
+    """Real loopback HTTP server (used by scripts/run_demo.py and an integration test)."""
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def _serve(self):
+            length = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(length) if length else b""
+            status, headers, out = app.dispatch(self.command, self.path,
+                                                dict(self.headers.items()), raw)
+            self.send_response(status)
+            for k, v in headers.items():
+                self.send_header(k, v)
+            self.end_headers()
+            self.wfile.write(out)
+
+        do_GET = _serve
+        do_POST = _serve
+
+        def log_message(self, *args):
+            pass
+
+    return ThreadingHTTPServer((host, port), Handler)

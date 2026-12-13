@@ -1,0 +1,1222 @@
+{
+ "generated_for": "V2-D03-C 安全矩阵（独立第三方）",
+ "generated_at": "2026-11-13T01:14:41+0800",
+ "base_url": "http://127.0.0.1:12715",
+ "isolated_core_db": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\d03_c_sec_blp5iy3q\\biz.db",
+ "fixture": {
+  "sessions_injected": [
+   "demo-teacher-2",
+   "demo-student-a2",
+   "demo-student-b2"
+  ],
+  "note": "C2 教师与学生丙/丁的身份是 **测试夹具注入**（覆盖模块级 DEMO_SESSIONS dict），不是产品能力：产品没有多教师管理链路。",
+  "enrollments_added": [
+   {
+    "user_id": "U-SYN-T2",
+    "class_id": "C2-SYN",
+    "role": "teacher"
+   },
+   {
+    "user_id": "U-SYN-A2",
+    "class_id": "C1-SYN",
+    "role": "student"
+   },
+   {
+    "user_id": "U-SYN-B2",
+    "class_id": "C2-SYN",
+    "role": "student"
+   }
+  ],
+  "enrollments_existed": [
+   {
+    "user_id": "U-SYN-A",
+    "class_id": "C1-SYN",
+    "role": "student"
+   },
+   {
+    "user_id": "U-SYN-B",
+    "class_id": "C2-SYN",
+    "role": "student"
+   },
+   {
+    "user_id": "U-SYN-T1",
+    "class_id": "C1-SYN",
+    "role": "teacher"
+   }
+  ]
+ },
+ "fixture_declaration": "C2 教师（U-SYN-T2）与学生丙/丁（U-SYN-A2 / U-SYN-B2）是**测试夹具注入**，不是产品能力。",
+ "summary": {
+  "steps_total": 0,
+  "steps_ok": 0,
+  "steps_fail": 0,
+  "steps_not_implemented": 0,
+  "steps_not_performed": 0,
+  "checks_total": 15,
+  "checks_ok": 15,
+  "checks_fail": 0,
+  "checks_not_implemented": 0,
+  "checks_not_performed": 0,
+  "all_green": true,
+  "exit_code": 0
+ },
+ "key_ids": {
+  "c1_tv": "TV-02f3bbffd6d9",
+  "c2_tv": "TV-b676d7dbcb77",
+  "claim_a": "CLM-b18e7a4751c2",
+  "claim_b": "CLM-5cec90eeb077",
+  "claim_c": "CLM-d1d04c641af5",
+  "c1_task_id": "T-e524d2aeba8a",
+  "c2_task_id": "T-2b874dec71e2"
+ },
+ "checks": [
+  {
+   "kind": "check",
+   "id": "S1",
+   "name": "教师查本班 -> 200（正向基线）",
+   "entry": "GET /api/teacher/dashboard/tasks?class_id=C1-SYN",
+   "identity": "teacher C1",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 23.1,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "带 metrics 或 tasks 字段",
+     "pass": true,
+     "detail": [
+      "ok",
+      "contract_version",
+      "filters",
+      "verified_source",
+      "totals",
+      "tasks"
+     ]
+    }
+   ],
+   "response": {
+    "ok": true,
+    "contract_version": "dashboard-v1",
+    "filters": {
+     "class_id": "C1-SYN",
+     "task_id": "",
+     "status": "",
+     "date_from": "",
+     "date_to": ""
+    },
+    "verified_source": "database",
+    "totals": {
+     "task_count": 2,
+     "total_students": 2,
+     "claimed_count": 2,
+     "in_progress_count": 0,
+     "submitted_count": 2,
+     "verified_count": 0,
+     "rejected_count": 0,
+     "reviewed_count": 0,
+     "completed_count": 2,
+     "overdue_count": 0,
+     "inconsistent_task_count": 0
+    },
+    "tasks": [
+     {
+      "task_version_id": "TV-02f3bbffd6d9",
+      "task_id": "T-e524d2aeba8a",
+      "published_task_id": "PT-3c9ccf336c38",
+      "class_id": "C1-SYN",
+      "title": "SEC C1 任务",
+      "status": "published",
+      "version": 2,
+      "deadline": "",
+      "created_at": "2026-11-12T17:14:41+00:00",
+      "published_at": "2026-11-12T17:14:41+00:00",
+      "total_students": 2,
+      "claimed_count": 2,
+      "in_progress_count": 0,
+      "submitted_count": 2,
+      "verified_count": 0,
+      "rejected_count": 0,
+      "reviewed_count": 0,
+      "completed_count": 2,
+      "claim_rate": 100,
+      "submit_rate": 100,
+      "verify_rate": 0,
+      "completion_rate": 100,
+      "data_inconsistent": false,
+      "verified_source": "database",
+      "is_overdue": false,
+      "deadline_utc": "",
+      "days_overdue": 0,
+      "metrics": [
+       {
+        "name": "M2_class_students",
+        "numerator": null,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "在册学生 = enrollments.role='student'",
+        "rule": "COUNT(enrollments) WHERE class_id IN scope AND role='student'；UNIQUE(user_id, class_id) 保证不重复；这是所有率的分母",
+        "source_table": "enrollments",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+       },
+       {
+        "name": "M3_claimed",
+        "numerator": 2,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "存在 task_claims 行即算已领取",
+        "rule": "COUNT(DISTINCT claim_id) WHERE task_version_id=tv",
+        "source_table": "task_claims",
+        "scope": "task_version_id=TV-02f3bbffd6d9"
+       },
+       {
+        "name": "M4_claim_rate",
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 100,
+        "status_definition": "已领取 / 应参与学生数",
+        "rule": "round(已领取 * 100 / 应参与)，封顶 100；分母为 0 -> 0（不是 100）",
+        "source_table": "task_claims / enrollments",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)",
+        "over_100": false,
+        "note": ""
+       },
+       {
+        "name": "M5_in_progress",
+        "numerator": 0,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "claimed = 已领取未提交",
+        "rule": "COUNT(task_claims) WHERE task_version_id=tv AND status='claimed'",
+        "source_table": "task_claims",
+        "scope": "task_version_id=TV-02f3bbffd6d9"
+       },
+       {
+        "name": "M6_submitted",
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 100,
+        "status_definition": "submitted = 已提交待核验",
+        "rule": "COUNT(task_claims) WHERE task_version_id=tv AND status='submitted'；提交率 = 已提交 / 应参与，封顶 100",
+        "source_table": "task_claims / enrollments",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)",
+        "over_100": false,
+        "note": ""
+       },
+       {
+        "name": "M7_verified",
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0,
+        "status_definition": "已核验 = task_review_records.verdict='verified'",
+        "rule": "COUNT(task_review_records) WHERE verdict='verified' AND claim_id IN 本任务 claims；核验率 = 已核验 / 已提交（分母是提交数，不是学生数）；另有 rejected_count=0（退回）与 reviewed_count=0（全部核验行），两者相加即已处理总数",
+        "source_table": "task_review_records",
+        "scope": "claim_id IN 本任务 claims"
+       },
+       {
+        "name": "M8_completion_rate",
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 100,
+        "status_definition": "完成 = 学生已提交（教师核验是质量环节，不是完成条件）",
+        "rule": "round((已提交 ∪ 已核验) * 100 / 应参与学生数)，封顶 100；与领取率分列，绝不混用",
+        "source_table": "task_claims / task_review_records / enrollments",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)",
+        "over_100": false,
+        "note": ""
+       },
+       {
+        "name": "M9_overdue",
+        "numerator": 0,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "逾期 = deadline 非空 且 已过当前时刻 且 status='published'",
+        "rule": "deadline 为空不算逾期；时间一律按 UTC 比较（无时区串按 UTC 解释）",
+        "source_table": "published_tasks",
+        "scope": "task_version_id=TV-02f3bbffd6d9"
+       }
+      ]
+     },
+     {
+      "task_version_id": "TV-SYN-001",
+      "task_id": "TASK-SYN-001",
+      "published_task_id": "PT-SYN-001",
+      "class_id": "C1-SYN",
+      "title": "离线编程第二步：轨迹规划",
+      "status": "published",
+      "version": 1,
+      "deadline": "",
+      "created_at": "2026-11-01T00:00:00+00:00",
+      "published_at": "2026-11-01T00:00:00+00:00",
+      "total_students": 2,
+      "claimed_count": 0,
+      "in_progress_count": 0,
+      "submitted_count": 0,
+      "verified_count": 0,
+      "rejected_count": 0,
+      "reviewed_count": 0,
+      "completed_count": 0,
+      "claim_rate": 0,
+      "submit_rate": 0,
+      "verify_rate": 0,
+      "completion_rate": 0,
+      "data_inconsistent": false,
+      "verified_source": "database",
+      "is_overdue": false,
+      "deadline_utc": "",
+      "days_overdue": 0,
+      "metrics": [
+       {
+        "name": "M2_class_students",
+        "numerator": null,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "在册学生 = enrollments.role='student'",
+        "rule": "COUNT(enrollments) WHERE class_id IN scope AND role='student'；UNIQUE(user_id, class_id) 保证不重复；这是所有率的分母",
+        "source_table": "enrollments",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+       },
+       {
+        "name": "M3_claimed",
+        "numerator": 0,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "存在 task_claims 行即算已领取",
+        "rule": "COUNT(DISTINCT claim_id) WHERE task_version_id=tv",
+        "source_table": "task_claims",
+        "scope": "task_version_id=TV-SYN-001"
+       },
+       {
+        "name": "M4_claim_rate",
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0,
+        "status_definition": "已领取 / 应参与学生数",
+        "rule": "round(已领取 * 100 / 应参与)，封顶 100；分母为 0 -> 0（不是 100）",
+        "source_table": "task_claims / enrollments",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)",
+        "over_100": false,
+        "note": ""
+       },
+       {
+        "name": "M5_in_progress",
+        "numerator": 0,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "claimed = 已领取未提交",
+        "rule": "COUNT(task_claims) WHERE task_version_id=tv AND status='claimed'",
+        "source_table": "task_claims",
+        "scope": "task_version_id=TV-SYN-001"
+       },
+       {
+        "name": "M6_submitted",
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0,
+        "status_definition": "submitted = 已提交待核验",
+        "rule": "COUNT(task_claims) WHERE task_version_id=tv AND status='submitted'；提交率 = 已提交 / 应参与，封顶 100",
+        "source_table": "task_claims / enrollments",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)",
+        "over_100": false,
+        "note": ""
+       },
+       {
+        "name": "M7_verified",
+        "numerator": 0,
+        "denominator": 0,
+        "rate": 0,
+        "status_definition": "已核验 = task_review_records.verdict='verified'",
+        "rule": "COUNT(task_review_records) WHERE verdict='verified' AND claim_id IN 本任务 claims；核验率 = 已核验 / 已提交（分母是提交数，不是学生数）；另有 rejected_count=0（退回）与 reviewed_count=0（全部核验行），两者相加即已处理总数",
+        "source_table": "task_review_records",
+        "scope": "claim_id IN 本任务 claims"
+       },
+       {
+        "name": "M8_completion_rate",
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0,
+        "status_definition": "完成 = 学生已提交（教师核验是质量环节，不是完成条件）",
+        "rule": "round((已提交 ∪ 已核验) * 100 / 应参与学生数)，封顶 100；与领取率分列，绝不混用",
+        "source_table": "task_claims / task_review_records / enrollments",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)",
+        "over_100": false,
+        "note": ""
+       },
+       {
+        "name": "M9_overdue",
+        "numerator": 0,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "逾期 = deadline 非空 且 已过当前时刻 且 status='published'",
+        "rule": "deadline 为空不算逾期；时间一律按 UTC 比较（无时区串按 UTC 解释）",
+        "source_table": "published_tasks",
+        "scope": "task_version_id=TV-SYN-001"
+       }
+      ]
+     }
+    ],
+    "metrics": [
+     {
+      "name": "M4_claim_rate",
+      "numerator": 2,
+      "denominator": 2,
+      "rate": null,
+      "status_definition": "已领取 / 应参与学生数",
+      "rule": "逐任务计算后按任务汇总；跨任务相加仅用于展示，不作为率的分母",
+      "source_table": "task_claims / enrollments",
+      "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+     },
+     {
+      "name": "M8_completion_rate",
+      "numerator": 2,
+      "denominator": 2,
+      "rate": null,
+      "status_definition": "完成 = 学生已提交（核验不是完成条件）",
+      "rule": "逐任务 round((已提交 ∪ 已核验) * 100 / 应参与)；绝不与领取率混用",
+      "source_table": "task_claims / task_review_records / enrollments",
+      "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+     },
+     {
+      "name": "M9_overdue",
+      "numerator": 0,
+      "denominator": null,
+      "rate": null,
+      "status_definition": "逾期 = deadline 非空 且 已过 且 status='published'",
+      "rule": "deadline 为空不算逾期；UTC 比较",
+      "source_table": "published_tasks",
+      "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S2",
+   "name": "教师传 class_id=C2-SYN -> 403（不是 404、不是空列表）",
+   "entry": "GET /api/teacher/dashboard/tasks?class_id=C2-SYN",
+   "identity": "teacher C1",
+   "expected_status": 403,
+   "actual_status": 403,
+   "latency_ms": 4.4,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==403",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "fail_code==FAIL_AUTHZ",
+     "pass": true,
+     "detail": "FAIL_AUTHZ"
+    },
+    {
+     "name": "不是 404（不得用不存在掩盖越权）",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "不是 200 空列表（空列表会伪装成『这个班没数据』）",
+     "pass": true,
+     "detail": {
+      "status": 403,
+      "tasks": null
+     }
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "class_id is not in the teacher's class_scope_ids",
+    "detail": {
+     "class_id": "C2-SYN"
+    }
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S3",
+   "name": "学生访问 /api/teacher/dashboard/* -> 403",
+   "entry": "GET /api/teacher/dashboard/classes",
+   "identity": "student C1 甲",
+   "expected_status": 403,
+   "actual_status": 403,
+   "latency_ms": 4.5,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==403",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "fail_code==FAIL_AUTHZ",
+     "pass": true,
+     "detail": "FAIL_AUTHZ"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "only a teacher/admin may read the teaching dashboard",
+    "detail": {}
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S4",
+   "name": "请求体塞 user_id -> 400 FAIL_SCHEMA 且 detail.also=FAIL_AUTHZ",
+   "entry": "POST /api/teacher/reviews/batch (user_id in body)",
+   "identity": "teacher C1",
+   "expected_status": 400,
+   "actual_status": 400,
+   "latency_ms": 4.6,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==400",
+     "pass": true,
+     "detail": 400
+    },
+    {
+     "name": "fail_code==FAIL_SCHEMA",
+     "pass": true,
+     "detail": "FAIL_SCHEMA"
+    },
+    {
+     "name": "leaked_identity_fields 含 user_id",
+     "pass": true,
+     "detail": [
+      "user_id"
+     ]
+    },
+    {
+     "name": "detail.also==FAIL_AUTHZ",
+     "pass": true,
+     "detail": "FAIL_AUTHZ"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_SCHEMA",
+    "message": "identity fields are server-injected and cannot appear in a request body: user_id",
+    "detail": {
+     "leaked_identity_fields": [
+      "user_id"
+     ],
+     "also": "FAIL_AUTHZ"
+    }
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S5",
+   "name": "请求体塞 role=teacher -> 400（学生不得自封教师）",
+   "entry": "POST /api/teacher/reviews/batch (role in body, student token)",
+   "identity": "student C1 甲",
+   "expected_status": 400,
+   "actual_status": 400,
+   "latency_ms": 4.1,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==400（或 403）",
+     "pass": true,
+     "detail": 400
+    },
+    {
+     "name": "不得因为伪造 role 而成功",
+     "pass": true,
+     "detail": 400
+    },
+    {
+     "name": "fail_code 属于 FAIL_SCHEMA/FAIL_AUTHZ",
+     "pass": true,
+     "detail": "FAIL_SCHEMA"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_SCHEMA",
+    "message": "identity fields are server-injected and cannot appear in a request body: role",
+    "detail": {
+     "leaked_identity_fields": [
+      "role"
+     ],
+     "also": "FAIL_AUTHZ"
+    }
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S6",
+   "name": "无 X-Session-Token -> 403 FAIL_AUTHZ",
+   "entry": "GET /api/teacher/dashboard/classes (no token)",
+   "identity": "(none)",
+   "expected_status": 403,
+   "actual_status": 403,
+   "latency_ms": 3.7,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==403",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "fail_code==FAIL_AUTHZ",
+     "pass": true,
+     "detail": "FAIL_AUTHZ"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "unknown or missing X-Session-Token (demo auth mode)",
+    "detail": {}
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S7",
+   "name": "伪造 token -> 403 FAIL_AUTHZ",
+   "entry": "GET /api/teacher/dashboard/classes (forged token)",
+   "identity": "forged",
+   "expected_status": 403,
+   "actual_status": 403,
+   "latency_ms": 3.8,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==403",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "fail_code==FAIL_AUTHZ",
+     "pass": true,
+     "detail": "FAIL_AUTHZ"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "unknown or missing X-Session-Token (demo auth mode)",
+    "detail": {}
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S8",
+   "name": "批量混入跨班 claim -> 该项 permission_denied，合法项仍成功（逐项原子）",
+   "entry": "POST /api/teacher/reviews/batch (1 legal + 1 cross-class)",
+   "identity": "teacher C1",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 35.0,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status 200/207",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "合法项 success",
+     "pass": true,
+     "detail": "success"
+    },
+    {
+     "name": "跨班项 permission_denied",
+     "pass": true,
+     "detail": "permission_denied"
+    },
+    {
+     "name": "跨班项未落库",
+     "pass": true,
+     "detail": [
+      "CLM-b18e7a4751c2"
+     ]
+    },
+    {
+     "name": "合法项已落库",
+     "pass": true,
+     "detail": [
+      "CLM-b18e7a4751c2"
+     ]
+    },
+    {
+     "name": "DB 净增 1 行（逐项原子，不是一个事务全回滚）",
+     "pass": true,
+     "detail": "0 -> 1"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "batch_id": "BT-99fafe5405215ed3",
+    "operation_id": "OP-SEC-S8",
+    "replayed": false,
+    "total": 2,
+    "success": 1,
+    "already_processed": 0,
+    "permission_denied": 1,
+    "status_conflict": 0,
+    "failed": 0,
+    "items": [
+     {
+      "claim_id": "CLM-b18e7a4751c2",
+      "result": "success",
+      "verdict": "verified",
+      "review_id": "RV-695b954b5f0d",
+      "reviewer_hash": "3277a6c47684",
+      "message": ""
+     },
+     {
+      "claim_id": "CLM-5cec90eeb077",
+      "result": "permission_denied",
+      "verdict": "",
+      "review_id": "",
+      "reviewer_hash": "",
+      "message": "claim belongs to another class"
+     }
+    ]
+   },
+   "extra": {
+    "results": [
+     {
+      "claim_id": "CLM-b18e7a4751c2",
+      "result": "success",
+      "verdict": "verified",
+      "review_id": "RV-695b954b5f0d",
+      "reviewer_hash": "3277a6c47684",
+      "message": ""
+     },
+     {
+      "claim_id": "CLM-5cec90eeb077",
+      "result": "permission_denied",
+      "verdict": "",
+      "review_id": "",
+      "reviewer_hash": "",
+      "message": "claim belongs to another class"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S9",
+   "name": "并发核验同一 claim（双线程）-> 只落一行，另一个 already_processed",
+   "entry": "POST /api/teacher/reviews/batch x2 并发",
+   "identity": "teacher C1",
+   "expected_status": "1 row",
+   "actual_status": 200,
+   "latency_ms": null,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "两个请求都返回 200",
+     "pass": true,
+     "detail": [
+      200,
+      200
+     ]
+    },
+    {
+     "name": "该 claim 在 DB 只有 1 行",
+     "pass": true,
+     "detail": 1
+    },
+    {
+     "name": "DB 净增 1 行",
+     "pass": true,
+     "detail": "1 -> 2"
+    },
+    {
+     "name": "结果集合含 success 与 already_processed",
+     "pass": true,
+     "detail": [
+      "success",
+      "already_processed"
+     ]
+    }
+   ],
+   "response": {
+    "results": [
+     {
+      "idx": 1,
+      "status": 200,
+      "body": {
+       "ok": true,
+       "batch_id": "BT-89c08bf9fcbd55b9",
+       "operation_id": "OP-SEC-S9-1",
+       "replayed": false,
+       "total": 1,
+       "success": 1,
+       "already_processed": 0,
+       "permission_denied": 0,
+       "status_conflict": 0,
+       "failed": 0,
+       "items": [
+        {
+         "claim_id": "CLM-d1d04c641af5",
+         "result": "success",
+         "verdict": "verified",
+         "review_id": "RV-7497cd7b9d3f",
+         "reviewer_hash": "3277a6c47684",
+         "message": ""
+        }
+       ]
+      }
+     },
+     {
+      "idx": 2,
+      "status": 200,
+      "body": {
+       "ok": true,
+       "batch_id": "BT-ce509fc271a555be",
+       "operation_id": "OP-SEC-S9-2",
+       "replayed": false,
+       "total": 1,
+       "success": 0,
+       "already_processed": 1,
+       "permission_denied": 0,
+       "status_conflict": 0,
+       "failed": 0,
+       "items": [
+        {
+         "claim_id": "CLM-d1d04c641af5",
+         "result": "already_processed",
+         "verdict": "verified",
+         "review_id": "RV-7497cd7b9d3f",
+         "reviewer_hash": "3277a6c47684",
+         "message": "already reviewed by another request"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "extra": {
+    "outcomes": [
+     "success",
+     "already_processed"
+    ],
+    "concurrent_results": [
+     {
+      "idx": 1,
+      "status": 200,
+      "body": {
+       "ok": true,
+       "batch_id": "BT-89c08bf9fcbd55b9",
+       "operation_id": "OP-SEC-S9-1",
+       "replayed": false,
+       "total": 1,
+       "success": 1,
+       "already_processed": 0,
+       "permission_denied": 0,
+       "status_conflict": 0,
+       "failed": 0,
+       "items": [
+        {
+         "claim_id": "CLM-d1d04c641af5",
+         "result": "success",
+         "verdict": "verified",
+         "review_id": "RV-7497cd7b9d3f",
+         "reviewer_hash": "3277a6c47684",
+         "message": ""
+        }
+       ]
+      }
+     },
+     {
+      "idx": 2,
+      "status": 200,
+      "body": {
+       "ok": true,
+       "batch_id": "BT-ce509fc271a555be",
+       "operation_id": "OP-SEC-S9-2",
+       "replayed": false,
+       "total": 1,
+       "success": 0,
+       "already_processed": 1,
+       "permission_denied": 0,
+       "status_conflict": 0,
+       "failed": 0,
+       "items": [
+        {
+         "claim_id": "CLM-d1d04c641af5",
+         "result": "already_processed",
+         "verdict": "verified",
+         "review_id": "RV-7497cd7b9d3f",
+         "reviewer_hash": "3277a6c47684",
+         "message": "already reviewed by another request"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S10",
+   "name": "已审记录重复提交 -> 不新增行、不新增审计",
+   "entry": "POST /api/teacher/reviews/batch (claim already reviewed)",
+   "identity": "teacher C1",
+   "expected_status": 200,
+   "actual_status": 200,
+   "latency_ms": 10.9,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status 200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "结果为 already_processed",
+     "pass": true,
+     "detail": [
+      "already_processed"
+     ]
+    },
+    {
+     "name": "DB 行数未增",
+     "pass": true,
+     "detail": "2 -> 2"
+    },
+    {
+     "name": "审计行数未增",
+     "pass": true,
+     "detail": "2 -> 2"
+    },
+    {
+     "name": "原 verdict 未被覆盖（仍是 verified）",
+     "pass": true,
+     "detail": [
+      {
+       "id": 2,
+       "review_id": "RV-7497cd7b9d3f",
+       "operation_id": "OP-129f5fac9b5b594a85e1390b",
+       "batch_id": "BT-89c08bf9fcbd55b9",
+       "claim_id": "CLM-d1d04c641af5",
+       "class_id": "C1-SYN",
+       "task_version_id": "TV-02f3bbffd6d9",
+       "user_id": "U-SYN-A2",
+       "verdict": "verified",
+       "comment": "SEC S9 并发 1",
+       "reviewer_user_id": "U-SYN-T1",
+       "reviewer_hash": "3277a6c47684",
+       "created_at": "2026-11-12T17:14:41+00:00"
+      }
+     ]
+    }
+   ],
+   "response": {
+    "ok": true,
+    "batch_id": "BT-acc75c855acc52a5",
+    "operation_id": "OP-SEC-S10",
+    "replayed": false,
+    "total": 1,
+    "success": 0,
+    "already_processed": 1,
+    "permission_denied": 0,
+    "status_conflict": 0,
+    "failed": 0,
+    "items": [
+     {
+      "claim_id": "CLM-d1d04c641af5",
+      "result": "already_processed",
+      "verdict": "verified",
+      "review_id": "RV-7497cd7b9d3f",
+      "reviewer_hash": "3277a6c47684",
+      "message": "already reviewed"
+     }
+    ]
+   },
+   "extra": {
+    "outcomes": [
+     "already_processed"
+    ]
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S11",
+   "name": "审计一致性：audit_records(TEACHER_REVIEW_TASK) == task_review_records 行数",
+   "entry": "sqlite 直读两表",
+   "identity": "(system)",
+   "expected_status": "equal",
+   "actual_status": null,
+   "latency_ms": null,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "review 行数 == audit 行数（同事务）",
+     "pass": true,
+     "detail": "review=2 audit=2"
+    },
+    {
+     "name": "审计动作名正确（TEACHER_REVIEW_TASK）",
+     "pass": true,
+     "detail": 2
+    },
+    {
+     "name": "每个 claim 至多 1 行核验（无重复写）",
+     "pass": true,
+     "detail": "distinct_claims=2 rows=2"
+    },
+    {
+     "name": "审计 actor_hash 不是明文 user_id（脱敏口径）",
+     "pass": true,
+     "detail": "reviewer_hash vs reviewer_user_id"
+    }
+   ],
+   "response": {},
+   "extra": {
+    "n_review": 2,
+    "n_audit": 2,
+    "distinct_claims": 2,
+    "note": "DB 里 reviewer_user_id 是明文（与 task_claims.user_id 同口径）；脱敏要求是针对**API 响应**的，见 S12。"
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S12",
+   "name": "响应体不含明文 user_id（7 个黑名单）",
+   "entry": "5 个 GET 响应全文扫描",
+   "identity": "teacher C1",
+   "expected_status": "no leak",
+   "actual_status": 200,
+   "latency_ms": null,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "无任何明文 user_id 泄漏",
+     "pass": true,
+     "detail": []
+    },
+    {
+     "name": "扫描覆盖面 >= 5 个接口",
+     "pass": true,
+     "detail": 5
+    }
+   ],
+   "response": {
+    "leaks": []
+   },
+   "extra": {
+    "scanned": [
+     "/api/teacher/dashboard/classes",
+     "/api/teacher/dashboard/tasks?class_id=C1-SYN",
+     "/api/teacher/dashboard/pending?class_id=C1-SYN",
+     "/api/teacher/reviews",
+     "/api/teacher/tasks?class_id=C1-SYN"
+    ]
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S13",
+   "name": "统计不跨班聚合：C1 看板学生数 == C1 enrollments（不含 C2）",
+   "entry": "GET /api/teacher/dashboard/classes + sqlite 直读",
+   "identity": "teacher C1",
+   "expected_status": "equal",
+   "actual_status": 200,
+   "latency_ms": 11.0,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==200",
+     "pass": true,
+     "detail": 200
+    },
+    {
+     "name": "API 给出 C1 学生数",
+     "pass": true,
+     "detail": 2
+    },
+    {
+     "name": "API == C1 enrollments（2）",
+     "pass": true,
+     "detail": "api=2 c1=2"
+    },
+    {
+     "name": "API != 两班之和（证明没有跨班聚合）",
+     "pass": true,
+     "detail": "api=2 c1+c2=4"
+    },
+    {
+     "name": "C1 看板响应里不出现 C2 课次",
+     "pass": true,
+     "detail": "TV-b676d7dbcb77"
+    }
+   ],
+   "response": {
+    "ok": true,
+    "contract_version": "dashboard-v1",
+    "class_count": 1,
+    "classes": [
+     {
+      "class_id": "C1-SYN",
+      "aliases": [
+       "C1-SYN",
+       "CLASS-SYN-BUS-1"
+      ],
+      "student_count": 2,
+      "task_count": 2,
+      "published_count": 2,
+      "overdue_count": 0,
+      "student_hashes": [
+       "ccec4bcbb4a2",
+       "9104016fab75"
+      ],
+      "metrics": [
+       {
+        "name": "M1_authorized_classes",
+        "numerator": 1,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "授权班级 = 服务端注入的 class_scope_ids",
+        "rule": "直接取 ctx.class_scope_ids，不从数据库猜、不从 query 读",
+        "source_table": "TrustedContext.class_scope_ids (session table)",
+        "scope": "本身即权限边界"
+       },
+       {
+        "name": "M2_class_students",
+        "numerator": null,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "在册学生 = enrollments.role='student'",
+        "rule": "COUNT(enrollments) WHERE class_id IN scope AND role='student'",
+        "source_table": "enrollments",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+       },
+       {
+        "name": "class_task_count",
+        "numerator": 2,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "本班全部任务（含 draft/published/archived）",
+        "rule": "COUNT(published_tasks) WHERE class_id IN scope",
+        "source_table": "published_tasks",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+       },
+       {
+        "name": "class_published_count",
+        "numerator": 2,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "本班已发布任务",
+        "rule": "COUNT(published_tasks) WHERE class_id IN scope AND status='published'",
+        "source_table": "published_tasks",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+       },
+       {
+        "name": "M9_overdue",
+        "numerator": 0,
+        "denominator": null,
+        "rate": null,
+        "status_definition": "逾期 = deadline 非空 且 已过 且 status='published'",
+        "rule": "逐个任务按 UTC 比较 deadline；deadline 为空不算逾期",
+        "source_table": "published_tasks",
+        "scope": "class_id IN (C1-SYN, CLASS-SYN-BUS-1)"
+       }
+      ]
+     }
+    ],
+    "verified_source": "database",
+    "metrics": [
+     {
+      "name": "M1_authorized_classes",
+      "numerator": 1,
+      "denominator": null,
+      "rate": null,
+      "status_definition": "授权班级 = 服务端注入的 class_scope_ids",
+      "rule": "len(unique(canonical(c) for c in ctx.class_scope_ids))",
+      "source_table": "TrustedContext.class_scope_ids (session table)",
+      "scope": "本身即权限边界"
+     }
+    ]
+   },
+   "extra": {
+    "c1_enrolled": 2,
+    "c2_enrolled": 2,
+    "total": 4,
+    "api_c1": 2
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S14",
+   "name": "非法 status 参数 -> 400 FAIL_SCHEMA（不得静默忽略）",
+   "entry": "GET /api/teacher/dashboard/tasks?status=NOT_A_STATUS",
+   "identity": "teacher C1",
+   "expected_status": 400,
+   "actual_status": 400,
+   "latency_ms": 3.6,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==400",
+     "pass": true,
+     "detail": 400
+    },
+    {
+     "name": "fail_code==FAIL_SCHEMA",
+     "pass": true,
+     "detail": "FAIL_SCHEMA"
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_SCHEMA",
+    "message": "unknown status filter; allowed: draft, published, archived",
+    "detail": {
+     "status": "NOT_A_STATUS",
+     "allowed": [
+      "draft",
+      "published",
+      "archived"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "check",
+   "id": "S15",
+   "name": "教师用 task_id 探测他班任务 -> 403（不泄露存在性）",
+   "entry": "GET /api/teacher/dashboard/tasks/{c2_task_id}",
+   "identity": "teacher C1",
+   "expected_status": 403,
+   "actual_status": 403,
+   "latency_ms": 22.2,
+   "status": "OK",
+   "checks": [
+    {
+     "name": "status==403",
+     "pass": true,
+     "detail": 403
+    },
+    {
+     "name": "不是 404（404 会暗示 id 无效而非无权限）",
+     "pass": true,
+     "detail": 403
+    }
+   ],
+   "response": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ",
+    "message": "this task belongs to a class outside the teacher's scope",
+    "detail": {
+     "task_id": "T-2b874dec71e2",
+     "class_id": "C2-SYN"
+    }
+   }
+  }
+ ]
+}

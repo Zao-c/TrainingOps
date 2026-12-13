@@ -1,0 +1,8 @@
+SELF_CHECK (development, history set only; blind seal NOT touched)
+HISTORY_SET=<ASSET_BASE>\training-ai-platform-v2\evaluations\phase-03\rag_quality_golden.jsonl
+HISTORY_N=60
+MODE_CAP baseline  available=True reason=_fts_query
+MODE_CAP improved  available=True reason=build_fts_query
+MODE_CAP multipath available=True reason=search(multipath=True, fusion='rrf')
+BASELINE_HISTORY query_fn=_fts_query recall@5=0.4529 mrr=0.4065 cross_course_error=0
+SELF_CHECK_OK (no blind evaluation performed)

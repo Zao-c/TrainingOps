@@ -1,0 +1,2051 @@
+{
+  "_comment": null,
+  "captured_from_git_head": "9dfcab5c0740459a81d3f51d4e7e32c5d84ec4fc",
+  "captured_from_commit_subject": "9dfcab5 test(R22C4-B): reuse three fixed PG databases with thread-scoped cleanup",
+  "captured_app_py_sha256": "04cb3e634466176f73b2fb82ec9ced5060334af59f4736df37a072820d2dd8bf",
+  "scenario_count": 85,
+  "matrix": {
+    "agent:cancel-by-other-user": {
+      "body": {
+        "detail": {
+          "evidence": "proposal_owner",
+          "operation_id": "<ID>",
+          "proposal_id": "<ID>",
+          "reason": "not_the_owner"
+        },
+        "fail_code": "FAIL_AUTHZ",
+        "message": "confirmer is not the proposal owner",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "agent:confirm": {
+      "body": {
+        "anomaly_audit_count": 0,
+        "anomaly_report_count": 0,
+        "answer": "已保存并从业务库读回：record_id=<ID>，status=student_reported，created=True，读回命中=True",
+        "audit_count": 1,
+        "confirm_action": "CONFIRM",
+        "created": true,
+        "data_source": null,
+        "difficulty_count": 1,
+        "error_code": null,
+        "failure_kind": null,
+        "failure_reason": null,
+        "identity": {
+          "class_scope_ids": [
+            "C1-SYN"
+          ],
+          "role": "student",
+          "tenant_id": "TEN-SYN",
+          "user_hash": "ccec4bcbb4a2"
+        },
+        "intent": "REQUEST_DIFFICULTY",
+        "interrupt_value": null,
+        "mode": "resume",
+        "next": [],
+        "ok": true,
+        "operation_id": "<ID>",
+        "proposal_id": "<ID>",
+        "rag_citations": [],
+        "rag_enabled": true,
+        "rag_layer1_check": null,
+        "rag_library_available": true,
+        "rag_publish_check": null,
+        "rag_query_mode": "baseline",
+        "rag_source": "library",
+        "rag_task_version_id": "TV-SYN-001",
+        "readback_found": true,
+        "retrieval_status": null,
+        "route_meta": null,
+        "router_degraded": false,
+        "router_is_local_substitute": true,
+        "router_mode": "local_substitute",
+        "router_reason": null,
+        "safety_advisory": null,
+        "safety_level": null,
+        "sub_questions": null,
+        "thread_id": "TH-R22C5-1",
+        "vision": null,
+        "vision_mode": "not_configured",
+        "write_kind": "difficulty"
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "agent:confirm-shape": {
+      "confirm_action": "CONFIRM",
+      "created_is_set": true,
+      "error_code": null,
+      "ok": true,
+      "readback_found": true,
+      "write_kind": "difficulty"
+    },
+    "agent:double-confirm": {
+      "body": {
+        "anomaly_audit_count": 0,
+        "anomaly_report_count": 0,
+        "answer": "已保存并从业务库读回：record_id=<ID>，status=student_reported，created=True，读回命中=True",
+        "audit_count": 1,
+        "confirm_action": "CONFIRM",
+        "created": true,
+        "data_source": null,
+        "difficulty_count": 1,
+        "error_code": null,
+        "failure_kind": null,
+        "failure_reason": null,
+        "identity": {
+          "class_scope_ids": [
+            "C1-SYN"
+          ],
+          "role": "student",
+          "tenant_id": "TEN-SYN",
+          "user_hash": "ccec4bcbb4a2"
+        },
+        "intent": "REQUEST_DIFFICULTY",
+        "interrupt_value": null,
+        "mode": "resume",
+        "next": [],
+        "ok": true,
+        "operation_id": "<ID>",
+        "proposal_id": "<ID>",
+        "rag_citations": [],
+        "rag_enabled": true,
+        "rag_layer1_check": null,
+        "rag_library_available": true,
+        "rag_publish_check": null,
+        "rag_query_mode": "baseline",
+        "rag_source": "library",
+        "rag_task_version_id": "TV-SYN-001",
+        "readback_found": true,
+        "retrieval_status": null,
+        "route_meta": null,
+        "router_degraded": false,
+        "router_is_local_substitute": true,
+        "router_mode": "local_substitute",
+        "router_reason": null,
+        "safety_advisory": null,
+        "safety_level": null,
+        "sub_questions": null,
+        "thread_id": "TH-R22C5-1",
+        "vision": null,
+        "vision_mode": "not_configured",
+        "write_kind": "difficulty"
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "agent:start": {
+      "body": {
+        "anomaly_audit_count": 0,
+        "anomaly_report_count": 0,
+        "answer": "",
+        "audit_count": 0,
+        "confirm_action": null,
+        "created": null,
+        "data_source": null,
+        "difficulty_count": 0,
+        "error_code": null,
+        "failure_kind": null,
+        "failure_reason": null,
+        "identity": {
+          "class_scope_ids": [
+            "C1-SYN"
+          ],
+          "role": "student",
+          "tenant_id": "TEN-SYN",
+          "user_hash": "ccec4bcbb4a2"
+        },
+        "intent": "REQUEST_DIFFICULTY",
+        "interrupt_value": {
+          "choices": [
+            "CONFIRM",
+            "MODIFY",
+            "CANCEL"
+          ],
+          "evidence_refs": [],
+          "kind": "HUMAN_CONFIRM_REQUIRED",
+          "operation_id": "<ID>",
+          "preview": "待保存的困难（请确认）：\n- 训练运行：TR-SYN-A\n- 摘要：第三步轨迹规划我总是对不准焊缝，帮我记录一下这个困难\n- 证据引用：（无）\n- 提案版本：v1\n确认 / 修改 / 取消？确认前不会写入任何业务记录。",
+          "proposal_id": "<ID>",
+          "proposal_version": 1,
+          "summary": "第三步轨迹规划我总是对不准焊缝，帮我记录一下这个困难",
+          "training_run_id": "TR-SYN-A"
+        },
+        "mode": "start",
+        "next": [
+          "human_confirm"
+        ],
+        "ok": true,
+        "operation_id": "<ID>",
+        "proposal_id": "<ID>",
+        "rag_citations": [],
+        "rag_enabled": true,
+        "rag_layer1_check": null,
+        "rag_library_available": true,
+        "rag_publish_check": null,
+        "rag_query_mode": "baseline",
+        "rag_source": "library",
+        "rag_task_version_id": "TV-SYN-001",
+        "readback_found": null,
+        "retrieval_status": null,
+        "route_meta": null,
+        "router_degraded": false,
+        "router_is_local_substitute": true,
+        "router_mode": "local_substitute",
+        "router_reason": null,
+        "safety_advisory": null,
+        "safety_level": null,
+        "sub_questions": null,
+        "thread_id": "TH-R22C5-1",
+        "vision": null,
+        "vision_mode": "not_configured",
+        "write_kind": "difficulty"
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "agent:start-interrupt-shape": {
+      "has_interrupt": true,
+      "intent": "REQUEST_DIFFICULTY",
+      "next": [
+        "human_confirm"
+      ]
+    },
+    "anon:/api/lesson": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "unknown or missing X-Session-Token (demo auth mode)",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "anon:/api/materials": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "unknown or missing X-Session-Token (demo auth mode)",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "anon:/api/my/records": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "unknown or missing X-Session-Token (demo auth mode)",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "anon:/api/progress": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "unknown or missing X-Session-Token (demo auth mode)",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "anon:/api/session": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "unknown or missing X-Session-Token (demo auth mode)",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "anon:/api/teacher/difficulties": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "unknown or missing X-Session-Token (demo auth mode)",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "anon:/api/trace": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "unknown or missing X-Session-Token (demo auth mode)",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "anon:POST /api/agent/turn": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "unknown or missing X-Session-Token (demo auth mode)",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "booking:create-cross-class": {
+      "body": {
+        "detail": {
+          "errors": [
+            {
+              "loc": [
+                "operation_id"
+              ],
+              "type": "missing"
+            },
+            {
+              "loc": [
+                "time_slot"
+              ],
+              "type": "missing"
+            },
+            {
+              "loc": [
+                "start"
+              ],
+              "type": "extra_forbidden"
+            },
+            {
+              "loc": [
+                "end"
+              ],
+              "type": "extra_forbidden"
+            }
+          ]
+        },
+        "fail_code": "FAIL_SCHEMA",
+        "message": "tool input rejected by schema: CreateBookingInput",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 400
+    },
+    "booking:equipment-list": {
+      "body": {
+        "equipment": [
+          {
+            "class_id": "C1-SYN",
+            "equipment_id": "EQ-SYN-BUS-001",
+            "status": "available"
+          },
+          {
+            "class_id": "C1-SYN",
+            "equipment_id": "EQ-SYN-BUS-002",
+            "status": "available"
+          }
+        ],
+        "local_substitute": true,
+        "note": "仅列出本班合成/模拟设备；跨班设备不出现在结果里。",
+        "ok": true,
+        "synthetic_school_rule": "合成学校规则（SYNTHETIC SCHOOL RULE，非真实校规）：R1 学生预约需本班教师审批；R2 同一设备同一时段排他；R3 检修设备不可预约；R4 训练结束必须显式释放设备；R5 取消仅 pending/approved 且立即释放占用。真实规则待人工确认。"
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "err:bad-json": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_SCHEMA",
+        "message": "request body is not valid JSON",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 400
+    },
+    "err:identity-field": {
+      "body": {
+        "detail": {
+          "also": "FAIL_AUTHZ",
+          "leaked_identity_fields": [
+            "user_id"
+          ]
+        },
+        "fail_code": "FAIL_SCHEMA",
+        "message": "identity fields are server-injected and cannot appear in a request body: user_id",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 400
+    },
+    "err:json-array": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_SCHEMA",
+        "message": "request body must be a JSON object",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 400
+    },
+    "err:method-get-on-post-route": {
+      "body": {
+        "fail_code": "FAIL_NOT_FOUND",
+        "message": "no such route: GET /api/agent/turn",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 404
+    },
+    "err:method-post-on-get-route": {
+      "body": {
+        "fail_code": "FAIL_NOT_FOUND",
+        "message": "no such route: POST /api/lesson",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 404
+    },
+    "err:unknown": {
+      "body": {
+        "fail_code": "FAIL_NOT_FOUND",
+        "message": "no such route: GET /api/nope",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 404
+    },
+    "err:unknown-post": {
+      "body": {
+        "fail_code": "FAIL_NOT_FOUND",
+        "message": "no such route: POST /api/nope",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 404
+    },
+    "health": {
+        "body": {
+          "auth": {
+            "demo_identity_is_insecure": true,
+            "is_production": false,
+            "is_real_authentication": false,
+            "mode": "demo",
+            "note": "demo identity: anyone who knows a token string becomes that user; local demos only"
+          },
+          "authz_contract_version": "material-scope-v1",
+          "authz_enforced": true,
+          "authz_provisioned": true,
+          "capabilities": {
+            "capability": "local",
+            "courseware_qa": false,
+            "note": "No remote model is called. Intent routing is a deterministic keyword router and answers come from the authorized task book / course materials. Nothing on the page is AI-generated.",
+            "provider_family": "none",
+            "provider_model": null,
+            "remote_calls": false,
+            "routing_engine": "deterministic_keyword_router"
+          },
+          "checkpointer": "SqliteSaver (checkpoint, LOCAL SUBSTITUTE - not a real PostgreSQL run)",
+          "class_aliases": "class-aliases-v2",
+          "db": "SQLite (core, LOCAL SUBSTITUTE - not a real PostgreSQL run)",
+          "halt_4_note": "Kept for compatibility. A real PostgreSQL 16 instance and the real deepseek-flash model are already exercised; the real teaching asset library is now the default RAG source (SAFE-only, provenance kept). Still open are production auth and frontend, the per-class course authorization mapping, the real image asset index and Phase 04.",
+          "halt_4_open": true,
+          "model_role": "local",
+          "model_role_note": "No remote model is called. Intent routing is a deterministic keyword router and answers come from the authorized task book / course materials. Nothing on the page is AI-generated.",
+          "ok": true,
+          "open_items": [
+            "production_auth_and_frontend",
+            "per_class_real_course_authorization",
+            "real_image_asset_index",
+            "image_asset_library_phase04"
+          ],
+          "persistence": {
+            "business": {
+              "backend": "sqlite"
+            },
+            "checkpoint": {
+              "backend": "sqlite"
+            },
+            "core": {
+              "backend": "sqlite"
+            },
+            "env_names": [
+              "V2_PG_CORE_DSN",
+              "V2_PG_BIZ_DSN",
+              "V2_PG_CKPT_DSN"
+            ],
+            "postgres_configured": false
+          },
+          "rag_default": "library",
+          "rag_enabled": true,
+          "rag_library_available": true,
+          "rag_query_mode": "baseline",
+          "rag_source": "library",
+          "router": "deterministic keyword router (local substitute)",
+          "router_is_local_substitute": true,
+          "router_mode": "local_substitute",
+          "service": "V2 local demo",
+          "vision": "not_configured",
+          "vision_role": "observation_only",
+          "vision_role_note": "The vision model only reports what is visible in the picture. The category and severity are derived server-side by explainable rules, every write still needs the student's own confirmation, and no model may ever mark equipment as verified safe."
+        },
+        "content_type": "application/json",
+        "headers_present": [
+          "Cache-Control",
+          "Content-Security-Policy",
+          "Referrer-Policy",
+          "X-Content-Type-Options",
+          "X-Frame-Options"
+        ],
+        "status": 200
+    },
+    "invalid:empty-thread": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_SCHEMA",
+        "message": "thread_id is required",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 400
+    },
+    "invalid:missing-thread": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_SCHEMA",
+        "message": "thread_id is required",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 400
+    },
+    "invalid:mode": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_SCHEMA",
+        "message": "mode must be start, turn or resume",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 400
+    },
+    "invalid:resume-bad-action": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_SCHEMA",
+        "message": "invalid confirm_action",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 400
+    },
+    "order:/API/LESSON": {
+      "body": {
+        "fail_code": "FAIL_NOT_FOUND",
+        "message": "no such route: GET /API/LESSON",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 404
+    },
+    "order:/api/health/": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "unknown or missing X-Session-Token (demo auth mode)",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "order:/api/lesson": {
+      "body": {
+        "data": {
+          "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+          "material_refs": [
+            "EV-SYN-001",
+            "EV-SYN-002"
+          ],
+          "steps": [
+            {
+              "detail": "确认工件坐标系",
+              "step_no": 1,
+              "title": "读取任务书"
+            },
+            {
+              "detail": "在仿真软件中绘制路径",
+              "step_no": 2,
+              "title": "轨迹规划"
+            },
+            {
+              "detail": "导出程序并保存",
+              "step_no": 3,
+              "title": "提交结果"
+            }
+          ],
+          "task_version_id": "TV-SYN-001"
+        },
+        "ok": true,
+        "tool": "get_lesson_task"
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "order:/api/lesson/": {
+      "body": {
+        "fail_code": "FAIL_NOT_FOUND",
+        "message": "no such route: GET /api/lesson/",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 404
+    },
+    "order:/api/lesson/extra": {
+      "body": {
+        "fail_code": "FAIL_NOT_FOUND",
+        "message": "no such route: GET /api/lesson/extra",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 404
+    },
+    "order:/api/lesson/extra/more": {
+      "body": {
+        "fail_code": "FAIL_NOT_FOUND",
+        "message": "no such route: GET /api/lesson/extra/more",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 404
+    },
+    "order:/api/materials?q=": {
+      "body": {
+        "data": {
+          "evidences": [
+            {
+              "evidence_id": "EV-SYN-001",
+              "file_version": "v1",
+              "locator": "synthetic/lesson_step2.md#sec2",
+              "summary": "合成资料：轨迹规划的定义与常见错误"
+            },
+            {
+              "evidence_id": "EV-SYN-002",
+              "file_version": "v1",
+              "locator": "synthetic/lesson_step2.md#sec3",
+              "summary": "合成资料：仿真软件中绘制路径的操作要点"
+            }
+          ],
+          "task_version_id": "TV-SYN-001"
+        },
+        "ok": true,
+        "tool": "search_lesson_materials"
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "order:/api/materials?top_k=0": {
+      "body": {
+        "data": {
+          "evidences": [
+            {
+              "evidence_id": "EV-SYN-001",
+              "file_version": "v1",
+              "locator": "synthetic/lesson_step2.md#sec2",
+              "summary": "合成资料：轨迹规划的定义与常见错误"
+            }
+          ],
+          "task_version_id": "TV-SYN-001"
+        },
+        "ok": true,
+        "tool": "search_lesson_materials"
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "order:/api/materials?top_k=999": {
+      "body": {
+        "data": {
+          "evidences": [
+            {
+              "evidence_id": "EV-SYN-001",
+              "file_version": "v1",
+              "locator": "synthetic/lesson_step2.md#sec2",
+              "summary": "合成资料：轨迹规划的定义与常见错误"
+            },
+            {
+              "evidence_id": "EV-SYN-002",
+              "file_version": "v1",
+              "locator": "synthetic/lesson_step2.md#sec3",
+              "summary": "合成资料：仿真软件中绘制路径的操作要点"
+            }
+          ],
+          "task_version_id": "TV-SYN-001"
+        },
+        "ok": true,
+        "tool": "search_lesson_materials"
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "order:/api/materials?top_k=abc": {
+      "body": {
+        "fail_code": "FAIL_DB",
+        "message": "unexpected server error: ValueError",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 500
+    },
+    "order:/api/session/": {
+      "body": {
+        "fail_code": "FAIL_NOT_FOUND",
+        "message": "no such route: GET /api/session/",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 404
+    },
+    "order:/api/trace?limit=0": {
+      "body": {
+        "events": [
+          {
+            "class_scope_ids": [
+              "C1-SYN"
+            ],
+            "duration_ms": 0,
+            "error_category": "",
+            "evidence_ids": [
+              "EV-SYN-001",
+              "EV-SYN-002"
+            ],
+            "model_id": "",
+            "node_name": "",
+            "operation_id": "",
+            "prompt_version": "",
+            "record_id": "",
+            "request_id": "<ID>",
+            "response_status": "ok",
+            "tenant_id": "TEN-SYN",
+            "thread_id": "",
+            "tool_name": "get_lesson_task",
+            "trace_id": "<ID>",
+            "training_run_id": "",
+            "user_hash": "ccec4bcbb4a2",
+            "validation_result": "PASS"
+          }
+        ],
+        "ok": true
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "order:/api/trace?limit=1": {
+      "body": {
+        "events": [
+          {
+            "class_scope_ids": [
+              "C1-SYN"
+            ],
+            "duration_ms": 0,
+            "error_category": "",
+            "evidence_ids": [
+              "EV-SYN-001",
+              "EV-SYN-002"
+            ],
+            "model_id": "",
+            "node_name": "",
+            "operation_id": "",
+            "prompt_version": "",
+            "record_id": "",
+            "request_id": "<ID>",
+            "response_status": "ok",
+            "tenant_id": "TEN-SYN",
+            "thread_id": "",
+            "tool_name": "get_lesson_task",
+            "trace_id": "<ID>",
+            "training_run_id": "",
+            "user_hash": "ccec4bcbb4a2",
+            "validation_result": "PASS"
+          }
+        ],
+        "ok": true
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "order:/api/trace?limit=notanint": {
+      "body": {
+        "fail_code": "FAIL_DB",
+        "message": "unexpected server error: ValueError",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 500
+    },
+    "order:/index.html": {
+      "body": {
+        "_bytes_len": 21190,
+        "_head": "<!doctype html>\n<html lang=\"zh-CN\"><head><meta charset=\"utf-8\">\n<title>V2 学生"
+      },
+      "content_type": "text/html",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "order:/main/": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "unknown or missing X-Session-Token (demo auth mode)",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "order:/student/": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "unknown or missing X-Session-Token (demo auth mode)",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "order:/teacher/": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "unknown or missing X-Session-Token (demo auth mode)",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "page:/": {
+      "body": {
+        "_bytes_len": 21190,
+        "_head": "<!doctype html>\n<html lang=\"zh-CN\"><head><meta charset=\"utf-8\">\n<title>V2 学生"
+      },
+      "content_type": "text/html",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "page:/index.html": {
+      "body": {
+        "_bytes_len": 21190,
+        "_head": "<!doctype html>\n<html lang=\"zh-CN\"><head><meta charset=\"utf-8\">\n<title>V2 学生"
+      },
+      "content_type": "text/html",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "page:/main": {
+      "body": {
+        "_bytes_len": 24142,
+        "_head": "<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewpo"
+      },
+      "content_type": "text/html",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "page:/student": {
+      "body": {
+        "_bytes_len": 21190,
+        "_head": "<!doctype html>\n<html lang=\"zh-CN\"><head><meta charset=\"utf-8\">\n<title>V2 学生"
+      },
+      "content_type": "text/html",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "page:/teacher": {
+      "body": {
+        "_bytes_len": 33601,
+        "_head": "<!doctype html>\n<html lang=\"zh-CN\"><head><meta charset=\"utf-8\">\n<title>V2 教师"
+      },
+      "content_type": "text/html",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:admin:/api/lesson": {
+      "body": {
+        "data": {
+          "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+          "material_refs": [
+            "EV-SYN-001",
+            "EV-SYN-002"
+          ],
+          "steps": [
+            {
+              "detail": "确认工件坐标系",
+              "step_no": 1,
+              "title": "读取任务书"
+            },
+            {
+              "detail": "在仿真软件中绘制路径",
+              "step_no": 2,
+              "title": "轨迹规划"
+            },
+            {
+              "detail": "导出程序并保存",
+              "step_no": 3,
+              "title": "提交结果"
+            }
+          ],
+          "task_version_id": "TV-SYN-001"
+        },
+        "ok": true,
+        "tool": "get_lesson_task"
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:admin:/api/materials": {
+      "body": {
+        "data": {
+          "evidences": [
+            {
+              "evidence_id": "EV-SYN-001",
+              "file_version": "v1",
+              "locator": "synthetic/lesson_step2.md#sec2",
+              "summary": "合成资料：轨迹规划的定义与常见错误"
+            },
+            {
+              "evidence_id": "EV-SYN-002",
+              "file_version": "v1",
+              "locator": "synthetic/lesson_step2.md#sec3",
+              "summary": "合成资料：仿真软件中绘制路径的操作要点"
+            }
+          ],
+          "task_version_id": "TV-SYN-001"
+        },
+        "ok": true,
+        "tool": "search_lesson_materials"
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:admin:/api/my/records": {
+      "body": {
+        "count": 0,
+        "feedback_readable": true,
+        "note": "学生自报状态永远是 student_reported；teacher_feedback 是教师另行写入的独立核验事实，不会把你的自报升级成已核验。",
+        "ok": true,
+        "records": [],
+        "training_run_id": "TR-SYN-A",
+        "verified_count": 0
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:admin:/api/progress": {
+      "body": {
+        "data": {
+          "self_reported_progress": "已完成 0/3 步",
+          "training_run_id": "TR-SYN-A",
+          "unresolved_difficulties": [],
+          "verified_achievements": []
+        },
+        "ok": true,
+        "tool": "get_training_progress"
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:admin:/api/session": {
+      "body": {
+        "auth_mode": "demo",
+        "demo_tokens": [
+          {
+            "label": "学生甲（C1-SYN，本班）",
+            "token": "demo-student-a"
+          },
+          {
+            "label": "学生乙（C2-SYN，跨班）",
+            "token": "demo-student-b"
+          },
+          {
+            "label": "负责教师（仅 C1-SYN）",
+            "token": "demo-teacher-1"
+          },
+          {
+            "label": "管理员（授权管理 + 全库聚合，检索仍受班级约束）",
+            "token": "demo-admin-1"
+          }
+        ],
+        "identity": {
+          "class_scope_ids": [
+            "C1-SYN"
+          ],
+          "role": "admin",
+          "tenant_id": "TEN-SYN",
+          "user_hash": "3f18feff95eb"
+        },
+        "login_endpoint": null,
+        "ok": true
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:admin:/api/teacher/difficulties": {
+      "body": {
+        "class_id": "C1-SYN",
+        "count": 0,
+        "note": "student_reported 不等于 teacher_verified；核验需教师显式写入。has_teacher_verification 只是「另有教师核验行」，不改变 records[*].status。",
+        "ok": true,
+        "records": [],
+        "verification_readable": true,
+        "verified_count": 0
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:admin:/api/teacher/difficulties?class_id=C1-SYN": {
+      "body": {
+        "class_id": "C1-SYN",
+        "count": 0,
+        "note": "student_reported 不等于 teacher_verified；核验需教师显式写入。has_teacher_verification 只是「另有教师核验行」，不改变 records[*].status。",
+        "ok": true,
+        "records": [],
+        "verification_readable": true,
+        "verified_count": 0
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:admin:/api/teacher/difficulties?class_id=C2-SYN": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "teacher has no scope for class_id",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "role:studentA:/api/lesson": {
+      "body": {
+        "data": {
+          "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+          "material_refs": [
+            "EV-SYN-001",
+            "EV-SYN-002"
+          ],
+          "steps": [
+            {
+              "detail": "确认工件坐标系",
+              "step_no": 1,
+              "title": "读取任务书"
+            },
+            {
+              "detail": "在仿真软件中绘制路径",
+              "step_no": 2,
+              "title": "轨迹规划"
+            },
+            {
+              "detail": "导出程序并保存",
+              "step_no": 3,
+              "title": "提交结果"
+            }
+          ],
+          "task_version_id": "TV-SYN-001"
+        },
+        "ok": true,
+        "tool": "get_lesson_task"
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:studentA:/api/materials": {
+      "body": {
+        "data": {
+          "evidences": [
+            {
+              "evidence_id": "EV-SYN-001",
+              "file_version": "v1",
+              "locator": "synthetic/lesson_step2.md#sec2",
+              "summary": "合成资料：轨迹规划的定义与常见错误"
+            },
+            {
+              "evidence_id": "EV-SYN-002",
+              "file_version": "v1",
+              "locator": "synthetic/lesson_step2.md#sec3",
+              "summary": "合成资料：仿真软件中绘制路径的操作要点"
+            }
+          ],
+          "task_version_id": "TV-SYN-001"
+        },
+        "ok": true,
+        "tool": "search_lesson_materials"
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:studentA:/api/my/records": {
+      "body": {
+        "count": 0,
+        "feedback_readable": true,
+        "note": "学生自报状态永远是 student_reported；teacher_feedback 是教师另行写入的独立核验事实，不会把你的自报升级成已核验。",
+        "ok": true,
+        "records": [],
+        "training_run_id": "TR-SYN-A",
+        "verified_count": 0
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:studentA:/api/progress": {
+      "body": {
+        "data": {
+          "self_reported_progress": "已完成 0/3 步",
+          "training_run_id": "TR-SYN-A",
+          "unresolved_difficulties": [],
+          "verified_achievements": []
+        },
+        "ok": true,
+        "tool": "get_training_progress"
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:studentA:/api/session": {
+      "body": {
+        "auth_mode": "demo",
+        "demo_tokens": [
+          {
+            "label": "学生甲（C1-SYN，本班）",
+            "token": "demo-student-a"
+          },
+          {
+            "label": "学生乙（C2-SYN，跨班）",
+            "token": "demo-student-b"
+          },
+          {
+            "label": "负责教师（仅 C1-SYN）",
+            "token": "demo-teacher-1"
+          },
+          {
+            "label": "管理员（授权管理 + 全库聚合，检索仍受班级约束）",
+            "token": "demo-admin-1"
+          }
+        ],
+        "identity": {
+          "class_scope_ids": [
+            "C1-SYN"
+          ],
+          "role": "student",
+          "tenant_id": "TEN-SYN",
+          "user_hash": "ccec4bcbb4a2"
+        },
+        "login_endpoint": null,
+        "ok": true
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:studentA:/api/teacher/difficulties": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "only a teacher/admin may use the teacher difficulty view",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "role:studentA:/api/teacher/difficulties?class_id=C1-SYN": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "only a teacher/admin may use the teacher difficulty view",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "role:studentA:/api/teacher/difficulties?class_id=C2-SYN": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "only a teacher/admin may use the teacher difficulty view",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "role:studentB:/api/lesson": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "task class not in class_scope_ids",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "role:studentB:/api/materials": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_NOT_FOUND",
+        "message": "unknown task_version_id",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 404
+    },
+    "role:studentB:/api/my/records": {
+      "body": {
+        "count": 0,
+        "feedback_readable": true,
+        "note": "学生自报状态永远是 student_reported；teacher_feedback 是教师另行写入的独立核验事实，不会把你的自报升级成已核验。",
+        "ok": true,
+        "records": [],
+        "training_run_id": "TR-SYN-B",
+        "verified_count": 0
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:studentB:/api/progress": {
+      "body": {
+        "data": {
+          "self_reported_progress": "已完成 0 步",
+          "training_run_id": "TR-SYN-B",
+          "unresolved_difficulties": [],
+          "verified_achievements": []
+        },
+        "ok": true,
+        "tool": "get_training_progress"
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:studentB:/api/session": {
+      "body": {
+        "auth_mode": "demo",
+        "demo_tokens": [
+          {
+            "label": "学生甲（C1-SYN，本班）",
+            "token": "demo-student-a"
+          },
+          {
+            "label": "学生乙（C2-SYN，跨班）",
+            "token": "demo-student-b"
+          },
+          {
+            "label": "负责教师（仅 C1-SYN）",
+            "token": "demo-teacher-1"
+          },
+          {
+            "label": "管理员（授权管理 + 全库聚合，检索仍受班级约束）",
+            "token": "demo-admin-1"
+          }
+        ],
+        "identity": {
+          "class_scope_ids": [
+            "C2-SYN"
+          ],
+          "role": "student",
+          "tenant_id": "TEN-SYN",
+          "user_hash": "19b3cb787ac6"
+        },
+        "login_endpoint": null,
+        "ok": true
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:studentB:/api/teacher/difficulties": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "only a teacher/admin may use the teacher difficulty view",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "role:studentB:/api/teacher/difficulties?class_id=C1-SYN": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "only a teacher/admin may use the teacher difficulty view",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "role:studentB:/api/teacher/difficulties?class_id=C2-SYN": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "only a teacher/admin may use the teacher difficulty view",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "role:teacher:/api/lesson": {
+      "body": {
+        "data": {
+          "goal": "完成工业机器人离线编程的第二步轨迹规划练习",
+          "material_refs": [
+            "EV-SYN-001",
+            "EV-SYN-002"
+          ],
+          "steps": [
+            {
+              "detail": "确认工件坐标系",
+              "step_no": 1,
+              "title": "读取任务书"
+            },
+            {
+              "detail": "在仿真软件中绘制路径",
+              "step_no": 2,
+              "title": "轨迹规划"
+            },
+            {
+              "detail": "导出程序并保存",
+              "step_no": 3,
+              "title": "提交结果"
+            }
+          ],
+          "task_version_id": "TV-SYN-001"
+        },
+        "ok": true,
+        "tool": "get_lesson_task"
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:teacher:/api/materials": {
+      "body": {
+        "data": {
+          "evidences": [
+            {
+              "evidence_id": "EV-SYN-001",
+              "file_version": "v1",
+              "locator": "synthetic/lesson_step2.md#sec2",
+              "summary": "合成资料：轨迹规划的定义与常见错误"
+            },
+            {
+              "evidence_id": "EV-SYN-002",
+              "file_version": "v1",
+              "locator": "synthetic/lesson_step2.md#sec3",
+              "summary": "合成资料：仿真软件中绘制路径的操作要点"
+            }
+          ],
+          "task_version_id": "TV-SYN-001"
+        },
+        "ok": true,
+        "tool": "search_lesson_materials"
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:teacher:/api/my/records": {
+      "body": {
+        "count": 0,
+        "feedback_readable": true,
+        "note": "学生自报状态永远是 student_reported；teacher_feedback 是教师另行写入的独立核验事实，不会把你的自报升级成已核验。",
+        "ok": true,
+        "records": [],
+        "training_run_id": "TR-SYN-A",
+        "verified_count": 0
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:teacher:/api/progress": {
+      "body": {
+        "data": {
+          "self_reported_progress": "已完成 0/3 步",
+          "training_run_id": "TR-SYN-A",
+          "unresolved_difficulties": [],
+          "verified_achievements": []
+        },
+        "ok": true,
+        "tool": "get_training_progress"
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:teacher:/api/session": {
+      "body": {
+        "auth_mode": "demo",
+        "demo_tokens": [
+          {
+            "label": "学生甲（C1-SYN，本班）",
+            "token": "demo-student-a"
+          },
+          {
+            "label": "学生乙（C2-SYN，跨班）",
+            "token": "demo-student-b"
+          },
+          {
+            "label": "负责教师（仅 C1-SYN）",
+            "token": "demo-teacher-1"
+          },
+          {
+            "label": "管理员（授权管理 + 全库聚合，检索仍受班级约束）",
+            "token": "demo-admin-1"
+          }
+        ],
+        "identity": {
+          "class_scope_ids": [
+            "C1-SYN"
+          ],
+          "role": "teacher",
+          "tenant_id": "TEN-SYN",
+          "user_hash": "3277a6c47684"
+        },
+        "login_endpoint": null,
+        "ok": true
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:teacher:/api/teacher/difficulties": {
+      "body": {
+        "class_id": "C1-SYN",
+        "count": 0,
+        "note": "student_reported 不等于 teacher_verified；核验需教师显式写入。has_teacher_verification 只是「另有教师核验行」，不改变 records[*].status。",
+        "ok": true,
+        "records": [],
+        "verification_readable": true,
+        "verified_count": 0
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:teacher:/api/teacher/difficulties?class_id=C1-SYN": {
+      "body": {
+        "class_id": "C1-SYN",
+        "count": 0,
+        "note": "student_reported 不等于 teacher_verified；核验需教师显式写入。has_teacher_verification 只是「另有教师核验行」，不改变 records[*].status。",
+        "ok": true,
+        "records": [],
+        "verification_readable": true,
+        "verified_count": 0
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 200
+    },
+    "role:teacher:/api/teacher/difficulties?class_id=C2-SYN": {
+      "body": {
+        "detail": {},
+        "fail_code": "FAIL_AUTHZ",
+        "message": "teacher has no scope for class_id",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 403
+    },
+    "task:publish-identity-leak": {
+      "body": {
+        "detail": {
+          "also": "FAIL_AUTHZ",
+          "leaked_identity_fields": [
+            "user_id"
+          ]
+        },
+        "fail_code": "FAIL_SCHEMA",
+        "message": "identity fields are server-injected and cannot appear in a request body: user_id",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 400
+    },
+    "task:student-cannot-publish": {
+      "body": {
+        "detail": {
+          "errors": [
+            {
+              "loc": [
+                "goal"
+              ],
+              "type": "missing"
+            },
+            {
+              "loc": [
+                "summary"
+              ],
+              "type": "extra_forbidden"
+            }
+          ]
+        },
+        "fail_code": "FAIL_SCHEMA",
+        "message": "tool input rejected by schema: CreateTaskInput",
+        "ok": false
+      },
+      "content_type": "application/json",
+      "headers_present": [
+        "Cache-Control",
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options"
+      ],
+      "status": 400
+    }
+  }
+}

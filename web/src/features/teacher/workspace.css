@@ -1,0 +1,31 @@
+.teacher-class-filter { margin: 14px 0 0; }
+.teacher-incident-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px; margin-bottom: 13px; }
+.teacher-incident-heading h1 { font-size: clamp(24px, 3vw, 30px); }
+.teacher-incident-heading .teacher-class-filter { margin: 0; }
+.teacher-incidents { display: grid; gap: 14px; }
+.teacher-class-filter label { display: flex; align-items: center; gap: 10px; }
+.teacher-class-filter select, .teacher-fields select, .practice-panel select { padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: white; color: inherit; }
+.teacher-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 14px; }
+.teacher-inline { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.teacher-fields { display: grid; gap: 9px; }
+.teacher-fields label { display: grid; gap: 6px; }
+.teacher-nav { max-height: calc(100dvh - 130px); overflow-y: auto; }
+@media (max-width: 780px) { .teacher-nav { max-height: none; } }
+
+.teacher-operations { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin-bottom: 16px; align-items: start; }
+.andon-board { min-width: 0; padding: 17px 20px 10px; }
+.andon-board header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+.andon-board h2 { font-size: 18px; margin-bottom: 11px; }
+.andon-board header a { font-size: 13px; font-weight: 650; }
+.andon-board ul { list-style: none; padding: 0; margin: 0; }
+.andon-board li { border-top: 1px solid var(--line); }
+.andon-board li a, .workstation-list li { display: flex; align-items: center; gap: 10px; min-height: 45px; overflow-wrap: anywhere; }
+.andon-board li a { color: inherit; }
+.andon-board li a:hover { color: var(--primary); }
+.andon-board li strong, .workstation-list .ant-tag { margin-left: auto; }
+.andon-board li strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+.andon-light { width: 9px; height: 9px; flex: 0 0 9px; border-radius: 50%; background: #9ba69d; }
+.andon-conflict { background: var(--conflict-ink); }
+.andon-pending { background: var(--amber); }
+.schedule-line { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+@media (max-width: 930px) { .teacher-operations { grid-template-columns: 1fr; } }

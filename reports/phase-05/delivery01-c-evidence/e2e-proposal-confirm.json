@@ -1,0 +1,65 @@
+{
+  "base": "http://127.0.0.1:14193",
+  "db_before": {
+    "difficulty_records": 0,
+    "audit_records": 0
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "status": 200,
+      "intent": "REQUEST_DIFFICULTY",
+      "interrupt_value": {
+        "kind": "HUMAN_CONFIRM_REQUIRED",
+        "training_run_id": "TR-SYN-A",
+        "proposal_id": "PR-7c5e6ea8bfca",
+        "operation_id": "OP-SYN-602dd7e492c1",
+        "summary": "第二步我还是不会，帮我记一下",
+        "evidence_refs": [],
+        "proposal_version": 1,
+        "preview": "待保存的困难（请确认）：\n- 训练运行：TR-SYN-A\n- 摘要：第二步我还是不会，帮我记一下\n- 证据引用：（无）\n- 提案版本：v1\n确认 / 修改 / 取消？确认前不会写入任何业务记录。",
+        "choices": [
+          "CONFIRM",
+          "MODIFY",
+          "CANCEL"
+        ]
+      },
+      "proposal_id": "PR-7c5e6ea8bfca",
+      "operation_id": "OP-SYN-602dd7e492c1",
+      "next": [
+        "human_confirm"
+      ],
+      "confirm_action": null,
+      "answer": "",
+      "mode": "start",
+      "db": {
+        "difficulty_records": 0,
+        "audit_records": 0
+      }
+    },
+    {
+      "turn": 2,
+      "status": 200,
+      "intent": "REQUEST_DIFFICULTY",
+      "interrupt_value": null,
+      "created": true,
+      "difficulty_count": 1,
+      "audit_count": 1,
+      "readback_found": true,
+      "operation_id": "OP-SYN-602dd7e492c1",
+      "answer": "已保存并从业务库读回：record_id=DR-d8f1dc2c973f，status=student_reported，created=True，读回命中=True",
+      "mode": "resume",
+      "error_code": null,
+      "failure_kind": null,
+      "failure_reason": null,
+      "db": {
+        "difficulty_records": 1,
+        "audit_records": 1
+      }
+    }
+  ],
+  "db_after": {
+    "difficulty_records": 1,
+    "audit_records": 1
+  }
+}

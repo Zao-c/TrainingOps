@@ -1,0 +1,11 @@
+COMMAND: .venv/Scripts/python.exe scripts/_c_eval_audit_probe.py  (temp probe, deleted after use)
+SCOPE ['C1-SYN'] courses= ['ELEC', 'ROB-OFL', 'RAG-V1', 'PLAN-918'] docs_n= 0 shared_n= 2 empty= False
+SCOPE ['C2-SYN'] courses= ['ROB-OP'] docs_n= 1 shared_n= 2 empty= False
+--- per-sample evidence audit ---
+PROBLEMS 1
+   ('Q12', 'LEAKAGE', "query/evidence LCS=8 query='基尔霍夫电流定律到底该怎么理解，能别背公式吗？'")
+
+NOTE: threshold 12 (whole-sentence copying) -> 0 suspicious; the single LCS=8 hit is the domain term
+"基尔霍夫电流定律" itself appearing in the query, NOT answer leakage. All expected_evidence chunks
+verified SAFE+indexed, real contexts rows, doc in the identity's resolved scope, declared
+course_code == actual course_code. See independent-review.md §1.

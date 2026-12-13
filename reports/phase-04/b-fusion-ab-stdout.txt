@@ -1,0 +1,13 @@
+=== fusion=union_bm25 ===
+{"q": "Q10", "n": 5, "top5": ["REAL-doc_997ebaf3d240b921-80", "REAL-doc_267dd23cea18fa54-15", "REAL-doc_df530d4ea4f229c3-148", "REAL-doc_0f106c328c6481ec-7", "REAL-doc_13912a1806327661-7"], "q10_rank": null, "by_content_merged": 13, "n_representatives": 18}
+{"first_equiv": ["doc_997ebaf3d240b921"], "first_merged": 1, "first_doc": "doc_997ebaf3d240b921", "first_unit": 80}
+{"q": "示教器是什么", "n": 5, "top5": ["REAL-doc_043a6e5bd8d51274-2067", "REAL-doc_043a6e5bd8d51274-347", "REAL-doc_043a6e5bd8d51274-245", "REAL-doc_043a6e5bd8d51274-295", "REAL-doc_043a6e5bd8d51274-322"], "q10_rank": null, "by_content_merged": 0, "n_representatives": 40}
+{"q": "二极管单向导电", "n": 5, "top5": ["REAL-doc_a98a43553bb2877c-12", "REAL-doc_b59259be0a35d0df-57", "REAL-doc_59a42b3a19a421c1-15", "REAL-doc_caebd8beb40c8b40-20", "REAL-doc_aaea3db2dd9b7a9d-0"], "q10_rank": null, "by_content_merged": 11, "n_representatives": 33}
+{"q": "报警10036", "n": 5, "top5": ["REAL-doc_0a724ffec0684b1d-281", "REAL-doc_52df0d89c1d5c17a-6", "REAL-doc_3378557d09a984bd-4", "REAL-doc_f4913014bc4ea356-71", "REAL-doc_7f98e71a24550579-2"], "q10_rank": null, "by_content_merged": 8, "n_representatives": 32}
+=== fusion=rrf ===
+{"q": "Q10", "n": 5, "top5": ["REAL-doc_99a8bc2667be009b-5", "REAL-doc_75d4b130195e64e9-4", "REAL-doc_a418fea4ab78483f-37", "REAL-doc_77ed120683737cdd-16", "REAL-doc_77ed120683737cdd-80"], "q10_rank": 1, "by_content_merged": 18, "n_representatives": 18}
+{"first_equiv": ["doc_40286cefbd4a467b", "doc_2a77730c69476f88", "doc_99a8bc2667be009b"], "first_merged": 3, "first_doc": "doc_99a8bc2667be009b", "first_unit": 5}
+{"q": "示教器是什么", "n": 5, "top5": ["REAL-doc_26361a4092c49218-48", "REAL-doc_043a6e5bd8d51274-245", "REAL-doc_043a6e5bd8d51274-347", "REAL-doc_043a6e5bd8d51274-349", "REAL-doc_043a6e5bd8d51274-233"], "q10_rank": null, "by_content_merged": 0, "n_representatives": 40}
+{"q": "二极管单向导电", "n": 5, "top5": ["REAL-doc_def5827a4b1d77f7-52", "REAL-doc_916b4d3abcb46097-52", "REAL-doc_9f2e23661b5f84d6-14", "REAL-doc_8954fb49155a2384-52", "REAL-doc_d5e99616ab4bc6d5-10"], "q10_rank": null, "by_content_merged": 14, "n_representatives": 33}
+{"q": "报警10036", "n": 5, "top5": ["REAL-doc_043a6e5bd8d51274-2153", "REAL-doc_043a6e5bd8d51274-2332", "REAL-doc_1b2417ca19390b41-256", "REAL-doc_dd022522949619bb-3", "REAL-doc_2c78416fd7890e78-11"], "q10_rank": null, "by_content_merged": 8, "n_representatives": 32}
+EXIT=0

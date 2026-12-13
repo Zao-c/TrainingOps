@@ -1,0 +1,71 @@
+============================= test session starts =============================
+platform win32 -- Python 3.9.13, pytest-8.4.2, pluggy-1.6.0 -- D:\work\2026第一学期\training-ai-platform-v2\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\work\2026第一学期\training-ai-platform-v2
+configfile: pytest.ini
+plugins: anyio-4.12.1, langsmith-0.4.37
+collecting ... collected 6 items
+
+tests/integration/test_d05_pg_business.py::test_D05_B1_teacher_publish_writes_task_and_audit_in_one_tx 
+[EVIDENCE] create_created = True
+
+[EVIDENCE] create_replay_created = False
+
+[EVIDENCE] publish_status = published
+
+[EVIDENCE] publish_replay_created = False
+
+[EVIDENCE] audit_rows_create_publish = (1, 1)
+PASSED
+tests/integration/test_d05_pg_business.py::test_D05_B2_repeat_and_concurrent_claim_unique_constraint 
+[EVIDENCE] claim_created = True
+
+[EVIDENCE] claim_replay_created = False
+
+[EVIDENCE] claim_ids_equal = True
+
+[EVIDENCE] concurrent_claim_rows_after_race = 1
+
+[EVIDENCE] concurrent_claim_errors = []
+
+[EVIDENCE] task_claims_unique_constraints = ['task_claims_claim_id_key', 'task_claims_operation_id_key', 'uq_claim_user_task']
+PASSED
+tests/integration/test_d05_pg_business.py::test_D05_B3_progress_event_idempotent_and_audited 
+[EVIDENCE] progress_created = True
+
+[EVIDENCE] progress_replay_created = False
+
+[EVIDENCE] progress_rows_audit_rows = (1, 1)
+
+[EVIDENCE] submit_status = submitted
+
+[EVIDENCE] submit_replay_created = False
+PASSED
+tests/integration/test_d05_pg_business.py::test_D05_B4_teacher_bulk_review_is_item_atomic 
+[EVIDENCE] review_claim_ids = ('CLM-ddf38725ac13', 'CLM-d1007ac51284')
+
+[EVIDENCE] batch_total_success_failed = (3, 2, 1)
+
+[EVIDENCE] batch_item_results = [('CLM-ddf38725ac13', 'success'), ('CLM-D05-NOT-EXIST', 'failed'), ('CLM-d1007ac51284', 'success')]
+
+[EVIDENCE] review_rows_audit_rows_identity = (2, 2)
+
+[EVIDENCE] batch_replayed = True
+PASSED
+tests/integration/test_d05_pg_business.py::test_D05_B5_disabled_account_invalidates_live_session 
+[EVIDENCE] login_ok = True
+
+[EVIDENCE] principal_before_disable = {'user_hash': 'c7821712b076', 'role': 'student', 'tenant_id': 'TEN-SYN', 'class_scope_ids': ['C1-SYN'], 'session_id': 'SES-d67bb47b694e418c', 'display_name': '', 'expires_at': '2026-11-13T02:20:31+00:00'}
+
+[EVIDENCE] revoked_sessions = 1
+
+[EVIDENCE] principal_after_disable = None
+
+[EVIDENCE] login_after_disable_ok = False
+PASSED
+tests/integration/test_d05_pg_business.py::test_D05_B6_db_exception_rolls_back_business_and_audit 
+[EVIDENCE] rows_after_rollback = (0, 0)
+PASSED
+
+============================== 6 passed in 5.22s ==============================
+EXIT_CODE=0

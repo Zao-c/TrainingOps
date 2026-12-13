@@ -1,0 +1,62 @@
+sssssssssssssssssssssssssssssssss....................................... [ 13%]
+........................................................................ [ 27%]
+..............................F.......s................................. [ 40%]
+........................................................................ [ 54%]
+........................................................................ [ 67%]
+.............................s.......................................... [ 81%]
+........................................................................ [ 94%]
+...........................                                              [100%]
+================================== FAILURES ===================================
+_____________ test_i9_none_scope_is_byte_identical_to_legacy_call _____________
+
+mini_library = ('C:\\Users\\Lenovo\\AppData\\Local\\Temp\\pytest-of-Lenovo\\pytest-332\\test_i9_none_scope_is_byte_ide0\\library.db', <src.library.search.Library object at 0x000002999348A190>)
+
+    def test_i9_none_scope_is_byte_identical_to_legacy_call(mini_library):
+        _, lib = mini_library
+        for query in ("示教器", "夹爪", "安全帽", "待复核", "刷卡记录"):
+            # (a) 失败关闭：None 不得返回任何行（旧契约在这一点上是放行，属漏洞）
+            explicit_none = lib.search_contexts(
+                query, safe_only=True, limit=10, material_scope=None)
+            assert explicit_none == [], \
+                "material_scope=None 必须 fail closed（0 行），实际: " + repr(explicit_none)
+            assert lib.search_contexts(query, safe_only=True, limit=10,
+                                       material_scope=empty_scope()) == [], \
+                "empty_scope() 同样必须 fail closed: " + query
+            # (b) 旧基线的字节级形状由显式内部凭据复现（内部维护通道，非请求路径）。
+            # 对比对象是「历史基线」本身：固定数量的 SAFE 命中必须仍能全部取回，
+            # 且字段集合与旧引擎一致（doc_id/unit_index/溯源字段都在）。
+            legacy = [h.to_dict() for h in lib.search_contexts(
+                query, safe_only=True, limit=10,
+                material_scope=internal_scope("test-legacy-baseline"))]
+            repeat = [h.to_dict() for h in lib.search_contexts(
+                query, safe_only=True, limit=10,
+                material_scope=internal_scope("test-legacy-baseline"))]
+            assert legacy == repeat, "internal baseline 必须可重复: " + query
+            if legacy:
+                must_have = {"doc_id", "unit_index", "rel_path", "source_root",
+                             "sensitive_status", "extract_status", "score"}
+>               assert must_have <= set(legacy[0]), (
+                    "旧基线溯源字段缺失（行为退化）: %s" % sorted(must_have - set(legacy[0])))
+E               AssertionError: 旧基线溯源字段缺失（行为退化）: ['extract_status', 'sensitive_status']
+E               assert {'doc_id', 'e...ce_root', ...} <= {'asset_ids',...el_path', ...}
+E                 
+E                 Extra items in the left set:
+E                 'extract_status'
+E                 'sensitive_status'
+
+tests\unit\test_authz_isolation.py:529: AssertionError
+============================== warnings summary ===============================
+.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18
+  <ASSET_BASE>\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+tests/unit/test_authz_model.py::test_authz_package_does_not_import_upper_layers
+  <unknown>:1: DeprecationWarning: invalid escape sequence \`
+
+tests/unit/test_authz_model.py::test_authz_package_does_not_import_upper_layers
+  <unknown>:62: DeprecationWarning: invalid escape sequence \`
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/test_authz_isolation.py::test_i9_none_scope_is_byte_identical_to_legacy_call
+1 failed, 495 passed, 35 skipped, 3 warnings in 223.61s (0:03:43)

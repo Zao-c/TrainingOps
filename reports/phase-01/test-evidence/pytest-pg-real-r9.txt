@@ -1,0 +1,12 @@
+.........                                                                [100%]
+============================== warnings summary ===============================
+tests/integration/test_pg_real.py::test_PG8_checkpoint_rows_written_to_postgres
+  D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+tests/integration/test_pg_real.py::test_PG8_checkpoint_rows_written_to_postgres
+  D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\postgres\__init__.py:26: DeprecationWarning: You're using incompatible versions of langgraph and checkpoint-postgres. Please upgrade langgraph to avoid unexpected behavior.
+    from langgraph.checkpoint.postgres.base import BasePostgresSaver
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 2 warnings in 5.98s

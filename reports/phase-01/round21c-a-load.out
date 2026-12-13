@@ -1,0 +1,46 @@
+{
+ "rounds": 5,
+ "n_subs": 6,
+ "variants": {
+  "k=3": {
+   "total_p50_ms": 1328.97,
+   "total_p95_ms": 1357.84,
+   "total_min_ms": 1127.17,
+   "total_max_ms": 2598.14,
+   "per_sub_p50_ms": 209.43,
+   "n_citations_total": 18,
+   "n_candidates_total": 18,
+   "db_queries_per_round": 6
+  },
+  "k=5": {
+   "total_p50_ms": 1052.73,
+   "total_p95_ms": 1079.07,
+   "total_min_ms": 1026.42,
+   "total_max_ms": 1238.15,
+   "per_sub_p50_ms": 159.46,
+   "n_citations_total": 18,
+   "n_candidates_total": 30,
+   "db_queries_per_round": 6
+  },
+  "k=10": {
+   "total_p50_ms": 1327.7,
+   "total_p95_ms": 1489.21,
+   "total_min_ms": 1200.8,
+   "total_max_ms": 1555.2,
+   "per_sub_p50_ms": 186.11,
+   "n_citations_total": 18,
+   "n_candidates_total": 60,
+   "db_queries_per_round": 6
+  }
+ }
+}
+
+写入: D:\work\2026第一学期\training-ai-platform-v2\reports\phase-01\round21c-a-load.json
+
+======================================================================
+负载对比（6 子问题 × N 候选，5 轮重复）
+======================================================================
+候选数      总P50(ms)     总P95(ms)     波动范围         候选/引用总数       
+3        1328.97      1357.84      1127.2~2598.1 18/18         
+5        1052.73      1079.07      1026.4~1238.2 30/18         
+10       1327.7       1489.21      1200.8~1555.2 60/18         

@@ -1,0 +1,68 @@
+{
+  "server": "PostgreSQL 16.2 (pgserver bundled)",
+  "port": 55450,
+  "init": "fresh",
+  "steps": {
+    "fresh_upgrade_current": "a4c1b2d3e5f6",
+    "fresh_bookings_columns": [
+      "id",
+      "booking_id",
+      "class_id",
+      "student_user_id",
+      "equipment_id",
+      "time_slot",
+      "purpose",
+      "status",
+      "operation_id",
+      "approver_user_id",
+      "created_at",
+      "task_version_id",
+      "training_run_id",
+      "started_at",
+      "finished_at",
+      "released_at",
+      "cancelled_at"
+    ],
+    "fresh_has_time_slots": true,
+    "uq_booking_hold_def": "CREATE UNIQUE INDEX uq_booking_hold ON public.bookings USING btree (equipment_id, time_slot) WHERE ((status)::text = ANY ((ARRAY['pending'::character varying, 'approved'::character varying, 'in_use'::character varying, 'completed'::character varying])::text[]))",
+    "uq_is_partial_pg": true,
+    "concurrency": {
+      "threads": 8,
+      "created": 1,
+      "conflict": 7,
+      "other_errors": 0,
+      "sample_errors": [],
+      "holding_rows_in_db": 1
+    },
+    "rebook_after_release": true,
+    "legacy": {
+      "before": {
+        "bookings": 3,
+        "approved": 3
+      },
+      "after_upgrade": {
+        "bookings": 3,
+        "approved": 1,
+        "cancelled": 2,
+        "current": "a4c1b2d3e5f6"
+      },
+      "rows_preserved": true,
+      "demoted_conflict_rows": 2,
+      "after_downgrade": {
+        "current": "92c3f41da314",
+        "has_time_slots": false,
+        "has_task_version_id": false,
+        "bookings": 3
+      },
+      "after_reupgrade": {
+        "current": "a4c1b2d3e5f6",
+        "has_uq": true,
+        "bookings": 3
+      },
+      "all_ok": true
+    }
+  },
+  "server_version": "PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit",
+  "head_revision": "a4c1b2d3e5f6",
+  "ALL_PASS": true
+}

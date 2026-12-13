@@ -1,0 +1,15 @@
+CAPTURED: 2026-11-09T23:39:34.648Z
+=== PG OBSERVATION (no auth change) ===
+  TCP    127.0.0.1:5433         0.0.0.0:0              LISTENING       20612
+127.0.0.1:5433 - accepting connections
+=== DSN env ===
+NO V2_PG_* DSN in session
+=== pg_hba (read only) ===
+local   all             all                                     trust
+host    all             all             127.0.0.1/32            scram-sha-256
+host    all             all             ::1/128                 scram-sha-256
+local   replication     all                                     trust
+host    replication     all             127.0.0.1/32            scram-sha-256
+host    replication     all             ::1/128                 scram-sha-256
+
+CONCLUSION: PostgreSQL real integration NOT PERFORMED (no authorized DSN in session; blocked credential file not read; pg_hba.conf not modified; SQLite/loopback HTTP never claimed as PG evidence).

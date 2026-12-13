@@ -1,0 +1,100 @@
+{
+  "source_implicit_defaults": [
+    {
+      "file": "src/api/extended.py",
+      "line": 157,
+      "code": "str(q.get(\"task_version_id\") or \"TV-SYN-001\"), 3)"
+    },
+    {
+      "file": "src/api/extended.py",
+      "line": 165,
+      "code": "str(q.get(\"task_version_id\") or \"TV-SYN-001\"))"
+    },
+    {
+      "file": "src/api/extended.py",
+      "line": 177,
+      "code": "tv = str(q.get(\"task_version_id\") or \"TV-SYN-001\")"
+    },
+    {
+      "file": "src/agent/nodes.py",
+      "line": 685,
+      "code": "tv = state.get(\"task_version_id\") or \"\""
+    },
+    {
+      "file": "src/agent/nodes.py",
+      "line": 752,
+      "code": "\"task_version_id\": state.get(\"task_version_id\") or \"\","
+    },
+    {
+      "file": "src/agent/nodes.py",
+      "line": 911,
+      "code": "if not rag_out or rag_out.get(\"task_version_id\") != state.get(\"task_version_id\") or not ids:"
+    },
+    {
+      "file": "src/agent/runner.py",
+      "line": 208,
+      "code": "\"task_version_id\": kw.get(\"task_version_id\") or SYN[\"task_version\"],"
+    }
+  ],
+  "http_probes": {
+    "C1|no_param": {
+      "http": 200,
+      "resolved": true,
+      "echoed_task_version_id": "TV-SYN-001",
+      "n_citations": 3,
+      "fail_code": null
+    },
+    "C1|empty_param": {
+      "http": 200,
+      "resolved": true,
+      "echoed_task_version_id": "TV-SYN-001",
+      "n_citations": 3,
+      "fail_code": null
+    },
+    "C1|blank_param": {
+      "http": 400,
+      "resolved": null,
+      "echoed_task_version_id": null,
+      "n_citations": 0,
+      "fail_code": "FAIL_SCHEMA"
+    },
+    "C1|generate_pack_no_param": {
+      "http": 200,
+      "fail_code": null,
+      "echoed": "TV-SYN-001"
+    },
+    "C2|no_param": {
+      "http": 403,
+      "resolved": null,
+      "echoed_task_version_id": null,
+      "n_citations": 0,
+      "fail_code": "FAIL_AUTHZ"
+    },
+    "C2|empty_param": {
+      "http": 403,
+      "resolved": null,
+      "echoed_task_version_id": null,
+      "n_citations": 0,
+      "fail_code": "FAIL_AUTHZ"
+    },
+    "C2|blank_param": {
+      "http": 400,
+      "resolved": null,
+      "echoed_task_version_id": null,
+      "n_citations": 0,
+      "fail_code": "FAIL_SCHEMA"
+    },
+    "C2|generate_pack_no_param": {
+      "http": 403,
+      "fail_code": "FAIL_AUTHZ",
+      "echoed": null
+    }
+  },
+  "classify_question_scope": {
+    "None": "course_knowledge",
+    "empty_str": "course_knowledge",
+    "blank": "course_knowledge",
+    "valid": "lesson_bound",
+    "note": "course_knowledge = 不查 published_tasks；lesson_bound = 必须查"
+  }
+}

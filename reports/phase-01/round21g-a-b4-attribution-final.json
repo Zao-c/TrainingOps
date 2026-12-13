@@ -1,0 +1,850 @@
+{
+ "generated_for": "Round 21-G / RAG-RELEASE-CLOSURE-07 (Lead)",
+ "revision_note": "上一版（round21g-a-b4-attribution.json）把 11 条判为 R6_GT_OR_QUALITY，这是误判：根因是身份口径污染（C2-SYN 样本被用 C1-SYN 身份评测），因此本轮新增 R0_IDENTITY_MISMATCH 并重新归类。保留上一版作为过程证据。",
+ "root_cause_counts": {
+  "R1_NOT_RECALLED": 7,
+  "R0_IDENTITY_MISMATCH": 13
+ },
+ "definitions": {
+  "R0_IDENTITY_MISMATCH": "样本属 C2-SYN，评测却用 C1-SYN 身份 —— 身份口径污染（本轮最大发现）",
+  "R1_NOT_RECALLED": "C1-SYN 正确身份下 GT 不在 top10 —— 真实召回缺口",
+  "R2_RANKED_TOO_LOW": "GT 在 top10 但排名 > 3，未进默认引用位",
+  "R4_ANSWER_PICKED_OTHER": "GT 已被引用但答案未取材于它",
+  "R5_EQUIVALENT_OR_GT_NARROW": "标注/等价性判定问题",
+  "R6_GT_OR_QUALITY": "GT chunk 本身不合格"
+ },
+ "records": [
+  {
+   "sample_id": "R20-D-004",
+   "sub_id": "S2",
+   "query": "二极管的单向导电性在正偏和反偏时分别是什么表现？",
+   "identity": [
+    "C1-SYN"
+   ],
+   "course_code": "RAG-V1",
+   "gt": [
+    "REAL-doc_cc538688833ba5cf-40"
+   ],
+   "gt_rank_in_top10": null,
+   "candidates_top10": [
+    "REAL-doc_a8b8642ea125a53b-4",
+    "REAL-doc_6a9c027b235df9c5-4",
+    "REAL-doc_d0f8765903d39e76-4"
+   ],
+   "actual_citations": [
+    "REAL-doc_a8b8642ea125a53b-4",
+    "REAL-doc_6a9c027b235df9c5-4",
+    "REAL-doc_d0f8765903d39e76-4",
+    "REAL-doc_a8b8642ea125a53b-1",
+    "REAL-doc_f23f151a85d43cab-1"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "二、二极管的单向导电性。◼ 二极管的单向导电性。二极管正向偏置导通，反向偏置截止的特性称为单向导电性。",
+   "root_cause": "R1_NOT_RECALLED",
+   "gt_meta": [
+    {
+     "doc_id": "doc_cc538688833ba5cf",
+     "unit": 40,
+     "sensitive": "SAFE",
+     "usage_scope": "staff_only",
+     "metric_eligible": "pending",
+     "extract": "indexed",
+     "course": "RAG-V1",
+     "heading": "（1）单向导电性→正向导通与反向截止"
+    }
+   ],
+   "cause_note": "C1-SYN 正确身份下 GT 不在 top10 —— 真实召回缺口",
+   "previous_root_cause": "R1_NOT_RECALLED"
+  },
+  {
+   "sample_id": "R20-D-007",
+   "sub_id": "S2",
+   "query": "用万用表二极管档判断整流管正负极时红黑表笔怎么接、正常读数多少？",
+   "identity": [
+    "C1-SYN"
+   ],
+   "course_code": "ELEC",
+   "gt": [
+    "REAL-doc_9f2e23661b5f84d6-13"
+   ],
+   "gt_rank_in_top10": null,
+   "candidates_top10": [
+    "REAL-doc_6a9c027b235df9c5-4",
+    "REAL-doc_a8b8642ea125a53b-4",
+    "REAL-doc_d0f8765903d39e76-4"
+   ],
+   "actual_citations": [
+    "REAL-doc_6a9c027b235df9c5-4",
+    "REAL-doc_a8b8642ea125a53b-4",
+    "REAL-doc_d0f8765903d39e76-4",
+    "REAL-doc_db387a70b7da3fd3-6",
+    "REAL-doc_47040d1c64ab1a92-6"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "",
+   "root_cause": "R1_NOT_RECALLED",
+   "gt_meta": [
+    {
+     "doc_id": "doc_9f2e23661b5f84d6",
+     "unit": 13,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ELEC",
+     "heading": "二极管档：测两个方向"
+    }
+   ],
+   "cause_note": "C1-SYN 正确身份下 GT 不在 top10 —— 真实召回缺口",
+   "previous_root_cause": "R1_NOT_RECALLED"
+  },
+  {
+   "sample_id": "R20-D-010",
+   "sub_id": "S2",
+   "query": "测得三极管三个电极电位后，怎么判断它工作在放大、饱和还是截止？",
+   "identity": [
+    "C1-SYN"
+   ],
+   "course_code": "ELEC",
+   "gt": [
+    "REAL-doc_e9a304e1f62c4c83-16"
+   ],
+   "gt_rank_in_top10": null,
+   "candidates_top10": [
+    "REAL-doc_7ae4accca7b8b7e0-26",
+    "REAL-doc_856e6e0e0d462d73-26",
+    "REAL-doc_48f1c7750d86a9ae-27"
+   ],
+   "actual_citations": [
+    "REAL-doc_7ae4accca7b8b7e0-26",
+    "REAL-doc_856e6e0e0d462d73-26",
+    "REAL-doc_376130d1cd5c7be8-14",
+    "REAL-doc_1da0d4211c27aac2-28",
+    "REAL-doc_de5d4a6fa6af4b66-28"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "在晶体管放大电路中，测得晶体管的三个电极的电位如图1所示。在晶体管放大电路中，测得晶体管的三个电极的电位如。",
+   "root_cause": "R1_NOT_RECALLED",
+   "gt_meta": [
+    {
+     "doc_id": "doc_e9a304e1f62c4c83",
+     "unit": 16,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ELEC",
+     "heading": "例：  测得电路中各晶体管各极的电位，判断各管的工作状态。"
+    }
+   ],
+   "cause_note": "C1-SYN 正确身份下 GT 不在 top10 —— 真实召回缺口",
+   "previous_root_cause": "R1_NOT_RECALLED"
+  },
+  {
+   "sample_id": "R20-D-015",
+   "sub_id": "S1",
+   "query": "MoveJ 走什么路径、适合什么场合、有什么风险？",
+   "identity": [
+    "C1-SYN"
+   ],
+   "course_code": "ROB-OFL",
+   "gt": [
+    "REAL-doc_3e46bb9bddc8fe88-18"
+   ],
+   "gt_rank_in_top10": null,
+   "candidates_top10": [
+    "REAL-doc_a98a43553bb2877c-533",
+    "REAL-doc_6a5ff70f5a655c07-109",
+    "REAL-doc_def5827a4b1d77f7-138"
+   ],
+   "actual_citations": [
+    "REAL-doc_a98a43553bb2877c-533",
+    "REAL-doc_6a5ff70f5a655c07-109",
+    "REAL-doc_def5827a4b1d77f7-138",
+    "REAL-doc_9d0bea6e394ec4cb-138",
+    "REAL-doc_1f9e1d31cf6df4a6-107"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "资料缺口：检索到的资料里没有出现「MoveJ」，无法据此回答该问题，因此不作答以免编造。",
+   "root_cause": "R1_NOT_RECALLED",
+   "gt_meta": [
+    {
+     "doc_id": "doc_3e46bb9bddc8fe88",
+     "unit": 18,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ROB-OFL",
+     "heading": "PART 3 · 机器人怎样描述运动"
+    }
+   ],
+   "cause_note": "C1-SYN 正确身份下 GT 不在 top10 —— 真实召回缺口",
+   "previous_root_cause": "R1_NOT_RECALLED"
+  },
+  {
+   "sample_id": "R20-D-016",
+   "sub_id": "S1",
+   "query": "ABB 那款离线仿真软件有哪些编程、布局和碰撞校验功能？",
+   "identity": [
+    "C1-SYN"
+   ],
+   "course_code": "ROB-OFL",
+   "gt": [
+    "REAL-doc_3a42bf097806475f-31"
+   ],
+   "gt_rank_in_top10": null,
+   "candidates_top10": [
+    "REAL-doc_4373cc30318f6206-68",
+    "REAL-doc_4373cc30318f6206-69",
+    "REAL-doc_e9ff09810ae0b6ab-41"
+   ],
+   "actual_citations": [
+    "REAL-doc_7081c780839604e3-9"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "二、ABB离线编程与仿真软件RobotStudio。",
+   "root_cause": "R1_NOT_RECALLED",
+   "gt_meta": [
+    {
+     "doc_id": "doc_3a42bf097806475f",
+     "unit": 31,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ROB-OFL",
+     "heading": "ABB公司RobotStudio"
+    }
+   ],
+   "cause_note": "C1-SYN 正确身份下 GT 不在 top10 —— 真实召回缺口",
+   "previous_root_cause": "R1_NOT_RECALLED"
+  },
+  {
+   "sample_id": "R20-D-019",
+   "sub_id": "S1",
+   "query": "RAPID 里 VAR、PERS、CONST 三种存储类型在初值和保持性上有什么区别？",
+   "identity": [
+    "C2-SYN"
+   ],
+   "course_code": "ROB-OP",
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-15"
+   ],
+   "gt_rank_in_top10": 1,
+   "candidates_top10": [
+    "REAL-doc_d53efe9e977434e0-15",
+    "REAL-doc_3056de1c6dd5cf92-15",
+    "REAL-doc_4c9041c572140bdc-14"
+   ],
+   "actual_citations": [
+    "REAL-doc_c02f00e15a6e05a4-10",
+    "REAL-doc_c02f00e15a6e05a4-7",
+    "REAL-doc_1b2417ca19390b41-166",
+    "REAL-doc_c02f00e15a6e05a4-13",
+    "REAL-doc_c02f00e15a6e05a4-12"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "2.可变量PERS。PERS表示存储类型为可变量，特点。PERS表示存储类型为可变量。1.变量VAR。VAR表示存储类型为变量，特点。VAR表示存储类型为变量，变量型数据是在程序执行的过程中和停止时，都会保持着当前的值，不会改变，但如果程序指针被移动到主程序后，变量型数据的数值会丢失。",
+   "root_cause": "R0_IDENTITY_MISMATCH",
+   "gt_meta": [
+    {
+     "doc_id": "doc_d53efe9e977434e0",
+     "unit": 15,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ROB-OP",
+     "heading": "数据的三种存储类型"
+    }
+   ],
+   "cause_note": "样本属 C2-SYN，但评测用 demo-student-a(C1-SYN) 身份运行；GT 在本班正确身份下排名 1，说明检索本身可能没问题，是身份口径错误。",
+   "previous_root_cause": "R6_GT_OR_QUALITY"
+  },
+  {
+   "sample_id": "R20-D-019",
+   "sub_id": "S2",
+   "query": "本次课要掌握的 5 种常用数据分别是什么、各自范围是什么？",
+   "identity": [
+    "C2-SYN"
+   ],
+   "course_code": "ROB-OP",
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-16"
+   ],
+   "gt_rank_in_top10": 1,
+   "candidates_top10": [
+    "REAL-doc_d53efe9e977434e0-16",
+    "REAL-doc_3056de1c6dd5cf92-16",
+    "REAL-doc_26361a4092c49218-156"
+   ],
+   "actual_citations": [
+    "REAL-doc_7e49d7b5ee67c68f-10",
+    "REAL-doc_7e49d7b5ee67c68f-2",
+    "REAL-doc_7081c780839604e3-59",
+    "REAL-doc_b47f106af6477a93-27",
+    "REAL-doc_043a6e5bd8d51274-1591"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "",
+   "root_cause": "R0_IDENTITY_MISMATCH",
+   "gt_meta": [
+    {
+     "doc_id": "doc_d53efe9e977434e0",
+     "unit": 16,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ROB-OP",
+     "heading": "本次先掌握 5 种常用数据"
+    }
+   ],
+   "cause_note": "样本属 C2-SYN，但评测用 demo-student-a(C1-SYN) 身份运行；GT 在本班正确身份下排名 1，说明检索本身可能没问题，是身份口径错误。",
+   "previous_root_cause": "R6_GT_OR_QUALITY"
+  },
+  {
+   "sample_id": "R20-D-020",
+   "sub_id": "S1",
+   "query": "RAPID 程序架构由哪几部分组成，为什么只能有一个主程序？",
+   "identity": [
+    "C2-SYN"
+   ],
+   "course_code": "ROB-OP",
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-5"
+   ],
+   "gt_rank_in_top10": 1,
+   "candidates_top10": [
+    "REAL-doc_d53efe9e977434e0-5",
+    "REAL-doc_3056de1c6dd5cf92-5",
+    "REAL-doc_4c9041c572140bdc-25"
+   ],
+   "actual_citations": [
+    "REAL-doc_b47f106af6477a93-6",
+    "REAL-doc_043a6e5bd8d51274-1125",
+    "REAL-doc_1b2417ca19390b41-148",
+    "REAL-doc_1b2417ca19390b41-155",
+    "REAL-doc_b40567a9c82f94c1-33"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "7、在Rapid程序中，只有一个主程序main，必须存放在第一个程序模块中，并作为整个Rapid程序执行的起点。需要注意的是，与一般的计算机语言不一样，RAPID 语言只有一个主程序 main，这也就意味，编写的其他程序需要通过主程序进行调用。任务 5.1 RAPID 编程语言与程序架构。在RAPID 程序中,只有一个主程序 main，并且作为整个RAPID 程序执行的起点，存在于任意一个程序模块中。项目二 基础示教编程与坐标标定 任务",
+   "root_cause": "R0_IDENTITY_MISMATCH",
+   "gt_meta": [
+    {
+     "doc_id": "doc_d53efe9e977434e0",
+     "unit": 5,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ROB-OP",
+     "heading": "RAPID 程序架构：数据支撑动作"
+    }
+   ],
+   "cause_note": "样本属 C2-SYN，但评测用 demo-student-a(C1-SYN) 身份运行；GT 在本班正确身份下排名 1，说明检索本身可能没问题，是身份口径错误。",
+   "previous_root_cause": "R6_GT_OR_QUALITY"
+  },
+  {
+   "sample_id": "R20-D-020",
+   "sub_id": "S2",
+   "query": "程序调不通时应该按什么顺序排查，原则是什么？",
+   "identity": [
+    "C2-SYN"
+   ],
+   "course_code": "ROB-OP",
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-36"
+   ],
+   "gt_rank_in_top10": 2,
+   "candidates_top10": [
+    "REAL-doc_07951ac9f780657c-28",
+    "REAL-doc_d53efe9e977434e0-36",
+    "REAL-doc_3056de1c6dd5cf92-36"
+   ],
+   "actual_citations": [
+    "REAL-doc_f4913014bc4ea356-206",
+    "REAL-doc_1f12a60247e7d61e-109",
+    "REAL-doc_6a5ff70f5a655c07-33",
+    "REAL-doc_043a6e5bd8d51274-1161",
+    "REAL-doc_f4913014bc4ea356-141"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "",
+   "root_cause": "R0_IDENTITY_MISMATCH",
+   "gt_meta": [
+    {
+     "doc_id": "doc_d53efe9e977434e0",
+     "unit": 36,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ROB-OP",
+     "heading": "调不通时，按这个顺序排查"
+    }
+   ],
+   "cause_note": "样本属 C2-SYN，但评测用 demo-student-a(C1-SYN) 身份运行；GT 在本班正确身份下排名 2，说明检索本身可能没问题，是身份口径错误。",
+   "previous_root_cause": "R6_GT_OR_QUALITY"
+  },
+  {
+   "sample_id": "R20-D-021",
+   "sub_id": "S1",
+   "query": "只判断一次、多分支、条件重复、次数已知、按值分多路，分别该选哪条逻辑指令？",
+   "identity": [
+    "C2-SYN"
+   ],
+   "course_code": "ROB-OP",
+   "gt": [
+    "REAL-doc_07951ac9f780657c-13"
+   ],
+   "gt_rank_in_top10": 1,
+   "candidates_top10": [
+    "REAL-doc_07951ac9f780657c-13",
+    "REAL-doc_07951ac9f780657c-9",
+    "REAL-doc_07951ac9f780657c-8"
+   ],
+   "actual_citations": [
+    "REAL-doc_7e49d7b5ee67c68f-1",
+    "REAL-doc_043a6e5bd8d51274-1707",
+    "REAL-doc_e119721aaec55aa7-44",
+    "REAL-doc_7081c780839604e3-53",
+    "REAL-doc_5b26694b4fe60964-384"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "",
+   "root_cause": "R0_IDENTITY_MISMATCH",
+   "gt_meta": [
+    {
+     "doc_id": "doc_07951ac9f780657c",
+     "unit": 13,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ROB-OP",
+     "heading": "逻辑指令选型：先看问题，再选工具"
+    }
+   ],
+   "cause_note": "样本属 C2-SYN，但评测用 demo-student-a(C1-SYN) 身份运行；GT 在本班正确身份下排名 1，说明检索本身可能没问题，是身份口径错误。",
+   "previous_root_cause": "R6_GT_OR_QUALITY"
+  },
+  {
+   "sample_id": "R20-D-021",
+   "sub_id": "S2",
+   "query": "每个逻辑程序都要回答哪三个问题？",
+   "identity": [
+    "C2-SYN"
+   ],
+   "course_code": "ROB-OP",
+   "gt": [
+    "REAL-doc_07951ac9f780657c-4"
+   ],
+   "gt_rank_in_top10": 1,
+   "candidates_top10": [
+    "REAL-doc_07951ac9f780657c-4",
+    "REAL-doc_07951ac9f780657c-3",
+    "REAL-doc_df530d4ea4f229c3-254"
+   ],
+   "actual_citations": [
+    "REAL-doc_937829dc7408b0a7-63",
+    "REAL-doc_b7571f07dd24de3d-6",
+    "REAL-doc_e52d6511cbbf02e2-14",
+    "REAL-doc_3a42bf097806475f-14",
+    "REAL-doc_1afec02a8501c55f-14"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "机器人描述一个目标，要回答两个问题。",
+   "root_cause": "R0_IDENTITY_MISMATCH",
+   "gt_meta": [
+    {
+     "doc_id": "doc_07951ac9f780657c",
+     "unit": 4,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ROB-OP",
+     "heading": "每个逻辑程序都要回答三个问题"
+    }
+   ],
+   "cause_note": "样本属 C2-SYN，但评测用 demo-student-a(C1-SYN) 身份运行；GT 在本班正确身份下排名 1，说明检索本身可能没问题，是身份口径错误。",
+   "previous_root_cause": "R6_GT_OR_QUALITY"
+  },
+  {
+   "sample_id": "R20-D-022",
+   "sub_id": "S1",
+   "query": "给数据赋初值和在程序里用赋值符号改值分别适合什么场景？",
+   "identity": [
+    "C2-SYN"
+   ],
+   "course_code": "ROB-OP",
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-19"
+   ],
+   "gt_rank_in_top10": null,
+   "candidates_top10": [
+    "REAL-doc_26361a4092c49218-185",
+    "REAL-doc_36996c7c13821c91-29",
+    "REAL-doc_4c9041c572140bdc-15"
+   ],
+   "actual_citations": [
+    "REAL-doc_043a6e5bd8d51274-1620",
+    "REAL-doc_a98a43553bb2877c-533",
+    "REAL-doc_1f12a60247e7d61e-121",
+    "REAL-doc_c02f00e15a6e05a4-9",
+    "REAL-doc_c02f00e15a6e05a4-12"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "方法二在定义了程序数据后，通过在程序中使用赋值指令的方法给数据赋值。61、在程序运行过程中对数据进行赋值，需要使用（C ）赋值符号。",
+   "root_cause": "R0_IDENTITY_MISMATCH",
+   "gt_meta": [
+    {
+     "doc_id": "doc_d53efe9e977434e0",
+     "unit": 19,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ROB-OP",
+     "heading": "两种赋值方法：先选场景，再选入口"
+    }
+   ],
+   "cause_note": "样本属 C2-SYN，但评测用 demo-student-a(C1-SYN) 身份运行；GT 在本班正确身份下排名 不可测，说明检索本身可能没问题，是身份口径错误。",
+   "previous_root_cause": "R1_NOT_RECALLED"
+  },
+  {
+   "sample_id": "R20-D-022",
+   "sub_id": "S2",
+   "query": "新建例行程序并调试有哪 5 个步骤？",
+   "identity": [
+    "C2-SYN"
+   ],
+   "course_code": "ROB-OP",
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-7"
+   ],
+   "gt_rank_in_top10": 1,
+   "candidates_top10": [
+    "REAL-doc_d53efe9e977434e0-7",
+    "REAL-doc_3056de1c6dd5cf92-7",
+    "REAL-doc_5a0b105cc7d71ace-30"
+   ],
+   "actual_citations": [
+    "REAL-doc_043a6e5bd8d51274-1711",
+    "REAL-doc_043a6e5bd8d51274-2075",
+    "REAL-doc_043a6e5bd8d51274-1350",
+    "REAL-doc_043a6e5bd8d51274-1136",
+    "REAL-doc_043a6e5bd8d51274-1962"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "1 | 首新建例行程序并将例行程序命名为ForCirculation。1 | 首在模块的例行程序列表中，展开“文件“ 菜单并选择” 新建例行程序…“。1 | 首先新建例行程序“Approach”。8 | 在例行程序列表界面，展开“文件”菜单并点击”新建例行程序“进入例行程序声明界面。1 | 首先进入模块的例行程序列表， 进入“文件“菜单，选择” 新建例行程序…“。",
+   "root_cause": "R0_IDENTITY_MISMATCH",
+   "gt_meta": [
+    {
+     "doc_id": "doc_d53efe9e977434e0",
+     "unit": 7,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ROB-OP",
+     "heading": "复习：新建例行程序并调试"
+    }
+   ],
+   "cause_note": "样本属 C2-SYN，但评测用 demo-student-a(C1-SYN) 身份运行；GT 在本班正确身份下排名 1，说明检索本身可能没问题，是身份口径错误。",
+   "previous_root_cause": "R6_GT_OR_QUALITY"
+  },
+  {
+   "sample_id": "R20-D-023",
+   "sub_id": "S1",
+   "query": "验收标准里安全规范、程序结构、逻辑正确各占多少分？",
+   "identity": [
+    "C2-SYN"
+   ],
+   "course_code": "ROB-OP",
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-37"
+   ],
+   "gt_rank_in_top10": 1,
+   "candidates_top10": [
+    "REAL-doc_d53efe9e977434e0-37",
+    "REAL-doc_07951ac9f780657c-29",
+    "REAL-doc_3056de1c6dd5cf92-37"
+   ],
+   "actual_citations": [
+    "REAL-doc_b40567a9c82f94c1-59",
+    "REAL-doc_b40567a9c82f94c1-45",
+    "REAL-doc_963f46c4a909d4cd-47",
+    "REAL-doc_1a441321b0586d71-49",
+    "REAL-doc_963f46c4a909d4cd-56"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "",
+   "root_cause": "R0_IDENTITY_MISMATCH",
+   "gt_meta": [
+    {
+     "doc_id": "doc_d53efe9e977434e0",
+     "unit": 37,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ROB-OP",
+     "heading": "验收标准与课堂小结"
+    }
+   ],
+   "cause_note": "样本属 C2-SYN，但评测用 demo-student-a(C1-SYN) 身份运行；GT 在本班正确身份下排名 1，说明检索本身可能没问题，是身份口径错误。",
+   "previous_root_cause": "R6_GT_OR_QUALITY"
+  },
+  {
+   "sample_id": "R20-D-023",
+   "sub_id": "S2",
+   "query": "开学第一课要恢复哪三项操作肌肉记忆、每项怎么验证？",
+   "identity": [
+    "C2-SYN"
+   ],
+   "course_code": "ROB-OP",
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-12"
+   ],
+   "gt_rank_in_top10": null,
+   "candidates_top10": [],
+   "actual_citations": [
+    "REAL-doc_df530d4ea4f229c3-7",
+    "REAL-doc_043a6e5bd8d51274-2248",
+    "REAL-doc_6b9589eccd42a953-12",
+    "REAL-doc_b9199e244acbc4cd-8",
+    "REAL-doc_2e4676cc13cb8841-17"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "",
+   "root_cause": "R0_IDENTITY_MISMATCH",
+   "gt_meta": [
+    {
+     "doc_id": "doc_d53efe9e977434e0",
+     "unit": 12,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ROB-OP",
+     "heading": "三项必须恢复的“操作肌肉记忆”"
+    }
+   ],
+   "cause_note": "样本属 C2-SYN，但评测用 demo-student-a(C1-SYN) 身份运行；GT 在本班正确身份下排名 不可测，说明检索本身可能没问题，是身份口径错误。",
+   "previous_root_cause": "R1_NOT_RECALLED"
+  },
+  {
+   "sample_id": "R20-D-029",
+   "sub_id": "S3",
+   "query": "电容滤波时电容什么时候充电？",
+   "identity": [
+    "C1-SYN"
+   ],
+   "course_code": "ELEC",
+   "gt": [
+    "REAL-doc_1f9e1d31cf6df4a6-102"
+   ],
+   "gt_rank_in_top10": null,
+   "candidates_top10": [
+    "REAL-doc_a98a43553bb2877c-162",
+    "REAL-doc_a98a43553bb2877c-161",
+    "REAL-doc_61d975f3446db549-21"
+   ],
+   "actual_citations": [
+    "REAL-doc_a98a43553bb2877c-162",
+    "REAL-doc_a98a43553bb2877c-161",
+    "REAL-doc_61d975f3446db549-21",
+    "REAL-doc_6a5ff70f5a655c07-80",
+    "REAL-doc_a98a43553bb2877c-718"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "P022｜视频观察：电容什么时候充电。过渡：接下来：视频观察：电容什么时候充电。视频观察：电容什么时候充电。带电容滤波时输出通常更接近峰值而不是0.9U2，且受负载、源阻抗、二极管压降、C值影响。分别画半波、桥式、电容滤波波。",
+   "root_cause": "R1_NOT_RECALLED",
+   "gt_meta": [
+    {
+     "doc_id": "doc_1f9e1d31cf6df4a6",
+     "unit": 102,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ELEC",
+     "heading": "WEEK 03   /   滤波与波形"
+    }
+   ],
+   "cause_note": "C1-SYN 正确身份下 GT 不在 top10 —— 真实召回缺口",
+   "previous_root_cause": "R1_NOT_RECALLED"
+  },
+  {
+   "sample_id": "R20-D-033",
+   "sub_id": "S3",
+   "query": "MoveJ 适合什么场合、有什么风险？",
+   "identity": [
+    "C1-SYN"
+   ],
+   "course_code": "ROB-OFL",
+   "gt": [
+    "REAL-doc_3e46bb9bddc8fe88-18"
+   ],
+   "gt_rank_in_top10": null,
+   "candidates_top10": [
+    "REAL-doc_a98a43553bb2877c-533",
+    "REAL-doc_6a5ff70f5a655c07-109",
+    "REAL-doc_def5827a4b1d77f7-138"
+   ],
+   "actual_citations": [
+    "REAL-doc_a98a43553bb2877c-533",
+    "REAL-doc_6a5ff70f5a655c07-109",
+    "REAL-doc_def5827a4b1d77f7-138",
+    "REAL-doc_9d0bea6e394ec4cb-138",
+    "REAL-doc_1f9e1d31cf6df4a6-107"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "资料缺口：检索到的资料里没有出现「MoveJ」，无法据此回答该问题，因此不作答以免编造。",
+   "root_cause": "R1_NOT_RECALLED",
+   "gt_meta": [
+    {
+     "doc_id": "doc_3e46bb9bddc8fe88",
+     "unit": 18,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ROB-OFL",
+     "heading": "PART 3 · 机器人怎样描述运动"
+    }
+   ],
+   "cause_note": "C1-SYN 正确身份下 GT 不在 top10 —— 真实召回缺口",
+   "previous_root_cause": "R1_NOT_RECALLED"
+  },
+  {
+   "sample_id": "R20-D-035",
+   "sub_id": "S1",
+   "query": "RAPID 里 VAR、PERS、CONST 三种存储类型有什么区别？",
+   "identity": [
+    "C2-SYN"
+   ],
+   "course_code": "ROB-OP",
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-15"
+   ],
+   "gt_rank_in_top10": 1,
+   "candidates_top10": [
+    "REAL-doc_d53efe9e977434e0-15",
+    "REAL-doc_3056de1c6dd5cf92-15",
+    "REAL-doc_4c9041c572140bdc-14"
+   ],
+   "actual_citations": [
+    "REAL-doc_1b2417ca19390b41-166",
+    "REAL-doc_c02f00e15a6e05a4-10",
+    "REAL-doc_c02f00e15a6e05a4-13",
+    "REAL-doc_c02f00e15a6e05a4-7",
+    "REAL-doc_c02f00e15a6e05a4-14"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "1. 程序数据的存储类型可以分为三大类，分别为（ 变量 VAR ），（ 可变量 PERS ）和（ 常量。2.可变量PERS。PERS表示存储类型为可变量，特点。PERS表示存储类型为可变量。3.常量CONST。CONST表示存储类型是常量，特点。",
+   "root_cause": "R0_IDENTITY_MISMATCH",
+   "gt_meta": [
+    {
+     "doc_id": "doc_d53efe9e977434e0",
+     "unit": 15,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ROB-OP",
+     "heading": "数据的三种存储类型"
+    }
+   ],
+   "cause_note": "样本属 C2-SYN，但评测用 demo-student-a(C1-SYN) 身份运行；GT 在本班正确身份下排名 1，说明检索本身可能没问题，是身份口径错误。",
+   "previous_root_cause": "R6_GT_OR_QUALITY"
+  },
+  {
+   "sample_id": "R20-D-036",
+   "sub_id": "S1",
+   "query": "程序调不通时应该按什么顺序排查？",
+   "identity": [
+    "C2-SYN"
+   ],
+   "course_code": "ROB-OP",
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-36"
+   ],
+   "gt_rank_in_top10": 2,
+   "candidates_top10": [
+    "REAL-doc_07951ac9f780657c-28",
+    "REAL-doc_d53efe9e977434e0-36",
+    "REAL-doc_3056de1c6dd5cf92-36"
+   ],
+   "actual_citations": [
+    "REAL-doc_1f12a60247e7d61e-109",
+    "REAL-doc_043a6e5bd8d51274-1161",
+    "REAL-doc_043a6e5bd8d51274-1635",
+    "REAL-doc_9d21aa85d8aac73c-278",
+    "REAL-doc_9d21aa85d8aac73c-286"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "",
+   "root_cause": "R0_IDENTITY_MISMATCH",
+   "gt_meta": [
+    {
+     "doc_id": "doc_d53efe9e977434e0",
+     "unit": 36,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ROB-OP",
+     "heading": "调不通时，按这个顺序排查"
+    }
+   ],
+   "cause_note": "样本属 C2-SYN，但评测用 demo-student-a(C1-SYN) 身份运行；GT 在本班正确身份下排名 2，说明检索本身可能没问题，是身份口径错误。",
+   "previous_root_cause": "R6_GT_OR_QUALITY"
+  },
+  {
+   "sample_id": "R20-D-037",
+   "sub_id": "S1",
+   "query": "本次课要掌握的 5 种常用数据分别是什么？",
+   "identity": [
+    "C2-SYN"
+   ],
+   "course_code": "ROB-OP",
+   "gt": [
+    "REAL-doc_d53efe9e977434e0-16"
+   ],
+   "gt_rank_in_top10": 1,
+   "candidates_top10": [
+    "REAL-doc_d53efe9e977434e0-16",
+    "REAL-doc_3056de1c6dd5cf92-16",
+    "REAL-doc_26361a4092c49218-156"
+   ],
+   "actual_citations": [
+    "REAL-doc_7e49d7b5ee67c68f-10",
+    "REAL-doc_7e49d7b5ee67c68f-2",
+    "REAL-doc_7081c780839604e3-59",
+    "REAL-doc_48f1c7750d86a9ae-31",
+    "REAL-doc_043a6e5bd8d51274-1591"
+   ],
+   "gt_in_actual_citations": false,
+   "answer_body": "",
+   "root_cause": "R0_IDENTITY_MISMATCH",
+   "gt_meta": [
+    {
+     "doc_id": "doc_d53efe9e977434e0",
+     "unit": 16,
+     "sensitive": "SAFE",
+     "usage_scope": "student_qa_ok",
+     "metric_eligible": "yes",
+     "extract": "indexed",
+     "course": "ROB-OP",
+     "heading": "本次先掌握 5 种常用数据"
+    }
+   ],
+   "cause_note": "样本属 C2-SYN，但评测用 demo-student-a(C1-SYN) 身份运行；GT 在本班正确身份下排名 1，说明检索本身可能没问题，是身份口径错误。",
+   "previous_root_cause": "R6_GT_OR_QUALITY"
+  }
+ ]
+}

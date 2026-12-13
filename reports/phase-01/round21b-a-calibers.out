@@ -1,0 +1,19 @@
+D:\work\2026第一学期\training-ai-platform-v2\.venv\lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+identity 分布: {'C1-SYN': 84, 'C2-SYN': 20}
+
+{
+ "n_subs": 104,
+ "n_answerable": 69,
+ "n_noanswer": 35,
+ "hit_k3": 37,
+ "hit_k5": 41,
+ "fts_rank_le3": 41,
+ "fts_rank_le5": 45,
+ "fts_rank_le10": 58,
+ "fts_rank_none": 0,
+ "noanswer_mis_k3": 22,
+ "noanswer_mis_k5": 22
+}
+
+写入: D:\work\2026第一学期\training-ai-platform-v2\reports\phase-01\round21b-a-three-calibers.json

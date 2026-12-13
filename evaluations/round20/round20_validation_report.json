@@ -1,0 +1,179 @@
+{
+ "schema_version": "round20-multi-question/1",
+ "built_at": "2026-11-10T22:20:00+08:00",
+ "file": "evaluations\\round20\\round20_multi_question.jsonl",
+ "sha256": "784a77eb8b362e34e47245a0fcef8f1fefac72067e35b4484e91860d3de87238",
+ "n_samples": 48,
+ "n_subs": 104,
+ "n_answerable_subs": 69,
+ "n_no_answer_subs": 35,
+ "by_course": {
+  "RAG-V1": 11,
+  "ELEC": 11,
+  "ROB-OFL": 11,
+  "ROB-OP": 10,
+  "PLAN-918": 5
+ },
+ "by_case": {
+  "all": 25,
+  "part": 14,
+  "none": 9
+ },
+ "problems": 0,
+ "round19_zero_overlap": {
+  "blind_query_overlap": [],
+  "blind_evidence_overlap": [],
+  "devval_evidence_overlap": [
+   "R20-D-001/S1:REAL-doc_8ccfb7faf0205483-9",
+   "R20-D-001/S2:REAL-doc_8ccfb7faf0205483-58",
+   "R20-D-001/S3:REAL-doc_8ccfb7faf0205483-132",
+   "R20-D-002/S1:REAL-doc_c13c98465a5c390f-49",
+   "R20-D-002/S2:REAL-doc_c13c98465a5c390f-22",
+   "R20-D-003/S1:REAL-doc_418d45c42eab58c6-55",
+   "R20-D-003/S2:REAL-doc_418d45c42eab58c6-48",
+   "R20-D-004/S1:REAL-doc_cc538688833ba5cf-27",
+   "R20-D-004/S2:REAL-doc_cc538688833ba5cf-40",
+   "R20-D-005/S1:REAL-doc_a8b8642ea125a53b-29",
+   "R20-D-005/S2:REAL-doc_b4e3d8d54ae3673d-27",
+   "R20-D-007/S1:REAL-doc_9f2e23661b5f84d6-6",
+   "R20-D-007/S2:REAL-doc_9f2e23661b5f84d6-13",
+   "R20-D-008/S1:REAL-doc_caebd8beb40c8b40-62",
+   "R20-D-008/S2:REAL-doc_caebd8beb40c8b40-10",
+   "R20-D-009/S1:REAL-doc_e9a304e1f62c4c83-27",
+   "R20-D-009/S2:REAL-doc_e9a304e1f62c4c83-73",
+   "R20-D-010/S1:REAL-doc_e9a304e1f62c4c83-48",
+   "R20-D-010/S2:REAL-doc_e9a304e1f62c4c83-16",
+   "R20-D-011/S1:REAL-doc_e9a304e1f62c4c83-37",
+   "R20-D-011/S2:REAL-doc_e9a304e1f62c4c83-88",
+   "R20-D-012/S1:REAL-doc_e9a304e1f62c4c83-5",
+   "R20-D-012/S2:REAL-doc_1f9e1d31cf6df4a6-102",
+   "R20-D-013/S1:REAL-doc_3e46bb9bddc8fe88-9",
+   "R20-D-014/S1:REAL-doc_3e46bb9bddc8fe88-15",
+   "R20-D-016/S1:REAL-doc_3a42bf097806475f-31",
+   "R20-D-016/S2:REAL-doc_3a42bf097806475f-27",
+   "R20-D-017/S1:REAL-doc_aa5e44091909db96-7",
+   "R20-D-017/S2:REAL-doc_aa5e44091909db96-27",
+   "R20-D-018/S1:REAL-doc_aa5e44091909db96-41",
+   "R20-D-018/S2:REAL-doc_aa5e44091909db96-29",
+   "R20-D-019/S1:REAL-doc_d53efe9e977434e0-15",
+   "R20-D-019/S2:REAL-doc_d53efe9e977434e0-16",
+   "R20-D-020/S1:REAL-doc_d53efe9e977434e0-5",
+   "R20-D-020/S2:REAL-doc_d53efe9e977434e0-36",
+   "R20-D-021/S1:REAL-doc_07951ac9f780657c-13",
+   "R20-D-022/S1:REAL-doc_d53efe9e977434e0-19",
+   "R20-D-022/S2:REAL-doc_d53efe9e977434e0-7",
+   "R20-D-023/S2:REAL-doc_d53efe9e977434e0-12",
+   "R20-D-026/S1:REAL-doc_8ccfb7faf0205483-9",
+   "R20-D-027/S1:REAL-doc_c13c98465a5c390f-22",
+   "R20-D-027/S3:REAL-doc_c13c98465a5c390f-49",
+   "R20-D-028/S1:REAL-doc_418d45c42eab58c6-48",
+   "R20-D-029/S1:REAL-doc_caebd8beb40c8b40-62",
+   "R20-D-029/S3:REAL-doc_1f9e1d31cf6df4a6-102",
+   "R20-D-030/S1:REAL-doc_e9a304e1f62c4c83-27",
+   "R20-D-031/S1:REAL-doc_e9a304e1f62c4c83-48",
+   "R20-D-032/S1:REAL-doc_3e46bb9bddc8fe88-9",
+   "R20-D-034/S1:REAL-doc_aa5e44091909db96-7",
+   "R20-D-035/S1:REAL-doc_d53efe9e977434e0-15",
+   "R20-D-036/S1:REAL-doc_d53efe9e977434e0-36",
+   "R20-D-037/S1:REAL-doc_d53efe9e977434e0-16"
+  ],
+  "any_query_overlap": [],
+  "round19_checked": {
+   "dev": {
+    "n_queries": 58,
+    "n_evidence": 47
+   },
+   "val": {
+    "n_queries": 41,
+    "n_evidence": 31
+   },
+   "blind": {
+    "n_queries": 37,
+    "n_evidence": 26
+   }
+  },
+  "verdict": "BLIND_ZERO_OVERLAP"
+ },
+ "uniqueness": {
+  "n_unique_queries": 48,
+  "n_unique_subqueries": 104,
+  "n_unique_evidence": 51,
+  "n_evidence_reused_within_round20": 18,
+  "evidence_reuse_detail": {
+   "REAL-doc_8ccfb7faf0205483-9": [
+    "R20-D-001/S1",
+    "R20-D-026/S1"
+   ],
+   "REAL-doc_c13c98465a5c390f-49": [
+    "R20-D-002/S1",
+    "R20-D-027/S3"
+   ],
+   "REAL-doc_c13c98465a5c390f-22": [
+    "R20-D-002/S2",
+    "R20-D-027/S1"
+   ],
+   "REAL-doc_418d45c42eab58c6-48": [
+    "R20-D-003/S2",
+    "R20-D-028/S1"
+   ],
+   "REAL-doc_caebd8beb40c8b40-62": [
+    "R20-D-008/S1",
+    "R20-D-029/S1"
+   ],
+   "REAL-doc_e9a304e1f62c4c83-27": [
+    "R20-D-009/S1",
+    "R20-D-030/S1"
+   ],
+   "REAL-doc_e9a304e1f62c4c83-48": [
+    "R20-D-010/S1",
+    "R20-D-031/S1"
+   ],
+   "REAL-doc_1f9e1d31cf6df4a6-102": [
+    "R20-D-012/S2",
+    "R20-D-029/S3"
+   ],
+   "REAL-doc_3e46bb9bddc8fe88-9": [
+    "R20-D-013/S1",
+    "R20-D-032/S1"
+   ],
+   "REAL-doc_3e46bb9bddc8fe88-18": [
+    "R20-D-015/S1",
+    "R20-D-033/S3"
+   ],
+   "REAL-doc_3e46bb9bddc8fe88-19": [
+    "R20-D-015/S2",
+    "R20-D-033/S1"
+   ],
+   "REAL-doc_aa5e44091909db96-7": [
+    "R20-D-017/S1",
+    "R20-D-034/S1"
+   ],
+   "REAL-doc_d53efe9e977434e0-15": [
+    "R20-D-019/S1",
+    "R20-D-035/S1"
+   ],
+   "REAL-doc_d53efe9e977434e0-16": [
+    "R20-D-019/S2",
+    "R20-D-037/S1"
+   ],
+   "REAL-doc_d53efe9e977434e0-36": [
+    "R20-D-020/S2",
+    "R20-D-036/S1"
+   ],
+   "REAL-doc_522118f3f7ef6334-29": [
+    "R20-D-024/S1",
+    "R20-D-038/S1"
+   ],
+   "REAL-doc_522118f3f7ef6334-47": [
+    "R20-D-025/S1",
+    "R20-D-039/S3"
+   ],
+   "REAL-doc_522118f3f7ef6334-66": [
+    "R20-D-025/S2",
+    "R20-D-039/S1"
+   ]
+  }
+ },
+ "split": "dev",
+ "note": "Round-20 首批全部进 dev；本轮不冻结盲测，盲测留到拆分功能验收轮。"
+}

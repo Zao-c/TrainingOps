@@ -1,0 +1,30 @@
+==============================================================================
+ROUND06 BLIND EVAL | frozen_at=2026-11-10T13:20:00+08:00 | sha256=e26672f59c6668bf3d0a2afed801ad2496d7115536238c482e252eefd8be0a88 | n=30 | splits={'blind': 30, 'final': 0}
+courses={"ELEC": 2, "PLAN-918": 2, "RAG-V1": 18, "ROB-OFL": 5, "ROB-OP": 3} | relevance={"positive": 25, "unanswerable": 5}
+PURPOSE=final_evaluation
+FROZEN_SEAL={"at": "2026-11-10T13:40:00+08:00", "golden_sha256": "e26672f59c6668bf3d0a2afed801ad2496d7115536238c482e252eefd8be0a88", "purpose": "final_evaluation", "modes": ["baseline", "improved", "multipath"], "by": "teammate-c / scripts/eval_round06.py"}
+MODE_CAP baseline  available=True reason=_fts_query
+MODE_CAP improved  available=True reason=build_fts_query
+MODE_CAP multipath available=True reason=search(multipath=True, fusion='rrf')
+------------------------------------------------------------------------------
+RUNNING baseline (k=5, query_mode=baseline)
+  baseline K=3 | Recall=0.6400 Precision=0.2133 MRR=0.4600 false_cite=0.8222 abstain=0.0000 cites=90 cross_course_error=0
+  baseline K=5 | Recall=0.7600 Precision=0.1520 MRR=0.4860 false_cite=0.8733 abstain=0.0000 cites=150 cross_course_error=0
+  n_failures=11 failure_ids=['B04', 'B05', 'B19', 'B20', 'B22', 'B23', 'N01', 'N02', 'N03', 'N04', 'N05']
+------------------------------------------------------------------------------
+RUNNING improved (k=5, query_mode=improved)
+  improved K=3 | Recall=0.8000 Precision=0.2667 MRR=0.5867 false_cite=0.7444 abstain=0.2000 cites=87 cross_course_error=0
+  improved K=5 | Recall=0.8000 Precision=0.1600 MRR=0.5867 false_cite=0.8333 abstain=0.2000 cites=145 cross_course_error=0
+  n_failures=9 failure_ids=['B15', 'B19', 'B20', 'B22', 'B23', 'N01', 'N02', 'N03', 'N04']
+------------------------------------------------------------------------------
+RUNNING multipath (k=5, query_mode=multipath)
+  multipath K=3 | Recall=0.8400 Precision=0.2800 MRR=0.6200 false_cite=0.6667 abstain=0.6000 cites=81 cross_course_error=0
+  multipath K=5 | Recall=0.8400 Precision=0.1680 MRR=0.6200 false_cite=0.7600 abstain=0.6000 cites=135 cross_course_error=0
+  n_failures=6 failure_ids=['B19', 'B20', 'B22', 'B23', 'N01', 'N02']
+DELTA improved  K=3 recall mean_delta=+0.1333 regressed_ids=['B15']
+DELTA improved  K=5 recall mean_delta=+0.0333 regressed_ids=['B15']
+DELTA multipath K=3 recall mean_delta=+0.1667 regressed_ids=[]
+DELTA multipath K=5 recall mean_delta=+0.0667 regressed_ids=[]
+WROTE reports/phase-04/test-evidence/independent-eval-round06.json
+==============================================================================
+EXIT=0

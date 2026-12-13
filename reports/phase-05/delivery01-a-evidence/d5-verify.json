@@ -1,0 +1,98 @@
+{
+  "repository_layer": {
+    "C1_default_path": {
+      "ok": true,
+      "task_version_id": "TV-SYN-001"
+    },
+    "C2_default_path": {
+      "ok": true,
+      "task_version_id": "TV-SYN-C2-001"
+    },
+    "C1_explicit_own_published_task_id": {
+      "ok": true,
+      "task_version_id": "TV-SYN-001"
+    },
+    "C2_explicit_own_published_task_id": {
+      "ok": true,
+      "task_version_id": "TV-SYN-C2-001"
+    },
+    "C2_access_C1_published_task_id_cross_class": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ"
+    },
+    "C1_access_C2_published_task_id_cross_class": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ"
+    },
+    "unknown_published_task_id": {
+      "ok": false,
+      "fail_code": "FAIL_NOT_FOUND"
+    },
+    "unpublished_task_version": {
+      "ok": false,
+      "fail_code": "FAIL_NOT_FOUND"
+    }
+  },
+  "only_c1_published_C2_default": {
+    "ok": false,
+    "fail_code": "FAIL_AUTHZ"
+  },
+  "empty_published_tasks_table": {
+    "ok": false,
+    "fail_code": "FAIL_NOT_FOUND"
+  },
+  "tool_layer": {
+    "tool_C1_default": {
+      "ok": true,
+      "task_version_id": "TV-SYN-001"
+    },
+    "tool_C2_default": {
+      "ok": true,
+      "task_version_id": "TV-SYN-C2-001"
+    },
+    "tool_C1_explicit": {
+      "ok": true,
+      "task_version_id": "TV-SYN-001"
+    },
+    "tool_C2_explicit": {
+      "ok": true,
+      "task_version_id": "TV-SYN-C2-001"
+    },
+    "tool_C2_cross_class": {
+      "ok": false,
+      "fail_code": "FAIL_AUTHZ"
+    },
+    "tool_C1_unknown_id": {
+      "ok": false,
+      "fail_code": "FAIL_NOT_FOUND"
+    }
+  },
+  "http_layer": {
+    "C1": {
+      "http": 200,
+      "ok": true,
+      "fail_code": null,
+      "task_version_id": "TV-SYN-001"
+    },
+    "C2": {
+      "http": 200,
+      "ok": true,
+      "fail_code": null,
+      "task_version_id": "TV-SYN-C2-001"
+    },
+    "teacher_C1": {
+      "http": 200,
+      "ok": true,
+      "fail_code": null,
+      "task_version_id": "TV-SYN-001"
+    },
+    "no_token": {
+      "http": 403,
+      "fail_code": "FAIL_AUTHZ"
+    },
+    "bad_token": {
+      "http": 403,
+      "fail_code": "FAIL_AUTHZ"
+    }
+  }
+}

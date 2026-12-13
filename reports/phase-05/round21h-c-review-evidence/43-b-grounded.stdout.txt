@@ -1,0 +1,31 @@
+  ...10/104
+  ...20/104
+  ...30/104
+  ...40/104
+  ...50/104
+  ...60/104
+  ...70/104
+  ...80/104
+  ...90/104
+  ...100/104
+
+=== 身份分布（每个子问题按自身 identity 选身份）===
+  C1-SYN     84 子问题
+  C2-SYN     20 子问题
+=== 五级分布（全部 104）===
+  L0_CITATION_ONLY         27
+  L1_PARTIAL               6
+  L2_GROUNDED_CORRECT      71
+  L3_GAP_ABSTAIN           0
+  L4_UNSUPPORTED_CERTAIN   0
+  ERROR                    0
+=== 有答案 69 ===
+  L0_CITATION_ONLY         15
+  L1_PARTIAL               5
+  L2_GROUNDED_CORRECT      49
+grounded_answer_rate = 49/69 = 0.7101
+gt_support_rate      = 31/69 = 0.4493
+=== 分班 ===
+  C1-SYN   scope=['C1-SYN'] tv=TV-SYN-001 pt=PT-SYN-001 grounded=0.6964 support=0.4286 errors=0
+  C2-SYN   scope=['C2-SYN'] tv=TV-SYN-OTHER-CLASS pt=PT-SYN-OTHER grounded=0.7692 support=0.5385 errors=0
+saved: <ASSET_BASE>\training-ai-platform-v2\reports\phase-05\round21h-b-answers-c-v1-grounded.json

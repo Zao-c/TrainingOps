@@ -1,0 +1,233 @@
+{
+  "generated_by": "scripts/release02_migration_probe.py",
+  "sqlite_version": "3.51.2",
+  "tmpdir": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\dsh-cZylLr\\r2mig_dz21xg4i",
+  "fresh": {
+    "scenario": "fresh_sqlite",
+    "db": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\dsh-cZylLr\\r2mig_dz21xg4i\\fresh_biz.db",
+    "alembic_current": null,
+    "tables": [
+      "alembic_version_business",
+      "anomaly_reports",
+      "anomaly_verifications",
+      "audit_anomalies",
+      "audit_bookings",
+      "audit_verifications",
+      "bookings",
+      "equipment",
+      "repair_tickets",
+      "time_slots",
+      "verification_records"
+    ],
+    "bookings_columns": [
+      "id",
+      "booking_id",
+      "class_id",
+      "student_user_id",
+      "equipment_id",
+      "time_slot",
+      "purpose",
+      "status",
+      "operation_id",
+      "approver_user_id",
+      "created_at",
+      "task_version_id",
+      "training_run_id",
+      "started_at",
+      "finished_at",
+      "released_at",
+      "cancelled_at"
+    ],
+    "time_slot_columns": [
+      "id",
+      "slot_id",
+      "equipment_id",
+      "date",
+      "start",
+      "end",
+      "capacity",
+      "status"
+    ],
+    "booking_indexes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "uq_booking_hold_sql": "CREATE UNIQUE INDEX uq_booking_hold ON bookings (equipment_id, time_slot) WHERE status IN ('pending','approved','in_use','completed')",
+    "rows_bookings": 0,
+    "has_time_slots": true,
+    "new_cols_present": true,
+    "uq_is_partial": true,
+    "uq_present": true,
+    "duplicate_holding_blocked": true,
+    "duplicate_error": "UNIQUE constraint failed: bookings.equipment_id, bookings.time_slot",
+    "rebook_after_release_ok": true
+  },
+  "existing": {
+    "scenario": "existing_sqlite_with_history",
+    "db": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\dsh-cZylLr\\r2mig_dz21xg4i\\existing_biz.db",
+    "before": {
+      "alembic_current": null,
+      "tables": [
+        "alembic_version_business",
+        "anomaly_reports",
+        "anomaly_verifications",
+        "audit_anomalies",
+        "audit_bookings",
+        "audit_verifications",
+        "bookings",
+        "equipment",
+        "repair_tickets",
+        "verification_records"
+      ],
+      "bookings_columns": [
+        "id",
+        "booking_id",
+        "class_id",
+        "student_user_id",
+        "equipment_id",
+        "time_slot",
+        "purpose",
+        "status",
+        "operation_id",
+        "approver_user_id",
+        "created_at"
+      ],
+      "rows_bookings": 12,
+      "rows_equipment": 3,
+      "status_hist": {
+        "approved": 12
+      },
+      "has_time_slots": false
+    },
+    "after_upgrade": {
+      "alembic_current": null,
+      "tables": [
+        "alembic_version_business",
+        "anomaly_reports",
+        "anomaly_verifications",
+        "audit_anomalies",
+        "audit_bookings",
+        "audit_verifications",
+        "bookings",
+        "equipment",
+        "repair_tickets",
+        "time_slots",
+        "verification_records"
+      ],
+      "bookings_columns": [
+        "id",
+        "booking_id",
+        "class_id",
+        "student_user_id",
+        "equipment_id",
+        "time_slot",
+        "purpose",
+        "status",
+        "operation_id",
+        "approver_user_id",
+        "created_at",
+        "task_version_id",
+        "training_run_id",
+        "started_at",
+        "finished_at",
+        "released_at",
+        "cancelled_at"
+      ],
+      "rows_bookings": 12,
+      "rows_equipment": 3,
+      "status_hist": {
+        "approved": 9,
+        "cancelled": 3
+      },
+      "uq_booking_hold_sql": "CREATE UNIQUE INDEX uq_booking_hold ON bookings (equipment_id, time_slot) WHERE status IN ('pending','approved','in_use','completed')"
+    },
+    "after_downgrade": {
+      "alembic_current": null,
+      "tables": [
+        "alembic_version_business",
+        "anomaly_reports",
+        "anomaly_verifications",
+        "audit_anomalies",
+        "audit_bookings",
+        "audit_verifications",
+        "bookings",
+        "equipment",
+        "repair_tickets",
+        "verification_records"
+      ],
+      "bookings_columns": [
+        "id",
+        "booking_id",
+        "class_id",
+        "student_user_id",
+        "equipment_id",
+        "time_slot",
+        "purpose",
+        "status",
+        "operation_id",
+        "approver_user_id",
+        "created_at"
+      ],
+      "rows_bookings": 12,
+      "has_time_slots": false
+    },
+    "after_reupgrade": {
+      "alembic_current": null,
+      "tables": [
+        "alembic_version_business",
+        "anomaly_reports",
+        "anomaly_verifications",
+        "audit_anomalies",
+        "audit_bookings",
+        "audit_verifications",
+        "bookings",
+        "equipment",
+        "repair_tickets",
+        "time_slots",
+        "verification_records"
+      ],
+      "bookings_columns": [
+        "id",
+        "booking_id",
+        "class_id",
+        "student_user_id",
+        "equipment_id",
+        "time_slot",
+        "purpose",
+        "status",
+        "operation_id",
+        "approver_user_id",
+        "created_at",
+        "task_version_id",
+        "training_run_id",
+        "started_at",
+        "finished_at",
+        "released_at",
+        "cancelled_at"
+      ],
+      "rows_bookings": 12,
+      "status_hist": {
+        "approved": 9,
+        "cancelled": 3
+      },
+      "uq_booking_hold_sql": "CREATE UNIQUE INDEX uq_booking_hold ON bookings (equipment_id, time_slot) WHERE status IN ('pending','approved','in_use','completed')"
+    },
+    "reconciled": {
+      "rows_preserved_upgrade": true,
+      "rows_preserved_reupgrade": true,
+      "equipment_preserved": true,
+      "conflict_rows_demoted": 3,
+      "new_cols_added": true,
+      "downgrade_removed_cols": true,
+      "downgrade_removed_table": true,
+      "downgrade_kept_rows": true,
+      "reupgrade_cols_back": true,
+      "holding_unique_after_reupgrade": true
+    }
+  },
+  "ALL_PASS": true
+}

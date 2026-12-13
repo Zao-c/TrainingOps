@@ -1,0 +1,10 @@
+authz demo seed skipped: reason=demo_seed_skipped_production_backend backend=postgresql hint=set V2_AUTHZ_SEED=1 for a demo dataset; unpopulated grants fail closed (zero hits), never open
+STEP R0_original_login                            OK | synthetic account logged in before backup
+STEP R1_logical_backup_taken                      OK | dumped 5 tables / 10 rows -> e2e_restore_snapshot.json
+STEP R2_disaster_drop_and_recreate                OK | database dropped and recreated empty
+STEP R3_logical_restore                           OK | restored 10 rows into fresh schema
+STEP R4_session_valid_after_restore               OK | pre-disaster token still validates after restore (session shared truth)
+STEP R5_audit_rows_preserved                      OK | users=1 sessions=1 attempts=2 audits=2
+STEP R6_no_password_hash_leak                     OK | password_hash column stores only hashed values (never plaintext)
+SUMMARY {"total": 7, "passed": 7, "failed": 0, "scope": "logical backup/restore on real PG 16.2", "physical_pg_dump": "NOT PERFORMED (pg_dump client unavailable)", "ts": "2026-11-12T18:38:07.716925+00:00"}
+EXIT=0

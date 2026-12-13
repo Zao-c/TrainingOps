@@ -1,0 +1,25 @@
+# V2-D05 / Agent B — static validation (REAL runs, real exit codes)
+# Time: 2026-11-13T02:31:00+08:00
+.venv/Scripts/python.exe -m py_compile scripts/d05_deploy_*.py scripts/__init__.py  -> SCRIPTS_COMPILE_OK (exit 0)
+yaml.safe_load(docker-compose.yml)          -> YAML_OK ; services=[db,migrate,init,api]
+  db.image=postgres:16-alpine
+  db.healthcheck.test=['CMD-SHELL', "pg_isready -U '$${POSTGRES_USER}' -d '$${POSTGRES_DB}' ..."]
+  api.depends_on={db: service_healthy, migrate: service_completed_successfully}
+  api.healthcheck.test=['CMD','python','scripts/d05_deploy_log.py','http://127.0.0.1:8765']
+  init.profiles=['demo'] ; volumes=[v2_pgdata, v2_appvar]
+yaml.safe_load(.github/workflows/ci.yml)    -> YAML_OK ; jobs=[static,unit_sqlite,postgres_integration,build_config,external_not_performed]
+  postgres_integration.services.postgres.image=postgres:16
+  postgres_integration.env.V2_PG_ITEST=1
+Dockerfile static checks (10/10 PASS):
+  PASS FROM python:3.9-slim
+  PASS pip install -r requirements.txt
+  PASS USER (non-root = v2)
+  PASS COPY src / migrations / alembic.ini / docs
+  PASS HEALTHCHECK /api/health
+  PASS CMD run_demo.py
+  PASS 0.0.0.0 bind
+FIXES APPLIED after first static run (honest record):
+  - compose db.healthcheck: nested double quotes broke YAML flow sequence -> switched to single quotes.
+  - compose api.healthcheck: embedded b'"ok": true' broke YAML -> replaced with d05_deploy_log.py probe.
+  - Dockerfile HEALTHCHECK aligned to the SAME probe script.
+  - ci.yml step name with ": " quoted -> YAML_OK.

@@ -1,0 +1,9 @@
+全量 pytest 原始汇总（Round 21-D / Agent A 最终代码）
+命令: PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe -m pytest
+结果: 1231 passed, 35 skipped, 1 xfailed, 1 warning in 707.96s (0:11:47)
+退出码: 0
+收集: 1231 + 35 + 1 = 1267（> 门槛 1170）
+Baseline（Round 21-C）: 1170 passed / 35 skipped / 0 failed（收集 1205）
+增量: +61 passed（新增 test_round21d_select.py 38 项 + test_round21d_topk_unpin.py 6 项 +
+      C 的 test_round21d_security.py 若干）
+0 failed。

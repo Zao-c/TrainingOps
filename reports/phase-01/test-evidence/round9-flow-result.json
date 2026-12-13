@@ -1,0 +1,931 @@
+{
+  "demo": "round9",
+  "tmp": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\v2r9-9wlt5p1h",
+  "health_local": {
+    "ok": true,
+    "service": "V2 local demo",
+    "db": "SQLite (core, LOCAL SUBSTITUTE - not a real PostgreSQL run)",
+    "checkpointer": "SqliteSaver (checkpoint, LOCAL SUBSTITUTE - not a real PostgreSQL run)",
+    "persistence": {
+      "core": {
+        "backend": "sqlite"
+      },
+      "business": {
+        "backend": "sqlite"
+      },
+      "checkpoint": {
+        "backend": "sqlite"
+      },
+      "postgres_configured": false,
+      "env_names": [
+        "V2_PG_CORE_DSN",
+        "V2_PG_BIZ_DSN",
+        "V2_PG_CKPT_DSN"
+      ]
+    },
+    "router": "deterministic keyword router (local substitute)",
+    "router_mode": "local_substitute",
+    "router_is_local_substitute": true,
+    "model_role": "intent_routing_only",
+    "model_role_note": "The real model only classifies the student's intent and may choose a whitelisted read-only tool. Answers come from the authorized task book / course materials, and every write still needs a human confirmation plus a DB transaction.",
+    "rag_enabled": false,
+    "class_aliases": "class-aliases-v1",
+    "halt_4_open": true
+  },
+  "student_page_ok": {
+    "has_role_note": true,
+    "has_no_sk": true
+  },
+  "credential_file_fingerprint": "80d27eda",
+  "health_real": {
+    "ok": true,
+    "service": "V2 local demo",
+    "db": "SQLite (core, LOCAL SUBSTITUTE - not a real PostgreSQL run)",
+    "checkpointer": "SqliteSaver (checkpoint, LOCAL SUBSTITUTE - not a real PostgreSQL run)",
+    "persistence": {
+      "core": {
+        "backend": "sqlite"
+      },
+      "business": {
+        "backend": "sqlite"
+      },
+      "checkpoint": {
+        "backend": "sqlite"
+      },
+      "postgres_configured": false,
+      "env_names": [
+        "V2_PG_CORE_DSN",
+        "V2_PG_BIZ_DSN",
+        "V2_PG_CKPT_DSN"
+      ]
+    },
+    "router": "real DeepSeek flash model (explicitly configured)",
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "model_role": "intent_routing_only",
+    "model_role_note": "The real model only classifies the student's intent and may choose a whitelisted read-only tool. Answers come from the authorized task book / course materials, and every write still needs a human confirmation plus a DB transaction.",
+    "rag_enabled": true,
+    "class_aliases": "class-aliases-v1",
+    "halt_4_open": true,
+    "router_detail": {
+      "router_id": "RealModelRouter(deepseek-flash)",
+      "model_id": "deepseek-flash",
+      "is_local_substitute": false,
+      "key_configured": true,
+      "note": "real DeepSeek flash model, distinct from DSH dev model HY4"
+    }
+  },
+  "t1": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "R9-FLOW-1",
+    "identity": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "role": "student"
+    },
+    "intent": "ASK_TODAY_TASK",
+    "answer": "今天的任务（TV-SYN-001）：完成工业机器人离线编程的第二步轨迹规划练习；共 3 步。",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 0,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "router_degraded": false,
+    "router_reason": "",
+    "route_meta": {
+      "router_kind": "real_model",
+      "http_status": 200,
+      "finish_reason": "tool_calls",
+      "model_tool_call": "ASK_TODAY_TASK",
+      "latency_ms": 5279,
+      "degraded": false,
+      "reason": "",
+      "key_fingerprint": "abb78adb",
+      "model_id": "deepseek-flash",
+      "model_write": {}
+    },
+    "rag_enabled": true,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": null,
+    "failure_reason": null
+  },
+  "t2": {
+    "ok": true,
+    "mode": "turn",
+    "thread_id": "R9-FLOW-1",
+    "identity": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "role": "student"
+    },
+    "intent": "ASK_STEP_KNOWLEDGE",
+    "answer": "当前课次没有与该问法直接匹配的已授权资料片段，不虚构来源。不过我可以给你当前课次任务书的第 2 步「轨迹规划」：在仿真软件中绘制路径（来源：当前课次任务书，不是检索到的资料片段）如果你补充具体对象（例如工件坐标系、插补方式、碰撞检测），我再检索已授权资料。",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 0,
+    "error_code": "FAIL_LLM_ROUTE",
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "router_degraded": false,
+    "router_reason": "",
+    "route_meta": {
+      "router_kind": "real_model",
+      "http_status": 200,
+      "finish_reason": "tool_calls",
+      "model_tool_call": "ASK_STEP_KNOWLEDGE",
+      "latency_ms": 6024,
+      "degraded": false,
+      "reason": "",
+      "key_fingerprint": "abb78adb",
+      "model_id": "deepseek-flash",
+      "model_write": {}
+    },
+    "rag_enabled": true,
+    "retrieval_status": "MISS_TASKBOOK_FALLBACK",
+    "data_source": "current_task_book",
+    "failure_kind": "RETRIEVAL_MISS",
+    "failure_reason": null
+  },
+  "t3": {
+    "ok": true,
+    "mode": "turn",
+    "thread_id": "R9-FLOW-1",
+    "identity": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "role": "student"
+    },
+    "intent": "REQUEST_DIFFICULTY",
+    "answer": "",
+    "next": [
+      "human_confirm"
+    ],
+    "interrupt_value": {
+      "kind": "HUMAN_CONFIRM_REQUIRED",
+      "training_run_id": "TR-SYN-A",
+      "proposal_id": "PR-a0f1bca2fe5a",
+      "operation_id": "OP-SYN-8640c753d77f",
+      "summary": "第二步还不会，帮我记录",
+      "evidence_refs": [],
+      "proposal_version": 1,
+      "preview": "待保存的困难（请确认）：\n- 训练运行：TR-SYN-A\n- 摘要：第二步还不会，帮我记录\n- 证据引用：（无）\n- 提案版本：v1\n确认 / 修改 / 取消？确认前不会写入任何业务记录。",
+      "choices": [
+        "CONFIRM",
+        "MODIFY",
+        "CANCEL"
+      ]
+    },
+    "operation_id": "OP-SYN-8640c753d77f",
+    "proposal_id": "PR-a0f1bca2fe5a",
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 0,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "router_degraded": false,
+    "router_reason": "",
+    "route_meta": {
+      "router_kind": "real_model",
+      "http_status": 200,
+      "finish_reason": "tool_calls",
+      "model_tool_call": "REQUEST_DIFFICULTY",
+      "latency_ms": 5749,
+      "degraded": false,
+      "reason": "",
+      "key_fingerprint": "abb78adb",
+      "model_id": "deepseek-flash",
+      "model_write": {
+        "write_kind": "difficulty"
+      }
+    },
+    "rag_enabled": true,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": null,
+    "failure_reason": null
+  },
+  "t4": {
+    "ok": true,
+    "mode": "resume",
+    "thread_id": "R9-FLOW-1",
+    "identity": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "role": "student"
+    },
+    "intent": "REQUEST_DIFFICULTY",
+    "answer": "已保存并从业务库读回：record_id=DR-1ceff772581e，status=student_reported，created=True，读回命中=True",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": "OP-SYN-8640c753d77f",
+    "proposal_id": "PR-a0f1bca2fe5a",
+    "confirm_action": "CONFIRM",
+    "created": true,
+    "readback_found": true,
+    "difficulty_count": 1,
+    "audit_count": 1,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "router_degraded": false,
+    "router_reason": "",
+    "route_meta": {
+      "router_kind": "real_model",
+      "http_status": 200,
+      "finish_reason": "tool_calls",
+      "model_tool_call": "REQUEST_DIFFICULTY",
+      "latency_ms": 5749,
+      "degraded": false,
+      "reason": "",
+      "key_fingerprint": "abb78adb",
+      "model_id": "deepseek-flash",
+      "model_write": {
+        "write_kind": "difficulty"
+      }
+    },
+    "rag_enabled": true,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": null,
+    "failure_reason": null
+  },
+  "my_records_before": {
+    "ok": true,
+    "training_run_id": "TR-SYN-A",
+    "count": 1,
+    "verified_count": 0,
+    "feedback_readable": true,
+    "records": [
+      {
+        "record_id": "DR-1ceff772581e",
+        "summary": "第二步还不会，帮我记录",
+        "status": "student_reported",
+        "operation_id": "OP-SYN-8640c753d77f",
+        "teacher_feedback": null
+      }
+    ],
+    "note": "学生自报状态永远是 student_reported；teacher_feedback 是教师另行写入的独立核验事实，不会把你的自报升级成已核验。"
+  },
+  "teacher_before": {
+    "ok": true,
+    "class_id": "C1-SYN",
+    "count": 1,
+    "verified_count": 0,
+    "verification_readable": true,
+    "records": [
+      {
+        "record_id": "DR-1ceff772581e",
+        "training_run_id": "TR-SYN-A",
+        "summary": "第二步还不会，帮我记录",
+        "status": "student_reported",
+        "operation_id": "OP-SYN-8640c753d77f",
+        "teacher_verification": null,
+        "has_teacher_verification": false
+      }
+    ],
+    "note": "student_reported 不等于 teacher_verified；核验需教师显式写入。has_teacher_verification 只是「另有教师核验行」，不改变 records[*].status。"
+  },
+  "verify": {
+    "status": 200,
+    "body": {
+      "ok": true,
+      "local_substitute": true,
+      "result": {
+        "record_id": "VR-5ad24002e4eb",
+        "operation_id": "OP-R9-DEMO-V1",
+        "created": true,
+        "status": "teacher_verified",
+        "trace_id": "TRC-479673b98acc",
+        "masked_trace": {
+          "trace_id": "TRC-479673b98acc",
+          "request_id": "REQ-ca01fa0dbe06",
+          "node_name": "",
+          "tool_name": "verify_difficulty",
+          "response_status": "ok",
+          "error_category": "",
+          "user_hash": "e05495fea35e",
+          "tenant_id": "TENANT-SYN-BUS",
+          "class_scope_ids": [
+            "CLASS-SYN-BUS-1",
+            "C1-SYN"
+          ],
+          "training_run_id": "",
+          "thread_id": "",
+          "model_id": "",
+          "prompt_version": "",
+          "validation_result": "",
+          "evidence_ids": [],
+          "duration_ms": 0,
+          "operation_id": "OP-R9-DEMO-V1",
+          "record_id": "VR-5ad24002e4eb"
+        },
+        "extra": {
+          "verdict": "teacher_verified",
+          "comment": "课堂现场确认（合成演示）",
+          "idempotent": false
+        }
+      },
+      "note": "教师显式核验落独立表；学生自报 student_reported 绝不自动升级（F09）。"
+    }
+  },
+  "my_records_after": {
+    "ok": true,
+    "training_run_id": "TR-SYN-A",
+    "count": 1,
+    "verified_count": 1,
+    "feedback_readable": true,
+    "records": [
+      {
+        "record_id": "DR-1ceff772581e",
+        "summary": "第二步还不会，帮我记录",
+        "status": "student_reported",
+        "operation_id": "OP-SYN-8640c753d77f",
+        "teacher_feedback": {
+          "verdict": "teacher_verified",
+          "comment": "课堂现场确认（合成演示）"
+        }
+      }
+    ],
+    "note": "学生自报状态永远是 student_reported；teacher_feedback 是教师另行写入的独立核验事实，不会把你的自报升级成已核验。"
+  },
+  "my_records_student_b": {
+    "ok": true,
+    "training_run_id": "TR-SYN-B",
+    "count": 0,
+    "verified_count": 0,
+    "feedback_readable": true,
+    "records": [],
+    "note": "学生自报状态永远是 student_reported；teacher_feedback 是教师另行写入的独立核验事实，不会把你的自报升级成已核验。"
+  },
+  "t5": {
+    "ok": true,
+    "mode": "turn",
+    "thread_id": "R9-FLOW-1",
+    "identity": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "role": "student"
+    },
+    "intent": "REQUEST_DIFFICULTY",
+    "answer": "",
+    "next": [
+      "human_confirm"
+    ],
+    "interrupt_value": {
+      "kind": "HUMAN_CONFIRM_REQUIRED",
+      "write_kind": "anomaly",
+      "training_run_id": "TR-SYN-A",
+      "proposal_id": "OP-48c2f9543729",
+      "operation_id": "OP-48c2f9543729",
+      "summary": "现在还有焦味，帮我上报",
+      "category": "SAFETY",
+      "severity": 3,
+      "evidence_refs": [],
+      "proposal_version": 1,
+      "preview": "[异常上报预览 / LOCAL-SUBSTITUTE 规则建议，非真实图像理解]\n类别(学生选择)=SAFETY | 严重度=3\n规范化描述=现在还有焦味，帮我上报\n建议类别=OTHER | 置信度=0.3\n建议理由=无规则命中：特征不足以判定，保守归类 OTHER（需人工确认）\n确认后才写库；CONFIRM 写入 / MODIFY 返回修改 / CANCEL 取消。\n安全提醒：若现场仍在冒烟/异味/异响/异常运动，请先停止操作、保持安全距离并联系现场教师；本条只是待确认记录，不是系统停机指令。",
+      "choices": [
+        "CONFIRM",
+        "MODIFY",
+        "CANCEL"
+      ],
+      "safety_notice": "STOP",
+      "advisory": "检测到可能涉及设备或人身安全的描述：请立即停止操作，保持安全距离，并马上联系现场教师确认。本条是文字提醒，不代表系统已为您停机或断电。",
+      "safety_matched": [
+        "焦味"
+      ],
+      "safety_negated": false
+    },
+    "operation_id": "OP-48c2f9543729",
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 1,
+    "audit_count": 1,
+    "error_code": null,
+    "safety_level": "STOP",
+    "safety_advisory": "检测到可能涉及设备或人身安全的描述：请立即停止操作，保持安全距离，并马上联系现场教师确认。本条是文字提醒，不代表系统已为您停机或断电。",
+    "write_kind": "anomaly",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "router_degraded": false,
+    "router_reason": "",
+    "route_meta": {
+      "router_kind": "real_model",
+      "http_status": 200,
+      "finish_reason": "tool_calls",
+      "model_tool_call": "REQUEST_DIFFICULTY",
+      "latency_ms": 7296,
+      "degraded": false,
+      "reason": "",
+      "key_fingerprint": "abb78adb",
+      "model_id": "deepseek-flash",
+      "model_write": {
+        "write_kind": "anomaly",
+        "category": "SAFETY",
+        "severity": 3
+      }
+    },
+    "rag_enabled": true,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": null,
+    "failure_reason": null
+  },
+  "t6": {
+    "ok": true,
+    "mode": "resume",
+    "thread_id": "R9-FLOW-1",
+    "identity": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "role": "student"
+    },
+    "intent": "REQUEST_DIFFICULTY",
+    "answer": "已保存并从业务库读回：record_id=AR-c5e145e9312b，status=student_reported，created=True，读回命中=True",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": "OP-48c2f9543729",
+    "proposal_id": null,
+    "confirm_action": "CONFIRM",
+    "created": true,
+    "readback_found": true,
+    "difficulty_count": 1,
+    "audit_count": 1,
+    "error_code": null,
+    "safety_level": "STOP",
+    "safety_advisory": "检测到可能涉及设备或人身安全的描述：请立即停止操作，保持安全距离，并马上联系现场教师确认。本条是文字提醒，不代表系统已为您停机或断电。",
+    "write_kind": "anomaly",
+    "anomaly_report_count": 1,
+    "anomaly_audit_count": 1,
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "router_degraded": false,
+    "router_reason": "",
+    "route_meta": {
+      "router_kind": "real_model",
+      "http_status": 200,
+      "finish_reason": "tool_calls",
+      "model_tool_call": "REQUEST_DIFFICULTY",
+      "latency_ms": 7296,
+      "degraded": false,
+      "reason": "",
+      "key_fingerprint": "abb78adb",
+      "model_id": "deepseek-flash",
+      "model_write": {
+        "write_kind": "anomaly",
+        "category": "SAFETY",
+        "severity": 3
+      }
+    },
+    "rag_enabled": true,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": null,
+    "failure_reason": null
+  },
+  "queue": {
+    "ok": true,
+    "local_substitute": true,
+    "count": 1,
+    "queue": [
+      {
+        "record_id": "AR-c5e145e9312b",
+        "class_id": "C1-SYN",
+        "category": "SAFETY",
+        "severity": 3,
+        "severity_label": "critical",
+        "description": "现在还有焦味，帮我上报",
+        "image_ref": "",
+        "status": "student_reported",
+        "claim_status": "student_reported",
+        "verified": false,
+        "reporter_hash": "ccec4bcbb4a2",
+        "created_at": "2026-11-08T12:17:35+00:00"
+      }
+    ],
+    "priority_rule": "category=SAFETY first, then severity desc, then newest",
+    "class_aliases": "class-aliases-v1",
+    "note": "status 恒为 student_reported；verified 只反映是否存在教师核验行；本接口不写业务表（F09）。"
+  },
+  "trace_privacy": {
+    "path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\v2r9-9wlt5p1h\\real\\trace.jsonl",
+    "lines": 14,
+    "plaintext_user_id_present": false,
+    "user_hash_present": true,
+    "sk_fragment_present": false,
+    "bytes": 6370
+  },
+  "degraded_turn": {
+    "ok": true,
+    "mode": "start",
+    "thread_id": "R9-BAD-1",
+    "identity": {
+      "user_hash": "ccec4bcbb4a2",
+      "tenant_id": "TEN-SYN",
+      "class_scope_ids": [
+        "C1-SYN"
+      ],
+      "role": "student"
+    },
+    "intent": "UNKNOWN",
+    "answer": "真实模型这一轮没有成功返回，系统已降级为本地规则，并且没有猜测你的意图。这句话没有被当作任何已授权操作，也没有写入任何数据。你可以重试一次，或改用页面上的固定按钮（不依赖模型）。",
+    "next": [],
+    "interrupt_value": null,
+    "operation_id": null,
+    "proposal_id": null,
+    "confirm_action": null,
+    "created": null,
+    "readback_found": null,
+    "difficulty_count": 0,
+    "audit_count": 0,
+    "error_code": null,
+    "safety_level": null,
+    "safety_advisory": null,
+    "write_kind": "difficulty",
+    "anomaly_report_count": 0,
+    "anomaly_audit_count": 0,
+    "router_mode": "real_model",
+    "router_is_local_substitute": false,
+    "router_degraded": true,
+    "router_reason": "http_error: URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))",
+    "route_meta": {
+      "router_kind": "real_model",
+      "http_status": -1,
+      "finish_reason": null,
+      "model_tool_call": null,
+      "latency_ms": 2047,
+      "degraded": true,
+      "reason": "http_error: URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))",
+      "key_fingerprint": "abb78adb",
+      "model_id": "deepseek-flash",
+      "model_write": null
+    },
+    "rag_enabled": false,
+    "retrieval_status": null,
+    "data_source": null,
+    "failure_kind": "ROUTER_DEGRADED",
+    "failure_reason": "http_error: URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))"
+  },
+  "checks": [
+    {
+      "name": "A1 local health says local_substitute",
+      "ok": true,
+      "detail": "deterministic keyword router (local substitute)"
+    },
+    {
+      "name": "A2 local health has no key fingerprint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A3 model_role is intent_routing_only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A4 db label admits local substitute",
+      "ok": true,
+      "detail": "SQLite (core, LOCAL SUBSTITUTE - not a real PostgreSQL run)"
+    },
+    {
+      "name": "A5 persistence block present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A6 student page states model role",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A7 student page has no sk- literal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A8 student page shows source panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A9 student page shows feedback flow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A10 teacher page shows diff+verify view",
+      "ok": true,
+      "detail": "renderDiff/verifyDiff/verify_difficulty"
+    },
+    {
+      "name": "A11 teacher page warns no auto-notify",
+      "ok": true,
+      "detail": "warnbox"
+    },
+    {
+      "name": "B1 real health router_mode=real_model",
+      "ok": true,
+      "detail": "real DeepSeek flash model (explicitly configured)"
+    },
+    {
+      "name": "B2 real health hides key fingerprint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B3 real health key_configured true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B4 real health model_id",
+      "ok": true,
+      "detail": "deepseek-flash"
+    },
+    {
+      "name": "B5 real health rag enabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B6 T1 http 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "B7 T1 routed to lesson task",
+      "ok": true,
+      "detail": "ASK_TODAY_TASK"
+    },
+    {
+      "name": "B8 T1 answer cites task version",
+      "ok": true,
+      "detail": "今天的任务（TV-SYN-001）：完成工业机器人离线编程的第二步轨迹规划练习；共 3 步。"
+    },
+    {
+      "name": "B9 T1 router not degraded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B10 T2 routed to knowledge",
+      "ok": true,
+      "detail": "ASK_STEP_KNOWLEDGE"
+    },
+    {
+      "name": "B11 T2 declares retrieval status",
+      "ok": true,
+      "detail": "MISS_TASKBOOK_FALLBACK"
+    },
+    {
+      "name": "B12 T2 declares data source",
+      "ok": true,
+      "detail": "current_task_book"
+    },
+    {
+      "name": "B13 T2 is not a router failure",
+      "ok": true,
+      "detail": "RETRIEVAL_MISS"
+    },
+    {
+      "name": "B14 T3 waits for confirmation",
+      "ok": true,
+      "detail": "['human_confirm']"
+    },
+    {
+      "name": "B15 T3 wrote nothing yet",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B16 T3 has operation id",
+      "ok": true,
+      "detail": "OP-SYN-8640c753d77f"
+    },
+    {
+      "name": "B17 T4 created one record",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "B18 T4 same operation id",
+      "ok": true,
+      "detail": "('OP-SYN-8640c753d77f', 'OP-SYN-8640c753d77f')"
+    },
+    {
+      "name": "B19 student sees own record",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "B20 no teacher feedback yet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B21 status stays student_reported",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B22 teacher view shows record",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "B23 teacher view: no verification yet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B24 teacher verify 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "B25 student now sees teacher feedback",
+      "ok": true,
+      "detail": "{'verdict': 'teacher_verified', 'comment': '课堂现场确认（合成演示）'}"
+    },
+    {
+      "name": "B26 self-report status never flips",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B27 student B sees a different run",
+      "ok": true,
+      "detail": "('TR-SYN-B', 'TR-SYN-A')"
+    },
+    {
+      "name": "B28 student B has no records of A",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B29 student cannot read teacher view",
+      "ok": true,
+      "detail": "403"
+    },
+    {
+      "name": "B30 teacher cannot read other class",
+      "ok": true,
+      "detail": "403"
+    },
+    {
+      "name": "B31 T5 escalates to stop advisory",
+      "ok": true,
+      "detail": "检测到可能涉及设备或人身安全的描述：请立即停止操作，保持安全距离，并马上联系现场教师确认。本条是文字提醒，不代表系统已为您停机或断电。"
+    },
+    {
+      "name": "B32 T5 does not claim auto-notification",
+      "ok": true,
+      "detail": "检测到可能涉及设备或人身安全的描述：请立即停止操作，保持安全距离，并马上联系现场教师确认。本条是文字提醒，不代表系统已为您停机或断电。"
+    },
+    {
+      "name": "B33 T5 waits for confirmation",
+      "ok": true,
+      "detail": "['human_confirm']"
+    },
+    {
+      "name": "B34 T5 write kind anomaly",
+      "ok": true,
+      "detail": "anomaly"
+    },
+    {
+      "name": "B35 T5 category safety",
+      "ok": true,
+      "detail": "SAFETY"
+    },
+    {
+      "name": "B36 T5 severity floor >= 2",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "B37 T6 anomaly written after confirm",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "B38 queue top is the safety report",
+      "ok": true,
+      "detail": "SAFETY"
+    },
+    {
+      "name": "B39 queue status stays student_reported",
+      "ok": true,
+      "detail": "student_reported"
+    },
+    {
+      "name": "B40 queue has no plaintext student id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D1 trace has events",
+      "ok": true,
+      "detail": "14"
+    },
+    {
+      "name": "D2 trace has no plaintext student id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D3 trace carries user_hash",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D4 trace has no key fragment",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C1 degraded turn still http 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "C2 degraded reported in response",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "C3 degraded message is honest",
+      "ok": true,
+      "detail": "真实模型这一轮没有成功返回，系统已降级为本地规则，并且没有猜测你的意图。这句话没有被当作任何已授权操作，也没有写入任何数据。你可以重试一次，或改用页面上的固定按钮（不依赖模型）。"
+    },
+    {
+      "name": "C4 no write on degraded turn",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "total": 59,
+    "passed": 59,
+    "failed": 0
+  },
+  "note": "Real loopback HTTP against a real V2Application. Server B calls a real deepseek-flash endpoint when a credential file is given; server A is the explicit local substitute; server C proves the honest degraded path. SQLite/SqliteSaver remain local substitutes - this is NOT a PostgreSQL run."
+}

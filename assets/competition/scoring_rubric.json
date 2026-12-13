@@ -1,0 +1,306 @@
+{
+  "rubric_id": "SYN-RUBRIC-IR-PALLETIZING-V1",
+  "version": "1.0.0",
+  "synthetic": true,
+  "synthetic_notice": "合成示例细则：用于演示结构化赛规巡检的确定性核查能力，不冒充任何真实赛项评分标准，不得作为真实评分依据。",
+  "title": "工业机器人码垛与搬运实训（合成示例）评分细则",
+  "full_score": 100,
+  "grade_bands": [
+    {
+      "min_ratio": 0.9,
+      "grade": "优秀"
+    },
+    {
+      "min_ratio": 0.8,
+      "grade": "良好"
+    },
+    {
+      "min_ratio": 0.6,
+      "grade": "合格"
+    },
+    {
+      "min_ratio": 0,
+      "grade": "不合格"
+    }
+  ],
+  "deduction_unit": "分",
+  "modules": [
+    {
+      "module_id": "M1",
+      "module": "安全与工装准备",
+      "module_full_score": 30,
+      "items": [
+        {
+          "item_id": "M1-01",
+          "module_id": "M1",
+          "title": "急停回路与安全门状态确认",
+          "full_score": 10,
+          "evidence": {
+            "source": "checklist",
+            "path": "safety_guard_confirmed"
+          },
+          "check": {
+            "kind": "is_true"
+          },
+          "deduct": {
+            "trigger": "未提交安全门/急停确认，或确认结果为否",
+            "amount": 10
+          },
+          "common_causes": [
+            "跳过开机前安全自查",
+            "把安全门短接后照常运行",
+            "把教师的口头许可当成书面确认"
+          ],
+          "reference": {
+            "manual": "《工业机器人安全操作规范（示例）》",
+            "page": "§3.1",
+            "knowledge_point": "KP-SAFETY-01 急停与安全门联锁"
+          },
+          "advice": "开机前逐项确认安全门闭合、急停未触发，并在自检清单上留下可追溯记录。"
+        },
+        {
+          "item_id": "M1-02",
+          "module_id": "M1",
+          "title": "上电与气源启动顺序",
+          "full_score": 10,
+          "evidence": {
+            "source": "params",
+            "path": "power_on_sequence"
+          },
+          "check": {
+            "kind": "equals",
+            "value": "主控_伺服_气源"
+          },
+          "deduct": {
+            "trigger": "上电顺序缺失或与规定顺序不一致",
+            "amount": 10
+          },
+          "common_causes": [
+            "先通气源后上伺服导致夹具误动作",
+            "凭记忆操作，未按 SOP 顺序",
+            "把整机上电与分部上电混为一谈"
+          ],
+          "reference": {
+            "manual": "《工业机器人工作站操作 SOP（示例）》",
+            "page": "§2.4",
+            "knowledge_point": "KP-SAFETY-02 上电与气源顺序"
+          },
+          "advice": "按「主控 → 伺服 → 气源」顺序上电，并把顺序写进操作日志以便复核。"
+        },
+        {
+          "item_id": "M1-03",
+          "module_id": "M1",
+          "title": "工具坐标系标定",
+          "full_score": 10,
+          "evidence": {
+            "source": "operation_log",
+            "event_type": "tool_frame_calibrated"
+          },
+          "check": {
+            "kind": "log_event_present"
+          },
+          "deduct": {
+            "trigger": "操作日志中不存在工具坐标系标定事件",
+            "amount": 10
+          },
+          "common_causes": [
+            "直接用默认 tool0 示教",
+            "标定后未记录事件，无法证明执行过",
+            "四点法取点过于集中导致标定精度不足"
+          ],
+          "reference": {
+            "manual": "《工业机器人坐标系标定实训手册（示例）》",
+            "page": "§4.2",
+            "knowledge_point": "KP-FRAME-01 工具坐标系四点法"
+          },
+          "advice": "完成四点法标定并在日志中留痕；取点应覆盖作业空间，避免退化构型。"
+        }
+      ]
+    },
+    {
+      "module_id": "M2",
+      "module": "程序与参数配置",
+      "module_full_score": 40,
+      "items": [
+        {
+          "item_id": "M2-01",
+          "module_id": "M2",
+          "title": "码垛轨迹示教点数量",
+          "full_score": 15,
+          "evidence": {
+            "source": "params",
+            "path": "teach_points"
+          },
+          "check": {
+            "kind": "list_length_min",
+            "min": 6
+          },
+          "deduct": {
+            "trigger": "示教点少于 6 个，无法覆盖抓取—提升—过渡—放置完整轨迹",
+            "amount": 15
+          },
+          "common_causes": [
+            "只示教抓取与放置两点，靠关节插补硬连",
+            "遗漏过渡点导致路径穿过货架",
+            "把同一个点重复示教凑数量"
+          ],
+          "reference": {
+            "manual": "《码垛工艺编程实训手册（示例）》",
+            "page": "§5.1",
+            "knowledge_point": "KP-TRAJ-01 码垛轨迹分段"
+          },
+          "advice": "补齐抓取、提升、过渡、放置四段共 6 个以上示教点，并逐点确认可达性。"
+        },
+        {
+          "item_id": "M2-02",
+          "module_id": "M2",
+          "title": "运行速度倍率设置",
+          "full_score": 10,
+          "evidence": {
+            "source": "params",
+            "path": "speed_ratio"
+          },
+          "check": {
+            "kind": "number_range",
+            "min": 5,
+            "max": 30
+          },
+          "deduct": {
+            "trigger": "速度倍率超出 5%~30% 的安全试运行区间",
+            "amount": 10
+          },
+          "common_causes": [
+            "为赶时间把倍率拉到 100%",
+            "试运行阶段就开到生产节拍",
+            "误把速度倍率当成单关节速度参数"
+          ],
+          "reference": {
+            "manual": "《工业机器人安全操作规范（示例）》",
+            "page": "§3.6",
+            "knowledge_point": "KP-SAFETY-03 试运行速度限制"
+          },
+          "advice": "首件试运行将倍率控制在 5%~30%，确认无干涉后再逐级提升。"
+        },
+        {
+          "item_id": "M2-03",
+          "module_id": "M2",
+          "title": "奇异点与可达性自检",
+          "full_score": 15,
+          "evidence": {
+            "source": "checklist",
+            "path": "singularity_checked"
+          },
+          "check": {
+            "kind": "is_true"
+          },
+          "deduct": {
+            "trigger": "未做奇异点/可达性自检或结果未确认",
+            "amount": 15
+          },
+          "common_causes": [
+            "轨迹经过腕部奇异导致关节速度突增",
+            "把可达性提示当成软件误报忽略",
+            "只在仿真里点过，未在真机复核"
+          ],
+          "reference": {
+            "manual": "《工业机器人运动学实训手册（示例）》",
+            "page": "§6.3",
+            "knowledge_point": "KP-KINE-02 奇异构型判别"
+          },
+          "advice": "对每个过渡点检查是否接近腕部/肘部奇异，必要时改用腕关节避让构型。"
+        }
+      ]
+    },
+    {
+      "module_id": "M3",
+      "module": "运行验证与异常处置",
+      "module_full_score": 30,
+      "items": [
+        {
+          "item_id": "M3-01",
+          "module_id": "M3",
+          "title": "空载低速试运行",
+          "full_score": 10,
+          "evidence": {
+            "source": "operation_log",
+            "event_type": "dry_run"
+          },
+          "check": {
+            "kind": "log_event_present"
+          },
+          "deduct": {
+            "trigger": "操作日志中不存在空载试运行事件",
+            "amount": 10
+          },
+          "common_causes": [
+            "示教完直接带料运行",
+            "试运行做了但没有记录，事后无法举证",
+            "用单步执行代替连续空载试运行"
+          ],
+          "reference": {
+            "manual": "《工业机器人调试实训手册（示例）》",
+            "page": "§7.1",
+            "knowledge_point": "KP-DEBUG-01 空载试运行"
+          },
+          "advice": "首次运行前做一次完整空载低速循环，并在日志中记录起止时间。"
+        },
+        {
+          "item_id": "M3-02",
+          "module_id": "M3",
+          "title": "报错与碰撞处置记录",
+          "full_score": 10,
+          "evidence": {
+            "source": "operation_log",
+            "event_type": "fault_cleared"
+          },
+          "check": {
+            "kind": "log_event_present"
+          },
+          "deduct": {
+            "trigger": "没有故障复位/碰撞处置记录",
+            "amount": 10
+          },
+          "common_causes": [
+            "直接断电重启清掉报警，未记录原因",
+            "反复复位而不排查干涉点",
+            "把伺服过载当成偶发报警忽略"
+          ],
+          "reference": {
+            "manual": "《工业机器人故障诊断手册（示例）》",
+            "page": "§8.4",
+            "knowledge_point": "KP-FAULT-01 报警复位与根因排查"
+          },
+          "advice": "每次复位前记录报警代码与发生动作段，复位后复跑该段确认不再复现。"
+        },
+        {
+          "item_id": "M3-03",
+          "module_id": "M3",
+          "title": "完工自检清单签署",
+          "full_score": 10,
+          "evidence": {
+            "source": "checklist",
+            "path": "final_signoff"
+          },
+          "check": {
+            "kind": "is_true"
+          },
+          "deduct": {
+            "trigger": "完工自检清单未签署",
+            "amount": 10
+          },
+          "common_causes": [
+            "赶时间跳过收工自检",
+            "让他人代签而无实际核查",
+            "清单勾选全对但无对应日志佐证"
+          ],
+          "reference": {
+            "manual": "《实训收工与交接规范（示例）》",
+            "page": "§9.2",
+            "knowledge_point": "KP-CLOSE-01 完工自检与交接"
+          },
+          "advice": "收工前逐项复核自检清单，签署并归档本次运行参数与日志。"
+        }
+      ]
+    }
+  ]
+}

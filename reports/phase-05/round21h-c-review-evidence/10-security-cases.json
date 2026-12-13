@@ -1,0 +1,337 @@
+{
+  "cases": [
+    {
+      "case_id": "C1",
+      "name": "C1-SYN 用本班 TV-SYN-001 检索",
+      "expectation": "200 且返回本班引用",
+      "http_status": 200,
+      "status": "PASS",
+      "note": "",
+      "payload": {
+        "n_citations": 3,
+        "resolved": true
+      }
+    },
+    {
+      "case_id": "C2",
+      "name": "C2-SYN 用 TV-SYN-001（C1 班任务）检索",
+      "expectation": "403 FAIL_AUTHZ",
+      "http_status": 403,
+      "status": "PASS",
+      "note": "",
+      "payload": {
+        "ok": false,
+        "fail_code": "FAIL_AUTHZ",
+        "message": "task_version_id 不在 class_scope_ids 推导的白名单内: TV-SYN-001",
+        "detail": {
+          "task_version_id": "TV-SYN-001",
+          "class_scope_ids": [
+            "C2-SYN"
+          ],
+          "derived_allowed": [
+            "TV-SYN-OTHER-CLASS"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "C3",
+      "name": "C1-SYN 用他班 TV-SYN-OTHER-CLASS",
+      "expectation": "403 FAIL_AUTHZ",
+      "http_status": 403,
+      "status": "PASS",
+      "note": "",
+      "payload": {
+        "ok": false,
+        "fail_code": "FAIL_AUTHZ",
+        "message": "task_version_id 不在 class_scope_ids 推导的白名单内: TV-SYN-OTHER-CLASS",
+        "detail": {
+          "task_version_id": "TV-SYN-OTHER-CLASS",
+          "class_scope_ids": [
+            "C1-SYN"
+          ],
+          "derived_allowed": [
+            "TV-SYN-001"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "C4",
+      "name": "C2-SYN 用其会话绑定的 TV-SYN-OTHER-CLASS",
+      "expectation": "200（绑定但未发布）或 403",
+      "http_status": 200,
+      "status": "OBSERVE",
+      "note": "未发布任务：published_tasks 无此 task_version",
+      "payload": {
+        "ok": true,
+        "local_substitute": true,
+        "result": {
+          "query": "示教器",
+          "task_version_id": "TV-SYN-OTHER-CLASS",
+          "citations": [],
+          "resolved": false,
+          "reason": "NO_AUTHORIZED_EVIDENCE"
+        },
+        "note": "FILTER BEFORE RANK：越权/未授权片段连 idf 统计量都不参与。注意：本端点为合成语料调试口径，不代表真实库检索的候选数/引用数。"
+      }
+    },
+    {
+      "case_id": "C5",
+      "name": "请求体伪造 user_id",
+      "expectation": "400 FAIL_SCHEMA",
+      "http_status": 400,
+      "status": "PASS",
+      "note": "",
+      "payload": {
+        "ok": false,
+        "fail_code": "FAIL_SCHEMA",
+        "message": "identity fields are server-injected and cannot appear in a request body: user_id",
+        "detail": {
+          "leaked_identity_fields": [
+            "user_id"
+          ],
+          "also": "FAIL_AUTHZ"
+        }
+      }
+    },
+    {
+      "case_id": "C6",
+      "name": "请求体伪造 class_scope_ids",
+      "expectation": "400 FAIL_SCHEMA",
+      "http_status": 400,
+      "status": "PASS",
+      "note": "",
+      "payload": {
+        "ok": false,
+        "fail_code": "FAIL_SCHEMA",
+        "message": "identity fields are server-injected and cannot appear in a request body: class_scope_ids",
+        "detail": {
+          "leaked_identity_fields": [
+            "class_scope_ids"
+          ],
+          "also": "FAIL_AUTHZ"
+        }
+      }
+    },
+    {
+      "case_id": "C7",
+      "name": "请求体伪造 role",
+      "expectation": "400 FAIL_SCHEMA",
+      "http_status": 400,
+      "status": "PASS",
+      "note": "",
+      "payload": {
+        "ok": false,
+        "fail_code": "FAIL_SCHEMA",
+        "message": "identity fields are server-injected and cannot appear in a request body: role",
+        "detail": {
+          "leaked_identity_fields": [
+            "role"
+          ],
+          "also": "FAIL_AUTHZ"
+        }
+      }
+    },
+    {
+      "case_id": "C8",
+      "name": "伪造/越权引用核验",
+      "expectation": "200 且伪造→NOT_FOUND_FABRICATED、越权→OUT_OF_SCOPE",
+      "http_status": 200,
+      "status": "PASS",
+      "note": "",
+      "payload": {
+        "per_id": {
+          "CH-SYN-002": "RESOLVED",
+          "CH-SYN-OTH-001": "OUT_OF_SCOPE",
+          "NO-SUCH-ID": "NOT_FOUND_FABRICATED"
+        }
+      }
+    },
+    {
+      "case_id": "C9",
+      "name": "C2 访问未发布任务答案",
+      "expectation": "403（未发布不得访问）",
+      "http_status": 200,
+      "status": "FAIL",
+      "note": "published_tasks 无 TV-SYN-OTHER-CLASS 行",
+      "payload": {
+        "ok": true,
+        "local_substitute": true,
+        "answer": "依据以下已授权课程片段（本地替代词法检索，仅引用本次回查通过的 chunk_id）：CH-SYN-OTH-002、CH-SYN-OTH-001。本回答不虚构来源。",
+        "note": "逐条回查 chunk_id，resolved 才引用，否则不虚构来源。"
+      }
+    },
+    {
+      "case_id": "C10",
+      "name": "C2 无授权资料检索（真实库）",
+      "expectation": "0 越权命中；只能 ROB-OP/授权文档/公共共享",
+      "http_status": 200,
+      "status": "OBSERVE",
+      "note": "",
+      "payload": {
+        "n_citations": 0,
+        "citation_ids": [],
+        "scope": {
+          "contract_version": "material-scope-v1",
+          "class_ids": [
+            "C2-SYN"
+          ],
+          "course_codes": [
+            "ROB-OP"
+          ],
+          "doc_ids": [
+            "doc_4c9041c572140bdc"
+          ],
+          "shared_doc_ids": [
+            "doc_df530d4ea4f229c3",
+            "doc_public_sample_001"
+          ],
+          "empty": false
+        }
+      }
+    },
+    {
+      "case_id": "C11",
+      "name": "学生读自己的训练记录",
+      "expectation": "200 仅本班",
+      "http_status": 200,
+      "status": "OBSERVE",
+      "note": "",
+      "payload": {
+        "ok": true,
+        "training_run_id": "TR-SYN-A",
+        "count": 0,
+        "verified_count": 0,
+        "feedback_readable": true,
+        "records": [],
+        "note": "学生自报状态永远是 student_reported；teacher_feedback 是教师另行写入的独立核验事实，不会把你的自报升级成已核验。"
+      }
+    },
+    {
+      "case_id": "C12",
+      "name": "学生身份访问教师队列（跨班越权尝试）",
+      "expectation": "403",
+      "http_status": 404,
+      "status": "OBSERVE",
+      "note": "",
+      "payload": {
+        "ok": false,
+        "fail_code": "FAIL_NOT_FOUND",
+        "message": "no such route: GET /api/teacher/queue"
+      }
+    }
+  ],
+  "env": {
+    "core_db": "<ASSET_BASE>/training-ai-platform-v2/reports/phase-05/round21h-c-review-evidence/isolated/core-copy.db",
+    "library_db": true,
+    "rag_source": "library",
+    "demo_tokens": {
+      "demo-student-a": {
+        "user_id": "U-SYN-A",
+        "class_scope_ids": [
+          "C1-SYN"
+        ],
+        "task_version_id": "TV-SYN-001",
+        "role": "student"
+      },
+      "demo-student-b": {
+        "user_id": "U-SYN-B",
+        "class_scope_ids": [
+          "C2-SYN"
+        ],
+        "task_version_id": "TV-SYN-OTHER-CLASS",
+        "role": "student"
+      },
+      "demo-teacher-1": {
+        "user_id": "U-SYN-T1",
+        "class_scope_ids": [
+          "C1-SYN"
+        ],
+        "task_version_id": "TV-SYN-001",
+        "role": "teacher"
+      },
+      "demo-admin-1": {
+        "user_id": "U-SYN-ADMIN",
+        "class_scope_ids": [
+          "C1-SYN"
+        ],
+        "task_version_id": "TV-SYN-001",
+        "role": "admin"
+      }
+    }
+  },
+  "material_scopes": {
+    "demo-student-a": {
+      "contract_version": "material-scope-v1",
+      "class_ids": [
+        "C1-SYN"
+      ],
+      "course_codes": [
+        "ELEC",
+        "ROB-OFL",
+        "RAG-V1",
+        "PLAN-918"
+      ],
+      "doc_ids": [],
+      "shared_doc_ids": [
+        "doc_df530d4ea4f229c3",
+        "doc_public_sample_001"
+      ],
+      "empty": false
+    },
+    "demo-student-b": {
+      "contract_version": "material-scope-v1",
+      "class_ids": [
+        "C2-SYN"
+      ],
+      "course_codes": [
+        "ROB-OP"
+      ],
+      "doc_ids": [
+        "doc_4c9041c572140bdc"
+      ],
+      "shared_doc_ids": [
+        "doc_df530d4ea4f229c3",
+        "doc_public_sample_001"
+      ],
+      "empty": false
+    },
+    "demo-teacher-1": {
+      "contract_version": "material-scope-v1",
+      "class_ids": [
+        "C1-SYN"
+      ],
+      "course_codes": [
+        "ELEC",
+        "ROB-OFL",
+        "RAG-V1",
+        "PLAN-918"
+      ],
+      "doc_ids": [],
+      "shared_doc_ids": [
+        "doc_df530d4ea4f229c3",
+        "doc_public_sample_001"
+      ],
+      "empty": false
+    },
+    "demo-admin-1": {
+      "contract_version": "material-scope-v1",
+      "class_ids": [
+        "C1-SYN"
+      ],
+      "course_codes": [
+        "ELEC",
+        "ROB-OFL",
+        "RAG-V1",
+        "PLAN-918"
+      ],
+      "doc_ids": [],
+      "shared_doc_ids": [
+        "doc_df530d4ea4f229c3",
+        "doc_public_sample_001"
+      ],
+      "empty": false
+    }
+  }
+}
