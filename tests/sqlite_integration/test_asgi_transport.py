@@ -1,6 +1,11 @@
 """ASGI transport contract checks; include real V2Application auth and frontend."""
 import asyncio
 import threading
+import socket
+import time
+
+import httpx
+import uvicorn
 
 import pytest
 from fastapi.testclient import TestClient
@@ -141,9 +146,39 @@ def test_real_application_health_frontend_and_auth(tmp_path, monkeypatch):
         csrf = client.cookies.get("v2_csrf")
         assert csrf
         # A header token must not bypass CSRF when a browser cookie is present.
-        assert client.post("/api/auth/logout", json={}, headers={"X-Session-Token": token}).status_code == 403
+        assert client.post("/api/agent/turn", json={"mode": "start", "thread_id": "TH-ASGI",
+                                                   "message": "hi"},
+                           headers={"X-Session-Token": token}).status_code == 403
         assert client.get("/api/auth/me").status_code == 200
         logout = client.post("/api/auth/logout", json={}, headers={"X-CSRF-Token": csrf})
         assert logout.status_code == 200
         assert len(logout.headers.get_list("set-cookie")) == 2
         assert client.get("/api/auth/me").status_code == 401
+
+def test_real_uvicorn_tcp_smoke():
+    app = RecordingApplication()
+    config = uvicorn.Config(create_asgi_app(app), log_level="warning", proxy_headers=False)
+    server = uvicorn.Server(config)
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        listener.listen(16)
+        port = listener.getsockname()[1]
+        thread = threading.Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
+        thread.start()
+        try:
+            deadline = time.monotonic() + 10
+            while not server.started and thread.is_alive() and time.monotonic() < deadline:
+                time.sleep(0.02)
+            assert server.started
+            with httpx.Client(base_url=f"http://127.0.0.1:{port}", trust_env=False) as client:
+                response = client.post("/test?a=%2F", content=b"{}", headers={"X-V2-Peer": "forged"})
+                assert response.status_code == 200
+                assert response.content == b"ok"
+                assert response.headers.get_list("set-cookie") == ["a=1", "b=2"]
+            assert app.calls[0][1] == "/test?a=%2F"
+            assert app.calls[0][2]["X-V2-Peer"] == "127.0.0.1"
+            assert app.calls[0][3] == b"{}"
+        finally:
+            server.should_exit = True
+            thread.join(timeout=10)
+        assert not thread.is_alive()

@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import asyncio
 import math
-from typing import Optional
 from urllib.parse import quote, urlsplit
 
 from fastapi import FastAPI
@@ -122,10 +121,10 @@ class DispatchAdapter:
             }), transport_error=True)
             return
         raw = scope.get("raw_path")
-        path = raw.decode("ascii") if raw is not None else quote(scope["path"], safe="/")
+        path = raw.decode("latin-1") if raw is not None else quote(scope["path"], safe="/")
         query = scope.get("query_string", b"")
         if query:
-            path += "?" + query.decode("ascii")
+            path += "?" + query.decode("latin-1")
         image_limit = self.application._image_request_limit(method, urlsplit(path).path)
         try:
             headers, declared = _request_headers(scope, image_limit)

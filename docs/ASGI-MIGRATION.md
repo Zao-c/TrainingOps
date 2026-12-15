@@ -8,7 +8,7 @@
 python scripts/run_demo.py --transport asgi --port 8766 --db var/demo/core.db --ckpt var/demo/ckpt.db --trace var/demo/trace.jsonl --rag-source none
 ```
 
-访问 /healthz、/readyz 和 /app/learn；模型配置与原启动参数一致。对照运行应使用独立演示数据库及 trace 路径，避免两个服务同时修改测试数据。旧入口仍为默认值（--transport legacy），Docker CMD 暂时保持原状，待完整验收后切换。
+访问 /healthz、/readyz 和 /app/learn；模型配置与原启动参数一致。浏览器写操作沿用现有 CSRF 校验，登出沿用现有幂等契约。对照运行应使用独立演示数据库及 trace 路径，避免两个服务同时修改测试数据。旧入口仍为默认值（--transport legacy），Docker CMD 暂时保持原状，待完整验收后切换。
 
 ## 边界
 
@@ -22,6 +22,6 @@ FastAPI 挂载薄 ASGI 适配器。业务调用复用 V2Application.dispatch，�
 
 ## 验收与后续
 
-现有 CI 的 SQLite 集成目录自动执行新增测试，覆盖传输输入、断连、超时、Cookie/CSRF、探针、前端路由及线程池隔离。正式切换需另跑真实 Uvicorn TCP、PG + 三角色浏览器 E2E、并发基线对照、反向代理/TLS 及恢复演练，再更新 Docker 默认入口。
+现有 CI 的 SQLite 集成目录自动执行新增测试，覆盖传输输入、断连、超时、Cookie/CSRF、探针、前端路由、线程池隔离及真实 Uvicorn TCP 冒烟。正式切换需另跑 PG + 三角色浏览器 E2E、并发基线对照、反向代理/TLS 及恢复演练，再更新 Docker 默认入口。
 
 建议后续按身份、教学、实训、资源、运营逐步迁移；每次以 HTTP 契约金标验证行为。ASGI 引入本身不代表性能提升，需以独立负载客户端及相同环境实测。
