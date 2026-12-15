@@ -10,5 +10,6 @@ export default defineConfig({
     actionTimeout: 8000,
     viewport: { width: 1440, height: 960 },
     screenshot: 'only-on-failure',
+    video: process.env.TRAININGOPS_RECORD_VIDEO === '1' ? 'on' : 'off',
   },
 });

@@ -277,28 +277,13 @@ jobs:
       - run: python -m pip install -r requirements.txt && python -m pip check
       - run: npm ci && npm run build && npx playwright install --with-deps chrome
         working-directory: web
-      - name: Run product scenarios against clean disposable databases
+      - name: Verify the public demo launcher with real browser scenarios
+        env:
+          TRAININGOPS_RECORD_VIDEO: "1"
         run: |
           set -eu
-          function run_suite() (
-            db="var/browser-$1/core.db"
-            shift
-            python scripts/seed_learning_demo.py --db "$db" "$@"
-            python scripts/run_demo.py --db "$db" --ckpt "$db-ckpt" --trace "$db-trace" --rag-source none &
-            server=$!
-            trap 'kill "$server"; wait "$server" || :' EXIT
-            curl --retry 30 --retry-connrefused --retry-delay 1 --fail --silent "$TRAININGOPS_BASE_URL/api/health" >/dev/null
-            if [ "$#" -eq 0 ]; then
-              # Learning-home asserts the pristine seed before other suites save progress.
-              for suite in learner-home classroom course-assistant student-practice teacher-workbench t35-hint-escalation; do
-                npm --prefix web run test:e2e -- "$suite"
-              done
-            else
-              npm --prefix web run test:e2e -- operations-and-access
-            fi
-          )
-          run_suite learning
-          run_suite operations --with-operations
+          python scripts/showcase.py --verify
+          python scripts/showcase.py --verify --with-operations
       - uses: actions/upload-artifact@v4
         if: always()
         with:

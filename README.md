@@ -55,7 +55,9 @@ python scripts/showcase.py
 
 打开 [学生端](http://127.0.0.1:8765/app/learn)、[教师端](http://127.0.0.1:8765/app/teach)、[管理端](http://127.0.0.1:8765/app/manage)。合成账号为 `student_a`、`teacher_a`、`admin_a`，本地测试密码均为 `Test-Passw0rd!2026`。多角色请使用独立浏览器配置文件。
 
-启动器每次创建独立临时 SQLite 数据库，清除继承的项目部署配置，限定回环地址与离线模式。Ctrl+C 停止并清理临时数据。需要运营样例时使用 `python scripts/showcase.py --with-operations`；需要其他端口时使用 `--port 8766`。
+启动器每次创建独立临时 SQLite 数据库，清除继承的项目部署配置，限定回环地址与离线模式，仅启用合成资料授权。服务就绪后打印访问地址。Ctrl+C 停止并清理临时数据。需要运营样例时使用 `python scripts/showcase.py --with-operations`；需要其他端口时使用 `--port 8766`。
+
+CI 使用相同入口执行三角色 Chrome 用例（`--verify`），并将截图和原始浏览器录像保存在 Actions 的 `trainingops-browser-evidence` 构件中。
 
 <details>
 <summary>在线模型、容器与开发测试</summary>

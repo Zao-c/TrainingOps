@@ -32,4 +32,4 @@
 
 ## 5. 展示与验证
 
-[三角色演示指南](ENGINEERING.md)、[安全边界](SECURITY.md)、[CI](https://github.com/Zao-c/TrainingOps/actions/workflows/ci.yml)、[跨角色确认 E2E](../web/e2e/t35-hint-escalation.spec.ts)。演示截图来自仓库留存的界面证据；实际运行请使用本地启动器。录屏与真实在线演示属于下一步展示资产。
+[三角色演示指南](ENGINEERING.md)、[安全边界](SECURITY.md)、[CI](https://github.com/Zao-c/TrainingOps/actions/workflows/ci.yml)、[跨角色确认 E2E](../web/e2e/t35-hint-escalation.spec.ts)。演示截图来自仓库留存的界面证据；实际运行请使用本地启动器。CI 通过公开启动器运行真实 Chrome 用例，并在对应成功运行的 `trainingops-browser-evidence` 构件中提供原始录像与截图；精选短片和公开在线演示需另外制作。

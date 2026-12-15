@@ -9,7 +9,7 @@ def test_showcase_isolates_deployment_configuration(tmp_path):
     assert env["V2_ENV"] == "development"
     assert env["V2_AUTH_MODE"] == "real"
     assert env["TO_OFFLINE_ONLY"] == "1"
-    assert env["V2_AUTHZ_SEED"] == "0"
+    assert env["V2_AUTHZ_SEED"] == "1"
     assert env["PATH"] == "bin"
     assert all(key not in env for key in
                ("V2_PG_CORE_DSN", "V2_ALLOW_TEST_IDENTITY_SEED", "V2_LIBRARY_DB"))
@@ -25,3 +25,21 @@ def test_showcase_commands_use_same_disposable_database(tmp_path):
     assert server[server.index("--rag-source") + 1] == "none"
     assert "--credential-file" not in server
     assert "--with-operations" not in commands(tmp_path, 8765)[0]
+
+
+def test_verify_browser_stops_on_first_failed_suite(monkeypatch):
+    from types import SimpleNamespace
+    from scripts import showcase
+
+    calls = []
+    monkeypatch.setattr(showcase.shutil, "which", lambda _: "npm")
+
+    def run(command, **kwargs):
+        calls.append((command, kwargs["env"]["TRAININGOPS_BASE_URL"]))
+        return SimpleNamespace(returncode=7)
+
+    monkeypatch.setattr(showcase.subprocess, "run", run)
+    assert showcase.verify_browser(8766, False) == 7
+    assert len(calls) == 1
+    assert calls[0][0][-1] == "learner-home"
+    assert calls[0][1] == "http://127.0.0.1:8766"
