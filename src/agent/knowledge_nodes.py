@@ -46,18 +46,7 @@ def _step_no_in(query: str) -> Optional[int]:
 
 def _task_step_fallback(runtime: ToolRuntime, state: AgentState,
                         query: str) -> Dict[str, Any]:
-    """ROUND-8: authorized fallback when lexical retrieval finds no chunk.
-
-    A follow-up like "那第二步怎么理解" carries almost no content words, so the
-    BM25 index legitimately returns nothing. Refusing flatly dead-ends the
-    student; silently answering from the model's memory would fabricate a
-    source. The task book IS an authorized source (get_lesson_task already
-    enforces class scope), so we read it and label it explicitly as a task-book
-    step, never as a retrieved course-material citation.
-
-    General questions may receive a labelled first-step example. An explicit
-    step reference requires an exact match in the authorized task book.
-    """
+    """读取已授权任务书：明确编号精确匹配，一般问句可展示标注来源的首步示例。"""
     try:
         out = dispatch(runtime, "get_lesson_task", {}, called_by_model=True)
     except Exception:  # noqa: BLE001 - fallback is optional, never fatal
@@ -110,48 +99,14 @@ def _as_field(obj: Any, key: str, default: Any = "") -> Any:
     return getattr(obj, key, default)
 
 
-# =========================================================================== #
-# RAG-MULTI-QUESTION-20：多问句 —— 子问题独立检索、独立判证据、独立引用
-# =========================================================================== #
-# 设计（与 Round 19 的分工）
-#   * 拆分：src/agent/multi_question.split_questions()（纯文本、可解释）
-#   * 判据：完全复用 Round 19 的 assess_evidence —— 由 rag_service.search()
-#     内部调用，本模块**不新增任何判据**。
-#   * 本模块只做「按子问题循环调用 + 汇总」，不改 AgentState 7 字段契约
-#     （子问题明细放 node_exec_info，属于 transient）。
-# 硬约束
-#   * 每个子问题独立走授权过滤（各自调 search()，不共享结果）。
-#   * 每个子问题的引用只来自它自己的检索结果，**绝不借用**别的子问题的引用。
-#   * 某个子问题缺证据只影响它自己，不得让整句被拒。
-# --------------------------------------------------------------------------- #
+# 每个子问题独立检索、核验与作答。
 
 #: 子问题缺证据时的固定说明（不编造、不借用其他子问题引用）。
 SUBQ_NO_EVIDENCE_TEXT = "资料不足：当前课次没有与该问题直接匹配的已授权资料片段，不虚构来源。"
 
 
-# =========================================================================== #
-# RAG-ANSWER-TRUST-05（Round 21-E）：答案正文组装
-# =========================================================================== #
-# 根因（阶段 0 已定位）：改造前的 evidences 只取 title/locator/reason，
-# **丢掉了 citation.context_text（正文）**，于是 answer 只剩
-# 「依据当前课次已授权资料：文件名（页码）；…」的出处清单 —— 实测 69 条
-# 有答案子问题里 64 条是这种形态，正确率 0/69。
-# 数据不缺（context_text 里就有「① 时钟方程 ② 输出方程 ③ 驱动方程」），
-# 缺的是组装层把它取出来并组装成答案。
-#
-# 修复方式是**纯增量**：
-#   * evidences 多带 context_text / heading 两个字段（原有 5 个字段一字不改，
-#     summary 仍是 title（locator），所以 citation_only 默认输出逐字节等价）；
-#   * 新增开关 V2_RAG_ANSWER_MODE，默认 citation_only（输出与改造前一致）；
-#     设为 grounded 时才用 src/rag/answer.py 的抽取式生成器。
-# --------------------------------------------------------------------------- #
 def _evidence_from_citation(c: Any) -> Dict[str, Any]:
-    """citation -> evidence。
-
-    原有 5 个字段（evidence_id/title/locator/reason/summary）保持原值不变，
-    只**追加** context_text 与 heading。默认 citation_only 路径只使用
-    summary，所以对既有输出零影响。
-    """
+    """保留引用的出处、正文及敏感检查状态，供核验与答案组装。"""
     return {
         "evidence_id": _as_field(c, "chunk_id"),
         "title": _as_field(c, "title"),
@@ -159,37 +114,19 @@ def _evidence_from_citation(c: Any) -> Dict[str, Any]:
         "reason": _as_field(c, "reason"),
         "summary": (str(_as_field(c, "title")) + "（"
                     + str(_as_field(c, "locator")) + "）"),
-        # 纯增量：正文与标题层级，供 grounded 模式抽句（默认模式不读）。
         "context_text": str(_as_field(c, "context_text", "") or ""),
         "heading": str(_as_field(c, "heading", "") or ""),
-        # TO-SEC-02：外发门禁要看片段的敏感检查结论，缺省即"未检查"（拒绝外发）。
-        # 真实库的 citation 一定带 SAFE（SQL 已卡死），合成课件按来源标注。
+        # 外发门禁要求明确的敏感检查结论。
         "sensitive_status": str(_as_field(c, "sensitive_status", "") or ""),
     }
 
 
 def _answer_mode() -> str:
-    """当前答案生成模式；未知取值 fail closed 由 resolve_answer_mode 保证。
-
-    读环境变量而不是构造参数：nodes.py 的工行签名是冻结契约（既有测试按
-    位置/关键字调用），新增构造参数会扩散到 app/runner 两处调用点，
-    超出本任务的写作用域。环境变量同样满足「服务端配置」的语义。
-    """
-    try:
-        return _answer_mod.resolve_answer_mode()
-    except ContractError:
-        # 配置错误必须暴露，不得静默降级成 citation_only 让运维误以为已开启。
-        raise
-    except Exception:
-        return _answer_mod.DEFAULT_ANSWER_MODE
+    return _answer_mod.resolve_answer_mode()
 
 
 def _assemble_answer(query: str, citations, evidences) -> Dict[str, Any]:
-    """按开关组装 answer。
-
-    citation_only（默认）：返回与改造前**逐字节一致**的出处清单文本。
-    grounded：抽取式答案；生成失败或无支持性时降级回出处清单并说明缺口。
-    """
+    """依据服务端配置生成出处清单、课件摘录或抽取式正文。"""
     if evidences and all(str(e.get("evidence_id", "")).startswith("CW-") for e in evidences):
         from src.teaching.course_assistant import quote_answer
         return {"answer": quote_answer(query, evidences),
@@ -212,23 +149,7 @@ def _assemble_verified_answer(rag_service, query, citations, evidences):
 
 
 def _rag_search_kwargs(rag_service) -> Dict[str, Any]:
-    """节点调用 search() 时该不该显式传 top_k（RAG-EVIDENCE-SELECTION-04）。
-
-    背景（Round 21-D 阻塞项）：节点曾硬编码 `search(..., top_k=3)`，
-    而 RealLibraryRAGService.search() 的语义是
-        top_k=None -> 用服务端配置 self.candidate_k（默认 3）
-        显式传 3  -> 直接覆盖配置，V2_RAG_CANDIDATE_K 完全失效
-    结果「候选扩容的收益只存在于服务层直调，从未到达用户侧」。
-
-    但**不能无条件传 top_k=None**：合成语料服务 CourseRAGService.search()
-    的签名是 `top_k: int = 3` 且经 strict_validate(RAGSearchInput) 校验，
-    传 None 会校验失败（实测导致 7 个既有测试回归）。因此按服务类型分派：
-
-      * 真实库服务（有 candidate_k 属性）-> 传 top_k=None，让服务端配置生效；
-      * 其它（合成 CourseRAGService / 测试桩）-> **不传** top_k，用其自身默认值 3。
-
-    两种情况下默认行为都等价于改造前的 `top_k=3`（真实库 self.candidate_k 默认 3）。
-    """
+    """真实库使用服务端候选数，合成服务使用自身默认参数。"""
     if hasattr(rag_service, "candidate_k"):
         return {"top_k": None}
     return {}
@@ -241,6 +162,9 @@ def _ask_multi_question(state: AgentState, rag_service, tv: str,
     all_ids = []
     for idx, sub_q in enumerate(sub_questions, start=1):
         res = rag_service.search(sub_q, tv, **_rag_search_kwargs(rag_service))
+        if _as_field(res, "task_version_id", tv) != tv:
+            raise ContractError(FailCode.FAIL_LLM_ROUTE,
+                                "检索结果与当前课次版本不一致。")
         citations = list(_as_field(res, "citations", []) or [])
         evidences = [_evidence_from_citation(c) for c in citations]
         chunk_ids = [e["evidence_id"] for e in evidences]
@@ -285,15 +209,7 @@ def _ask_multi_question(state: AgentState, rag_service, tv: str,
 
 
 def make_ask_step_knowledge(runtime: ToolRuntime, rag_service=None):
-    """Knowledge retrieval.
-
-    DEFAULT (rag_service=None): the frozen EV-SYN-* business-repository path,
-    byte-identical to the Phase 01 closeout (test_S3 asserts EV-SYN-* ids).
-
-    INJECTED (CourseRAGService): the real RAG module path CH-SYN-* —
-    authorization filtering FILTER-BEFORE-RANK + per-citation index.get()
-    readback. This closes the "verify_citations not wired to RAG" gap.
-    """
+    """通过授权检索服务或合成工具路径收集候选证据。"""
     def ask_step_knowledge(state: AgentState) -> Dict[str, Any]:
         if rag_service is not None:
             tv = state.get("task_version_id") or ""
@@ -313,24 +229,15 @@ def make_ask_step_knowledge(runtime: ToolRuntime, rag_service=None):
                            "resolved": bool(_as_field(res, "resolved", False)),
                            "reason": _as_field(res, "reason"),
                            "evidences": evidences,
-                           # RAG-ANSWER-TRUST-05：抽取式生成需要的正文原样带上。
-                           # node_exec_info 是 transient，不撑大 AgentState 契约。
                            "citations": citations,
                            "user_query": query}
                 if ids:
-                    # Retrieval HIT: the quote came from an authorized material.
                     rag_out["retrieval_status"] = "HIT"
                     rag_out["data_source"] = "authorized_course_material"
                 else:
-                    # Round-9 req.5: a retrieval MISS is NOT a routing failure.
-                    # Record the distinction explicitly instead of reusing the
-                    # FAIL_LLM_ROUTE code for both ("nothing matched" vs "the
-                    # model/route itself broke").
                     rag_out["retrieval_status"] = "MISS_NO_MATCH"
                     rag_out["data_source"] = "none"
-                    # ROUND-8: a retrieval miss must not dead-end the student.
-                    # The task book is a DIFFERENT authorized source, so we load
-                    # it as an explicitly labelled fallback instead of refusing.
+                    # 任务书是独立授权来源，降级时明确标注。
                     fb = None if info(state, "courseware_task") else _task_step_fallback(runtime, state, query)
                     rag_out["task_step_fallback"] = fb
                     if fb:
@@ -339,38 +246,16 @@ def make_ask_step_knowledge(runtime: ToolRuntime, rag_service=None):
                 return {"evidence_refs": ids,
                         **with_info(state, rag_search_output=rag_out)}
             except ContractError as exc:
-                # V2-D02 / L1 第 3 层（核心修复）：契约错误是**判定结果**，
-                # 不是可降级的运行时故障，必须原样透传。
-                #
-                # 修复前：这个分支被下面的 except Exception 吞掉，发布闸门抛出的
-                # FAIL_NOT_FOUND("任务未发布") / FAIL_AUTHZ("跨班无权") 被统一包装成
-                # FAIL_LLM_ROUTE("RAG 检索未取得已授权依据")，再经 verify_citations
-                # 的零证据分支落成 failure_kind=RETRIEVAL_MISS。
-                # 后果：**授权拒绝被降级成"检索没命中"**，用户与审计都无法区分
-                # "这个任务没发布"和"检索没找到资料"，违反任务书 §三.7
-                # 「数据源不可用时返回可解释的授权或服务状态」。
-                #
-                # 安全方向本来就是拒绝（fail closed），所以这不是越权漏洞；
-                # 但它让「拒绝的理由」不可观测，属于可诊断性缺陷。
-                # 现在透传后，上层 _error 会按 FailCode 给出 403/404，
-                # 且 detail 里保留 publish_registry / reason 供独立验收断言。
+                # 保留发布闸门与授权错误的原始分类。
                 return _error(state, exc)
             except Exception as exc:  # noqa: BLE001 - degrade, never fabricate
-                # 真正的运行时故障（连接断开、驱动异常等）仍然降级为路由失败，
-                # 绝不虚构引用。
                 return _error(state, ContractError(FailCode.FAIL_LLM_ROUTE,
                               "RAG 检索未取得已授权依据：" + type(exc).__name__))
         try:
-            # 合成语料旧路径（rag_service is None 时才走到这里）：
-            # 这里**没有**服务端 candidate_k 配置可读——search_lesson_materials
-            # 走的是 CourseRAGService（合成索引），不受 V2_RAG_CANDIDATE_K
-            # 影响。固定 3 是该路径的真实取值，不是被截断的结果。
-            # RAG-EVIDENCE-SELECTION-04：此处的 top_k 仅作该路径的观测字段，
-            # 不得被引用为「真实库候选扩容仍然只取 3 条」的证据。
+            # 合成工具路径使用固定候选数。
             out = dispatch(runtime, "search_lesson_materials", {
                 "task_version_id": state.get("task_version_id") or "",
                 "query": info(state, "user_message", ""),
-                # 合成路径无服务端配置：固定 3（真实值，非截断）。
                 "top_k": 3,
             }, called_by_model=True)
             ids = [e["evidence_id"] for e in out["evidences"]]
@@ -382,14 +267,7 @@ def make_ask_step_knowledge(runtime: ToolRuntime, rag_service=None):
 
 def _verify_multi_question_citations(state: AgentState, rag_service,
                                      rag_out: Dict[str, Any]) -> Dict[str, Any]:
-    """多问句路径的引用核验：**逐子问题**独立回查。
-
-    关键约束（C 会专门攻击）：
-      * 每个子问题只核验它自己那一次检索返回的 chunk_id；
-      * 某个子问题的引用核验失败，只把它自己标记为「无依据」，
-        不得影响其他子问题，也不得让整句失败；
-      * 不虚构、不借用：失败子问题的引用一律从答案里剔除。
-    """
+    """独立核验各子问题，保留通过核验的回答及失败诊断。"""
     subs = list(rag_out.get("sub_questions") or [])
     if not subs:
         # 结构异常：退回诚实拒答（不虚构）
@@ -403,13 +281,11 @@ def _verify_multi_question_citations(state: AgentState, rag_service,
     any_verified = False
     verification_failed = False
     per_sub: List[Dict[str, Any]] = []
-    # RAG-ANSWER-TRUST-05：逐子问题的答案级别/结论/缺口（结构化披露）。
     sub_answers: List[Dict[str, Any]] = []
     model_calls = []
 
     for pos, item in enumerate(subs, start=1):
-        # 经 checkpoint 反序列化后字段可能缺失/为 None，一律用位置兜底，
-        # 绝不让格式化异常把整条知识问答打成 500（真实踩坑：%d 收到 None）。
+        # 兼容历史 checkpoint 中缺失的序号。
         try:
             idx = int(item.get("index") or pos)
         except (TypeError, ValueError):
@@ -437,10 +313,7 @@ def _verify_multi_question_citations(state: AgentState, rag_service,
                 verification_failed = True
                 if reason == "OK":
                     reason = "UNRESOLVED_REAL_CITATIONS"
-        # 字段语义必须**显式区分**两个不同的东西（避免下游误读）：
-        #   retrieved_chunk_ids = 检索阶段拿到的引用（真实值，即使未通过核验）
-        #   verified_chunk_ids  = 通过独立回查的引用（未通过时为空）
-        # 只叫 chunk_ids 会让消费者把「核验失败」误读成「什么都没检索到」。
+        # 分别记录检索候选与已核验引用。
         per_sub.append({"sub_query": q,
                         "answerable": bool(ok),
                         "reason": reason,
@@ -448,9 +321,6 @@ def _verify_multi_question_citations(state: AgentState, rag_service,
                         "verified_chunk_ids": own_ids if ok else [],
                         "answer": "" if ok else SUBQ_NO_EVIDENCE_TEXT})
         if ok:
-            # RAG-ANSWER-TRUST-05：逐子问题**独立**作答、独立引用。
-            # 默认 citation_only 时 _assemble_answer 返回的仍是原来的
-            # 「依据当前课次已授权资料：<summary 清单>」，逐字节一致。
             assembled = _assemble_verified_answer(
                 rag_service, q,
                 list(item.get("citations") or []),
@@ -481,13 +351,7 @@ def _verify_multi_question_citations(state: AgentState, rag_service,
         multi_question_answer=answer,
     )
     patch["evidence_refs"] = verified_ids
-    # 用**核验后**的结果覆盖结构化披露，保证 answer 与 sub_questions 一致：
-    # 未通过回查的子问题，其 chunk_ids 必须为空（绝不保留未核验的引用）。
-    #
-    # 对外契约（C 与 Lead 约定）统一为 {sub_query, answerable, reason,
-    # chunk_ids, answer}；chunk_ids 的语义是「已验证可回查的引用」。
-    # 内部 per_sub 额外保留 retrieved_chunk_ids，供诊断区分
-    # 「没检索到」与「检索到但核验失败」。
+    # 公开 chunk_ids 仅包含核验通过的引用。
     public_subs = [{"sub_query": s["sub_query"],
                     "answerable": s["answerable"],
                     "reason": s["reason"],
@@ -514,33 +378,25 @@ def _verify_multi_question_citations(state: AgentState, rag_service,
 
 
 def make_verify_citations(runtime: ToolRuntime, rag_service=None):
-    """Citation verification.
-
-    DEFAULT (rag_service=None): byte-identical EV-SYN-* path (test_S3/test_F08).
-
-    INJECTED: a SECOND independent readback via CourseRAGService.verify_citations()
-    (NOT_FOUND_FABRICATED / UNAUTHORIZED_DRAFT / OUT_OF_SCOPE / RESOLVED). Only when
-    search.resolved AND verification.all_resolved do we answer; otherwise FAIL_LLM_ROUTE
-    with "no authorized basis, do not fabricate". No citation -> never an answer.
-    """
+    """核对课次与证据归属，生成已核验的回答或明确的失败状态。"""
     def verify_citations(state: AgentState) -> Dict[str, Any]:
         # A failed retrieval already carries the error and has cleared evidence_refs.
         if state.get("error_code"):
             return {}
         if rag_service is not None:
             rag_out = info(state, "rag_search_output")
+            if rag_out and rag_out.get("task_version_id") != state.get("task_version_id"):
+                patch = _error(state, ContractError(
+                    FailCode.FAIL_LLM_ROUTE, "检索结果与当前课次版本不一致。"))
+                patch["node_exec_info"].update(
+                    data_source="none", failure_kind="CITATION_VERIFICATION_FAILED",
+                    rag_verification={"all_resolved": False, "reason": "TASK_VERSION_MISMATCH"})
+                return patch
             # 多问题独立核验各自检索结果，核验通过后再生成正文。
             if isinstance(rag_out, dict) and rag_out.get("multi_question"):
                 return _verify_multi_question_citations(state, rag_service, rag_out)
             ids = [e["evidence_id"] for e in (rag_out or {}).get("evidences", [])]
-            if not rag_out or rag_out.get("task_version_id") != state.get("task_version_id") or not ids:
-                # ROUND-8: still no citation is invented. If an authorized
-                # task-book step was loaded, quote it and label the source;
-                # otherwise keep the plain refusal.
-                # Round-9 req.5: keep the frozen FailCode (the enum has exactly
-                # 10 values and test_T_U1 asserts that), but record WHY there is
-                # no answer. "Nothing matched" and "the route itself broke" are
-                # different failures and must not share one message.
+            if not rag_out or not ids:
                 patch = with_info(state, answer=_no_evidence_answer(rag_out))
                 patch["error_code"] = FailCode.FAIL_LLM_ROUTE.value
                 patch["evidence_refs"] = []
@@ -577,9 +433,6 @@ def make_verify_citations(runtime: ToolRuntime, rag_service=None):
                         retrieval_status="HIT", data_source="none",
                         failure_kind="CITATION_VERIFICATION_FAILED")
                 return patch
-            # RAG-ANSWER-TRUST-05：默认 citation_only 时此调用返回的文本与
-            # 改造前逐字节一致（format_citation_only 复刻原拼接式）；只有
-            # V2_RAG_ANSWER_MODE=grounded 才会走抽取式答案生成。
             assembled = _assemble_verified_answer(
                 rag_service, str(rag_out.get("user_query") or rag_out.get("query") or ""),
                 list(rag_out.get("citations") or []),
@@ -589,7 +442,6 @@ def make_verify_citations(runtime: ToolRuntime, rag_service=None):
                                                 "checked": _as_field(ver, "checked", 0),
                                                 "reason": _as_field(ver, "reason", "")},
                               answer=assembled["answer"])
-            # 结构化披露：答案级别与开关值（程序可读，不依赖自然语言）。
             patch["node_exec_info"]["answer_mode"] = assembled.get("mode")
             if assembled.get("model"):
                 patch["node_exec_info"]["answer_model_calls"] = [assembled["model"]]
@@ -601,8 +453,6 @@ def make_verify_citations(runtime: ToolRuntime, rag_service=None):
                 assembled.get("enum_items") or [])
             if assembled.get("gap"):
                 patch["node_exec_info"]["answer_gap"] = assembled["gap"]
-            # Round-9 req.5: the SUCCESS path records the same provenance keys,
-            # so a UI never has to infer "no failure_kind means it was fine".
             patch["node_exec_info"]["retrieval_status"] = (
                 rag_out.get("retrieval_status") or "HIT")
             patch["node_exec_info"]["data_source"] = (

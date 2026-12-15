@@ -616,3 +616,48 @@ def test_multi_question_assembles_only_verified_subquestions(monkeypatch):
     assert subs[1]["chunk_ids"] == []
     assert subs[1]["retrieved_chunk_ids"] == ["REAL-docB-2"]
     assert "核验后的正文" in verified["node_exec_info"]["answer"]
+
+
+@pytest.mark.parametrize("multi", [False, True], ids=["single", "multi"])
+def test_verification_rejects_stale_task_version(monkeypatch, multi):
+    from src.agent import knowledge_nodes as N
+
+    first = "示教器是什么"
+    second = "工件坐标系如何标定"
+    rag = _FakeRAG({
+        first: _hit(first, ["REAL-docA-1"]),
+        second: _hit(second, ["REAL-docB-2"]),
+    })
+    msg = first + "？" + second + "？" if multi else first
+    state = _state(msg)
+    patch = N.make_ask_step_knowledge(None, rag)(state)
+    state.update(patch)
+    # Simulate resuming a retrieval result after the active task version changes.
+    state["task_version_id"] = "TV-NEW"
+
+    def assemble(*args):
+        pytest.fail("stale task evidence must not reach answer generation")
+
+    monkeypatch.setattr(N, "_assemble_verified_answer", assemble)
+    result = N.make_verify_citations(None, rag)(state)
+    assert result["error_code"] == "FAIL_LLM_ROUTE"
+    assert result["evidence_refs"] == []
+    assert rag.verify_calls == []
+    assert result["node_exec_info"]["data_source"] == "none"
+    assert result["node_exec_info"]["rag_verification"]["reason"] == "TASK_VERSION_MISMATCH"
+
+
+def test_multi_question_rejects_wrong_task_version_from_search():
+    from src.agent import knowledge_nodes as N
+    from src.contracts import ContractError, FailCode
+
+    first = "示教器是什么"
+    second = "工件坐标系如何标定"
+    wrong = _hit(second, ["REAL-docB-2"])
+    wrong["task_version_id"] = "TV-OTHER"
+    rag = _FakeRAG({first: _hit(first, ["REAL-docA-1"]), second: wrong})
+    with pytest.raises(ContractError) as exc:
+        N.make_ask_step_knowledge(None, rag)(_state(first + "？" + second + "？"))
+    assert exc.value.fail_code == FailCode.FAIL_LLM_ROUTE
+    assert rag.search_calls == [first, second]
+    assert rag.verify_calls == []

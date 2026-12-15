@@ -360,6 +360,17 @@ def test_unknown_mode_raises_and_does_not_silently_fallback(monkeypatch):
         N._answer_mode()
 
 
+def test_answer_mode_propagates_unexpected_resolver_failure(monkeypatch):
+    from src.agent import knowledge_nodes as N
+
+    def fail():
+        raise RuntimeError("synthetic config resolver failure")
+
+    monkeypatch.setattr(A, "resolve_answer_mode", fail)
+    with pytest.raises(RuntimeError, match="synthetic config resolver failure"):
+        N._answer_mode()
+
+
 # ===================================================================== #
 # 10) 真实库层：7 类重点对照（有库才跑）
 # ===================================================================== #
