@@ -11,8 +11,8 @@ a container actually started. Checks:
   A. Required env present, no unresolved <CHANGE_ME> placeholders left in .env.
   B. Security posture: real auth default; production forbids demo; no hardcoded
      secrets in tracked config files; .env is gitignored.
-  C. Three DSNs resolve through the ONE resolver (target.py) and the checkpoint
-     DSN is plain libpq (psycopg rejects '+psycopg').
+  C. All four PostgreSQL targets match the Compose initialization contract;
+     the checkpoint DSN uses the plain libpq URI form.
   D. Real teaching library, if mounted, is READ-ONLY and authorised before use;
      a missing/empty library is reported as fail-closed (503), NOT an error.
   E. /api/health (if a server is already up) exposes only non-sensitive fields.
@@ -96,6 +96,9 @@ def dsn_checks() -> List[Tuple[str, bool, str, bool]]:
             parsed = conninfo_to_dict(plain)
             if not parsed.get("host") or not parsed.get("dbname"):
                 raise ValueError("explicit host and database required")
+            port = parsed.get("port") or "5432"
+            if not port.isdecimal() or not 1 <= int(port) <= 65535:
+                raise ValueError("invalid PostgreSQL port")
             targets[key] = parsed
             valid = True
         except Exception:
