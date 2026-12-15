@@ -40,12 +40,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.9"
+          python-version: "3.12"
           cache: "pip"
       - name: Install pinned Python dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
+          python -m pip check
           python -c "import sqlalchemy,alembic,psycopg,pydantic,langgraph; print('deps OK')"
       - name: Byte-compile ALL Python sources (real failure = real exit 1)
         run: |
@@ -91,15 +92,21 @@ jobs:
   # 2) Unit + SQLite integration (self-contained, NO external services).
   # ---------------------------------------------------------------------------
   unit_sqlite:
-    name: unit / SQLite integration
+    name: unit / SQLite integration (Python ${{ matrix.python-version }})
     runs-on: ubuntu-22.04
     needs: static
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.9", cache: "pip" }
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
       - name: Install dependencies
-        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt && python -m pip check
       - name: Fast unit tests (pure in-memory, seconds-level feedback)
         run: |
           python -m pytest tests/unit -m "not integration" -q
@@ -160,9 +167,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.9", cache: "pip" }
+        with: { python-version: "3.12", cache: "pip" }
       - name: Install dependencies
-        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt && python -m pip check
       - name: Wait for postgres + create auxiliary databases (psycopg, real)
         run: |
           python - <<'PY'
@@ -261,13 +268,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.9", cache: "pip" }
+        with: { python-version: "3.12", cache: "pip" }
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
           cache: npm
           cache-dependency-path: web/package-lock.json
-      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -r requirements.txt && python -m pip check
       - run: npm ci && npm run build && npx playwright install --with-deps chrome
         working-directory: web
       - name: Run product scenarios against clean disposable databases
@@ -301,7 +308,7 @@ jobs:
             web/test-results/
 
   # ---------------------------------------------------------------------------
-  # 4) Build / config checks: compose config, and docker build when available.
+  # 4) Build / config checks: compose config, mandatory image build and runtime check.
   # ---------------------------------------------------------------------------
   build_config:
     name: compose config / docker build
@@ -321,23 +328,21 @@ jobs:
           echo "compose config exit=$?"
           grep -q "postgres:16-alpine" /tmp/compose-resolved.yml
           grep -q "condition: service_healthy" /tmp/compose-resolved.yml
-      - name: docker build (real image build when a daemon is available)
+      - name: docker build (required real image build)
         run: |
-          if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
-            docker build --build-arg PIP_INDEX_URL=https://pypi.org/simple -t v2-api:ci .
-            echo "docker build OK"
-          else
-            echo "NO DOCKER DAEMON in this runner -> docker build NOT PERFORMED"
-            echo "Prerequisite: a Linux/Windows host with Docker Engine + Compose v2."
-            echo "Static Dockerfile validation below still runs."
-          fi
+          docker info >/dev/null
+          docker build --build-arg PIP_INDEX_URL=https://pypi.org/simple -t v2-api:ci .
+      - name: Verify runtime inside the built image
+        run: |
+          docker run --rm --entrypoint python v2-api:ci -c "import os, sys, sqlalchemy, psycopg, langgraph; assert sys.version_info[:2] == (3, 12), sys.version; assert os.geteuid() != 0; print(sys.version)"
+          docker run --rm --entrypoint python v2-api:ci -m pip check
       - name: Static Dockerfile validation (always, no daemon needed)
         run: |
           python - <<'PY'
           import pathlib
           t = pathlib.Path("Dockerfile").read_text(encoding="utf-8")
           checks = {
-              "FROM python:3.9-slim": "FROM python:3.9-slim" in t,
+              "FROM python:3.12-slim": "FROM python:3.12-slim" in t,
               "pip install -r requirements.txt": "pip install" in t and "requirements.txt" in t,
               "USER (non-root)": any(l.startswith("USER ") and l.split()[-1] != "root" for l in t.splitlines()),
               "COPY src": "COPY src" in t,
