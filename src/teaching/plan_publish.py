@@ -1059,6 +1059,33 @@ class PlanPublishCoordinator:
                 BookingOriginRow.operation_id == op)).scalars().all()
             return {r.booking_id: r for r in rows}
 
+    def _create_hold_booking(self, ctx: TrustedContext, plan: PlanRow,
+                             rev: PlanRevisionRow, op: str, index: int,
+                             hold: Dict[str, Any]) -> str:
+        """创建一笔方案预约，并在同一事务登记归属。"""
+        from src.business.models import BookingOriginRow
+        from src.business.resource_tree import ResourceBookingInput
+
+        payload = ResourceBookingInput(
+            operation_id=self.booking_child_key(op, index),
+            resource_id=str(hold["resource_id"]),
+            date=str(hold["date"]),
+            start=str(hold["start"]),
+            end=str(hold["end"]),
+            purpose=(rev.summary or "")[:200],
+        )
+
+        def register_origin(session, booking_id: str) -> None:
+            # 幂等重放在预约服务中直接返回；此回调只处理新建预约。
+            session.add(BookingOriginRow(
+                booking_id=booking_id, operation_id=op,
+                revision_id=rev.revision_id or "", hold_index=index,
+                class_id=plan.class_id, created_at=_now()))
+
+        outcome = self.business.create_resource_booking(
+            ctx, payload, class_id=plan.class_id, origin_hook=register_origin)
+        return outcome.record_id
+
     def _write_bookings(self, ctx: TrustedContext, plan: PlanRow, rev: PlanRevisionRow,
                         holds: List[Dict[str, Any]], op: str,
                         on_progress=None, fault: str = "") -> List[str]:
@@ -1068,19 +1095,8 @@ class PlanPublishCoordinator:
         用来复现「进程在首笔提交后退出」这一真实故障形态。它是**注入点**，
         不改变正常路径的任何行为。
         """
-        from src.business.resource_tree import ResourceBookingInput
-
         ids: List[str] = []
         for index, hold in enumerate(holds):
-            payload = ResourceBookingInput(
-                operation_id=self.booking_child_key(op, index),
-                resource_id=str(hold["resource_id"]),
-                date=str(hold["date"]),
-                start=str(hold["start"]),
-                end=str(hold["end"]),
-                purpose=(rev.summary or "")[:200],
-            )
-
             if fault == "before_first_booking" and index == 0:
                 # ---- 首笔**尚未创建**就中断 ----
                 # 必须在 create 之前抛：库里一笔都不该有，但回执已建。
@@ -1089,16 +1105,8 @@ class PlanPublishCoordinator:
                     FailCode.FAIL_DB,
                     "injected fault before the first booking was written")
 
-            def _origin_hook(sess, booking_id: str, _i=index) -> None:
-                from src.business.models import BookingOriginRow
-                sess.add(BookingOriginRow(
-                    booking_id=booking_id, operation_id=op,
-                    revision_id=rev.revision_id or "", hold_index=int(_i),
-                    class_id=plan.class_id, created_at=_now()))
-
-            out = self.business.create_resource_booking(
-                ctx, payload, class_id=plan.class_id, origin_hook=_origin_hook)
-            ids.append(out.record_id)
+            booking_id = self._create_hold_booking(ctx, plan, rev, op, index, hold)
+            ids.append(booking_id)
             if on_progress is not None:
                 on_progress(list(ids))
             if fault == "after_first_booking" and index == 0:
@@ -1407,38 +1415,17 @@ class PlanPublishCoordinator:
             重新判定，回执停在 partial。
         因此重复对账不会产生第二组预约：子键是唯一幂等键。
         """
-        from src.business.resource_tree import ResourceBookingInput
-
         holds = _loads(rev.holds_json, [])
         written: List[str] = []
         for index in indexes:
             if index < 0 or index >= len(holds):
                 continue
-            hold = holds[index]
-            payload = ResourceBookingInput(
-                operation_id=self.booking_child_key(op, index),
-                resource_id=str(hold["resource_id"]),
-                date=str(hold["date"]),
-                start=str(hold["start"]),
-                end=str(hold["end"]),
-                purpose=(rev.summary or "")[:200],
-            )
-
-            def _origin_hook(sess, booking_id: str, _i=index) -> None:
-                from src.business.models import BookingOriginRow
-                if not sess.query(BookingOriginRow).filter_by(
-                        booking_id=booking_id).first():
-                    sess.add(BookingOriginRow(
-                        booking_id=booking_id, operation_id=op,
-                        revision_id=rev.revision_id or "", hold_index=int(_i),
-                        class_id=plan.class_id, created_at=_now()))
-
             try:
-                out = self.business.create_resource_booking(
-                    ctx, payload, class_id=plan.class_id, origin_hook=_origin_hook)
-                written.append(out.record_id)
+                booking_id = self._create_hold_booking(
+                    ctx, plan, rev, op, index, holds[index])
+                written.append(booking_id)
             except ContractError:
-                # 补不上就如实停在这里：不吞异常语义，也不伪造归属。
+                # 保留待恢复状态，由调用方重新检查占用是否完整。
                 continue
         return written
 

@@ -144,15 +144,22 @@ def test_reconcile_is_idempotent_on_repeated_calls(env):
     did = _approve(env, pid)
     op = "OP-TA40-IDEM"
 
-    with env["core_sf"]() as s:
-        plan = s.execute(select(PlanRow).where(PlanRow.plan_id == pid)).scalars().first()
-        rev = s.execute(select(PlanRevisionRow).where(
-            PlanRevisionRow.plan_id == pid)).scalars().first()
-        env["coord"]._ensure_receipt(env["teacher"], plan, rev, did, op)
+    with pytest.raises(ContractError):
+        env["coord"].publish_approved_revision(
+            env["teacher"], pid, 1, decision_id=did,
+            operation_id=op, fault="after_first_booking")
+
+    partial = env["coord"].get_receipt(env["teacher"], op)
+    assert partial["status"] == RECEIPT_PARTIAL
+    assert len(partial["booking_ids"]) == 1
+    first_booking_id = partial["booking_ids"][0]
+    assert _origin_count(env, op) == 1
 
     rebuilt = _rebuilt(env)
     first = rebuilt.reconcile(env["teacher"], op)
     assert first["status"] == RECEIPT_COMMITTED, first
+    assert len(first["booking_ids"]) == 2
+    assert first["booking_ids"][0] == first_booking_id
     ids_after_first = sorted(first["booking_ids"])
 
     for _ in range(3):
@@ -162,7 +169,16 @@ def test_reconcile_is_idempotent_on_repeated_calls(env):
     with env["bus_sf"]() as s:
         rows = s.execute(select(BookingRow)).scalars().all()
     assert len(rows) == 2, "重复对账不得产生第二组预约"
-    assert _origin_count(env, op) == 2
+    with env["bus_sf"]() as session:
+        origins = session.execute(
+            select(BookingOriginRow)
+            .where(BookingOriginRow.operation_id == op)
+            .order_by(BookingOriginRow.hold_index)
+        ).scalars().all()
+        assert [origin.booking_id for origin in origins] == first["booking_ids"]
+        assert [origin.hold_index for origin in origins] == [0, 1]
+        assert all(origin.class_id == C1 for origin in origins)
+        assert all(origin.revision_id == partial["revision_id"] for origin in origins)
 
 
 # ---------------------------------------------------------------------------
