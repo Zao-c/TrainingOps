@@ -489,11 +489,9 @@ class PlanPublishCoordinator:
         if holds:
             classes = self._classify_holds(ctx, plan, rev, operation_id)
             if classes["missing"]:
-                written = self._backfill_missing_holds(ctx, plan, rev, operation_id,
-                                                       classes["missing"])
-                if written:
-                    # 补写成功后重新分类：这些项现在有登记了。
-                    classes = self._classify_holds(ctx, plan, rev, operation_id)
+                self._backfill_missing_holds(ctx, plan, rev, operation_id,
+                                             classes["missing"])
+                classes = self._classify_holds(ctx, plan, rev, operation_id)
             found_now = self._verified_booking_ids(plan, rev, operation_id)
             # 保留「已验证 + 待核查」全集：覆盖成子集会让后续补偿读不到待核查项。
             keep_ids = list(found_now) + [b for b in booking_ids
@@ -501,24 +499,21 @@ class PlanPublishCoordinator:
             if sorted(keep_ids) != sorted(booking_ids):
                 booking_ids = keep_ids
                 self._update_receipt(operation_id, booking_ids=booking_ids)
-            # 仍然存在的两类问题都必须拦下正式写入：
-            #   * unverified：写了但找不到可信归属；
-            #   * released  ：归属可信但资源已还回去（例如教师取消了这笔预约）。
-            blocking = list(classes["unverified"]) + list(classes["released"])
-            if blocking:
-                reason = ("booking hold(s) %s are not usable for publishing "
-                          "(unverified=%s, released=%s)"
-                          % (blocking, classes["unverified"], classes["released"]))
+            if classes["missing"] or classes["unverified"] or classes["released"]:
                 self._update_receipt(
                     operation_id, steps=steps, booking_ids=booking_ids,
-                    status=RECEIPT_PARTIAL, last_error=reason[:400])
+                    status=RECEIPT_PARTIAL,
+                    last_error=("booking hold(s) not usable: missing=%s "
+                                "unverified=%s released=%s" %
+                                (classes["missing"], classes["unverified"],
+                                 classes["released"]))[:400])
                 return self.get_receipt(ctx, operation_id)
 
-        # ---- 补未完成的步骤（顺序与外层一致）----
-        if holds and STEP_BOOKING not in steps:
-            booking_ids = self._write_bookings(ctx, plan, rev, holds, operation_id)
-            steps = steps + [STEP_BOOKING]
-            self._update_receipt(operation_id, steps=steps, booking_ids=booking_ids)
+            # 所有占用均已读回并核验，直接记录完成步骤。
+            if STEP_BOOKING not in steps:
+                steps = steps + [STEP_BOOKING]
+                self._update_receipt(operation_id, steps=steps, booking_ids=booking_ids)
+
         if rev.task_version_id and STEP_PUBLISH not in steps:
             # ---- TA-33（P1）：先尝试**读回已发布事实**，再决定是否补写 ----
             # 验收复现：核心已提交正式版本、回执落库前中断，重建服务后对账
