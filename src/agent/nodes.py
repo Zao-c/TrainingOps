@@ -4,7 +4,8 @@ Hard constraint (V1.1 §2.1 / Spec §2.1): the model may select read-only tools
 only; the write is performed by a deterministic route + business service.
 """
 from __future__ import annotations
-from typing import Any, Dict
+import re
+from typing import Any, Dict, Optional
 from langgraph.types import interrupt
 
 from src.contracts import (
@@ -196,27 +197,31 @@ _CN_DIGITS = {"一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5,
               "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
 
 
-def _step_no_in(query: str) -> int:
-    """Extract a step number from a natural sentence ("第二步" / "step 2" / "3步").
+_STEP_REFERENCE = re.compile(
+    r"(?:第\s*)?([0-9]+|[一二两三四五六七八九十零]+)\s*步"
+    r"|\bstep\s+([0-9]+)\b", re.IGNORECASE)
 
-    Returns 0 when the sentence names no step. Pure function, no I/O.
+
+def _step_no_in(query: str) -> Optional[int]:
+    """Return the explicitly named step, or None for a general question.
+
+    Zero represents an invalid step reference; a positive number need not
+    exist in the task book. Both cases are checked against the actual steps.
     """
-    q = str(query or "")
-    for ch in q:
-        if ch in _CN_DIGITS:
-            return _CN_DIGITS[ch]
-    digits = ""
-    for ch in q:
-        if ch.isdigit():
-            digits += ch
-        elif digits:
-            break
-    if digits:
+    match = _STEP_REFERENCE.search(query or "")
+    if match is None:
+        return None
+    number = match.group(1) or match.group(2)
+    if number.isascii() and number.isdecimal():
         try:
-            n = int(digits)
+            return int(number)
         except ValueError:
             return 0
-        return n if 1 <= n <= 50 else 0
+    if number in _CN_DIGITS:
+        return _CN_DIGITS[number]
+    if re.fullmatch(r"[二两三四五六七八九]?十[一二三四五六七八九]?", number):
+        tens, units = number.split("十")
+        return 10 * (_CN_DIGITS[tens] if tens else 1) + _CN_DIGITS.get(units, 0)
     return 0
 
 
@@ -231,8 +236,8 @@ def _task_step_fallback(runtime: ToolRuntime, state: AgentState,
     enforces class scope), so we read it and label it explicitly as a task-book
     step, never as a retrieved course-material citation.
 
-    Returns None on any failure: a fallback must never turn a clean refusal into
-    an error, and must never invent a step.
+    General questions may receive a labelled first-step example. An explicit
+    step reference requires an exact match in the authorized task book.
     """
     try:
         out = dispatch(runtime, "get_lesson_task", {}, called_by_model=True)
@@ -242,16 +247,20 @@ def _task_step_fallback(runtime: ToolRuntime, state: AgentState,
     if not steps:
         return None
     want = _step_no_in(query)
-    chosen = None
-    for s in steps:
-        try:
-            if want and int(s.get("step_no") or 0) == want:
-                chosen = s
-                break
-        except (TypeError, ValueError):
-            continue
-    if chosen is None:
+    if want is None:
+        # General questions retain the first task-book step as a labelled example.
         chosen = steps[0]
+    else:
+        chosen = None
+        for step in steps:
+            try:
+                if want > 0 and int(step.get("step_no") or 0) == want:
+                    chosen = step
+                    break
+            except (TypeError, ValueError):
+                continue
+        if chosen is None:
+            return None
     return {"step_no": chosen.get("step_no"),
             "title": str(chosen.get("title") or ""),
             "detail": str(chosen.get("detail") or ""),

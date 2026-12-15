@@ -173,12 +173,43 @@ def test_S7_retrieval_miss_falls_back_to_labelled_task_book(tmp_path):
     assert out["error_code"] is not None       # still not a verified citation
 
 
-def test_S8_step_number_is_parsed_from_the_question(tmp_path):
-    assert N._step_no_in("那第二步怎么理解") == 2
-    assert N._step_no_in("第3步怎么做") == 3
-    assert N._step_no_in("step 2 please") == 2
-    assert N._step_no_in("今天要做什么") == 0
-    assert N._step_no_in("第99步") == 0
+@pytest.mark.parametrize("question, expected", [
+    ("那第二步怎么理解", 2),
+    ("第3步怎么做", 3),
+    ("step 2 please", 2),
+    ("第二十一步怎么理解", 21),
+    ("第十二步", 12),
+    ("3步怎么做", 3),
+    ("第99步", 99),
+    ("第0步", 0),
+    ("今天要做什么", None),
+    ("二极管怎么理解", None),
+    ("报警码 10036 怎么处理", None),
+    ("9V 电源如何设置", None),
+    ("先检查电压 9V，再看第二步", 2),
+])
+def test_S8_step_number_is_parsed_from_the_question(question, expected):
+    assert N._step_no_in(question) == expected
+
+
+@pytest.mark.parametrize("question", ["第99步怎么理解", "第0步怎么理解"])
+def test_taskbook_fallback_requires_requested_step(tmp_path, question):
+    _, runtime = _rag_graph(tmp_path)
+    task = N.dispatch(runtime, "get_lesson_task", {}, called_by_model=True)
+    assert task["steps"]
+    assert all(int(step["step_no"]) not in (0, 99) for step in task["steps"])
+
+    fallback = N._task_step_fallback(runtime, _state(question), question)
+    assert fallback is None
+
+    # Positive control: the same runtime can read the requested existing step.
+    first = task["steps"][0]
+    first_query = "第%d步怎么理解" % int(first["step_no"])
+    actual = N._task_step_fallback(runtime, _state(first_query), first_query)
+    assert actual["step_no"] == first["step_no"]
+    assert actual["detail"] == str(first.get("detail") or "")
+    assert actual["source"] == "get_lesson_task"
+    assert actual["is_retrieved_citation"] is False
 
 
 def test_S9_fallback_is_optional_and_never_fatal():
