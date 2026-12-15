@@ -1,4 +1,4 @@
-# TrainingOps · 多角色企业协同 Agent 平台
+# TrainingOps
 
 [![CI](https://github.com/Zao-c/TrainingOps/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Zao-c/TrainingOps/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.9%20%7C%203.12-3776AB?logo=python&logoColor=white)
@@ -9,11 +9,11 @@
 
 **LangGraph · MCP · PostgreSQL · React / TypeScript · OCR / Qwen3-VL**
 
-[快速启动](#快速启动) · [产品演示](#产品演示) · [系统架构](#系统架构) · [实验与源码索引](docs/PROJECT-EVIDENCE.md) · [CI](https://github.com/Zao-c/TrainingOps/actions/workflows/ci.yml)
+[快速启动](#快速启动) · [功能介绍](#功能介绍) · [系统架构](#系统架构) · [性能与评测](#性能与评测) · [开发指南](docs/ENGINEERING.md)
 
 ![学生端：课程助教、课件引用和课堂上下文](reports/t4-evidence/student-assistant.png)
 
-## 产品演示
+## 功能介绍
 
 | 学生：课件学习与任务记录 | 教师：教学工作台与成果审核 |
 | --- | --- |
@@ -23,7 +23,7 @@
 
 推荐体验路径：学生查看课件引用 → 提交困难 → 人工确认 → 教师查看记录与核验 → 管理员查看运营数据。高危事件另有[安全提示界面](reports/t4-evidence/student-stop.png)。操作细节及自动化用例见[三角色演示指南](docs/ENGINEERING.md)。
 
-## 核心技术与可核查成果
+## 性能与评测
 
 | 技术问题 | 实现与历史实验 |
 | --- | --- |
@@ -32,11 +32,11 @@
 | 长程记忆 | 不可变事件账本、双时间窗画像及预算注入；提供跨会话回放、旧卡点归档与隔离验证。[复现实验](scripts/run_t3_memory_ab.py) |
 | Agent 安全 | LangGraph 断点确认、MCP 权限复用、输入守卫及 Tier-A 安全提示；500 条固定样本的 V2 规则评测中参数越界拦截率 93.3%、攻击样本总体拦截率 57.2%、预期放行样本误报 0。[报告](reports/redteam/REDTEAM-500-REPORT.md) |
 
-以上数据属于具体历史实验配置，当前代码回归结果见 Actions；详细分母、复现条件与实验边界见[证据索引](docs/PROJECT-EVIDENCE.md)。
+各项评测采用对应报告中的数据集和运行配置。当前版本的测试结果见 [GitHub Actions](https://github.com/Zao-c/TrainingOps/actions/workflows/ci.yml)。
 
 ## 快速启动
 
-本地展示采用 SQLite、合成数据和确定性路由，使用真实应用接口与三角色界面。安装依赖及前端构建需要联网，运行演示无需外部模型密钥。
+本地开发环境采用 SQLite、合成数据和确定性路由，使用真实应用接口与三角色界面。安装依赖及前端构建需要联网，运行演示无需外部模型密钥。
 
 环境：Python 3.12（CI 亦覆盖 3.9）、Node.js 22.12+。
 
@@ -106,4 +106,4 @@ flowchart LR
 
 ## 项目边界
 
-展示环境使用合成身份与模拟设备状态，离线答案来自本地规则与课件抽取；真实模型质量、外部资产授权及 PostgreSQL 并发能力分别由对应实验验证。公开仓库适用于技术展示与评测复现，企业客户环境需要单独验收。
+本地演示使用合成身份与模拟设备状态，离线答案来自本地规则与课件抽取。真实模型调用需要配置模型服务，实际教学资产需要独立授权。部署安全约束见 [安全边界](docs/SECURITY.md)。
