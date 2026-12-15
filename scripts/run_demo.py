@@ -40,6 +40,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--transport", choices=("legacy", "asgi"), default="legacy",
+                    help="HTTP adapter: legacy demo (default) or FastAPI/Uvicorn")
     ap.add_argument("--db", default="")
     ap.add_argument("--ckpt", default="")
     ap.add_argument("--trace", default="")
@@ -54,6 +56,8 @@ def main():
     ap.add_argument("--rag-source", default="", choices=["", "library", "synthetic", "none"],
                     help="library (default) | synthetic | none; overrides V2_RAG_SOURCE/--use-rag")
     a = ap.parse_args()
+    if a.transport == "asgi" and not 1 <= a.port <= 65535:
+        ap.error("ASGI transport requires an explicit port between 1 and 65535")
     if a.real_course_answers and not a.credential_file:
         ap.error("--real-course-answers requires --credential-file")
     if a.credential_file and not os.path.isfile(a.credential_file):
@@ -69,8 +73,8 @@ def main():
                                          model=a.model, course_answers=a.real_course_answers)
     app = V2Application(db, ckpt, trace, router_factory=router_factory,
                         use_rag=(a.use_rag or None), rag_source=(a.rag_source or None))
-    srv = make_server(app, a.host, a.port)
-    base = "http://" + a.host + ":" + str(srv.server_address[1])
+    srv = make_server(app, a.host, a.port) if a.transport == "legacy" else None
+    base = "http://" + a.host + ":" + str(srv.server_address[1] if srv else a.port)
     h = app.health()
     print("V2 demo listening on " + base + "/", flush=True)
     print("  student page : " + base + "/", flush=True)
@@ -103,6 +107,10 @@ def main():
         f"{domain}={backends[domain]['backend']}"
         for domain in ("core", "business", "checkpoint")
     ), flush=True)
+    if a.transport == "asgi":
+        from src.api.asgi import serve_asgi
+        serve_asgi(app, host=a.host, port=a.port)
+        return 0
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

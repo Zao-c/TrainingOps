@@ -38,3 +38,6 @@ Pillow==11.3.0
 # Password upgrades and courseware exports.
 argon2-cffi==25.1.0
 python-pptx==1.0.2
+# ASGI compatibility transport (same FastAPI/Uvicorn versions as the A5 benchmark).
+fastapi==0.115.14
+uvicorn==0.34.3
