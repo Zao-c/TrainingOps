@@ -279,7 +279,7 @@ BODY = ("时序电路的基本分析方法 仔细观察、分析给定时序电�
 
 def _single_question_state(question, cites):
     """构造单问句路径的 state（检索已完成、待核验）。"""
-    from src.agent import nodes as N
+    from src.agent import knowledge_nodes as N
     ev = [N._evidence_from_citation(c) for c in cites]
     return {"task_version_id": "TV-1",
             "node_exec_info": {"user_message": question,
@@ -295,7 +295,7 @@ def _single_question_state(question, cites):
 
 def test_evidence_keeps_context_text_and_heading():
     """P4 修复点：evidences 必须带正文，否则答案只能拼出处清单。"""
-    from src.agent import nodes as N
+    from src.agent import knowledge_nodes as N
     ev = N._evidence_from_citation(_cite("REAL-d-1", BODY, heading="时序电路"))
     assert ev["context_text"] == BODY
     assert ev["heading"] == "时序电路"
@@ -306,7 +306,7 @@ def test_evidence_keeps_context_text_and_heading():
 
 def test_citation_only_mode_matches_legacy_answer_exactly(monkeypatch):
     """E-G18：默认 citation_only 与改造前完全一致（逐字节）。"""
-    from src.agent import nodes as N
+    from src.agent import knowledge_nodes as N
     cites = [_cite("REAL-d-1", BODY, title="课件A", locator="第1页"),
              _cite("REAL-d-2", "另一段正文", title="课件B", locator="第2页")]
     monkeypatch.setenv("V2_RAG_ANSWER_MODE", "citation_only")
@@ -322,7 +322,7 @@ def test_citation_only_mode_matches_legacy_answer_exactly(monkeypatch):
 
 def test_grounded_mode_outputs_real_answer_body(monkeypatch):
     """grounded：答案必须含真实正文，而不是只有出处。"""
-    from src.agent import nodes as N
+    from src.agent import knowledge_nodes as N
     cites = [_cite("REAL-d-1", BODY)]
     monkeypatch.setenv("V2_RAG_ANSWER_MODE", "grounded")
     q = "时序电路分析要写出哪几种方程"
@@ -338,7 +338,7 @@ def test_grounded_mode_outputs_real_answer_body(monkeypatch):
 
 def test_grounded_mode_degrades_to_gap_when_evidence_irrelevant(monkeypatch):
     """grounded + 无关证据 -> L3 缺口说明，绝不给出像模像样的无关答案。"""
-    from src.agent import nodes as N
+    from src.agent import knowledge_nodes as N
     cites = [_cite("REAL-d-1", "【口算】0.35A是多少mA？350mA。"),
              _cite("REAL-d-2", "杂质半导体中多数载流子的数量取决于掺杂浓度。")]
     monkeypatch.setenv("V2_RAG_ANSWER_MODE", "grounded")
@@ -353,7 +353,7 @@ def test_grounded_mode_degrades_to_gap_when_evidence_irrelevant(monkeypatch):
 
 def test_unknown_mode_raises_and_does_not_silently_fallback(monkeypatch):
     """未知开关值必须暴露错误（fail closed）。"""
-    from src.agent import nodes as N
+    from src.agent import knowledge_nodes as N
     from src.contracts import ContractError
     monkeypatch.setenv("V2_RAG_ANSWER_MODE", "groudned")
     with pytest.raises(ContractError):

@@ -217,7 +217,7 @@ def _state(msg):
 
 def _run_nodes(rag, msg):
     """跑 ask_step_knowledge + verify_citations，返回合并后的 state。"""
-    from src.agent import nodes as N
+    from src.agent import knowledge_nodes as N
     ask = N.make_ask_step_knowledge(runtime=None, rag_service=rag)
     ver = N.make_verify_citations(runtime=None, rag_service=rag)
     st = _state(msg)
@@ -234,7 +234,7 @@ def _run_nodes(rag, msg):
 
 @pytest.mark.parametrize("failure_kind", ["authorization", "unpublished", "internal"])
 def test_multi_question_search_failure_stops_without_retry(failure_kind):
-    from src.agent import nodes as N
+    from src.agent import knowledge_nodes as N
     from src.contracts import ContractError, FailCode
 
     first = "整流滤波稳压电路的作用是什么"
@@ -267,7 +267,7 @@ def test_multi_question_search_failure_stops_without_retry(failure_kind):
 
 
 def test_question_split_failure_does_not_trigger_retrieval(monkeypatch):
-    from src.agent import nodes as N
+    from src.agent import knowledge_nodes as N
 
     def fail(_query):
         raise RuntimeError("question splitter failed")
@@ -545,7 +545,7 @@ def test_retrieved_but_unverified_is_not_a_retrieval_miss(multi, raises):
 
 
 def test_public_subanswers_use_verified_answer_body(monkeypatch):
-    from src.agent import nodes as N
+    from src.agent import knowledge_nodes as N
 
     first = "示教器是什么"
     second = "工件坐标系如何标定"
@@ -568,7 +568,7 @@ def test_public_subanswers_use_verified_answer_body(monkeypatch):
 
 
 def test_multi_question_assembles_only_verified_subquestions(monkeypatch):
-    from src.agent import nodes as N
+    from src.agent import knowledge_nodes as N
 
     first = "示教器是什么"
     second = "工件坐标系如何标定"

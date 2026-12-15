@@ -330,20 +330,6 @@ def test_observability_fields_present():
     assert res["n_citations"] == len(res["citations"])
 
 
-# --------------------------------------------------------------------------
-# DEFECT-1 回归锁：节点层不得硬编码 top_k
-# --------------------------------------------------------------------------
-def test_nodes_do_not_hardcode_top_k():
-    """防止「候选扩容收益到不了用户侧」再次发生（本轮 A 修复的回归锁）。
-
-    源码级断言：ask_step_knowledge 内的 search 调用不得传 top_k=3 之类的字面量。
-    """
-    path = os.path.join(REPO, "src", "agent", "nodes.py")
-    src = open(path, encoding="utf-8").read()
-    bad = re.findall(r"rag_service\.search\([^)]*top_k\s*=\s*[0-9]+", src)
-    assert not bad, ("节点层又出现了硬编码 top_k，会覆盖服务端配置: %r" % bad)
-
-
 def test_config_reaches_service_search():
     """V2_RAG_CANDIDATE_K 必须真的改变送进判据的候选数（服务层直测）。"""
     old = os.environ.get("V2_RAG_CANDIDATE_K")

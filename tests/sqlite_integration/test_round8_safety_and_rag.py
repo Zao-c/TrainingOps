@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 
 from src.contracts.enums import Intent
 from src.persistence.seed import SYN
-from src.agent import nodes as N
+from src.agent import knowledge_nodes as N
 from src.agent import write_router as WR
 from src.agent.graph import build_graph
 from src.agent.runner import make_runtime, make_anomaly_service

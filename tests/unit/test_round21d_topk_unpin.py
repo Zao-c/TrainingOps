@@ -95,9 +95,10 @@ def test_multi_question_path_also_unpinned():
     svc = _StubRAG(n_citations=3, answer_citation_k=3)
     node = make_ask_step_knowledge(None, svc)
     node(_state("实验课怎么分组？每组几个人？"))
-    assert len(svc.calls) >= 1
-    for c in svc.calls:
-        assert c["top_k"] is None
+    assert svc.calls == [
+        {"query": "实验课怎么分组", "top_k": None},
+        {"query": "每组几个人", "top_k": None},
+    ]
 
 
 def test_synthetic_service_gets_no_top_k_kwarg():

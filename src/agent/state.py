@@ -7,6 +7,8 @@ whole course materials or sensitive document bodies.
 from __future__ import annotations
 from typing import Any, Dict, List, Optional, TypedDict
 
+from src.contracts import ContractError
+
 
 class AgentState(TypedDict, total=False):
     intent: str
@@ -27,3 +29,11 @@ def with_info(state: AgentState, **updates: Any) -> Dict[str, Any]:
     merged = dict(state.get("node_exec_info") or {})
     merged.update(updates)
     return {"node_exec_info": merged}
+
+
+def error_patch(state: AgentState, exc: ContractError) -> Dict[str, Any]:
+    """F08: classified failure, traceable, never a fabricated source."""
+    patch = with_info(state, answer=("操作未完成（" + exc.fail_code.value + "）：" + exc.message))
+    patch["error_code"] = exc.fail_code.value
+    patch["evidence_refs"] = []
+    return patch
