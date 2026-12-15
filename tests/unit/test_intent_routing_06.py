@@ -126,3 +126,17 @@ def test_domain_terms_are_real_subject_terms_only():
     # 领域词典只保留客观学科术语/型号类别，全部为通用词汇
     for term in _DOMAIN_TERMS:
         assert len(term) <= 12, "领域词典不应出现长口语短语: %r" % term
+
+def test_question_audit_reports_each_matching_rule_once():
+    intent, reasons = _explain_classify("夹爪为什么需要标定")
+    assert intent is Intent.ASK_STEP_KNOWLEDGE
+    question = next(r for r in reasons if r.startswith("question/explanation pattern: "))
+    terms = next(r for r in reasons if r.startswith("domain term: "))
+    assert question.split(": ", 1)[1].split(",") == ["为什么", "什么"]
+    assert terms.split(": ", 1)[1].split(",") == ["夹爪", "标定"]
+
+
+def test_equal_length_terms_follow_dictionary_order():
+    intent, reasons = _explain_classify("碰撞检测 轨迹规划")
+    assert intent is Intent.ASK_STEP_KNOWLEDGE
+    assert reasons == ["noun-phrase query: 2 domain terms (轨迹规划,碰撞检测)"]
