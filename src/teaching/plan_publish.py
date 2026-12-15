@@ -221,7 +221,7 @@ class PlanPublishCoordinator:
                 # 也可能一笔都没有——两种情况都必须如实反映：
                 #   * 有已写入的 -> partial（存在真实占用，需要补偿或对账）；
                 #   * 一笔都没有 -> failed（干净失败，可直接重试）。
-                written = self._read_bookings_back(ctx, plan, rev, op)
+                written = self._verified_booking_ids(plan, rev, op)
                 if written:
                     self._update_receipt(
                         op, booking_ids=written, status=RECEIPT_PARTIAL,
@@ -232,7 +232,7 @@ class PlanPublishCoordinator:
                                          last_error="business domain refused the booking")
                 raise
             except Exception as exc:  # noqa: BLE001
-                written = self._read_bookings_back(ctx, plan, rev, op)
+                written = self._verified_booking_ids(plan, rev, op)
                 self._update_receipt(
                     op, booking_ids=written,
                     status=RECEIPT_PARTIAL if written else RECEIPT_FAILED,
@@ -604,7 +604,7 @@ class PlanPublishCoordinator:
         # 但 found 为空时只在 STEP_BOOKING 分支才报错；更关键的是纯预约方案
         # 在 steps 非空、booking 为空时直接往下走核心域。校验必须在核心动作前。
         if needs_booking_any:
-            found = self._read_bookings_back(ctx, plan, rev, operation_id)
+            found = self._verified_booking_ids(plan, rev, operation_id)
             classes = self._classify_holds(ctx, plan, rev, operation_id)
             # ---- TA-40（P2）：保留待核查 ID，不能覆盖成已验证的子集 ----
             # 对账曾把回执的预约列表覆盖为已验证的一笔，后续补偿就读不到另一笔
@@ -728,7 +728,7 @@ class PlanPublishCoordinator:
         #   * 登记里有、回执里没有的 -> 正常（回执没写完就中断了）。
         verified: List[str] = []
         if rev is not None:
-            verified = self._read_bookings_back(ctx, plan, rev, operation_id)
+            verified = self._verified_booking_ids(plan, rev, operation_id)
         # ---- TA-39（P2）：待核查的 ID 必须**持久保留** ----
         # 验收复现：首次补偿把"已验证"写回回执，未验证的那笔就从列表里消失了；
         # 再次补偿时 unverified_booking_ids 变成空，教师再也看不到还有哪些
@@ -1123,7 +1123,7 @@ class PlanPublishCoordinator:
         # TA-40（P1）：逐项核验归属，未登记的 ID 不算数。
         verified: List[str] = []
         if plan is not None and rev is not None:
-            verified = self._read_bookings_back(ctx, plan, rev, op)
+            verified = self._verified_booking_ids(plan, rev, op)
             missing_idx = self._missing_hold_indexes(plan, rev, op, verified)
             if missing_idx:
                 self._update_receipt(
@@ -1365,7 +1365,11 @@ class PlanPublishCoordinator:
 
     def _verified_booking_ids(self, plan: PlanRow, rev: PlanRevisionRow,
                               op: str) -> List[str]:
-        """归属登记里**已验证**的预约 ID（按 hold_index 升序）。"""
+        """Read back bookings registered to this publish operation and class.
+
+        Return IDs in hold order, including released bookings for compensation.
+        Booking usability is checked separately by _classify_holds.
+        """
         from src.business.models import BookingRow
         holds = _loads(rev.holds_json, [])
         if not holds:
@@ -1449,33 +1453,6 @@ class PlanPublishCoordinator:
             return s.execute(select(BookingRow).where(
                 BookingRow.operation_id == self.booking_child_key(op, index)
             )).scalars().first()
-
-    def _read_bookings_back(self, ctx: TrustedContext, plan: PlanRow,
-                            rev: PlanRevisionRow, op: str) -> List[str]:
-        """业务域读回：**只认服务端登记的归属**（booking_origins）。"""
-        from src.business.models import BookingRow
-        holds = _loads(rev.holds_json, [])
-        if not holds:
-            return []
-        origins = self._origins_for(op)
-        if not origins:
-            return []
-        with self.business.Session() as s:
-            rows = s.execute(select(BookingRow).where(
-                BookingRow.booking_id.in_(list(origins.keys())))).scalars().all()
-            by_id = {r.booking_id: r for r in rows}
-        out: List[str] = []
-        for i in range(len(holds)):
-            for bid, origin in origins.items():
-                if int(getattr(origin, "hold_index", -1)) != i:
-                    continue
-                row = by_id.get(bid)
-                if row is None:
-                    continue
-                if str(row.class_id or "") != str(plan.class_id or ""):
-                    continue
-                out.append(bid)
-        return out
 
     def _missing_hold_indexes(self, plan: PlanRow, rev: PlanRevisionRow,
                               op: str, verified: List[str]) -> List[int]:
