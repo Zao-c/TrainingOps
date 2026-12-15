@@ -1,7 +1,7 @@
 """Learner course and current task projections from the teaching domain."""
 import json
 
-from sqlalchemy import or_, select
+from sqlalchemy import and_, or_, select
 
 from src.contracts.class_ids import canonical, expand, expand_scope
 from src.contracts.enums import Role, FailCode
@@ -86,37 +86,13 @@ def read_learning(session_factory, ctx, project_id=None):
 
 
 def lesson_entries(session, ctx, project, lesson_id=None):
-    aliases = expand(project.class_id)
-    statement = (select(LessonRow, LessonTaskVersionRow, PublishedTaskRow, TaskClaimRow,
-                        CoursewareRow.lesson_id)
-        .outerjoin(CoursewareRow, CoursewareRow.lesson_id == LessonRow.lesson_id)
-        .join(LessonTaskVersionRow, LessonTaskVersionRow.lesson_id == LessonRow.lesson_id)
-        .join(PublishedTaskRow, PublishedTaskRow.task_version_id == LessonTaskVersionRow.task_version_id)
-        .outerjoin(TaskClaimRow, (TaskClaimRow.task_version_id == PublishedTaskRow.task_version_id)
-                   & (TaskClaimRow.tenant_id == ctx.tenant_id)
-                   & (TaskClaimRow.user_id == ctx.user_id) & TaskClaimRow.class_id.in_(aliases))
-        .where(LessonRow.project_id == project.project_id, LessonRow.tenant_id == ctx.tenant_id,
-               LessonRow.class_id.in_(aliases), LessonTaskVersionRow.class_id.in_(aliases),
-               LessonTaskVersionRow.status == "published", PublishedTaskRow.class_id.in_(aliases),
-               PublishedTaskRow.tenant_id == ctx.tenant_id,
-               or_(PublishedTaskRow.status == "published", PublishedTaskRow.status.is_(None)))
-        .order_by(LessonRow.sequence_no, LessonRow.lesson_id, LessonTaskVersionRow.revision_no.desc()))
-    if lesson_id is not None:
-        statement = statement.where(LessonRow.lesson_id == lesson_id)
-    visible = {}
-    for lesson, revision, task, claim, deck_id in session.execute(statement):
-        if lesson.lesson_id in visible:
-            continue
-        visible[lesson.lesson_id] = _entry(lesson, revision, task, claim, deck_id)
-    return list(visible.values())
+    """Read a single course through the shared scoped lesson query."""
+    return _batch_lesson_entries(session, ctx, [project], lesson_id=lesson_id).get(
+        project.project_id, [])
 
 
 def _entry(lesson, revision, task, claim, deck_id):
-    """课次摘要的**唯一**组装点。
-
-    单门课程路径（lesson_entries）与首页批量路径（_batch_lesson_entries）共用它，
-    避免两份逐字段拷贝各自漂移 —— 首页返回结构与单门详情必须永远一致。
-    """
+    """Build the public lesson and current task projection."""
     return {
         "lesson_id": lesson.lesson_id, "title": lesson.title,
         "has_courseware": deck_id is not None,
@@ -129,31 +105,34 @@ def _entry(lesson, revision, task, claim, deck_id):
     }
 
 
-def _batch_lesson_entries(session, ctx, projects):
-    """一次 IN (...) 批量取回多门课程的课次摘要（TO-03 / PERF-02）。
+def _batch_lesson_entries(session, ctx, projects, *, lesson_id=None):
+    """Read the latest visible revisions in one query, scoped per course.
 
-    改造前首页对每门可见课程各调一次 _course() -> lesson_entries()，于是 1/10/50
-    门课程分别打出 3/12/52 条 SQL（班级 1 条 + 课程列表 1 条 + 每门课 1 条），
-    中位耗时 7.45 -> 218.64 ms。首页其实只需要「每门课有几节课、各自什么状态」
-    这类摘要，逐门课重复查同一批表是纯粹的浪费。
-
-    这里的做法：把「可见项目」当成一个集合，用一条带 project_id IN (...) 的查询
-    取回全部课次行，再在内存里按 project_id 分组组装。
-
-    为什么还要在 Python 里再过一遍班级别名
-    ----------------------------------------
-    单门课程版本用 expand(project.class_id) 作为**该门课**的别名集合；批量版只能
-    把各门课的别名取并集放进 IN (...)，那是个**超集**。为了与单门语义逐行等价
-    （不能因为另一门课的别名让本门课多看到一行），这里对每一行再按它所属项目的
-    别名集合判定一次。别名只映射到同一个班，因此不扩大权限。
-
-    排序仍是 (sequence_no, lesson_id, revision_no DESC)，与单门版本一致；
-    「同一课次只取第一条」的去重规则也一致（revision_no 降序，即取最新修订）。
+    Courses with the same class aliases share a SQL predicate. The claim's
+    class predicate stays in the outer join so a mismatched claim leaves
+    the lesson visible with its initial state.
     """
     if not projects:
         return {}
-    aliases_by_project = {p.project_id: set(expand(p.class_id)) for p in projects}
-    all_aliases = sorted({alias for names in aliases_by_project.values() for alias in names})
+    projects_by_aliases = {}
+    for project in projects:
+        aliases = tuple(sorted(expand(project.class_id)))
+        if aliases:
+            projects_by_aliases.setdefault(aliases, []).append(project.project_id)
+    if not projects_by_aliases:
+        return {}
+
+    lesson_scopes = []
+    claim_scopes = []
+    for aliases, project_ids in projects_by_aliases.items():
+        in_projects = LessonRow.project_id.in_(project_ids)
+        lesson_scopes.append(and_(
+            in_projects, LessonRow.class_id.in_(aliases),
+            LessonTaskVersionRow.class_id.in_(aliases),
+            PublishedTaskRow.class_id.in_(aliases),
+        ))
+        claim_scopes.append(and_(in_projects, TaskClaimRow.class_id.in_(aliases)))
+
     statement = (select(LessonRow, LessonTaskVersionRow, PublishedTaskRow, TaskClaimRow,
                         CoursewareRow.lesson_id)
         .outerjoin(CoursewareRow, CoursewareRow.lesson_id == LessonRow.lesson_id)
@@ -161,31 +140,22 @@ def _batch_lesson_entries(session, ctx, projects):
         .join(PublishedTaskRow, PublishedTaskRow.task_version_id == LessonTaskVersionRow.task_version_id)
         .outerjoin(TaskClaimRow, (TaskClaimRow.task_version_id == PublishedTaskRow.task_version_id)
                    & (TaskClaimRow.tenant_id == ctx.tenant_id)
-                   & (TaskClaimRow.user_id == ctx.user_id) & TaskClaimRow.class_id.in_(all_aliases))
-        .where(LessonRow.project_id.in_([p.project_id for p in projects]),
-               LessonRow.tenant_id == ctx.tenant_id,
-               LessonRow.class_id.in_(all_aliases),
-               LessonTaskVersionRow.class_id.in_(all_aliases),
-               LessonTaskVersionRow.status == "published", PublishedTaskRow.class_id.in_(all_aliases),
+                   & (TaskClaimRow.user_id == ctx.user_id) & or_(*claim_scopes))
+        .where(or_(*lesson_scopes), LessonRow.tenant_id == ctx.tenant_id,
+               LessonTaskVersionRow.status == "published",
                PublishedTaskRow.tenant_id == ctx.tenant_id,
                or_(PublishedTaskRow.status == "published", PublishedTaskRow.status.is_(None)))
         .order_by(LessonRow.project_id, LessonRow.sequence_no, LessonRow.lesson_id,
                   LessonTaskVersionRow.revision_no.desc()))
+    if lesson_id is not None:
+        statement = statement.where(LessonRow.lesson_id == lesson_id)
+
     grouped = {}
-    seen = {}
+    seen = set()
     for lesson, revision, task, claim, deck_id in session.execute(statement):
-        names = aliases_by_project.get(lesson.project_id)
-        if names is None:
+        if lesson.lesson_id in seen:
             continue
-        if (lesson.class_id not in names or revision.class_id not in names
-                or task.class_id not in names):
-            continue
-        if claim is not None and claim.class_id not in names:
-            claim = None
-        visited = seen.setdefault(lesson.project_id, set())
-        if lesson.lesson_id in visited:
-            continue
-        visited.add(lesson.lesson_id)
+        seen.add(lesson.lesson_id)
         grouped.setdefault(lesson.project_id, []).append(
             _entry(lesson, revision, task, claim, deck_id))
     return grouped

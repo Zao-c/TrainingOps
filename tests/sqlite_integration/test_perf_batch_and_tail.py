@@ -32,7 +32,7 @@ from src.persistence.db import init_db, make_engine, make_session_factory
 from src.persistence.learning_models import CoursewareRow, ReadingRow
 from src.persistence.models import (
     CourseProjectRow, EnrollmentRow, LessonRow, LessonTaskVersionRow,
-    PublishedTaskRow,
+    PublishedTaskRow, TaskClaimRow,
 )
 from src.teaching.student_learning import (
     _batch_lesson_entries, lesson_entries, read_learning,
@@ -370,3 +370,54 @@ def test_recent_trace_peak_memory_is_bounded_on_50k_lines(tmp_path):
                            trace_path=str(tmp_path / "nope.jsonl"),
                            demo_sessions={}, extended=None, json_response=None)
     assert missing.recent_trace(10) == []
+
+
+@pytest.mark.parametrize("foreign_row", ["lesson", "revision", "task", "claim"])
+def test_shared_lesson_query_preserves_per_course_scope(factory, foreign_row):
+    engine, sessions = factory
+    ctx = _context((CLASS_VISIBLE, CLASS_HIDDEN))
+    with sessions() as session:
+        session.add(EnrollmentRow(user_id=STUDENT, class_id=CLASS_HIDDEN,
+                                  role="student", tenant_id=TENANT))
+        project = session.scalar(select(CourseProjectRow).where(
+            CourseProjectRow.project_id == "CP-PERF-000"))
+        project.class_id = "CLASS-SYN-BUS-1"
+        lesson = session.scalar(select(LessonRow).where(
+            LessonRow.lesson_id == "LS-PERF-000-1"))
+        revision = session.scalar(select(LessonTaskVersionRow).where(
+            LessonTaskVersionRow.task_version_id == "TV-PERF-000-1-2"))
+        task = session.scalar(select(PublishedTaskRow).where(
+            PublishedTaskRow.task_version_id == "TV-PERF-000-1-2"))
+        claim = TaskClaimRow(
+            claim_id="CLAIM-PERF-SCOPE", operation_id="OP-PERF-SCOPE",
+            user_id=STUDENT, tenant_id=TENANT, class_id=CLASS_VISIBLE,
+            task_version_id=task.task_version_id, published_task_id=task.published_task_id,
+            training_run_id="RUN-PERF-SCOPE", status="claimed", claimed_at="2026-01-03")
+        session.add(claim)
+        {"lesson": lesson, "revision": revision, "task": task, "claim": claim}[foreign_row].class_id = CLASS_HIDDEN
+        session.commit()
+
+    with sessions() as session:
+        projects = list(session.scalars(select(CourseProjectRow).where(
+            CourseProjectRow.tenant_id == TENANT)))
+        with _count_sql(engine) as statements:
+            grouped = _batch_lesson_entries(session, ctx, projects)
+        assert len(statements) == 1
+        assert len(grouped["CP-PERF-900"]) == 2
+        project = next(p for p in projects if p.project_id == "CP-PERF-000")
+        entries = grouped[project.project_id]
+        assert entries == lesson_entries(session, ctx, project)
+        filtered = lesson_entries(session, ctx, project, "LS-PERF-000-1")
+        if foreign_row == "lesson":
+            assert [e["lesson_id"] for e in entries] == ["LS-PERF-000-2"]
+            assert filtered == []
+        else:
+            assert len(entries) == 2 and filtered == entries[:1]
+            assert entries[0]["task"]["state"] == "not_started"
+            assert entries[0]["task"]["revision"] == (2 if foreign_row == "claim" else 1)
+
+    home = read_learning(sessions, ctx)
+    assert len(home["courses"]) == 2
+    for summary in home["courses"]:
+        detail = read_learning(sessions, ctx, summary["project_id"])
+        assert summary["progress"] == detail["progress"]
