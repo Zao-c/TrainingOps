@@ -138,7 +138,7 @@ def test_finalize_does_not_overwrite_cancel(env):
     assert view["status"] == "cancelled"
 
     # 再跑一次收尾（幂等重试路径）：不得把 cancelled 改回 published。
-    env["coord"]._mark_committed("OP-TA35-W2", out["booking_ids"],
+    env["coord"].receipts.mark_committed("OP-TA35-W2", out["booking_ids"],
                                  out["published_task_version_id"])
 
     after = env["plans"].get_plan(env["teacher"], pid)

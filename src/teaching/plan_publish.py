@@ -40,36 +40,23 @@ WP03-A 只持久化了「教师批了哪一版」，没有真的落任何东西�
 """
 from __future__ import annotations
 
-import json
 from contextlib import contextmanager
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.orm import sessionmaker
 
 from src.contracts import ContractError, FailCode, TrustedContext
 from src.shared.ids import new_business_id
-from src.shared.timeutil import now_iso_utc
-from src.persistence.models import (
-    PlanPublishReceiptRow, PlanRevisionRow, PlanRow,
-    PublishedTaskRow, TeacherDecisionRow,
-)
+from src.persistence.models import PlanRevisionRow, PlanRow, PublishedTaskRow
 
 from src.teaching.plan_bookings import PlanBookings
 from src.teaching.plan_content import PlanContent
-
-# ---- 回执状态（冻结字符串，验收按此断言）----
-RECEIPT_PENDING = "pending"
-RECEIPT_PARTIAL = "partial"
-RECEIPT_COMMITTED = "committed"
-RECEIPT_FAILED = "failed"
-#: 补偿态：已发布的写入被回收（预约取消、占用释放）。
-RECEIPT_COMPENSATED = "compensated"
-
-# ---- 步骤名（冻结；steps_json 里存的就是这些）----
-STEP_BOOKING = "business_booking"
-STEP_PUBLISH = "core_publish"
-
+from src.teaching.publish_receipts import (
+    PublishReceipts, decode_list, require_plan_scope,
+    RECEIPT_PENDING, RECEIPT_PARTIAL, RECEIPT_COMMITTED, RECEIPT_FAILED,
+    RECEIPT_COMPENSATED, STEP_BOOKING, STEP_PUBLISH,
+)
 
 class _CancelledBeforePublish(Exception):
     """事务内的业务结局：方案在核心写入前已被取消。
@@ -83,18 +70,6 @@ class _CancelledBeforePublish(Exception):
         super().__init__(message)
         self.message = message
         self.detail = detail or {}
-
-
-def _now() -> str:
-    return now_iso_utc()
-
-
-def _loads(raw: str, fallback):
-    try:
-        value = json.loads(raw or "null")
-    except (TypeError, ValueError):
-        return fallback
-    return value if isinstance(value, type(fallback)) else fallback
 
 
 class PlanPublishCoordinator:
@@ -120,56 +95,17 @@ class PlanPublishCoordinator:
             publish_service = PublishService(core_session_factory)
         self.publish_service = publish_service
         self.content = PlanContent(core_session_factory, publish_service)
+        self.receipts = PublishReceipts(core_session_factory)
 
     # 保留既有子键接口，具体规则由预约模块维护。
     booking_child_key = staticmethod(PlanBookings.booking_child_key)
     HOLDING_STATUSES = PlanBookings.HOLDING_STATUSES
 
-    # ------------------------------------------------------------------
-    # 回执读写（core 库）
-    # ------------------------------------------------------------------
-    @staticmethod
-    def _require_plan_scope(ctx: TrustedContext, plan: PlanRow) -> None:
-        if not ctx.is_teacher() or not ctx.has_class(plan.class_id):
-            raise ContractError(FailCode.FAIL_AUTHZ,
-                                "class_id is not in the teacher class_scope_ids")
-
-    def _load_authorized_receipt(self, session: Session, ctx: TrustedContext,
-                                 operation_id: str, plan_id: str = ""):
-        """读回执及所属方案，并在任何读写动作前校验教师作用域。"""
-        receipt = session.execute(select(PlanPublishReceiptRow).where(
-            PlanPublishReceiptRow.operation_id == operation_id
-        )).scalars().first()
-        if receipt is None or (plan_id and receipt.plan_id != plan_id):
-            raise ContractError(FailCode.FAIL_NOT_FOUND,
-                                "unknown operation_id: " + str(operation_id))
-        plan = session.execute(select(PlanRow).where(
-            PlanRow.plan_id == receipt.plan_id
-        )).scalars().first()
-        if plan is None:
-            raise ContractError(FailCode.FAIL_DB,
-                                "receipt points at a missing plan")
-        self._require_plan_scope(ctx, plan)
-        return receipt, plan
-
     def get_receipt(self, ctx: TrustedContext, operation_id: str) -> Dict[str, Any]:
-        """按 operation_id 读取本班发布回执。"""
-        with self.Session() as session:
-            receipt, _ = self._load_authorized_receipt(session, ctx, operation_id)
-            return self._receipt_view(receipt)
+        return self.receipts.get_receipt(ctx, operation_id)
 
     def list_receipts(self, ctx: TrustedContext, plan_id: str) -> List[Dict[str, Any]]:
-        with self.Session() as s:
-            plan = s.execute(select(PlanRow).where(
-                PlanRow.plan_id == plan_id)).scalars().first()
-            if plan is None:
-                raise ContractError(FailCode.FAIL_NOT_FOUND,
-                                    "unknown plan_id: " + str(plan_id))
-            self._require_plan_scope(ctx, plan)
-            rows = s.execute(select(PlanPublishReceiptRow).where(
-                PlanPublishReceiptRow.plan_id == plan_id).order_by(
-                PlanPublishReceiptRow.id)).scalars().all()
-            return [self._receipt_view(r) for r in rows]
+        return self.receipts.list_receipts(ctx, plan_id)
 
     # ------------------------------------------------------------------
     # 主流程
@@ -197,9 +133,9 @@ class PlanPublishCoordinator:
         # TA-30（P1）：此前回执只按 operation_id 字符串回查，于是两份不同方案
         # 复用同一个键时，第二份直接拿到第一份的 committed 回执——回执成了谎话。
         # 命中既有回执时必须逐项比对目标；不一致就拒绝，不落任何写入。
-        existing_op = self._receipt_by_op(op)
+        existing_op = self.receipts.find(op)
         if existing_op is not None:
-            self._assert_receipt_matches(existing_op, plan, rev, decision_id or "")
+            self.receipts.assert_matches(existing_op, plan, rev, decision_id or "")
 
         if fault == "before_receipt":
             raise ContractError(FailCode.FAIL_DB,
@@ -219,14 +155,14 @@ class PlanPublishCoordinator:
         # 客户端恰好传了什么。此前省略 decision_id 时回执留空，事后无法回答
         # "这次发布用的是哪条批准"，那条教师决定也永远显示未提交。
         approved_decision_id = approval.decision_id
-        receipt, replay = self._ensure_receipt(ctx, plan, rev, approved_decision_id, op)
+        receipt, replay = self.receipts.ensure(plan, rev, approved_decision_id, op)
         if replay and (receipt.status or "") == RECEIPT_COMMITTED:
             # 已完成的回执直接返回原结果：重试不该重跑，也不该产生第二组写入。
-            return self._receipt_view(receipt)
+            return self.receipts.view(receipt)
 
-        steps = _loads(receipt.steps_json, [])
-        holds = _loads(rev.holds_json, [])
-        booking_ids = _loads(receipt.booking_ids_json, [])
+        steps = decode_list(receipt.steps_json)
+        holds = decode_list(rev.holds_json)
+        booking_ids = decode_list(receipt.booking_ids_json)
 
         # ---- TA-30：绑定内容漂移必须在**任何写入之前**拦下 ----
         # 放在业务写入之后会出现"先占了资源、再报内容已变"的半成品状态，
@@ -238,7 +174,7 @@ class PlanPublishCoordinator:
         if STEP_BOOKING not in steps:
             def _progress(written: List[str]) -> None:
                 # 已经提交的预约立刻落进回执：后续任何失败都不能让它"消失"。
-                self._update_receipt(op, booking_ids=written)
+                self.receipts.update(op, booking_ids=written)
 
             try:
                 created = self.bookings.write_bookings(
@@ -250,7 +186,7 @@ class PlanPublishCoordinator:
                 # "记了步骤却读不回预约"，永远停在 partial（实测复现）。
                 if holds:
                     steps = steps + [STEP_BOOKING]
-                self._update_receipt(op, steps=steps, booking_ids=booking_ids,
+                self.receipts.update(op, steps=steps, booking_ids=booking_ids,
                                      status=RECEIPT_PENDING)
             except ContractError:
                 # 业务域明确拒绝。此时可能已有部分预约写入（逐笔提交），
@@ -259,17 +195,17 @@ class PlanPublishCoordinator:
                 #   * 一笔都没有 -> failed（干净失败，可直接重试）。
                 written = self.bookings.verified_booking_ids(plan, holds, op)
                 if written:
-                    self._update_receipt(
+                    self.receipts.update(
                         op, booking_ids=written, status=RECEIPT_PARTIAL,
                         last_error="business domain refused part of the batch; "
                                    "%d booking(s) already held" % len(written))
                 else:
-                    self._update_receipt(op, status=RECEIPT_FAILED,
+                    self.receipts.update(op, status=RECEIPT_FAILED,
                                          last_error="business domain refused the booking")
                 raise
             except Exception as exc:  # noqa: BLE001
                 written = self.bookings.verified_booking_ids(plan, holds, op)
-                self._update_receipt(
+                self.receipts.update(
                     op, booking_ids=written,
                     status=RECEIPT_PARTIAL if written else RECEIPT_FAILED,
                     last_error=str(exc)[:400])
@@ -297,7 +233,7 @@ class PlanPublishCoordinator:
             keep_ids = list(verified_now) + [b for b in booking_ids
                                              if b not in verified_now]
             if missing := classes["missing"]:
-                self._update_receipt(
+                self.receipts.update(
                     op, steps=steps, booking_ids=keep_ids,
                     status=RECEIPT_PARTIAL,
                     last_error=("booking ownership incomplete: hold(s) %s have no "
@@ -314,7 +250,7 @@ class PlanPublishCoordinator:
             #   * unverified -> booking_ownership_unverified（记录在，归属不明）
             #   * released   -> booking_hold_not_active（归属在，资源已还回去）
             if classes["unverified"]:
-                self._update_receipt(
+                self.receipts.update(
                     op, steps=steps, booking_ids=keep_ids,
                     status=RECEIPT_PARTIAL,
                     last_error=("booking ownership incomplete: hold(s) %s have a "
@@ -329,7 +265,7 @@ class PlanPublishCoordinator:
                             "missing_hold_indexes": classes["unverified"],
                             "booking_ids": keep_ids})
             if classes["released"]:
-                self._update_receipt(
+                self.receipts.update(
                     op, steps=steps, booking_ids=keep_ids,
                     status=RECEIPT_PARTIAL,
                     last_error=("booking hold(s) %s are no longer occupying the "
@@ -347,10 +283,10 @@ class PlanPublishCoordinator:
             # 核验通过：回执里的预约列表以归属登记为准（同时保留待核查项）。
             if sorted(keep_ids) != sorted(booking_ids):
                 booking_ids = keep_ids
-                self._update_receipt(op, booking_ids=booking_ids)
+                self.receipts.update(op, booking_ids=booking_ids)
         if fault == "after_booking":
             # 业务域已写入并提交，核心域还没动：这是必须被如实报成 partial 的形态。
-            self._update_receipt(op, steps=steps, booking_ids=booking_ids,
+            self.receipts.update(op, steps=steps, booking_ids=booking_ids,
                                  status=RECEIPT_PARTIAL,
                                  last_error="injected fault after business write")
             raise ContractError(FailCode.FAIL_DB,
@@ -373,23 +309,23 @@ class PlanPublishCoordinator:
             # 无内容可发布：按**实际必需**的步骤判定（TA-30 的 P2）。
             # 纯任务方案（既无内容也无占用）在这里没有可做之事，不该永远 partial。
             return self._finish_without_publish(ctx, op, steps, booking_ids,
-                                                _loads(rev.holds_json, []),
+                                                decode_list(rev.holds_json),
                                                 plan=plan, rev=rev)
         if STEP_PUBLISH not in steps:
             try:
                 published_task_version_id = self._publish_task_version(
-                    ctx, plan, rev, op, receipt.created_at or "")
+                    ctx, plan, rev, op)
                 steps = steps + [STEP_PUBLISH]
-                self._update_receipt(op, steps=steps,
+                self.receipts.update(op, steps=steps,
                                      published_task_version_id=published_task_version_id,
                                      status=RECEIPT_PARTIAL)
             except ContractError:
-                self._update_receipt(op, steps=steps, booking_ids=booking_ids,
+                self.receipts.update(op, steps=steps, booking_ids=booking_ids,
                                      status=RECEIPT_PARTIAL,
                                      last_error="core publish refused; bookings kept")
                 raise
             except Exception as exc:  # noqa: BLE001
-                self._update_receipt(op, steps=steps, booking_ids=booking_ids,
+                self.receipts.update(op, steps=steps, booking_ids=booking_ids,
                                      status=RECEIPT_PARTIAL,
                                      last_error=str(exc)[:400])
                 raise ContractError(FailCode.FAIL_DB,
@@ -397,7 +333,7 @@ class PlanPublishCoordinator:
                                     + str(exc)) from None
 
         if fault == "after_publish":
-            self._update_receipt(op, steps=steps, booking_ids=booking_ids,
+            self.receipts.update(op, steps=steps, booking_ids=booking_ids,
                                  status=RECEIPT_PARTIAL,
                                  last_error="injected fault after core publish")
             raise ContractError(FailCode.FAIL_DB,
@@ -431,11 +367,11 @@ class PlanPublishCoordinator:
         仍然不重做已完成的工作：已经记在 steps 里的步骤直接跳过。
         """
         with self.Session() as s:
-            receipt, plan = self._load_authorized_receipt(s, ctx, operation_id, plan_id)
+            receipt, plan = self.receipts.load_authorized(s, ctx, operation_id, plan_id)
             rev = s.execute(select(PlanRevisionRow).where(
                 PlanRevisionRow.revision_id == receipt.revision_id)).scalars().first()
-            steps = _loads(receipt.steps_json, [])
-            booking_ids = _loads(receipt.booking_ids_json, [])
+            steps = decode_list(receipt.steps_json)
+            booking_ids = decode_list(receipt.booking_ids_json)
             status = receipt.status or RECEIPT_PENDING
         if rev is None:
             raise ContractError(FailCode.FAIL_DB,
@@ -452,7 +388,7 @@ class PlanPublishCoordinator:
                 self.content.assert_bound_content_unchanged(session, plan, rev)
         except ContractError as exc:
             detail = exc.detail if isinstance(exc.detail, dict) else {}
-            self._update_receipt(
+            self.receipts.update(
                 operation_id, status=RECEIPT_FAILED,
                 last_error="bound content changed: "
                            + str(detail.get("reason_code", "bound_content_changed")))
@@ -478,7 +414,7 @@ class PlanPublishCoordinator:
                         s, plan_row, rev_row, getattr(receipt, "decision_id", "") or "")
         except ContractError as exc:
             detail = exc.detail if isinstance(exc.detail, dict) else {}
-            self._update_receipt(operation_id, status=RECEIPT_FAILED,
+            self.receipts.update(operation_id, status=RECEIPT_FAILED,
                                  last_error="approval no longer effective: "
                                             + str(detail.get("reason_code", "")))
             raise ContractError(
@@ -486,7 +422,7 @@ class PlanPublishCoordinator:
                 "receipt can no longer be completed: "
                 + str(detail.get("reason_code", "revision_not_effective")),
                 detail=dict(detail, operation_id=operation_id,
-                            booking_ids=_loads(receipt.booking_ids_json, []))) from None
+                            booking_ids=decode_list(receipt.booking_ids_json))) from None
 
         # ---- TA-40 L2（P1-1）：先把「尚未创建」的占用补写出来 ----
         # 验收复现：两笔占用、首笔写入前或首笔提交后进程退出，重建协调器对账时
@@ -494,7 +430,7 @@ class PlanPublishCoordinator:
         # 「缺归属的既有预约」。二者的正确动作完全不同：
         #   * 尚未创建 -> **幂等补写**（子键唯一，重复对账各占用只出现一次）；
         #   * 已创建但缺归属 -> 保留待核查，绝不能凭回执的 ID 去释放猜出来的记录。
-        holds = _loads(rev.holds_json, [])
+        holds = decode_list(rev.holds_json)
         if holds:
             classes = self.bookings.classify_holds(plan, holds, operation_id)
             if classes["missing"]:
@@ -507,9 +443,9 @@ class PlanPublishCoordinator:
                                           if b not in found_now]
             if sorted(keep_ids) != sorted(booking_ids):
                 booking_ids = keep_ids
-                self._update_receipt(operation_id, booking_ids=booking_ids)
+                self.receipts.update(operation_id, booking_ids=booking_ids)
             if classes["missing"] or classes["unverified"] or classes["released"]:
-                self._update_receipt(
+                self.receipts.update(
                     operation_id, steps=steps, booking_ids=booking_ids,
                     status=RECEIPT_PARTIAL,
                     last_error=("booking hold(s) not usable: missing=%s "
@@ -521,7 +457,7 @@ class PlanPublishCoordinator:
             # 所有占用均已读回并核验，直接记录完成步骤。
             if STEP_BOOKING not in steps:
                 steps = steps + [STEP_BOOKING]
-                self._update_receipt(operation_id, steps=steps, booking_ids=booking_ids)
+                self.receipts.update(operation_id, steps=steps, booking_ids=booking_ids)
 
         if rev.task_version_id and STEP_PUBLISH not in steps:
             # ---- TA-33（P1）：先尝试**读回已发布事实**，再决定是否补写 ----
@@ -531,36 +467,30 @@ class PlanPublishCoordinator:
             already = self.content.find_published_by_task(plan, rev, operation_id)
             if already:
                 steps = steps + [STEP_PUBLISH]
-                self._update_receipt(operation_id, steps=steps,
+                self.receipts.update(operation_id, steps=steps,
                                      published_task_version_id=already)
             else:
-                created_at = ""
-                with self.Session() as _s:
-                    _r = _s.execute(select(PlanPublishReceiptRow).where(
-                        PlanPublishReceiptRow.operation_id == operation_id)).scalars().first()
-                    created_at = (_r.created_at if _r is not None else "") or ""
-                published = self._publish_task_version(ctx, plan, rev, operation_id,
-                                                       created_at)
+                published = self._publish_task_version(ctx, plan, rev, operation_id)
                 steps = steps + [STEP_PUBLISH]
-                self._update_receipt(operation_id, steps=steps,
+                self.receipts.update(operation_id, steps=steps,
                                      published_task_version_id=published)
         return self._reconcile(ctx, operation_id)
 
     def _reconcile(self, ctx: TrustedContext, operation_id: str) -> Dict[str, Any]:
         with self.Session() as s:
-            receipt, plan = self._load_authorized_receipt(s, ctx, operation_id)
+            receipt, plan = self.receipts.load_authorized(s, ctx, operation_id)
             rev = s.execute(select(PlanRevisionRow).where(
                 PlanRevisionRow.revision_id == receipt.revision_id)).scalars().first()
             if rev is None:
                 raise ContractError(FailCode.FAIL_DB,
                                     "receipt points at a missing plan/revision")
-            steps = _loads(receipt.steps_json, [])
-            booking_ids = _loads(receipt.booking_ids_json, [])
+            steps = decode_list(receipt.steps_json)
+            booking_ids = decode_list(receipt.booking_ids_json)
             published = receipt.published_task_version_id or ""
 
         # ---- 业务域读回：按 owner + operation_id 找回预约 ----
         # 只有"这一步本来应该发生"（修订确有占用）时才要求读回。
-        holds = _loads(rev.holds_json, [])
+        holds = decode_list(rev.holds_json)
         needs_booking_any = bool(holds)
         # ---- TA-40（P1）：归属校验**不依赖**"回执是否记了步骤" ----
         # 验收复现：回执已记 business_booking 时，下面这个 if 的条件虽然成立，
@@ -575,7 +505,7 @@ class PlanPublishCoordinator:
             keep_ids = list(found) + [b for b in booking_ids if b not in found]
             missing_idx = classes["missing"]
             if missing_idx:
-                self._update_receipt(
+                self.receipts.update(
                     operation_id, steps=steps, booking_ids=keep_ids,
                     status=RECEIPT_PARTIAL,
                     last_error=("booking ownership incomplete: hold(s) %s "
@@ -585,7 +515,7 @@ class PlanPublishCoordinator:
             # 归属仍然可信（history 可查），但它不再占用资源，不能作为完成的证据。
             blocking = classes["unverified"] + classes["released"]
             if blocking:
-                self._update_receipt(
+                self.receipts.update(
                     operation_id, steps=steps, booking_ids=keep_ids,
                     status=RECEIPT_PARTIAL,
                     last_error=("booking hold(s) not usable: unverified=%s released=%s"
@@ -593,11 +523,11 @@ class PlanPublishCoordinator:
                 return self.get_receipt(ctx, operation_id)
             if found:
                 if sorted(keep_ids) != sorted(booking_ids):
-                    self._update_receipt(operation_id, booking_ids=keep_ids)
+                    self.receipts.update(operation_id, booking_ids=keep_ids)
                 booking_ids = keep_ids
             elif STEP_BOOKING in steps:
                 # 记了步骤却读不回：这是"声称写入但实际没有"的不一致，必须暴露。
-                self._update_receipt(operation_id, status=RECEIPT_PARTIAL,
+                self.receipts.update(operation_id, status=RECEIPT_PARTIAL,
                                      last_error="business step recorded but no booking read back")
                 return self.get_receipt(ctx, operation_id)
 
@@ -615,10 +545,10 @@ class PlanPublishCoordinator:
                 back = self.content.find_published_by_task(plan, rev, operation_id)
             if back:
                 published = back
-                self._update_receipt(operation_id,
+                self.receipts.update(operation_id,
                                      published_task_version_id=published)
             elif STEP_PUBLISH in steps:
-                self._update_receipt(operation_id, status=RECEIPT_PARTIAL,
+                self.receipts.update(operation_id, status=RECEIPT_PARTIAL,
                                      last_error="publish step recorded but no revision read back")
                 return self.get_receipt(ctx, operation_id)
 
@@ -631,9 +561,9 @@ class PlanPublishCoordinator:
         both = have_booking and have_publish
         if both:
             # 两域都读回：这才允许报告成功，并把决定行标记为已提交。
-            self._mark_committed(operation_id, booking_ids, published)
+            self.receipts.mark_committed(operation_id, booking_ids, published)
         else:
-            self._update_receipt(operation_id, steps=steps,
+            self.receipts.update(operation_id, steps=steps,
                                  booking_ids=booking_ids,
                                  published_task_version_id=published,
                                  status=RECEIPT_PARTIAL)
@@ -659,10 +589,10 @@ class PlanPublishCoordinator:
         重复调用是幂等的：已经取消的预约保持 cancelled，不会二次释放。
         """
         with self.Session() as s:
-            receipt, plan = self._load_authorized_receipt(s, ctx, operation_id, plan_id)
-            booking_ids = _loads(receipt.booking_ids_json, [])
+            receipt, plan = self.receipts.load_authorized(s, ctx, operation_id, plan_id)
+            booking_ids = decode_list(receipt.booking_ids_json)
             published = receipt.published_task_version_id or ""
-            steps = _loads(receipt.steps_json, [])
+            steps = decode_list(receipt.steps_json)
             plan_status = plan.status or ""
             approved_no = int(getattr(plan, "approved_revision_no", 0) or 0)
             rev = s.execute(select(PlanRevisionRow).where(
@@ -681,7 +611,7 @@ class PlanPublishCoordinator:
         verified: List[str] = []
         if rev is not None:
             verified = self.bookings.verified_booking_ids(
-                plan, _loads(rev.holds_json, []), operation_id)
+                plan, decode_list(rev.holds_json), operation_id)
         # ---- TA-39（P2）：待核查的 ID 必须**持久保留** ----
         # 验收复现：首次补偿把"已验证"写回回执，未验证的那笔就从列表里消失了；
         # 再次补偿时 unverified_booking_ids 变成空，教师再也看不到还有哪些
@@ -692,7 +622,7 @@ class PlanPublishCoordinator:
             keep = verified + unverified
             if sorted(keep) != sorted(booking_ids):
                 booking_ids = keep
-                self._update_receipt(operation_id, booking_ids=booking_ids)
+                self.receipts.update(operation_id, booking_ids=booking_ids)
 
         from src.teaching.plan import PLAN_CANCELLED, PLAN_REJECTED
         # ---- TA-32（P1）：只有**已撤销**的方案才能补偿 ----
@@ -729,7 +659,7 @@ class PlanPublishCoordinator:
         # 因歧义判据全部跳过；补偿于是对空列表报 compensated，设备仍被占着。
         # 判据必须回到**修订本身**：它声称有多少条占用，就必须找到并释放多少条。
         # 只有"这次从未占用"（修订没有 holds）才允许空集合即完成。
-        expected_holds = _loads(rev.holds_json, []) if rev is not None else []
+        expected_holds = decode_list(rev.holds_json) if rev is not None else []
         missing = max(0, len(expected_holds) - len(released) - len(failed))
         if failed or missing or unverified:
             reason_parts = ["%s:%s" % (f["booking_id"], f["reason"]) for f in failed]
@@ -739,12 +669,12 @@ class PlanPublishCoordinator:
                 # TA-38：回执里有、但归属登记里没有的预约 —— 保留并明确报告。
                 reason_parts.append("%d receipt id(s) unverified: %s"
                                     % (len(unverified), ",".join(unverified))[:200])
-            self._update_receipt(
+            self.receipts.update(
                 operation_id, status=RECEIPT_PARTIAL,
                 last_error=("compensation incomplete: %d released, %s"
                             % (len(released), ", ".join(reason_parts)))[:400])
         else:
-            self._update_receipt(
+            self.receipts.update(
                 operation_id, status=RECEIPT_COMPENSATED,
                 last_error="compensated; %d released" % len(released))
         out = self.get_receipt(ctx, operation_id)
@@ -781,7 +711,7 @@ class PlanPublishCoordinator:
             if plan is None:
                 raise ContractError(FailCode.FAIL_NOT_FOUND,
                                     "unknown plan_id: " + str(plan_id))
-            self._require_plan_scope(ctx, plan)
+            require_plan_scope(ctx, plan)
             rev = s.execute(select(PlanRevisionRow).where(
                 PlanRevisionRow.plan_id == plan_id,
                 PlanRevisionRow.revision_no == int(revision_no))).scalars().first()
@@ -809,8 +739,8 @@ class PlanPublishCoordinator:
         except ContractError as exc:
             detail = exc.detail if isinstance(exc.detail, dict) else {}
             reason = str(detail.get("reason_code", "revision_not_effective"))
-            held = self._receipt_booking_ids(op)
-            self._update_receipt(
+            held = self.receipts.booking_ids(op)
+            self.receipts.update(
                 op, status=RECEIPT_PARTIAL,
                 last_error="revoked during publish: " + reason)
             raise ContractError(
@@ -819,12 +749,6 @@ class PlanPublishCoordinator:
                 detail={"reason_code": reason, "operation_id": op,
                         "booking_ids": held,
                         "stopped_at_state": "partial"}) from None
-
-    def _receipt_booking_ids(self, op: str) -> List[str]:
-        with self.Session() as s:
-            row = s.execute(select(PlanPublishReceiptRow).where(
-                PlanPublishReceiptRow.operation_id == op)).scalars().first()
-            return _loads(row.booking_ids_json, []) if row is not None else []
 
     @contextmanager
     def _guarded_core_publish(self, plan_id: str, revision_id: str, op: str,
@@ -844,7 +768,7 @@ class PlanPublishCoordinator:
             status = plan_row.status or ""
             if status in ("cancelled", "rejected") or not int(
                     getattr(plan_row, "approved_revision_no", 0) or 0):
-                held = self._receipt_booking_ids(op)
+                held = self.receipts.booking_ids(op)
                 raise _CancelledBeforePublish(
                     "plan was cancelled before publication could commit",
                     detail={"reason_code": "plan_cancelled",
@@ -866,7 +790,7 @@ class PlanPublishCoordinator:
             s.commit()
         except _CancelledBeforePublish as exc:
             s.rollback()
-            self._update_receipt(
+            self.receipts.update(
                 op, status=RECEIPT_PARTIAL,
                 last_error="cancelled before core publish; nothing exposed")
             raise ContractError(FailCode.FAIL_BUSINESS_VALIDATION,
@@ -882,32 +806,6 @@ class PlanPublishCoordinator:
         finally:
             session.__exit__(None, None, None)
 
-    def _receipt_by_op(self, op: str):
-        with self.Session() as s:
-            return s.execute(select(PlanPublishReceiptRow).where(
-                PlanPublishReceiptRow.operation_id == op)).scalars().first()
-
-    def _assert_receipt_matches(self, receipt, plan, rev, decision_id: str) -> None:
-        """命中既有回执时，必须确认它属于同一个目标。"""
-        mismatch = ""
-        if (receipt.plan_id or "") != (plan.plan_id or ""):
-            mismatch = "plan_mismatch"
-        elif (receipt.revision_id or "") != (rev.revision_id or ""):
-            mismatch = "revision_mismatch"
-        elif decision_id and (receipt.decision_id or "") != decision_id:
-            mismatch = "decision_mismatch"
-        if mismatch:
-            raise ContractError(
-                FailCode.FAIL_BUSINESS_VALIDATION,
-                "operation_id is already bound to a different publish target: " + mismatch,
-                detail={"reason_code": "operation_id_target_mismatch",
-                        "mismatch": mismatch,
-                        "bound_plan_id": receipt.plan_id or "",
-                        "bound_revision_no": int(receipt.revision_no or 0),
-                        "bound_decision_id": receipt.decision_id or "",
-                        "requested_plan_id": plan.plan_id,
-                        "requested_revision_no": int(rev.revision_no or 0)})
-
     def _finish_without_publish(self, ctx: TrustedContext, op: str,
                                 steps: List[str], booking_ids: List[str],
                                 holds: List[Dict[str, Any]],
@@ -916,8 +814,8 @@ class PlanPublishCoordinator:
         """只有资源安排、没有任务内容的方案：业务域读回即完成。"""
         needs_booking = bool(holds)
         if not needs_booking:
-            self._mark_committed(op, [], "")
-            self._update_receipt(op, status=RECEIPT_COMMITTED,
+            self.receipts.mark_committed(op, [], "")
+            self.receipts.update(op, status=RECEIPT_COMMITTED,
                                  published_task_version_id="")
             return self.get_receipt(ctx, op)
         # TA-40（P1）：逐项核验归属，未登记的 ID 不算数。
@@ -926,7 +824,7 @@ class PlanPublishCoordinator:
             verified = self.bookings.verified_booking_ids(plan, holds, op)
             missing_idx = self.bookings.missing_hold_indexes(holds, op, verified)
             if missing_idx:
-                self._update_receipt(
+                self.receipts.update(
                     op, steps=steps, booking_ids=verified,
                     status=RECEIPT_PARTIAL,
                     last_error=("booking ownership incomplete: hold(s) %s have no "
@@ -935,18 +833,17 @@ class PlanPublishCoordinator:
         else:
             verified = booking_ids
         if verified and STEP_BOOKING in steps:
-            self._mark_committed(op, verified, "")
-            self._update_receipt(op, status=RECEIPT_COMMITTED,
+            self.receipts.mark_committed(op, verified, "")
+            self.receipts.update(op, status=RECEIPT_COMMITTED,
                                  published_task_version_id="")
             return self.get_receipt(ctx, op)
-        self._update_receipt(op, steps=steps, booking_ids=verified,
+        self.receipts.update(op, steps=steps, booking_ids=verified,
                              status=RECEIPT_PARTIAL,
                              last_error="business step recorded but no booking read back")
         return self.get_receipt(ctx, op)
 
     def _publish_task_version(self, ctx: TrustedContext, plan: PlanRow,
-                              rev: PlanRevisionRow, op: str,
-                              receipt_created_at: str = "") -> str:
+                              rev: PlanRevisionRow, op: str) -> str:
         """在受保护的核心事务中登记正式版本。"""
         if not rev.task_version_id:
             return ""
@@ -963,105 +860,6 @@ class PlanPublishCoordinator:
                                 "unknown task_version_id: " + str(task_version_id))
         return str(row.task_id)
 
-    def _ensure_receipt(self, ctx: TrustedContext, plan: PlanRow,
-                        rev: PlanRevisionRow, decision_id: str,
-                        op: str) -> Tuple[PlanPublishReceiptRow, bool]:
-        """登记回执；已存在则返回既有行并标记 replay。"""
-        with self.Session() as s:
-            existing = s.execute(select(PlanPublishReceiptRow).where(
-                PlanPublishReceiptRow.operation_id == op)).scalars().first()
-            if existing is not None:
-                return existing, True
-            now = _now()
-            row = PlanPublishReceiptRow(
-                operation_id=op, plan_id=plan.plan_id,
-                revision_no=int(rev.revision_no), revision_id=rev.revision_id,
-                decision_id=decision_id or "", class_id=plan.class_id,
-                status=RECEIPT_PENDING, booking_ids_json="[]",
-                published_task_version_id="", last_error="", steps_json="[]",
-                created_at=now, updated_at=now)
-            try:
-                s.add(row)
-                s.commit()
-            except Exception:
-                s.rollback()
-                again = s.execute(select(PlanPublishReceiptRow).where(
-                    PlanPublishReceiptRow.operation_id == op)).scalars().first()
-                if again is not None:
-                    return again, True
-                raise
-            return row, False
-
-    def _update_receipt(self, op: str, **fields) -> None:
-        with self.Session() as s:
-            row = s.execute(select(PlanPublishReceiptRow).where(
-                PlanPublishReceiptRow.operation_id == op)).scalars().first()
-            if row is None:
-                return
-            if "steps" in fields:
-                row.steps_json = json.dumps(list(fields.pop("steps")), ensure_ascii=False)
-            if "booking_ids" in fields:
-                row.booking_ids_json = json.dumps(list(fields.pop("booking_ids")),
-                                                  ensure_ascii=False)
-            for key, value in fields.items():
-                setattr(row, key, value)
-            row.updated_at = _now()
-            s.commit()
-
-    def _mark_committed(self, op: str, booking_ids: List[str],
-                        published: str) -> None:
-        from sqlalchemy import update as _update
-        with self.Session() as s:
-            row = s.execute(select(PlanPublishReceiptRow).where(
-                PlanPublishReceiptRow.operation_id == op)).scalars().first()
-            if row is None:
-                return
-            row.status = RECEIPT_COMMITTED
-            row.booking_ids_json = json.dumps(list(booking_ids), ensure_ascii=False)
-            row.published_task_version_id = published
-            row.last_error = ""
-            row.updated_at = _now()
-            if row.decision_id:
-                s.execute(
-                    _update(TeacherDecisionRow)
-                    .where(
-                        TeacherDecisionRow.decision_id == row.decision_id,
-                        TeacherDecisionRow.decision == "approve",
-                        TeacherDecisionRow.status != "revoked",
-                    )
-                    .values(status="committed", committed=1,
-                            committed_task_version_id=published))
-            from src.teaching.plan import (PLAN_CANCELLED as _CANC,
-                                           PLAN_REJECTED as _REJ,
-                                           PLAN_PUBLISHED as _PUB)
-            s.execute(
-                _update(PlanRow)
-                .where(
-                    PlanRow.plan_id == row.plan_id,
-                    PlanRow.status.notin_((_CANC, _REJ)),
-                    PlanRow.approved_revision_no == int(row.revision_no or 0),
-                )
-                .values(status=_PUB))
-            s.commit()
-
-    @staticmethod
-    def _receipt_view(row: PlanPublishReceiptRow) -> Dict[str, Any]:
-        return {
-            "operation_id": row.operation_id,
-            "plan_id": row.plan_id,
-            "revision_no": int(row.revision_no or 0),
-            "revision_id": row.revision_id,
-            "decision_id": row.decision_id or "",
-            "class_id": row.class_id,
-            "status": row.status or RECEIPT_PENDING,
-            "booking_ids": _loads(row.booking_ids_json, []),
-            "published_task_version_id": row.published_task_version_id or "",
-            "last_error": row.last_error or "",
-            "steps": _loads(row.steps_json, []),
-            "created_at": row.created_at or "",
-            "updated_at": row.updated_at or "",
-        }
-
     def _load_plan_revision(self, ctx: TrustedContext, plan_id: str,
                             revision_no: int):
         from src.contracts.class_ids import canonical
@@ -1071,7 +869,7 @@ class PlanPublishCoordinator:
             if plan is None:
                 raise ContractError(FailCode.FAIL_NOT_FOUND,
                                     "unknown plan_id: " + str(plan_id))
-            self._require_plan_scope(ctx, plan)
+            require_plan_scope(ctx, plan)
             rev = s.execute(select(PlanRevisionRow).where(
                 PlanRevisionRow.plan_id == plan_id,
                 PlanRevisionRow.revision_no == int(revision_no))).scalars().first()

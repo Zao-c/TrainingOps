@@ -37,7 +37,7 @@ from src.contracts import (
 from src.contracts.enums import Role
 from src.persistence.db import init_db, make_engine, make_session_factory
 from src.persistence.models import (
-    LessonTaskVersionRow, PlanPublishReceiptRow, PlanRevisionRow, PlanRow,
+    LessonTaskVersionRow, PlanPublishReceiptRow,
     PublishedTaskRow,
 )
 from src.persistence.seed import SYN, seed_synthetic_p01
@@ -123,12 +123,15 @@ def test_reconcile_backfills_when_no_booking_was_written(env):
     did = _approve(env, pid)
     op = "OP-TA40-EMPTY"
 
-    # 用协调器自己的登记入口制造「只有回执」的状态。
-    with env["core_sf"]() as s:
-        plan = s.execute(select(PlanRow).where(PlanRow.plan_id == pid)).scalars().first()
-        rev = s.execute(select(PlanRevisionRow).where(
-            PlanRevisionRow.plan_id == pid)).scalars().first()
-        env["coord"]._ensure_receipt(env["teacher"], plan, rev, did, op)
+    with pytest.raises(ContractError) as exc:
+        env["coord"].publish_approved_revision(
+            env["teacher"], pid, 1, decision_id=did,
+            operation_id=op, fault="before_first_booking")
+    assert exc.value.fail_code.value == "FAIL_DB"
+    before = env["coord"].get_receipt(env["teacher"], op)
+    assert before["status"] == "failed"
+    assert before["steps"] == []
+    assert before["booking_ids"] == []
 
     with env["bus_sf"]() as s:
         assert s.execute(select(BookingRow)).scalars().all() == []

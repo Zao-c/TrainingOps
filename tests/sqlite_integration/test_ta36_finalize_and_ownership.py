@@ -112,7 +112,7 @@ def test_finalize_respects_newly_approved_revision(env):
 
     # 放行旧回执收尾。
     rec = env["coord"].get_receipt(env["teacher"], "OP-TA36-F2")
-    env["coord"]._mark_committed("OP-TA36-F2", rec["booking_ids"],
+    env["coord"].receipts.mark_committed("OP-TA36-F2", rec["booking_ids"],
                                  rec["published_task_version_id"])
 
     view = env["plans"].get_plan(env["teacher"], pid)
@@ -136,7 +136,7 @@ def test_finalize_does_not_promote_when_new_revision_unapproved(env):
     env["plans"].append_revision(env["teacher"], pid, PlanRevisionInput(
         lesson_id=env["lesson"]["lesson_id"], resource_holds=[_hold("2026-12-05")]))
     rec = env["coord"].get_receipt(env["teacher"], "OP-TA36-F3")
-    env["coord"]._mark_committed("OP-TA36-F3", rec["booking_ids"],
+    env["coord"].receipts.mark_committed("OP-TA36-F3", rec["booking_ids"],
                                  rec["published_task_version_id"])
 
     view = env["plans"].get_plan(env["teacher"], pid)
