@@ -11,9 +11,11 @@ route is reused; the proposal payload distinguishes the bounded context.
 from __future__ import annotations
 from typing import Any, Dict
 
+from sqlalchemy.exc import SQLAlchemyError
+
 from src.contracts import ConfirmAction, ContractError, FailCode
 from src.tools.runtime import ToolRuntime
-from .state import AgentState, info, with_info, error_patch as _error
+from .state import AgentState, info, with_info, error_patch as _error, write_readback_patch
 from .confirmation import confirm_proposal
 
 PAYLOAD_KEY = "anomaly_payload"
@@ -101,15 +103,17 @@ def make_anomaly_validate_and_commit(service, runtime: ToolRuntime):
 
 
 def make_anomaly_read_after_write(service, runtime: ToolRuntime):
-    """NODE NAME = read_after_write. Independent readback by operation_id (F06)."""
+    """Read back the committed report by its operation ID."""
     def read_after_write(state: AgentState) -> Dict[str, Any]:
         w = info(state, "write_output") or {}
-        op = w.get("operation_id") or ""
-        found = service.find_by_operation_id(op) if op else None
-        hit = bool(found) and found.get("operation_id") == op
-        return with_info(state, readback=found, readback_found=hit,
-                         answer=("已保存并从业务库读回：record_id=" + str(w.get("record_id"))
-                                 + "，status=" + str(w.get("status"))
-                                 + "，created=" + str(w.get("created"))
-                                 + "，读回命中=" + str(hit)))
+        op = w.get("operation_id")
+        try:
+            found = service.find_by_operation_id(op) if op else None
+        except ContractError as exc:
+            return write_readback_patch(state, None, False, error_code=exc.fail_code)
+        except SQLAlchemyError:
+            return write_readback_patch(state, None, False)
+        hit = bool(found and found["operation_id"] == op
+                   and found["record_id"] == w.get("record_id"))
+        return write_readback_patch(state, found, hit)
     return read_after_write

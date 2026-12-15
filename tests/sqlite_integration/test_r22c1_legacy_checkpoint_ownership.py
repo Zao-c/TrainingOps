@@ -544,3 +544,74 @@ def test_a10_r22c0_cross_user_checks_still_hold(server):
     st, b = _resume(base, SA, tid, "CONFIRM")
     assert st == 200 and b["ok"] is True and b["created"] is True
     assert b["difficulty_count"] == 1
+
+
+@pytest.mark.parametrize("kind", ["difficulty", "anomaly"])
+@pytest.mark.parametrize("fault", ["missing", "wrong_record", "db_error"])
+def test_committed_write_survives_readback_failure(server, monkeypatch, kind, fault):
+    from sqlalchemy.exc import SQLAlchemyError
+    from src.agent.runner import make_anomaly_service
+
+    base, app = server
+    tid = "T-READBACK-FAIL"
+    message = ANOMALY_MSG if kind == "anomaly" else DIFFICULTY_MSG
+    status, started = _start(base, SA, tid, message=message)
+    assert status == 200 and started["next"] == ["human_confirm"]
+    before = _counts(app)
+    runtime = app._runtime(_ctx_of(app, "U-SYN-A"))
+    anomaly = make_anomaly_service(app.db_path) if kind == "anomaly" else None
+    op = _proposal_snapshot(app, tid)["operation_id"]
+
+    with monkeypatch.context() as patch:
+        if kind == "difficulty":
+            read_progress = runtime.repo.get_training_progress
+
+            def readback(ctx, run_id):
+                actual = read_progress(ctx, run_id)
+                records = [d for d in actual.unresolved_difficulties if d.operation_id == op]
+                assert len(records) == 1
+                if fault == "db_error":
+                    raise SQLAlchemyError("readback unavailable")
+                if fault == "wrong_record":
+                    records = [records[0].model_copy(update={"record_id": "WRONG-RECORD"})]
+                else:
+                    records = []
+                return actual.model_copy(update={"unresolved_difficulties": records})
+
+            patch.setattr(runtime.repo, "get_training_progress", readback)
+        else:
+            read_report = anomaly.find_by_operation_id
+
+            def readback(operation_id):
+                actual = read_report(operation_id)
+                assert actual and actual["operation_id"] == op
+                if fault == "db_error":
+                    raise SQLAlchemyError("readback unavailable")
+                if fault == "wrong_record":
+                    return dict(actual, record_id="WRONG-RECORD")
+                return None
+
+            patch.setattr(anomaly, "find_by_operation_id", readback)
+
+        with make_checkpointer(app.ckpt_path) as cp:
+            graph = build_graph(runtime, checkpointer=cp, router=DeterministicRouter(),
+                                write_kind=kind, anomaly_service=anomaly)
+            cfg = {"configurable": {"thread_id": tid}}
+            result = graph.invoke(Command(resume={"confirm_action": "CONFIRM"}), cfg)
+            assert graph.get_state(cfg).next == ()
+
+    info = result["node_exec_info"]
+    assert result["error_code"] == "FAIL_DB"
+    assert info["write_output"]["created"] is True
+    assert info["readback_found"] is False
+    assert "写入已提交，独立读回待核验" in info["answer"]
+    if kind == "difficulty":
+        saved = runtime.repo.find_by_operation_id(op)
+        assert saved.record_id == info["write_output"]["record_id"]
+        assert _counts(app) == dict(before, difficulty=before["difficulty"] + 1,
+                                   audit=before["audit"] + 1)
+    else:
+        saved = anomaly.find_by_operation_id(op)
+        assert saved["record_id"] == info["write_output"]["record_id"]
+        assert _counts(app) == dict(before, anomaly_reports=before["anomaly_reports"] + 1,
+                                   anomaly_audits=before["anomaly_audits"] + 1)

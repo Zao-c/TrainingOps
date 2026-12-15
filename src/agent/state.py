@@ -7,7 +7,7 @@ whole course materials or sensitive document bodies.
 from __future__ import annotations
 from typing import Any, Dict, List, Optional, TypedDict
 
-from src.contracts import ContractError
+from src.contracts import ContractError, FailCode
 
 
 class AgentState(TypedDict, total=False):
@@ -36,4 +36,20 @@ def error_patch(state: AgentState, exc: ContractError) -> Dict[str, Any]:
     patch = with_info(state, answer=("操作未完成（" + exc.fail_code.value + "）：" + exc.message))
     patch["error_code"] = exc.fail_code.value
     patch["evidence_refs"] = []
+    return patch
+
+
+def write_readback_patch(state: AgentState, readback: Any, found: bool,
+                         *, error_code: FailCode = FailCode.FAIL_DB) -> Dict[str, Any]:
+    """Report the write result separately from independent readback."""
+    w = info(state, "write_output") or {}
+    prefix = "已保存并从业务库读回：" if found else "写入已提交，独立读回待核验："
+    status = w.get("status")
+    answer = (prefix + "record_id=" + str(w.get("record_id"))
+              + "，status=" + str(getattr(status, "value", status))
+              + "，created=" + str(w.get("created"))
+              + "，读回命中=" + str(found))
+    patch = with_info(state, readback=readback, readback_found=found, answer=answer)
+    if not found:
+        patch["error_code"] = error_code.value
     return patch

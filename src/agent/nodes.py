@@ -6,12 +6,14 @@ only; the write is performed by a deterministic route + business service.
 from __future__ import annotations
 from typing import Any, Dict
 
+from sqlalchemy.exc import SQLAlchemyError
+
 from src.contracts import (
     ContractError, FailCode, Intent, ConfirmAction, Proposal, DifficultyStatus,
 )
 from src.tools import dispatch, route_confirm_action
 from src.tools.runtime import ToolRuntime
-from .state import AgentState, info, with_info, error_patch as _error
+from .state import AgentState, info, with_info, error_patch as _error, write_readback_patch
 from .intent_rules import DeterministicRouter
 from .knowledge_nodes import make_ask_step_knowledge, make_verify_citations
 from .confirmation import confirm_proposal
@@ -285,16 +287,15 @@ def make_read_after_write(runtime: ToolRuntime):
         try:
             out = dispatch(runtime, "get_training_progress", {
                 "training_run_id": state.get("training_run_id") or ""}, called_by_model=True)
-            w = info(state, "write_output") or {}
-            found = any(d["operation_id"] == w.get("operation_id")
-                        for d in out["unresolved_difficulties"])
-            return with_info(state, readback=out, readback_found=found,
-                             answer=("已保存并从业务库读回：record_id=" + str(w.get("record_id"))
-                                     + "，status=" + str(getattr(w.get("status"), "value", w.get("status")))
-                                     + "，created=" + str(w.get("created"))
-                                     + "，读回命中=" + str(found)))
         except ContractError as exc:
-            return _error(state, exc)
+            return write_readback_patch(state, None, False, error_code=exc.fail_code)
+        except SQLAlchemyError:
+            return write_readback_patch(state, None, False)
+        w = info(state, "write_output") or {}
+        found = any(d["operation_id"] == w.get("operation_id")
+                    and d["record_id"] == w.get("record_id")
+                    for d in out["unresolved_difficulties"])
+        return write_readback_patch(state, out, found)
     return read_after_write
 
 
