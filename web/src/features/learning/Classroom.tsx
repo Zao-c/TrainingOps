@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, Button, Drawer, Empty, Input, Modal, Tabs } from 'antd';
 import { ArrowLeftOutlined, FullscreenOutlined, LeftOutlined, CommentOutlined, RightOutlined } from '@ant-design/icons';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useBlocker, useParams, useSearchParams } from 'react-router-dom';
 import { api, ApiError, type ClassroomData, type Lesson } from '../../api/client';
 import { practice } from '../../api/practice';
 import { useResource } from '../../app/useResource';
@@ -10,9 +10,6 @@ import { CitationPanel } from '../assistant/CitationPanel';
 import { classroomPath, coursePath, Loading, ReadError } from './components';
 
 type Update = { page: number; revision: number; note?: string };
-
-// 与 main.tsx 中 BrowserRouter 的 basename 保持一致，用于把锚点 href 还原成路由路径。
-const APP_BASE = '/app';
 
 export default function Classroom({ recheckSession }: { recheckSession: () => Promise<void> }) {
   const { projectId = '', lessonId = '' } = useParams();
@@ -26,47 +23,6 @@ export default function Classroom({ recheckSession }: { recheckSession: () => Pr
     return { classroom, chapters: course.course.lessons };
   }, [projectId, lessonId]);
   const { result, retry } = useResource(projectId + '/' + lessonId, load);
-  const navigate = useNavigate();
-  const [noteDirty, setNoteDirty] = useState(false);
-  const [leaveTo, setLeaveTo] = useState<string>();
-  // 用户确认放弃时递增，通知 Reader 就地丢弃草稿（Reader 才是脏状态的唯一权威）。
-  const [discardToken, setDiscardToken] = useState(0);
-
-  // 换章、换课或换账号时清空旧的脏状态，避免残留误拦。
-  useEffect(() => { setNoteDirty(false); setLeaveTo(undefined); }, [projectId, lessonId]);
-
-  // 浏览器刷新 / 关闭标签页时阻止静默丢稿。
-  useEffect(() => {
-    if (!noteDirty) return;
-    const warn = (event: BeforeUnloadEvent) => {
-      event.preventDefault();
-      event.returnValue = '';
-    };
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
-  }, [noteDirty]);
-
-  // 切章、切换课程、返回课程或跳去任务页等站内跳转，一律在脏笔记时先确认。
-  useEffect(() => {
-    if (!noteDirty) return;
-    const intercept = (event: Event) => {
-      const click = event as globalThis.MouseEvent;
-      if (click.defaultPrevented || click.button !== 0) return;
-      if (click.metaKey || click.ctrlKey || click.shiftKey || click.altKey) return;
-      const target = click.target instanceof Element ? click.target.closest('a[href]') : null;
-      if (!target) return;
-      if (target.getAttribute('target') === '_blank' || target.hasAttribute('download')) return;
-      const href = target.getAttribute('href') || '';
-      if (!href.startsWith('/')) return;
-      const to = href === APP_BASE ? '/' : href.startsWith(APP_BASE + '/') ? href.slice(APP_BASE.length) : href;
-      event.preventDefault();
-      event.stopPropagation();
-      setLeaveTo(to);
-    };
-    document.addEventListener('click', intercept, true);
-    return () => document.removeEventListener('click', intercept, true);
-  }, [noteDirty]);
-
   if (!result) return <Loading />;
   if ('error' in result) return <ReadError error={result.error} retry={retry} recheckSession={recheckSession} />;
   const { classroom, chapters } = result.data;
@@ -97,23 +53,11 @@ export default function Classroom({ recheckSession }: { recheckSession: () => Pr
       </nav>
       {classroom.pages.length
         ? <Reader key={lessonId} data={classroom} recheckSession={recheckSession}
-          onDirtyChange={setNoteDirty} discardToken={discardToken}
           sourcePage={sourceSlide?.citationId === citation ? sourceSlide.page : undefined} />
         : <div className="surface empty-card"><Empty description="本章暂无课件" />
           <Link to={coursePath(projectId) + '?lesson=' + encodeURIComponent(lessonId)}>查看本章实训任务</Link>
         </div>}
     </div>
-    <Modal open={leaveTo !== undefined} title="当前笔记尚未保存" okText="放弃修改并离开"
-      okButtonProps={{ danger: true }} cancelText="留在本页"
-      onCancel={() => setLeaveTo(undefined)}
-      onOk={() => {
-        const target = leaveTo;
-        setLeaveTo(undefined);
-        setDiscardToken(token => token + 1);
-        if (target) navigate(target);
-      }}>
-      <p>当前笔记尚未保存，是否放弃修改离开？</p>
-    </Modal>
   </>;
 }
 
@@ -143,9 +87,8 @@ function TaskSteps({ task }: { task: Lesson['task'] }) {
   </section>;
 }
 
-function Reader({ data, recheckSession, onDirtyChange, discardToken, sourcePage }:
-  { data: ClassroomData; recheckSession: () => Promise<void>; onDirtyChange: (dirty: boolean) => void;
-    discardToken: number; sourcePage?: number }) {
+function Reader({ data, recheckSession, sourcePage }:
+  { data: ClassroomData; recheckSession: () => Promise<void>; sourcePage?: number }) {
   const [reading, setReading] = useState(data.reading);
   const [draft, setDraft] = useState(data.reading.notes[String(data.reading.page)] || '');
   const [saving, setSaving] = useState(false);
@@ -162,21 +105,20 @@ function Reader({ data, recheckSession, onDirtyChange, discardToken, sourcePage 
   // 冲突后暂存在 pendingNote 里的原稿同样是未落盘内容，离开时也必须受保护。
   const hasUnsavedDraft = isNoteDirty || pendingNote !== undefined;
 
-  useEffect(() => { onDirtyChange(hasUnsavedDraft); }, [hasUnsavedDraft, onDirtyChange]);
+  // 同一课次的引用预览只改变查询参数，Reader 和草稿都保留。
+  const blocker = useBlocker(({ currentLocation, nextLocation }) =>
+    hasUnsavedDraft && currentLocation.pathname !== nextLocation.pathname);
 
-  // 用户已确认放弃：就地回到最近一次确认的正文，旧草稿不恢复。
-  // 用 ref 记录已处理过的 token，避免后续保存更新 savedNote 时误重置用户正在编辑的正文。
-  const handledDiscard = useRef(discardToken);
-  const latestNote = useRef(savedNote);
-  latestNote.current = savedNote;
+  // 刷新、关闭标签页或离开本站时由浏览器确认。
   useEffect(() => {
-    if (discardToken === handledDiscard.current) return;
-    handledDiscard.current = discardToken;
-    setDraft(latestNote.current);
-    setSaved(false);
-    setFailed(undefined);
-    setPendingNote(undefined);
-  }, [discardToken]);
+    if (!hasUnsavedDraft) return;
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [hasUnsavedDraft]);
 
   const save = useCallback(async (change: Update) => {
     setSaving(true);
@@ -224,6 +166,13 @@ function Reader({ data, recheckSession, onDirtyChange, discardToken, sourcePage 
   }
 
   return <div className="classroom-reader">
+    {blocker.state === 'blocked' && (
+      <Modal open title="当前笔记尚未保存" okText="放弃修改并离开"
+        okButtonProps={{ danger: true }} cancelText="留在本页"
+        onCancel={blocker.reset} onOk={blocker.proceed}>
+        <p>离开后会丢失未保存的笔记，是否继续？</p>
+      </Modal>
+    )}
     <div ref={projector} className="surface projector">
       <div className="projector-bar">
         <span>教学课件</span>

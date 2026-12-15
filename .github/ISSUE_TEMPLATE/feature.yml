@@ -1,0 +1,28 @@
+name: 功能建议
+description: 从具体教学或运营场景提出可验收的改进
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: "请用虚构示例说明场景，避免上传私人笔记、学生名单或未获授权的课件。"
+  - type: textarea
+    id: problem
+    attributes:
+      label: 谁在什么环节遇到困难？
+      description: 说明当前做法、发生频率及其影响。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议的行为和可选方案
+      description: 说明哪些角色应该有权查看或修改相关数据。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 如何验收？
+      placeholder: 教师完成审核后，提交者能看到反馈，其他学生无法查看。
+    validations:
+      required: true

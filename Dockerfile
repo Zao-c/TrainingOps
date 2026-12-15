@@ -1,4 +1,4 @@
-# V2-D05 / Agent B — backend image (python:3.9-slim).
+# V2-D05 / Agent B — backend image (python:3.12-slim).
 # Build context = repository root. All paths below are relative to that root.
 # No secret is baked into the image: DSNs, auth mode and the real-model
 # credential file are injected at RUN time via environment / mounted files.
@@ -9,7 +9,7 @@ RUN npm ci --no-audit --no-fund
 COPY web/ ./
 RUN npm run build
 
-FROM python:3.9-slim
+FROM python:3.12-slim
 
 # Fail fast, no .pyc noise, unbuffered stdout so Docker/CI logs are real-time.
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -30,7 +30,8 @@ RUN apt-get update \
 # Use the configurable pypi mirror when the build host needs one (no sudo).
 ARG PIP_INDEX_URL=https://pypi.org/simple
 COPY requirements.txt /app/requirements.txt
-RUN pip install --index-url "$PIP_INDEX_URL" -r /app/requirements.txt
+RUN pip install --index-url "$PIP_INDEX_URL" -r /app/requirements.txt \
+    && python -m pip check
 
 # Application code + everything the runtime and Alembic need.
 # .dockerignore keeps secrets, .venv, reports, screenshots and caches OUT.

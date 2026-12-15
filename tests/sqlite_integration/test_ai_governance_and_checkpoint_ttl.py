@@ -430,7 +430,7 @@ def test_purge_report_contains_no_thread_id_or_content(tmp_path):
 def test_invalid_ttl_never_deletes_anything(tmp_path):
     """配置错误必须失败关闭（不删），不能把「解析失败」当成「立即过期」。"""
     path = _build_checkpoint_db(tmp_path)
-    for bad in (None, -1, "not-a-number"):
+    for bad in (None, -1, "not-a-number", "NaN", float("nan"), float("inf"), 10**400):
         report = purge_expired_checkpoints(path, ttl_seconds=bad)
         assert report["purged_threads"] == 0
     assert _threads(path) == {"pending-thread", "old-thread", "new-thread"}

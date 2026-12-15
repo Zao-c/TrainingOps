@@ -121,3 +121,44 @@ def test_http_publish_after_reject_writes_nothing(server):
         assert lst.json()["count"] == 0, "a refused publish must leave no receipt"
         plan = c.get("/api/teacher/plans/" + pid, headers=TEACHER).json()
         assert plan["published"] is False
+
+
+def test_http_receipt_action_must_match_plan_path(server):
+    import httpx
+    base, _ = server
+    with httpx.Client(base_url=base, timeout=30) as client:
+        plan_id, lesson = _setup_plan(client)
+        other_plan = client.post("/api/teacher/plans", headers=TEACHER,
+                                 json={"lesson_id": lesson["lesson_id"]})
+        assert other_plan.status_code == 201
+        other_plan_id = other_plan.json()["plan_id"]
+        assert other_plan_id != plan_id
+        prefix = "/api/teacher/plans/" + plan_id
+        decision = client.post(prefix + "/decisions", headers=TEACHER,
+                               json={"revision_no": 1, "decision": "approve"})
+        assert decision.status_code == 201
+        operation_id = "OP-PATH-SCOPE"
+        published = client.post(prefix + "/publish", headers=TEACHER, json={
+            "revision_no": 1, "decision_id": decision.json()["decision_id"],
+            "operation_id": operation_id,
+        })
+        assert published.status_code == 201
+        assert published.json()["status"] == "committed"
+        cancelled = client.post(prefix + "/decisions", headers=TEACHER,
+                                json={"revision_no": 1, "decision": "cancel"})
+        assert cancelled.status_code == 201
+
+        for action in ("reconcile", "compensate"):
+            response = client.post(
+                "/api/teacher/plans/" + other_plan_id + "/" + action,
+                headers=TEACHER, json={"operation_id": operation_id})
+            assert response.status_code == 404
+            assert response.json()["fail_code"] == "FAIL_NOT_FOUND"
+
+        receipts = client.get(prefix + "/receipts", headers=TEACHER)
+        assert receipts.status_code == 200
+        assert receipts.json()["receipts"][0]["status"] == "committed"
+        compensated = client.post(prefix + "/compensate", headers=TEACHER,
+                                  json={"operation_id": operation_id})
+        assert compensated.status_code == 200
+        assert compensated.json()["status"] == "compensated"

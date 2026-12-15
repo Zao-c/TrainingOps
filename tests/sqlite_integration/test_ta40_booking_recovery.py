@@ -29,6 +29,7 @@ from src.business import (
 )
 from src.business.booking import BookingService
 from src.business.models import BookingOriginRow
+from src.business.resource_tree import ResourceBookingInput
 from src.contracts import (
     ContractError, CreateLessonInput, CreatePlanInput, CreateTaskInput,
     PlanDecisionInput, PlanRevisionInput, TrustedContext,
@@ -36,14 +37,15 @@ from src.contracts import (
 from src.contracts.enums import Role
 from src.persistence.db import init_db, make_engine, make_session_factory
 from src.persistence.models import (
-    LessonTaskVersionRow, PlanPublishReceiptRow, PlanRevisionRow, PlanRow,
+    LessonTaskVersionRow, PlanPublishReceiptRow,
+    PublishedTaskRow,
 )
 from src.persistence.seed import SYN, seed_synthetic_p01
 from src.tasks.publish import PublishService
 from src.teaching.lesson import LessonService
 from src.teaching.plan import PlanService
 from src.teaching.plan_publish import (
-    PlanPublishCoordinator, RECEIPT_COMMITTED, RECEIPT_PARTIAL,
+    PlanPublishCoordinator, RECEIPT_COMMITTED, RECEIPT_PARTIAL, STEP_BOOKING,
 )
 
 C1 = SYN["class_1"]
@@ -121,12 +123,15 @@ def test_reconcile_backfills_when_no_booking_was_written(env):
     did = _approve(env, pid)
     op = "OP-TA40-EMPTY"
 
-    # 用协调器自己的登记入口制造「只有回执」的状态。
-    with env["core_sf"]() as s:
-        plan = s.execute(select(PlanRow).where(PlanRow.plan_id == pid)).scalars().first()
-        rev = s.execute(select(PlanRevisionRow).where(
-            PlanRevisionRow.plan_id == pid)).scalars().first()
-        env["coord"]._ensure_receipt(env["teacher"], plan, rev, did, op)
+    with pytest.raises(ContractError) as exc:
+        env["coord"].publish_approved_revision(
+            env["teacher"], pid, 1, decision_id=did,
+            operation_id=op, fault="before_first_booking")
+    assert exc.value.fail_code.value == "FAIL_DB"
+    before = env["coord"].get_receipt(env["teacher"], op)
+    assert before["status"] == "failed"
+    assert before["steps"] == []
+    assert before["booking_ids"] == []
 
     with env["bus_sf"]() as s:
         assert s.execute(select(BookingRow)).scalars().all() == []
@@ -144,15 +149,22 @@ def test_reconcile_is_idempotent_on_repeated_calls(env):
     did = _approve(env, pid)
     op = "OP-TA40-IDEM"
 
-    with env["core_sf"]() as s:
-        plan = s.execute(select(PlanRow).where(PlanRow.plan_id == pid)).scalars().first()
-        rev = s.execute(select(PlanRevisionRow).where(
-            PlanRevisionRow.plan_id == pid)).scalars().first()
-        env["coord"]._ensure_receipt(env["teacher"], plan, rev, did, op)
+    with pytest.raises(ContractError):
+        env["coord"].publish_approved_revision(
+            env["teacher"], pid, 1, decision_id=did,
+            operation_id=op, fault="after_first_booking")
+
+    partial = env["coord"].get_receipt(env["teacher"], op)
+    assert partial["status"] == RECEIPT_PARTIAL
+    assert len(partial["booking_ids"]) == 1
+    first_booking_id = partial["booking_ids"][0]
+    assert _origin_count(env, op) == 1
 
     rebuilt = _rebuilt(env)
     first = rebuilt.reconcile(env["teacher"], op)
     assert first["status"] == RECEIPT_COMMITTED, first
+    assert len(first["booking_ids"]) == 2
+    assert first["booking_ids"][0] == first_booking_id
     ids_after_first = sorted(first["booking_ids"])
 
     for _ in range(3):
@@ -162,7 +174,84 @@ def test_reconcile_is_idempotent_on_repeated_calls(env):
     with env["bus_sf"]() as s:
         rows = s.execute(select(BookingRow)).scalars().all()
     assert len(rows) == 2, "重复对账不得产生第二组预约"
+    with env["bus_sf"]() as session:
+        origins = session.execute(
+            select(BookingOriginRow)
+            .where(BookingOriginRow.operation_id == op)
+            .order_by(BookingOriginRow.hold_index)
+        ).scalars().all()
+        assert [origin.booking_id for origin in origins] == first["booking_ids"]
+        assert [origin.hold_index for origin in origins] == [0, 1]
+        assert all(origin.class_id == C1 for origin in origins)
+        assert all(origin.revision_id == partial["revision_id"] for origin in origins)
+
+
+@pytest.mark.parametrize("step_recorded", [False, True],
+                         ids=["interrupted", "stale-receipt"])
+def test_reconcile_waits_for_conflicting_hold(env, step_recorded):
+    """恢复时第二笔占用被其他预约占据，直到释放资源才可正式发布。"""
+    draft = env["publish"].create_task(env["teacher"], CreateTaskInput(
+        class_id=C1, title="恢复发布", goal="练习搬运",
+        steps=[{"title": "检查工位", "detail": "确认安全"}]),
+        operation_id="OP-TA40-CONFLICT-DRAFT")
+    second_hold = _hold("2026-12-13", "10:00", "11:00")
+    pid = _plan(env, [_hold("2026-12-13"), second_hold],
+                task_version_id=draft["task_version_id"])
+    did = _approve(env, pid)
+    op = "OP-TA40-CONFLICT"
+
+    with pytest.raises(ContractError):
+        env["coord"].publish_approved_revision(
+            env["teacher"], pid, 1, decision_id=did,
+            operation_id=op, fault="after_first_booking")
+    before = env["coord"].get_receipt(env["teacher"], op)
+    assert before["status"] == RECEIPT_PARTIAL
+    assert STEP_BOOKING not in before["steps"]
+    assert len(before["booking_ids"]) == 1
+
+    if step_recorded:
+        # 模拟恢复的历史回执与业务库进度不一致。
+        with env["core_sf"]() as session:
+            receipt = session.execute(select(PlanPublishReceiptRow).where(
+                PlanPublishReceiptRow.operation_id == op)).scalars().one()
+            receipt.steps_json = '["business_booking"]'
+            session.commit()
+
+    competitor = ResourceTreeService(env["bus_sf"]).create_resource_booking(
+        env["teacher"], ResourceBookingInput(
+            operation_id="OP-TA40-COMPETING", **second_hold), class_id=C1)
+
+    rebuilt = _rebuilt(env)
+    blocked = rebuilt.reconcile(env["teacher"], op)
+    assert blocked["status"] == RECEIPT_PARTIAL
+    assert blocked["booking_ids"] == before["booking_ids"]
+    assert blocked["published_task_version_id"] == ""
+    assert "missing=[1]" in blocked["last_error"]
+    assert _origin_count(env, op) == 1
+    with env["core_sf"]() as session:
+        task = session.execute(select(PublishedTaskRow).where(
+            PublishedTaskRow.task_id == draft["task_id"])).scalars().one()
+        assert task.status == "draft"
+        assert session.execute(select(LessonTaskVersionRow).where(
+            LessonTaskVersionRow.lesson_id == env["lesson"]["lesson_id"]
+        )).scalars().all() == []
+
+    BookingService(env["bus_sf"]).cancel_booking(env["teacher"], {
+        "booking_id": competitor.record_id, "operation_id": "OP-TA40-RELEASE"})
+    recovered = rebuilt.reconcile(env["teacher"], op)
+    assert recovered["status"] == RECEIPT_COMMITTED
+    assert len(recovered["booking_ids"]) == 2
+    assert recovered["booking_ids"][0] == before["booking_ids"][0]
+    assert competitor.record_id not in recovered["booking_ids"]
+    assert STEP_BOOKING in recovered["steps"]
+    assert recovered["published_task_version_id"]
     assert _origin_count(env, op) == 2
+    with env["core_sf"]() as session:
+        versions = session.execute(select(LessonTaskVersionRow).where(
+            LessonTaskVersionRow.lesson_id == env["lesson"]["lesson_id"]
+        )).scalars().all()
+        assert [version.task_version_id for version in versions] == [
+            recovered["published_task_version_id"]]
 
 
 # ---------------------------------------------------------------------------

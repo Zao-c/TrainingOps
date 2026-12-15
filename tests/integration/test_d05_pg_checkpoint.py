@@ -135,3 +135,52 @@ def test_D05_C2_interrupt_checkpoint_resume_across_two_processes(pg):
     leftovers = [p for p in Path(str(ROOT)).glob("*.ckpt*") if "unused" in p.name]
     _log("local_ckpt_files_created", [str(p.relative_to(ROOT)) for p in leftovers])
     assert not leftovers, "checkpoint must live in PG, not a local SQLite file"
+
+
+def test_checkpoint_ttl_preserves_pending_and_removes_completed_data():
+    """Use an isolated database because TTL cleanup applies to every thread."""
+    from datetime import datetime, timedelta, timezone
+    from uuid import uuid4
+
+    import psycopg
+    from langgraph.graph import START, StateGraph
+    from langgraph.types import Command, interrupt
+
+    from src.agent.checkpointer import make_checkpointer, purge_expired_checkpoints
+
+    name = "v2_ttl_" + uuid4().hex
+    dsn = E.create_db(name)["dsn"]
+    try:
+        def confirm(state):
+            return {"answer": interrupt(state["question"])}
+
+        builder = StateGraph(dict)
+        builder.add_node("confirm", confirm)
+        builder.add_edge(START, "confirm")
+        pending = {"configurable": {"thread_id": "pending"}}
+        done = {"configurable": {"thread_id": "done"}}
+        with make_checkpointer(dsn) as saver:
+            graph = builder.compile(checkpointer=saver)
+            for config in (pending, done):
+                graph.invoke({"question": "synthetic"}, config)
+            graph.invoke(Command(resume="yes"), done)
+
+        def completed_counts():
+            with psycopg.connect(dsn) as conn:
+                return conn.execute("""
+                    SELECT (SELECT count(*) FROM checkpoints WHERE thread_id = 'done'),
+                           (SELECT count(*) FROM checkpoint_writes WHERE thread_id = 'done'),
+                           (SELECT count(*) FROM checkpoint_blobs WHERE thread_id = 'done')
+                """).fetchone()
+
+        assert all(completed_counts())
+        future = datetime.now(timezone.utc) + timedelta(days=2)
+        report = purge_expired_checkpoints(dsn, ttl_seconds=3600, now=future)
+        assert report == {"purged_threads": 1, "protected_pending": 1, "remaining_threads": 1}
+        assert completed_counts() == (0, 0, 0)
+        assert purge_expired_checkpoints(dsn, ttl_seconds=3600, now=future)["purged_threads"] == 0
+        with make_checkpointer(dsn) as saver:
+            graph = builder.compile(checkpointer=saver)
+            assert graph.invoke(Command(resume="yes"), pending) == {"answer": "yes"}
+    finally:
+        E.drop_db(name)

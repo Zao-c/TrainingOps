@@ -2,12 +2,13 @@
 import argparse
 import asyncio
 from collections import Counter, defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 import json
 import math
+import multiprocessing
 import os
 from pathlib import Path
 import random
@@ -63,6 +64,10 @@ class Reply:
     status: int
     ms: float
     data: dict
+    queue_ms: float = None
+    dispatch_ms: float = None
+    before_send_ms: float = None
+    response_ms: float = None
 
     @property
     def reason(self):
@@ -70,7 +75,8 @@ class Reply:
 
     @property
     def conflict(self):
-        return self.status in (400, 409) and self.reason == CONFLICT.get(self.call.kind)
+        return (self.call.kind in CONFLICT and self.status in (400, 409)
+                and self.reason == CONFLICT[self.call.kind])
 
 
 def class_id(group):
@@ -235,9 +241,21 @@ def fastapi_app(app, executor):
         headers["X-V2-Peer"] = request.client.host
         query = request.url.query
         raw_path = request.url.path + (f"?{query}" if query else "")
-        status, outgoing, payload = await asyncio.get_running_loop().run_in_executor(
-            executor, app.dispatch, request.method, raw_path, headers, await request.body())
+        method, body = request.method, await request.body()
+
+        def measured_dispatch():
+            started = time.perf_counter()
+            result = app.dispatch(method, raw_path, headers, body)
+            finished = time.perf_counter()
+            return result, (started - submitted) * 1000, (finished - started) * 1000
+
+        loop = asyncio.get_running_loop()
+        submitted = time.perf_counter()
+        result, queue_ms, dispatch_ms = await loop.run_in_executor(executor, measured_dispatch)
+        status, outgoing, payload = result
         response = Response(payload, status_code=status)
+        response.headers["X-Bench-Queue-Ms"] = str(queue_ms)
+        response.headers["X-Bench-Dispatch-Ms"] = str(dispatch_ms)
         for name, values in outgoing.items():
             if name.lower() == "content-length":
                 continue
@@ -255,18 +273,37 @@ def booking(actor, operation, day, start="09:00", end="10:00"):
     })
 
 
+def header_ms(response, name):
+    try:
+        value = float(response.headers[name])
+    except (KeyError, ValueError):
+        return None
+    return value if math.isfinite(value) and value >= 0 else None
+
+
 async def send(client, call):
+    sent = None
+
+    async def trace(event, info):
+        nonlocal sent
+        if event == "http11.send_request_headers.started" and sent is None:
+            sent = time.perf_counter()
+
     start = time.perf_counter()
     try:
         response = await client.request("POST" if call.body else "GET", call.path,
                                         headers={"X-Session-Token": call.actor.token},
-                                        json=call.body, params=call.params)
-        elapsed = (time.perf_counter() - start) * 1000
+                                        json=call.body, params=call.params, extensions={"trace": trace})
+        end = time.perf_counter()
+        elapsed = (end - start) * 1000
         try:
             data = response.json()
         except ValueError:
             data = {}
-        return Reply(call, response.status_code, elapsed, data if isinstance(data, dict) else {})
+        return Reply(call, response.status_code, elapsed, data if isinstance(data, dict) else {},
+                     header_ms(response, "X-Bench-Queue-Ms"), header_ms(response, "X-Bench-Dispatch-Ms"),
+                     (sent - start) * 1000 if sent is not None else None,
+                     (end - sent) * 1000 if sent is not None else None)
     except httpx.RequestError as error:
         return Reply(call, 0, (time.perf_counter() - start) * 1000,
                      {"message": type(error).__name__})
@@ -455,31 +492,52 @@ def sample_db(dsn, stop, pools):
     return dict(peaks)
 
 
-async def run_tier(base, app, conn, dsn, students, teachers, concurrency):
-    baseline = conn.execute("""
-        SELECT (SELECT coalesce(max(id), 0) FROM bookings),
-               (SELECT coalesce(max(id), 0) FROM audit_bookings)
-    """).fetchone()
+async def measure(base, calls, concurrency):
+    """Start the timer inside the load generator, excluding spawn and IPC."""
     limits = httpx.Limits(max_connections=concurrency, max_keepalive_connections=concurrency)
     async with httpx.AsyncClient(base_url=base, limits=limits, timeout=30, trust_env=False) as client:
-        calls, fixtures = await workload(client, students, teachers, concurrency)
-        before = deadlocks(conn)
         queue = iter(calls)
 
         async def worker():
             return [await send(client, call) for call in queue]
 
-        stop = threading.Event()
-        pools = {"core": app.engine.pool, "business": app.extended.bus_engine.pool}
-        sample = asyncio.create_task(asyncio.to_thread(sample_db, dsn, stop, pools))
         started = time.perf_counter()
-        try:
-            chunks = await asyncio.gather(*(worker() for _ in range(concurrency)))
-            elapsed = time.perf_counter() - started
-        finally:
-            stop.set()
-            peaks = await sample
-    replies = [reply for chunk in chunks for reply in chunk]
+        chunks = await asyncio.gather(*(worker() for _ in range(concurrency)))
+        elapsed = time.perf_counter() - started
+    return [reply for chunk in chunks for reply in chunk], elapsed
+
+
+def measure_in_child(base, calls, concurrency):
+    return asyncio.run(measure(base, calls, concurrency))
+
+
+async def generate_load(base, calls, concurrency, client_mode):
+    if client_mode == "inline":
+        return await measure(base, calls, concurrency)
+    # Never fork a running Uvicorn thread or inherit live database connections.
+    context = multiprocessing.get_context("spawn")
+    with ProcessPoolExecutor(max_workers=1, mp_context=context) as pool:
+        return await asyncio.get_running_loop().run_in_executor(
+            pool, measure_in_child, base, calls, concurrency)
+
+
+async def run_tier(base, app, conn, dsn, students, teachers, concurrency, client_mode):
+    baseline = conn.execute("""
+        SELECT (SELECT coalesce(max(id), 0) FROM bookings),
+               (SELECT coalesce(max(id), 0) FROM audit_bookings)
+    """).fetchone()
+    # Both modes start with a fresh pool, independent of the setup requests.
+    async with httpx.AsyncClient(base_url=base, timeout=30, trust_env=False) as client:
+        calls, fixtures = await workload(client, students, teachers, concurrency)
+    before = deadlocks(conn)
+    stop = threading.Event()
+    pools = {"core": app.engine.pool, "business": app.extended.bus_engine.pool}
+    sample = asyncio.create_task(asyncio.to_thread(sample_db, dsn, stop, pools))
+    try:
+        replies, elapsed = await generate_load(base, calls, concurrency, client_mode)
+    finally:
+        stop.set()
+        peaks = await sample
     # Disconnected backends flush their database statistics, including deadlocks.
     app.engine.dispose()
     app.extended.bus_engine.dispose()
@@ -500,7 +558,7 @@ async def run_tier(base, app, conn, dsn, students, teachers, concurrency):
     return Tier(concurrency, replies, elapsed, result, peaks)
 
 
-async def benchmark(urls, work):
+async def benchmark(urls, work, client_mode):
     try:
         import uvicorn
         import fastapi  # noqa: F401
@@ -536,7 +594,7 @@ async def benchmark(urls, work):
                     if any(health[domain]["backend"] != "postgresql" for domain in ("core", "business")):
                         raise RuntimeError("FastAPI is not using PostgreSQL for both domains.")
                 with psycopg.connect(plain(urls[1]), autocommit=True) as conn:
-                    return [await run_tier(base, app, conn, plain(urls[1]), students, teachers, tier)
+                    return [await run_tier(base, app, conn, plain(urls[1]), students, teachers, tier, client_mode)
                             for tier in TIERS]
             finally:
                 server.should_exit = True
@@ -548,15 +606,36 @@ async def benchmark(urls, work):
         app.extended.bus_engine.dispose()
 
 
-def percentile(replies, probability):
-    latency = sorted(reply.ms for reply in replies)
+def percentile(replies, probability, field_name="ms"):
+    latency = sorted(getattr(reply, field_name) for reply in replies)
     return latency[math.ceil(len(latency) * probability) - 1]
 
 
-def report(tiers, version, run_id):
+def latency_breakdown(tier):
+    groups = defaultdict(list)
+    for reply in tier.replies:
+        if reply.conflict:
+            outcome = "预期冲突"
+        elif reply.status == 0:
+            outcome = "传输异常"
+        else:
+            outcome = f"HTTP {reply.status}"
+        groups[reply.call.kind, outcome].append(reply)
+
+    for (kind, outcome), group in sorted(groups.items()):
+        timed = [r for r in group if r.queue_ms is not None and r.dispatch_ms is not None]
+        queue = f"{percentile(timed, 0.95, 'queue_ms'):.1f}" if timed else "—"
+        dispatch = f"{percentile(timed, 0.95, 'dispatch_ms'):.1f}" if timed else "—"
+        yield (f"| {tier.concurrency} | {kind} | {outcome} | {len(group)} | "
+               f"{percentile(group, 0.50):.1f} | {percentile(group, 0.95):.1f} | "
+               f"{len(timed)} | {queue} | {dispatch} |")
+
+
+def report(tiers, version, run_id, client_mode):
     lines = [
         "# A5 · PostgreSQL 百人潮汐抢槽实测", "",
         f"- {datetime.now().astimezone():%Y-%m-%d %H:%M %z} · {version} · {run_id}",
+        f"- 发压模式 `{client_mode}`，每档新建 HTTP 客户端。进程启动和结果回传不计入耗时。",
         "- 8 班 382 个独立学生会话，每班一台示教器。每档 400 笔预约覆盖全部学生，"
         "同时争抢 09:00–10:00 和 09:30–10:30 两种重叠时段。"
         "设备按现有班级权限分配，每班内部争同一台设备。",
@@ -591,6 +670,29 @@ def report(tiers, version, run_id):
                            + f" ({percentile(replies, 0.95):.0f} ms)")
         lines.append(f"| {tier.concurrency} | {' · '.join(details)} |")
     lines.extend([
+        "", "## 客户端分段（ms）", "",
+        "以 HTTP/1.1 首次开始发送请求头为界。发送前包含构造请求、等待连接和建连。"
+        "发送后包含传输、服务端处理和读取响应。仅统计完整计时，分位数不可相加。", "",
+        "| 并发 | 完整样本 | 发送前 P95 | 发送后 P95 |",
+        "| ---: | ---: | ---: | ---: |",
+    ])
+    for tier in tiers:
+        traced = [r for r in tier.replies if r.before_send_ms is not None and r.response_ms is not None]
+        times = [f"{percentile(traced, 0.95, key):.1f}" if traced else "—"
+                 for key in ("before_send_ms", "response_ms")]
+        lines.append(f"| {tier.concurrency} | {len(traced)} | {times[0]} | {times[1]} |")
+    lines.extend([
+        "", "## 按接口与结果拆分延迟", "",
+        "单位为 ms。端到端包含组内所有请求。服务端仅统计同时取得两项计时的样本。"
+        "排队从提交线程池到工作线程开始，dispatch 包含业务处理和数据库等待。"
+        "各列独立取分位数，不能相加或相减。HTTP 200 的业务正确性另由 SQL 和响应审计判断。", "",
+        "| 并发 | 接口 | 结果 | 请求数 | 端到端 P50 | 端到端 P95 | 服务端样本 | 排队 P95 | dispatch P95 |",
+        "| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ])
+    for tier in tiers:
+        lines.extend(latency_breakdown(tier))
+    lines.extend([
+        "", "## 一致性审计",
         "", "| 并发 | 抢槽胜出 | 同设备重叠对 | 脏写差异 | PG 死锁增量 | 审批一致 | SQL 结论 |",
         "| ---: | ---: | ---: | ---: | ---: | ---: | --- |",
     ])
@@ -629,7 +731,8 @@ def report(tiers, version, run_id):
         "有现成 PostgreSQL 16.9 时，也可设置 A5_PG_DSN 指向本机专用库 a5_bench 后直接运行脚本。"
         "压测账号需要该库的 CREATE 权限。每次运行创建并清理自己的 schema。", "",
         fence + "powershell",
-        r"& ..\..\.venv\Scripts\python.exe scripts\bench_pg_concurrency.py --pg-bin D:\pg\pg16\pgsql\bin",
+        r"python scripts\bench_pg_concurrency.py --pg-bin D:\pg\pg16\pgsql\bin "
+        f"--client-mode {client_mode} --report var/bench-{client_mode}.md",
         fence, "", "## 面试追问", "",
         "- **为什么时间键唯一索引还不够？** src/business/resource_tree.py 的 create_resource_booking "
         "在资源锁内检查半开区间，开始时间不同的两笔仍可能重叠。",
@@ -641,10 +744,10 @@ def report(tiers, version, run_id):
     return "\n".join(lines)
 
 
-def run(dsn, work, output):
+def run(dsn, work, output, client_mode):
     with isolated_schemas(dsn) as (urls, version, run_id):
-        tiers = asyncio.run(benchmark(urls, work))
-    output.write_text(report(tiers, version, run_id), encoding="utf-8")
+        tiers = asyncio.run(benchmark(urls, work, client_mode))
+    output.write_text(report(tiers, version, run_id, client_mode), encoding="utf-8")
     print(f"Report written to {output}")
     return 0 if all(t.audit["passed"] and len(t.replies) == 1000 for t in tiers) else 1
 
@@ -654,6 +757,8 @@ def main():
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--pg-dsn", help="local PostgreSQL 16.9 URL for a5_bench")
     source.add_argument("--pg-bin", type=Path, help="native PostgreSQL 16.9 bin directory")
+    parser.add_argument("--client-mode", choices=("inline", "process"), default="inline",
+                        help="Run the HTTP load generator in this process or a spawned child.")
     parser.add_argument("--report", type=Path, default=ROOT / "reports/T5-PG-CONCURRENCY-BENCH.md")
     args = parser.parse_args()
     dsn = args.pg_dsn or os.getenv("A5_PG_DSN")
@@ -666,8 +771,8 @@ def main():
             work = Path(folder)
             if args.pg_bin:
                 with local_pg(args.pg_bin.resolve(), work) as local_dsn:
-                    return run(local_dsn, work, args.report)
-            return run(dsn, work, args.report)
+                    return run(local_dsn, work, args.report, args.client_mode)
+            return run(dsn, work, args.report, args.client_mode)
     except psycopg.Error as error:
         parser.exit(2, f"PostgreSQL setup or audit failed ({type(error).__name__}, SQLSTATE "
                        f"{error.sqlstate or 'unavailable'}). Check the local DSN and CREATE privilege.\n")

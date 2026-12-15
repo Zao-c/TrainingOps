@@ -1,0 +1,34 @@
+name: 缺陷报告
+description: 提供可用合成数据复现的异常行为
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "这是公开表单。请勿提交真实学生信息、密钥、原始日志或敏感安全细节。"
+  - type: input
+    id: environment
+    attributes:
+      label: 版本与环境
+      placeholder: "提交号、操作系统、浏览器或数据库版本"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 说明登录角色、合成数据初始状态及操作顺序。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果与影响
+      description: 说明发生频率，是否阻断后续操作，有无临时解决方法。
+    validations:
+      required: true

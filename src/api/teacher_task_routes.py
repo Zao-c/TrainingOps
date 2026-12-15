@@ -312,7 +312,7 @@ class TeacherTaskHandlers:
             if not op:
                 raise ContractError(FailCode.FAIL_SCHEMA,
                                     "operation_id is required to compensate")
-            return HTTP_OK, {"ok": True, **self.coordinator.compensate(ctx, op)}
+            return HTTP_OK, {"ok": True, **self.coordinator.compensate(ctx, op, plan_id=plan_id)}
 
         # ---- 对账：POST /api/teacher/plans/{plan_id}/reconcile ----
         if action == "reconcile" and method == "POST":
@@ -325,7 +325,7 @@ class TeacherTaskHandlers:
                 raise ContractError(FailCode.FAIL_SCHEMA,
                                     "operation_id is required to reconcile")
             return HTTP_OK, {"ok": True,
-                             **self.coordinator.reconcile(ctx, op)}
+                             **self.coordinator.reconcile(ctx, op, plan_id=plan_id)}
 
         return None
 
