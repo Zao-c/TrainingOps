@@ -29,6 +29,7 @@ from src.shared.ids import new_business_id
 import importlib
 import json
 import os
+import socket
 import threading
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -1185,10 +1186,20 @@ class V2Application:
         """兼容入口：转发到 IdentityResolver._is_auth_endpoint（同一实现）。"""
         return IDENT.IdentityResolver._is_auth_endpoint(pathname)
 
-def make_server(app: V2Application, host: str = "127.0.0.1", port: int = 0) -> ThreadingHTTPServer:
-    """Real loopback HTTP server (used by scripts/run_demo.py and an integration test)."""
+def make_server(app: V2Application, host: str = "127.0.0.1", port: int = 0,
+                *, connection_timeout: float = 30.0) -> ThreadingHTTPServer:
+    """Serve HTTP with a bounded socket inactivity timeout.
+
+    The timeout covers header/body reads and socket writes, not application
+    execution or the total wall-clock duration of a request. Deploy behind a
+    production gateway with absolute deadlines and bounded concurrency.
+    """
+    if not 0 < connection_timeout < float("inf"):
+        raise ValueError("connection_timeout must be positive and finite")
+
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
+        timeout = connection_timeout
 
         def _read_length(self, image_limit: Optional[int]) -> int:
             value = self.headers.get("Content-Length", "0").strip()
@@ -1196,9 +1207,9 @@ def make_server(app: V2Application, host: str = "127.0.0.1", port: int = 0) -> T
             # Content-Length 的请求就会让服务端按声明值读取并缓冲请求体。
             # 这里补两件事：非法/重复头一律 400，普通 JSON 加 2 MiB 上限。
             raw_lengths = self.headers.get_all("Content-Length", [])
-            if self.headers.get("Transfer-Encoding") or len(raw_lengths) > 1:
+            if self.headers.get_all("Transfer-Encoding", []) or len(raw_lengths) > 1:
                 raise ContractError(FailCode.FAIL_SCHEMA, "请求的 Content-Length 无效")
-            if value and (not value.isascii() or not value.isdecimal()):
+            if not value.isascii() or not value.isdecimal():
                 raise ContractError(FailCode.FAIL_SCHEMA, "请求的 Content-Length 无效")
             if image_limit is None:
                 digits = value.lstrip("0") or "0"
@@ -1223,14 +1234,26 @@ def make_server(app: V2Application, host: str = "127.0.0.1", port: int = 0) -> T
             image_limit = app._image_request_limit(self.command, urlsplit(self.path).path)
             try:
                 length = self._read_length(image_limit)
+                raw = self.rfile.read(length) if length else b""
+                if len(raw) != length:
+                    raise ContractError(FailCode.FAIL_SCHEMA, "请求体不完整",
+                                        detail={"reason_code": "incomplete_body"})
+            except (socket.timeout, TimeoutError):
+                self.close_connection = True
+                status, headers, out = _json(408, {
+                    "ok": False, "fail_code": FailCode.FAIL_TIMEOUT.value,
+                    "message": "读取请求体超时",
+                    "detail": {"reason_code": "request_body_timeout"},
+                })
+                headers.update(HS.security_headers())
+                headers["Connection"] = "close"
             except ContractError as exc:
-                # The body has not been consumed, so do not reuse this connection.
+                # Invalid framing or an incomplete body must never reach dispatch.
                 self.close_connection = True
                 status, headers, out = _err(exc)
                 headers.update(HS.security_headers())
                 headers["Connection"] = "close"
             else:
-                raw = self.rfile.read(length) if length else b""
                 req_headers = dict(self.headers.items())
                 # V2-D05 / R-1：把真实远端 IP 交给装配层做登录来源分桶，
                 # 不信任客户端伪造的 X-Forwarded-For。
