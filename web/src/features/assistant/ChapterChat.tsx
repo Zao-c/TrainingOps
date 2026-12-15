@@ -70,6 +70,7 @@ export function ChapterChat({ projectId, lessonId, lessonTitle, onCitation, sugg
     const action = 'confirm_action' in input ? input.confirm_action : undefined;
     const message = 'message' in input ? input.message.trim() : undefined;
     if (lock.current || stopped || (!action && (message === '' || pending))) return;
+    if (action && (!pending || !last?.operation_id)) return;
     if (message && message.length > 800) { setError('每条问题最多 800 字。'); return; }
     lock.current = true;
     setWorking(true);
@@ -90,7 +91,7 @@ export function ChapterChat({ projectId, lessonId, lessonTitle, onCitation, sugg
       }
     } catch (failure) {
       if (failure instanceof ApiError && failure.status === 401) setError('会话已失效，请重新登录。');
-      else if (failure instanceof ApiError && failure.reason === 'confirmation_target_changed') {
+      else if (failure instanceof ApiError && ['confirmation_target_changed', 'confirmation_not_pending'].includes(failure.reason || '')) {
         setError('确认目标已变化，请联系指导教师核对当前记录后再操作。');
       }
       else if (failure instanceof ApiError && failure.status === 409) setError('已有待确认操作。请保留当前窗口并查询操作结果。');
@@ -177,10 +178,10 @@ export function ChapterChat({ projectId, lessonId, lessonTitle, onCitation, sugg
       </div>}
     </div>
     {pending && !stopped && <Alert type="warning" showIcon message="提交前确认"
-      description="请核对上方内容，确认后才会写入实训记录。"
+      description={last?.operation_id ? '请核对上方内容，确认后才会写入实训记录。' : '操作编号待核对，请联系指导教师。'}
       action={<div className="assistant-actions">
-        <Button type="primary" disabled={working} onClick={() => void submit({ confirm_action: 'CONFIRM' })}>确认记录</Button>
-        <Button disabled={working} onClick={() => void submit({ confirm_action: 'CANCEL' })}>取消</Button>
+        <Button type="primary" disabled={working || !last?.operation_id} onClick={() => void submit({ confirm_action: 'CONFIRM' })}>确认记录</Button>
+        <Button disabled={working || !last?.operation_id} onClick={() => void submit({ confirm_action: 'CANCEL' })}>取消</Button>
       </div>} />}
     {error && <Alert type="error" showIcon message={error} />}
     {!stopped && <div className="assistant-composer">

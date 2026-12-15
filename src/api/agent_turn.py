@@ -251,7 +251,8 @@ class AgentTurnService:
                 # when the server can PROVE ownership from training_runs (or
                 # from an already-committed record), never from the client.
                 # ------------------------------------------------------------------
-                pending = (app.get_state(cfg).values or {}).get("pending_proposal") or {}
+                snapshot = app.get_state(cfg)
+                pending = (snapshot.values or {}).get("pending_proposal") or {}
                 self._authorize_pending(ctx, pending)
                 if "expected_operation_id" in body:
                     expected = body["expected_operation_id"]
@@ -262,7 +263,19 @@ class AgentTurnService:
                             "ok": False, "message": "confirmation target changed",
                             "detail": {"reason_code": "confirmation_target_changed"},
                         })
-                result = app.invoke(Command(resume={"confirm_action": action}), cfg)
+                    if interrupt_value(snapshot) is None:
+                        previous = (snapshot.values.get("node_exec_info") or {}).get("confirm_action")
+                        if snapshot.next or previous != action:
+                            return self._json(409, {
+                                "ok": False, "message": "confirmation is no longer pending",
+                                "detail": {"reason_code": "confirmation_not_pending"},
+                            })
+                        # Replay the completed result after a lost response without moving the graph.
+                        result = snapshot.values
+                    else:
+                        result = app.invoke(Command(resume={"confirm_action": action}), cfg)
+                else:
+                    result = app.invoke(Command(resume={"confirm_action": action}), cfg)
             st = app.get_state(cfg)
             info = result.get("node_exec_info") or {}
             prop = st.values.get("pending_proposal") or {}

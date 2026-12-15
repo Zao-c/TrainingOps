@@ -686,6 +686,11 @@ def test_confirmation_is_bound_to_displayed_operation(server, action, message):
 
     body["expected_operation_id"] = new_op
     body["confirm_action"] = "CONFIRM"
+    # The operation ID is a target check, not an authorization token.
+    status, denied = _turn(base, SB, body)
+    assert status == 403 and denied["fail_code"] == "FAIL_AUTHZ"
+    assert _checkpoint_state(app, tid) == before
+    assert _counts(app) == counts
     status, confirmed = _turn(base, SA, body)
     assert status == 200 and confirmed["created"] is True
     assert confirmed["readback_found"] is True and confirmed["next"] == []
@@ -696,4 +701,47 @@ def test_confirmation_is_bound_to_displayed_operation(server, action, message):
     else:
         counts["anomaly_reports"] += 1
         counts["anomaly_audits"] += 1
+    assert _counts(app) == counts
+
+
+@pytest.mark.parametrize("action", ["CONFIRM", "CANCEL", "MODIFY"])
+@pytest.mark.parametrize("message", [DIFFICULTY_MSG, ANOMALY_MSG], ids=["difficulty", "anomaly"])
+def test_completed_confirmation_replays_only_the_same_action(server, action, message):
+    base, app = server
+    tid = "T-COMPLETED-CONFIRMATION"
+    status, started = _start(base, SA, tid, message=message)
+    assert status == 200 and started["next"] == ["human_confirm"]
+    body = {"mode": "resume", "thread_id": tid, "confirm_action": action,
+            "expected_operation_id": started["operation_id"]}
+    before = _counts(app)
+
+    status, completed = _turn(base, SA, body)
+    assert status == 200 and completed["next"] == []
+    assert completed["confirm_action"] == action
+    assert completed["operation_id"] == started["operation_id"]
+    state = _checkpoint_state(app, tid)
+    counts = _counts(app)
+    if action == "CONFIRM":
+        assert completed["created"] is True and completed["readback_found"] is True
+        if message == DIFFICULTY_MSG:
+            before["difficulty"] += 1
+            before["audit"] += 1
+        else:
+            before["anomaly_reports"] += 1
+            before["anomaly_audits"] += 1
+    assert counts == before
+
+    status, replay = _turn(base, SA, body)
+    assert status == 200
+    for key in ("operation_id", "confirm_action", "answer", "created",
+                "readback_found", "error_code", "next"):
+        assert replay[key] == completed[key]
+    assert _checkpoint_state(app, tid) == state
+    assert _counts(app) == counts
+
+    body["confirm_action"] = "CANCEL" if action == "CONFIRM" else "CONFIRM"
+    status, conflict = _turn(base, SA, body)
+    assert status == 409
+    assert conflict["detail"]["reason_code"] == "confirmation_not_pending"
+    assert _checkpoint_state(app, tid) == state
     assert _counts(app) == counts
