@@ -51,11 +51,12 @@ from src.contracts import ContractError, FailCode, TrustedContext
 from src.shared.ids import new_business_id
 from src.shared.timeutil import now_iso_utc
 from src.persistence.models import (
-    LessonTaskVersionRow, PlanPublishReceiptRow, PlanRevisionRow, PlanRow,
+    PlanPublishReceiptRow, PlanRevisionRow, PlanRow,
     PublishedTaskRow, TeacherDecisionRow,
 )
 
 from src.teaching.plan_bookings import PlanBookings
+from src.teaching.plan_content import PlanContent
 
 # ---- 回执状态（冻结字符串，验收按此断言）----
 RECEIPT_PENDING = "pending"
@@ -118,6 +119,7 @@ class PlanPublishCoordinator:
             from src.tasks.publish import PublishService
             publish_service = PublishService(core_session_factory)
         self.publish_service = publish_service
+        self.content = PlanContent(core_session_factory, publish_service)
 
     # 保留既有子键接口，具体规则由预约模块维护。
     booking_child_key = staticmethod(PlanBookings.booking_child_key)
@@ -230,7 +232,7 @@ class PlanPublishCoordinator:
         # 放在业务写入之后会出现"先占了资源、再报内容已变"的半成品状态，
         # 而这次发布本不该发生。
         with self.Session() as session:
-            self._assert_bound_content_unchanged(session, plan, rev)
+            self.content.assert_bound_content_unchanged(session, plan, rev)
 
         # ---- 3. business：按修订里的占用建预约 ----
         if STEP_BOOKING not in steps:
@@ -410,7 +412,7 @@ class PlanPublishCoordinator:
         # 改写，这里发布出去的就不是教师看过的那一版。指纹不符即拒绝发布，
         # 让教师对新内容重新审批——绝不静默按旧批准发布新内容。
         with self.Session() as session:
-            self._assert_bound_content_unchanged(session, plan, rev)
+            self.content.assert_bound_content_unchanged(session, plan, rev)
 
         # ---- 5. 两域都读回，才报告成功 ----
         return self._reconcile(ctx, op)
@@ -447,7 +449,7 @@ class PlanPublishCoordinator:
         # 就等于把校验放在了一个可以被绕开的入口上。
         try:
             with self.Session() as session:
-                self._assert_bound_content_unchanged(session, plan, rev)
+                self.content.assert_bound_content_unchanged(session, plan, rev)
         except ContractError as exc:
             detail = exc.detail if isinstance(exc.detail, dict) else {}
             self._update_receipt(
@@ -526,7 +528,7 @@ class PlanPublishCoordinator:
             # 验收复现：核心已提交正式版本、回执落库前中断，重建服务后对账
             # 仍停在 partial —— 因为草稿标识已被替换成正式版本号，只按旧标识
             # 查永远查不到。这里改为按稳定身份（任务行）找回，找到即认可。
-            already = self._find_published_by_task(plan, rev, operation_id)
+            already = self.content.find_published_by_task(plan, rev, operation_id)
             if already:
                 steps = steps + [STEP_PUBLISH]
                 self._update_receipt(operation_id, steps=steps,
@@ -543,66 +545,6 @@ class PlanPublishCoordinator:
                 self._update_receipt(operation_id, steps=steps,
                                      published_task_version_id=published)
         return self._reconcile(ctx, operation_id)
-
-    def _find_published_by_task(self, plan: PlanRow, rev: PlanRevisionRow,
-                                op: str = "") -> str:
-        """按**稳定任务身份 + 发布操作身份**找回本次发布产生的正式版本。
-
-        草稿发布后，修订里保存的 `TV-DRAFT-...` 已被替换成正式 `TV-...`，
-        因此不能用它做唯一线索。稳定身份是任务行本身：
-        修订绑定草稿 -> 取 task_id；绑定正式版本 -> 反查 task_id；
-        然后在该课次的正式修订里找"来源任务就是这个 task_id"的那一条。
-
-        TA-35（P1）：**必须再核对发布操作身份**。
-        验收复现：教师从正常任务发布入口用**另一个操作键**把同一草稿发到同一
-        课次，随后恢复本次中断的方案，对账就把别人的发布记成自己的成果，审计
-        把两次动作归为一次。判据是修订行的 `operation_id` 必须等于本次回执
-        自己的发布子键（`op + "-PUB"`）。没有该事实时返回空串，让调用方保留
-        "未完成"状态，而不是认领一条不属于它的版本。
-        """
-        from src.persistence.models import LessonTaskVersionRow as _LTV
-        from src.persistence.models import PublishedTaskRow as _PT
-        if not rev.task_version_id:
-            return ""
-        with self.Session() as s:
-            task = s.execute(select(_PT).where(
-                _PT.task_version_id == rev.task_version_id)).scalars().first()
-            if task is None and str(rev.task_version_id).startswith("TV-DRAFT-"):
-                task = s.execute(select(_PT).where(
-                    _PT.task_id == str(rev.task_version_id)[len("TV-DRAFT-"):])).scalars().first()
-            if task is None:
-                return ""
-            # ---- TA-38（P1）：必须包含被取代的历史版本 ----
-            # 验收复现：第一次发布已提交、回执只记了步骤；教师正常发布下一版后，
-            # 旧版状态变为 superseded。此时对账只查 status='published' 永远找不到
-            # 那一条，于是回执卡在 partial。旧版本的"历史事实"不会因为被取代而消失，
-            # 它只是不再是当前生效版本。
-            #
-            # 归属仍由操作键证明（见下），因此放宽状态不会认领别人的成果。
-            rows = s.execute(select(_LTV).where(
-                _LTV.lesson_id == plan.lesson_id,
-                _LTV.source_task_id == task.task_id,
-                _LTV.status.in_(("published", "superseded")))).scalars().all()
-        if not rows:
-            return ""
-        if op:
-            # 1) 本次发布自己写的：精确对上子键。
-            own = [r for r in rows if (r.operation_id or "") == str(op) + "-PUB"]
-            if own:
-                return str(own[0].task_version_id)
-            # 2) 历史登记：修订行没有操作键，且**没有任何发布登记**指向该任务。
-            #    有登记就说明这次版本来自某个具体发布动作，不属于本次 -> 不认领。
-            from src.persistence.models import PublishOperationRow as _POR
-            registered = False
-            with self.Session() as s2:
-                registered = bool(s2.execute(select(_POR).where(
-                    _POR.task_id == task.task_id)).scalars().all())
-            if not registered:
-                legacy = [r for r in rows if not (r.operation_id or "")]
-                if legacy:
-                    return str(legacy[0].task_version_id)
-            return ""
-        return str(rows[0].task_version_id)
 
     def _reconcile(self, ctx: TrustedContext, operation_id: str) -> Dict[str, Any]:
         with self.Session() as s:
@@ -664,13 +606,13 @@ class PlanPublishCoordinator:
         # 方案从未声称发布过内容，把它的空结果当成失败会让回执永远停在 partial。
         needs_publish = bool(rev.task_version_id)
         if needs_publish and (STEP_PUBLISH in steps or published):
-            back = self._read_published_back(plan, rev, published, operation_id)
+            back = self.content.read_published_back(plan, rev, published, operation_id)
             if not back:
                 # TA-34（P1）：步骤已记、正式版本号却没写进去，是**另一种**落库
                 # 状态。此时 expected 为空、修订里还是草稿标识，按这两条都查不到。
                 # 稳定身份是任务行：用它找回"本课次是否有该任务发布的正式版本"。
                 # 只认同一课次同一次发布，绝不把别的发布动作的版本当自己的。
-                back = self._find_published_by_task(plan, rev, operation_id)
+                back = self.content.find_published_by_task(plan, rev, operation_id)
             if back:
                 published = back
                 self._update_receipt(operation_id,
@@ -817,7 +759,7 @@ class PlanPublishCoordinator:
         kept_version = ""
         kept_revision = False
         if rev is not None and rev.task_version_id:
-            kept_version = self._find_published_by_task(plan, rev, operation_id)
+            kept_version = self.content.find_published_by_task(plan, rev, operation_id)
             kept_revision = bool(kept_version)
         if not kept_version:
             # 兼容：回执里记过版本号的，也算保留（但不代替上面的实测）。
@@ -848,42 +790,6 @@ class PlanPublishCoordinator:
                                     "unknown revision_no: " + str(revision_no))
             approval = PlanService.effective_approval(s, plan, rev, decision_id)
             return plan, rev, approval
-
-    def _assert_bound_content_unchanged(self, session: Session, plan: PlanRow,
-                                        rev: PlanRevisionRow) -> None:
-        """校验任务内容仍与教师批准的修订一致，沿用调用方的会话。"""
-        from src.teaching.plan import task_content_fingerprint
-
-        expected = getattr(rev, "bound_content_hash", "") or ""
-        if not expected or not rev.task_version_id or expected.startswith("ltv:"):
-            return
-
-        task = session.execute(select(PublishedTaskRow).where(
-            PublishedTaskRow.task_version_id == rev.task_version_id
-        )).scalars().first()
-        draft_prefix = "TV-DRAFT-"
-        if task is None and rev.task_version_id.startswith(draft_prefix):
-            # 发布会替换草稿版本号，任务 ID 保持稳定。
-            task_id = rev.task_version_id[len(draft_prefix):]
-            task = session.execute(select(PublishedTaskRow).where(
-                PublishedTaskRow.task_id == task_id
-            )).scalars().first()
-        if task is None:
-            raise ContractError(FailCode.FAIL_NOT_FOUND,
-                                "bound task no longer exists: " + str(rev.task_version_id))
-
-        # 正式发布只改变版本与状态；仍需核对批准时的正文指纹。
-        current = task_content_fingerprint(task)
-        if current != expected:
-            raise ContractError(
-                FailCode.FAIL_BUSINESS_VALIDATION,
-                "bound task content changed after approval; re-approval is required",
-                detail={"reason_code": "bound_content_changed",
-                        "plan_id": plan.plan_id,
-                        "revision_no": int(rev.revision_no or 0),
-                        "task_version_id": rev.task_version_id,
-                        "approved_fingerprint": expected,
-                        "current_fingerprint": current})
 
     def _assert_still_effective(self, plan_id: str, revision_id: str,
                                decision_id: str, op: str) -> None:
@@ -955,7 +861,7 @@ class PlanPublishCoordinator:
                     detail={"reason_code": "revision_not_approved",
                             "plan_id": plan_id,
                             "current_status": (rev_row.status if rev_row else "missing")})
-            self._assert_bound_content_unchanged(s, plan_row, rev_row)
+            self.content.assert_bound_content_unchanged(s, plan_row, rev_row)
             yield s
             s.commit()
         except _CancelledBeforePublish as exc:
@@ -1041,143 +947,11 @@ class PlanPublishCoordinator:
     def _publish_task_version(self, ctx: TrustedContext, plan: PlanRow,
                               rev: PlanRevisionRow, op: str,
                               receipt_created_at: str = "") -> str:
-        """核心域：让修订绑定的内容成为该课次的正式版本，返回**最终**版本号。"""
+        """在受保护的核心事务中登记正式版本。"""
         if not rev.task_version_id:
             return ""
-        from sqlalchemy import select as _select
         with self._guarded_core_publish(plan.plan_id, rev.revision_id, op) as s:
-            # TA-36：教师明确绑定的正式版本按输入复用。
-            bound_formal = bool(rev.task_version_id) and not str(
-                rev.task_version_id).startswith("TV-DRAFT-")
-            if bound_formal:
-                reuse = s.execute(_select(LessonTaskVersionRow).where(
-                    LessonTaskVersionRow.task_version_id == rev.task_version_id,
-                    LessonTaskVersionRow.lesson_id == plan.lesson_id)).scalars().first()
-                if reuse is not None:
-                    from src.contracts.class_ids import canonical as _canon
-                    if _canon(str(reuse.class_id)) == _canon(str(plan.class_id)):
-                        return str(reuse.task_version_id)
-
-            already_rows = s.execute(_select(LessonTaskVersionRow).where(
-                LessonTaskVersionRow.task_version_id == rev.task_version_id,
-                LessonTaskVersionRow.lesson_id == plan.lesson_id)).scalars().all()
-            own_key = str(op) + "-PUB"
-            for row in already_rows:
-                if (row.operation_id or "") == own_key:
-                    return str(row.task_version_id)
-                if not (row.operation_id or ""):
-                    from src.persistence.models import PublishOperationRow as _POR
-                    _probe_task = s.execute(_select(PublishedTaskRow).where(
-                        PublishedTaskRow.task_version_id == rev.task_version_id)
-                    ).scalars().first()
-                    if _probe_task is None and str(
-                            rev.task_version_id).startswith("TV-DRAFT-"):
-                        _probe_task = s.execute(_select(PublishedTaskRow).where(
-                            PublishedTaskRow.task_id == str(
-                                rev.task_version_id)[len("TV-DRAFT-"):])).scalars().first()
-                    _task_id = (_probe_task.task_id if _probe_task is not None else "")
-                    bookkeeping = s.execute(_select(_POR).where(
-                        _POR.task_id == _task_id)).scalars().all() if _task_id else []
-                    if bookkeeping:
-                        raise ContractError(
-                            FailCode.FAIL_BUSINESS_VALIDATION,
-                            "this task was published by another operation; the "
-                            "interrupted publish must not claim it",
-                            detail={"reason_code": "version_owned_by_other_operation",
-                                    "task_version_id": row.task_version_id,
-                                    "task_id": _task_id,
-                                    "registered_operations": [
-                                        b.operation_id for b in bookkeeping][:5],
-                                    "operation_id": op})
-                    return str(row.task_version_id)
-                raise ContractError(
-                    FailCode.FAIL_BUSINESS_VALIDATION,
-                    "this task version was published by another operation; "
-                    "the interrupted publish must not claim it",
-                    detail={"reason_code": "version_owned_by_other_operation",
-                            "task_version_id": row.task_version_id,
-                            "own_operation_id": row.operation_id or "",
-                            "expected_operation_id": own_key,
-                            "operation_id": op})
-
-            task = s.execute(_select(PublishedTaskRow).where(
-                PublishedTaskRow.task_version_id == rev.task_version_id)).scalars().first()
-            if task is None and str(rev.task_version_id).startswith("TV-DRAFT-"):
-                task = s.execute(_select(PublishedTaskRow).where(
-                    PublishedTaskRow.task_id == str(rev.task_version_id)[len("TV-DRAFT-"):])
-                ).scalars().first()
-            if task is None:
-                raise ContractError(FailCode.FAIL_NOT_FOUND,
-                                    "bound task no longer exists: "
-                                    + str(rev.task_version_id))
-            if (task.status or "") == "published":
-                pre = s.execute(_select(LessonTaskVersionRow).where(
-                    LessonTaskVersionRow.lesson_id == plan.lesson_id,
-                    LessonTaskVersionRow.source_task_id == task.task_id,
-                    LessonTaskVersionRow.status.in_(("published", "superseded")))).scalars().all()
-                for row in pre:
-                    if (row.operation_id or "") == own_key:
-                        return str(row.task_version_id)
-                    if not (row.operation_id or ""):
-                        continue
-                    raise ContractError(
-                        FailCode.FAIL_BUSINESS_VALIDATION,
-                        "this lesson revision was created by another publish operation; "
-                        "the interrupted publish must not claim it",
-                        detail={"reason_code": "version_owned_by_other_operation",
-                                "task_version_id": row.task_version_id,
-                                "own_operation_id": row.operation_id or "",
-                                "expected_operation_id": own_key,
-                                "operation_id": op})
-                return str(self._register_lesson_revision(s, ctx, plan, task, rev, op))
-            out = self.publish_service.publish_task(
-                ctx, str(task.task_id), operation_id=op + "-PUB",
-                lesson_id=plan.lesson_id, session=s)
-            return str(out.get("task_version_id") or "")
-
-    def _register_lesson_revision(self, s, ctx: TrustedContext, plan: PlanRow,
-                                  task, rev: PlanRevisionRow,
-                                  op: str = "") -> str:
-        """把一条**已发布**任务登记为本课次的下一修订 —— 在当前持锁事务内。"""
-        from sqlalchemy import func as _func
-        from src.persistence.models import AuditRecordRow
-        now = _now()
-        if task is None or not getattr(task, "task_version_id", ""):
-            raise ContractError(FailCode.FAIL_DB,
-                                "published task has no task_version_id")
-        if (task.status or "") != "published":
-            raise ContractError(
-                FailCode.FAIL_VERSION_CONFLICT,
-                "only a published task can become a lesson revision",
-                detail={"task_id": task.task_id, "status": task.status or ""})
-        existing = s.execute(select(LessonTaskVersionRow).where(
-            LessonTaskVersionRow.task_version_id == task.task_version_id,
-            LessonTaskVersionRow.lesson_id == plan.lesson_id)).scalars().first()
-        if existing is not None:
-            return str(existing.task_version_id)
-        max_no = s.execute(select(_func.max(LessonTaskVersionRow.revision_no)).where(
-            LessonTaskVersionRow.lesson_id == plan.lesson_id)).scalar()
-        revision_no = int(max_no or 0) + 1
-        s.execute(
-            LessonTaskVersionRow.__table__.update().where(
-                LessonTaskVersionRow.lesson_id == plan.lesson_id,
-                LessonTaskVersionRow.status == "published",
-            ).values(status="superseded"))
-        row = LessonTaskVersionRow(
-            revision_id=new_business_id("LTV-"), lesson_id=plan.lesson_id,
-            class_id=plan.class_id, revision_no=revision_no,
-            task_version_id=task.task_version_id,
-            published_task_id=task.published_task_id or "",
-            source_task_id=task.task_id, status="published",
-            operation_id=(str(op) + "-PUB") if op else None,
-            published_by=ctx.user_id, published_at=now, created_at=now)
-        s.add(row)
-        s.add(AuditRecordRow(
-            record_id=row.revision_id, operation_id=new_business_id("OP-PLAN-PUB-"),
-            actor_hash=ctx.user_hash(), action="TEACHER_PUBLISH_LESSON_REVISION",
-            trace_id=ctx.trace_id, created_at=now))
-        s.flush()
-        return str(row.task_version_id)
+            return self.content.publish_task_version(s, ctx, plan, rev, op)
 
     def _task_id_for_version(self, task_version_id: str) -> str:
         """由 task_version_id 找回发布入口需要的 task_id。"""
@@ -1188,36 +962,6 @@ class PlanPublishCoordinator:
             raise ContractError(FailCode.FAIL_NOT_FOUND,
                                 "unknown task_version_id: " + str(task_version_id))
         return str(row.task_id)
-
-    def _read_published_back(self, plan: PlanRow, rev: PlanRevisionRow,
-                             expected: str = "", op: str = "") -> str:
-        """核心域读回：这一条修订对应的内容是否已登记为该课次的正式版本。"""
-        if not rev.task_version_id and not expected:
-            return ""
-        if rev.task_version_id and not str(rev.task_version_id).startswith("TV-DRAFT-"):
-            with self.Session() as s:
-                reuse = s.execute(select(LessonTaskVersionRow).where(
-                    LessonTaskVersionRow.task_version_id == rev.task_version_id,
-                    LessonTaskVersionRow.lesson_id == plan.lesson_id)).scalars().first()
-            if reuse is not None:
-                return str(reuse.task_version_id)
-        with self.Session() as s:
-            for wanted in (expected, rev.task_version_id):
-                if not wanted:
-                    continue
-                rows = s.execute(select(LessonTaskVersionRow).where(
-                    LessonTaskVersionRow.lesson_id == plan.lesson_id,
-                    LessonTaskVersionRow.task_version_id == wanted)).scalars().all()
-                for row in rows:
-                    row_op = row.operation_id or ""
-                    if op and row_op:
-                        if row_op != str(op) + "-PUB":
-                            continue
-                        return row.task_version_id
-                    if op and not row_op:
-                        continue
-                    return row.task_version_id
-            return ""
 
     def _ensure_receipt(self, ctx: TrustedContext, plan: PlanRow,
                         rev: PlanRevisionRow, decision_id: str,
