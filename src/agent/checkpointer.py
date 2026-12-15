@@ -8,6 +8,7 @@ MemorySaver is available for pure in-process unit tests but does NOT prove F07.
 """
 from __future__ import annotations
 import datetime
+import math
 import warnings
 from typing import Any
 
@@ -196,9 +197,10 @@ def purge_expired_checkpoints(conn_or_path, *, ttl_seconds, now=None,
 
     try:
         ttl = float(ttl_seconds)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return dict(empty)
-    if ttl < 0:
+    # NaN 会使年龄比较恒为假，导致所有完成的线程被当成已过期。
+    if not math.isfinite(ttl) or ttl < 0:
         return dict(empty)
 
     current = now
