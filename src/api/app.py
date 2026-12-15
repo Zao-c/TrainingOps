@@ -35,6 +35,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Dict, Optional, Tuple
 from urllib.parse import parse_qs, urlsplit
 
+# TO-02：/readyz 的只读就绪探测需要 SELECT 1 与关键表存在性检查。
+# sqlalchemy 已经是本项目既有依赖（persistence 层在用），不引入新第三方库。
+from sqlalchemy import inspect as _sa_inspect, text as _sa_text
+
 from src.contracts import (
     ContractError, FailCode, ConfirmAction, TrustedContext, IDENTITY_FIELDS,
     JsonlTraceSink,
@@ -83,10 +87,6 @@ from src.api.agent_turn import (
 )
 from src.api.core_handlers import CoreHandlers
 from src.api.identity import auth_health as _auth_health
-from src.api import health as HEALTH
-# Compatibility aliases for existing diagnostics and imports.
-from src.api.health import (_READY_CORE_TABLES, _READY_BIZ_TABLES,
-                            _router_label, _backend_label)
 from src.api.state_reader import CurrentState
 
 # 演示会话表：**同一个对象**（identity.DEMO_SESSIONS）。
@@ -184,6 +184,11 @@ def _try_build_module(module_name: str):
         return None
 
 
+#: /readyz 探测的"必须存在"最小表集。只查存在性，不查行数——
+#: 空表是**就绪**，不是故障（空授权表就是典型例子）。
+_READY_CORE_TABLES: Tuple[str, ...] = ("enrollments", "lessons", "published_tasks")
+_READY_BIZ_TABLES: Tuple[str, ...] = ("equipment", "bookings")
+
 #: 可选组件的路由前缀（降级占位按它判定"这确实是我的路由"）。
 _OPS_PREFIXES: Tuple[str, ...] = ("/api/teacher/ops",)
 _CHATBI_PREFIXES: Tuple[str, ...] = ("/api/teacher/ops/ask",)
@@ -232,6 +237,40 @@ def _html(body: str) -> Tuple[int, Dict[str, str], bytes]:
     data = body.encode("utf-8")
     return 200, {"Content-Type": "text/html; charset=utf-8",
                  "Content-Length": str(len(data))}, data
+
+
+def _router_label(router_mode: str, caps: Dict[str, Any]) -> str:
+    """把「当前用哪个大脑」说成一句人话，**只从真实装配派生**。
+
+    旧实现把 real_model 分支恒写成 "real DeepSeek flash model"，但
+    scripts/run_demo.py 支持任意 OpenAI 兼容模型（例如 gemini-3.5-flash-lite），
+    于是一个自建模型也会被标成 DeepSeek——这是对外的不实披露（AI-01）。
+
+    现在：本地模式文案逐字保持不变（金标 health 场景依赖它）；真实模式下
+    由 provider_family / provider_model 决定是否出现 DeepSeek 字样。
+    """
+    if router_mode != "real_model":
+        return "deterministic keyword router (local substitute)"
+    family = caps.get("provider_family")
+    model = caps.get("provider_model")
+    if family == "deepseek":
+        return "real DeepSeek model %s (explicitly configured)" % model
+    return "real configured model %s (explicitly configured)" % (model or "unknown")
+
+
+def _backend_label(desc: Any, which: str) -> str:
+    """Plain-language label for /api/health: never claim PostgreSQL unless real.
+
+    Names the ACTUAL local backend (SQLAlchemy engine vs LangGraph saver) so the
+    label stays literally true, while keeping the "LOCAL SUBSTITUTE" warning
+    that forbids reading a SQLite run as real-PostgreSQL evidence.
+    """
+    d = desc if isinstance(desc, dict) else {}
+    if d.get("backend") == "postgresql":
+        return ("PostgreSQL " + str(d.get("host")) + ":" + str(d.get("port"))
+                + "/" + str(d.get("database")) + " (" + which + ", real server)")
+    engine = "SqliteSaver" if which == "checkpoint" else "SQLite"
+    return (engine + " (" + which + ", LOCAL SUBSTITUTE - not a real PostgreSQL run)")
 
 
 def _err(exc: ContractError) -> Tuple[int, Dict[str, str], bytes]:
@@ -606,20 +645,71 @@ class V2Application:
 
     # ---------- health / brain badge ----------
     def health(self) -> Dict[str, Any]:
-        return HEALTH.health_snapshot(self)
+        """未鉴权健康检查 + **当前到底用哪个大脑**（m04212 任务一）。
 
-    # TO-04 / AI-01：能力披露。
-    #
-    # 供 /api/health 与 /readyz 共用。
-    #
-    # 注：最初只为规避 /api/health 的逐字节金标（tests/golden/r22c5_pre_refactor_http.json，
-    # 85 个场景）而只挂 /readyz，结果让 /api/health 继续对外说假话——而这正是
-    # AI-01 要消灭的缺陷。复审后改为：/api/health 也接入派生结果，并且**只重采
-    # 金标中的 health 一个场景**（其余 84 个场景逐字节不变，test_r22c5_http_equivalence
-    # 仍在守护它们）。
-    #
-    # 内容**只从真实装配的实例派生**：路由实例 + 课件答疑实例。绝不写死厂商
-    # 名，绝不回传 key / 指纹 / base_url / 本地路径。
+        router_mode 来自真实的构造参数，不是猜测：只有 scripts/run_demo.py
+        显式传 --credential-file 时才会是 real_model。页面必须能据此显示
+        「真实模型 / 本地模拟」，真实接口失败时也不能伪装成功。
+        """
+        # Anonymous health reports expose configuration, never credential fingerprints.
+        targets = TGT.describe()
+        caps = self.capabilities()
+        h = {"ok": True, "service": "V2 local demo",
+             "db": _backend_label(targets.get("core"), "core"),
+             "checkpointer": _backend_label(targets.get("checkpoint"), "checkpoint"),
+             "persistence": targets,
+             "router": _router_label(self.router_mode, caps),
+             "router_mode": self.router_mode,        # real_model | local_substitute
+             "router_is_local_substitute": self.router_mode != "real_model",
+             # Report the configured model's actual role.
+             "model_role": caps["capability"],
+             "model_role_note": caps["note"],
+             "capabilities": caps,
+             "rag_enabled": self.use_rag,
+             "rag_source": self.rag_source,
+             "rag_default": DEFAULT_RAG_SOURCE,
+             "rag_query_mode": self.rag_query_mode,
+             "rag_library_available": self.library.available(),
+             # Authorization provisioning is informational; empty grants still fail closed.
+             "authz_contract_version": MATERIAL_SCOPE_CONTRACT_VERSION,
+             "authz_enforced": True,
+             "authz_provisioned": self._authz_provisioned(),
+             "vision": self.vision_mode,
+             "vision_role": "observation_only",
+             "vision_role_note": (
+                 "The vision model only reports what is visible in the picture. "
+                 "The category and severity are derived server-side by explainable "
+                 "rules, every write still needs the student's own confirmation, "
+                 "and no model may ever mark equipment as verified safe."),
+             "class_aliases": CLS.describe()["version"],
+            # Exclude authentication throttling thresholds from public health reports.
+            "auth": _auth_health(self.auth_mode),
+             # Legacy compatibility fields.
+             "halt_4_open": True,
+             "halt_4_note": ("Kept for compatibility. A real PostgreSQL 16 instance and the real "
+                             "deepseek-flash model are already exercised; the real teaching asset "
+                             "library is now the default RAG source (SAFE-only, provenance kept). "
+                             "Still open are production auth and frontend, the per-class course "
+                             "authorization mapping, the real image asset index and Phase 04."),
+             "open_items": ["production_auth_and_frontend",
+                            "per_class_real_course_authorization",
+                            "real_image_asset_index",
+                            "image_asset_library_phase04"]}
+        # Keep the legacy /api/health golden payload stable; component status belongs in /readyz.
+        probe = self._probe_router()
+        if probe is not None:
+            # Non-secret fields only. key_fingerprint is deliberately dropped
+            # from this anonymous endpoint; see test_A2.
+            h["router_detail"] = {
+                "router_id": probe.get("router_id"),
+                "model_id": probe.get("model_id"),
+                "is_local_substitute": probe.get("is_local_substitute"),
+                "key_configured": bool(probe.get("key_fingerprint")),
+                "note": probe.get("note"),
+            }
+        return h
+
+    # Both health endpoints derive capabilities from configured clients, without model calls.
     def capabilities(self) -> Dict[str, Any]:
         """返回无敏感信息的模型能力说明（纯观测，不触发任何模型调用）。
 
@@ -642,8 +732,6 @@ class V2Application:
             return describe_capabilities(None)
         probe_router = None
         try:
-            # 复用 _probe_router 的构造缓存语义：describe() 不联网，但构造一次
-            # 就够了，避免每次探测都重建客户端。
             probe_router = self._capability_router()
         except Exception as exc:  # noqa: BLE001 - 能力披露不得让探针失败
             return {"capability": "unavailable",
@@ -676,28 +764,81 @@ class V2Application:
                                   "error": type(exc).__name__}
         return self._router_probe
 
-    # ------------------------------------------------------------------
-    # TO-02 / PERF-01：存活探针与就绪探针**分层**。
-    #
-    # 为什么必须分开：
-    #   改造前只有一个健康接口，而它吞掉数据库异常继续报 ok=true ——
-    #   核心库真的挂了，首页 500，健康检查却全绿；反过来，如果把数据库
-    #   探测塞进唯一的健康接口，一次慢查询就会让编排器判定进程已死并重启，
-    #   把"依赖抖动"升级成"反复重启"，反而扩大故障面。
-    # ------------------------------------------------------------------
+    # Dependency failures affect readiness, not liveness; avoid restart loops.
     def liveness(self) -> Dict[str, Any]:
-        return HEALTH.liveness_snapshot()
+        """存活探针（/healthz）：进程还能响应就 200。
+
+        **刻意不碰任何数据库、不读任何组件状态。** 存活探针唯一要回答的
+        问题是"这个进程该不该被重启"。库连不上不代表进程该被杀——那属于
+        就绪问题，由 /readyz 负责把流量摘走。
+        """
+        return {
+            "ok": True,
+            "alive": True,
+            "probe": "liveness",
+            "service": "V2 local demo",
+            "revision": os.environ.get("V2_REVISION") or "unknown",
+        }
 
     @staticmethod
     def _probe_database(engine, tables: Tuple[str, ...], label: str) -> Tuple[bool, Dict[str, Any]]:
-        return HEALTH.probe_database(engine, tables, label)
+        """轻量**只读**探测：SELECT 1 + 关键表存在性。
+
+        只查表是否存在，不查行数：**空表是就绪，不是故障**（空授权表就是
+        典型场景）。探测本身不开事务写入、不建表、不触发 seed，因此可以被
+        编排器以秒级频率反复调用。
+        """
+        try:
+            with engine.connect() as conn:
+                conn.execute(_sa_text("SELECT 1")).scalar()
+                existing = set(_sa_inspect(conn).get_table_names())
+        except Exception as exc:  # noqa: BLE001 - 就绪探测必须自己兜住故障
+            # 只回异常类型名：OperationalError 的 message 常带完整 DSN（含密码）。
+            return False, {"backend": label, "error": type(exc).__name__}
+        missing = [t for t in tables if t not in existing]
+        return (not missing), {"backend": label, "missing_tables": missing}
 
     def readiness(self) -> Dict[str, Any]:
-        return HEALTH.readiness_snapshot(
-            self.engine, getattr(self.extended, "bus_engine", None),
-            getattr(self, "component_status", {}), getattr(self, "component_errors", {}),
-            self.capabilities, probe=self._probe_database,
-        )
+        """就绪探针（/readyz）：依赖真的可用才 200，否则 503。
+
+        判定范围（严格只读、快速）：
+          * 核心库与业务库各一条 SELECT 1 + 关键表存在性；
+          * 必需核心组件（运营统计服务）装配成功。
+
+        **可选组件（管理授权、受控问数）不参与就绪判定**：它们降级时路由
+        仍能明确回答 503，属于"局部功能不可用"，不该把整个实例摘出流量。
+        """
+        checks: Dict[str, Any] = {}
+        core_ok, core_detail = self._probe_database(
+            self.engine, _READY_CORE_TABLES, "core")
+        checks["core_db"] = dict(core_detail, ok=core_ok)
+
+        biz_engine = getattr(self.extended, "bus_engine", None)
+        if biz_engine is None:
+            checks["business_db"] = {"ok": False, "backend": "unavailable",
+                                     "error": "engine_unavailable"}
+            biz_ok = False
+        else:
+            biz_ok, biz_detail = self._probe_database(
+                biz_engine, _READY_BIZ_TABLES, "business")
+            checks["business_db"] = dict(biz_detail, ok=biz_ok)
+
+        components = dict(getattr(self, "component_status", {}))
+        # 「必需」= 运营统计服务。没有它，运营汇总这一整块路由是死的。
+        required_ok = components.get("ops") == "ok"
+        ready = bool(core_ok and biz_ok and required_ok)
+        return {
+            "ok": ready,
+            "ready": ready,
+            "probe": "readiness",
+            "service": "V2 local demo",
+            "components": components,
+            "component_errors": dict(getattr(self, "component_errors", {})),
+            "checks": checks,
+            "required_components": ["ops"],
+            "optional_components": ["admin", "chatbi"],
+            "capabilities": self.capabilities(),
+        }
 
     # ---------- identity ----------
     def resolve(self, headers: Dict[str, str]) -> TrustedContext:
