@@ -189,10 +189,11 @@ class AgentTurnService:
             # The checkpoint (not Python memory) carries the context, so the GUI
             # can demo a real multi-turn conversation across HTTP requests.
             if mode in ("start", "turn"):
+                # Only the authorized resume path may advance a paused confirmation.
+                if interrupt_value(app.get_state(cfg)) is not None:
+                    return self._json(409, {"ok": False, "message": "finish confirmation before continuing"})
                 node_info = {"user_message": str(body.get("message") or "")}
                 if chapter_task is not None:
-                    if interrupt_value(app.get_state(cfg)) is not None:
-                        return self._json(409, {"ok": False, "message": "finish confirmation before continuing"})
                     node_info["courseware_task"] = chapter_task
                     if escalation is not None:
                         node_info["escalation_context"] = escalation

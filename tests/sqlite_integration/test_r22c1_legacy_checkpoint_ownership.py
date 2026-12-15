@@ -615,3 +615,45 @@ def test_committed_write_survives_readback_failure(server, monkeypatch, kind, fa
         assert saved["record_id"] == info["write_output"]["record_id"]
         assert _counts(app) == dict(before, anomaly_reports=before["anomaly_reports"] + 1,
                                    anomaly_audits=before["anomaly_audits"] + 1)
+
+
+@pytest.mark.parametrize("message", [DIFFICULTY_MSG, ANOMALY_MSG], ids=["difficulty", "anomaly"])
+@pytest.mark.parametrize("mode", ["start", "turn"])
+def test_pending_confirmation_blocks_new_messages(server, message, mode):
+    base, app = server
+    tid = "T-PENDING-NEW-MESSAGE"
+    status, started = _start(base, SA, tid, message=message)
+    assert status == 200 and started["next"] == ["human_confirm"]
+    assert started["interrupt_value"] is not None
+    before = _checkpoint_state(app, tid)
+    counts = _counts(app)
+
+    for headers in (SA, SB):
+        status, response = _turn(base, headers, {
+            "mode": mode, "thread_id": tid, "message": "记录难点：另一条记录",
+        })
+        assert status == 409
+        assert response == {"ok": False, "message": "finish confirmation before continuing"}
+        assert _checkpoint_state(app, tid) == before
+        assert _counts(app) == counts
+
+    # The owner can still confirm the original proposal and continue the thread.
+    status, confirmed = _resume(base, SA, tid, "CONFIRM")
+    assert status == 200 and confirmed["created"] is True
+    assert confirmed["readback_found"] is True and confirmed["next"] == []
+    assert confirmed["operation_id"] == started["operation_id"]
+    expected = dict(counts)
+    if message == DIFFICULTY_MSG:
+        expected["difficulty"] += 1
+        expected["audit"] += 1
+    else:
+        expected["anomaly_reports"] += 1
+        expected["anomaly_audits"] += 1
+    assert _counts(app) == expected
+
+    status, continued = _turn(base, SA, {
+        "mode": mode, "thread_id": tid, "message": DIFFICULTY_MSG,
+    })
+    assert status == 200 and continued["next"] == ["human_confirm"]
+    assert continued["operation_id"] != started["operation_id"]
+    assert _counts(app) == expected
