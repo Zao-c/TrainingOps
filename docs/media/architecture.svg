@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="586" viewBox="0 0 1120 586" role="img" aria-label="TrainingOps 系统架构与服务职责">
+<title>TrainingOps 系统架构与服务职责</title>
+<style>
+text{font-family:Inter,Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+.bg{fill:#f2f6fa}.box{fill:white;stroke:#cddce6}.hi{fill:#dcf5ef;stroke:#91d7c8}
+.ink{fill:#10293f}.sub{fill:#415e76}.teal{fill:#007365}.rail{fill:#dae5ec}.bar{fill:#668aa7}.best{fill:#09877b}
+@media(prefers-color-scheme:dark){
+.bg{fill:#101c2a}.box{fill:#1b3044;stroke:#365064}.hi{fill:#113e41;stroke:#207b75}
+.ink{fill:#f1f7fc}.sub{fill:#bed1df}.teal{fill:#62e1ca}.rail{fill:#273b4e}.bar{fill:#82a7c5}.best{fill:#43ccb4}}
+</style>
+<defs><marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7795aa"/></marker></defs>
+<rect x="0" y="0" width="1120" height="586" rx="20" class="bg"/>
+<text x="36" y="48" font-size="18" class="teal" font-weight="700" text-anchor="start">01   /   SYSTEM ARCHITECTURE</text>
+<text x="1082" y="48" font-size="20" class="sub" font-weight="500" text-anchor="end">请求入口与服务调用</text>
+<rect x="36" y="84" width="275" height="90" rx="14" class="box"/>
+<text x="173.5" y="120" font-size="24" class="ink" font-weight="700" text-anchor="middle">React 工作台</text>
+<text x="173.5" y="151" font-size="19" class="sub" font-weight="500" text-anchor="middle">学生 · 教师 · 管理员</text>
+<rect x="383" y="84" width="354" height="90" rx="14" class="hi"/>
+<text x="560" y="120" font-size="24" class="teal" font-weight="700" text-anchor="middle">HTTP 网关</text>
+<text x="560" y="151" font-size="19" class="sub" font-weight="500" text-anchor="middle">会话 · CSRF · 授权范围</text>
+<rect x="809" y="84" width="275" height="90" rx="14" class="box"/>
+<text x="946.5" y="120" font-size="24" class="ink" font-weight="700" text-anchor="middle">MCP Server</text>
+<text x="946.5" y="151" font-size="19" class="sub" font-weight="500" text-anchor="middle">JSON-RPC 2.0</text>
+<path d="M311 129H379" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M560 174V222" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M737 129H774V199H946V222" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M1015 174V222" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+<rect x="36" y="226" width="275" height="90" rx="14" class="box"/>
+<text x="173.5" y="262" font-size="24" class="ink" font-weight="700" text-anchor="middle">课件与知识检索</text>
+<text x="173.5" y="293" font-size="19" class="sub" font-weight="500" text-anchor="middle">授权过滤 · 引用核验</text>
+<rect x="383" y="226" width="354" height="90" rx="14" class="hi"/>
+<text x="560" y="262" font-size="24" class="teal" font-weight="700" text-anchor="middle">LangGraph</text>
+<text x="560" y="293" font-size="19" class="sub" font-weight="500" text-anchor="middle">意图路由 · 断点确认 · 恢复</text>
+<rect x="809" y="226" width="275" height="90" rx="14" class="box"/>
+<text x="946.5" y="262" font-size="24" class="ink" font-weight="700" text-anchor="middle">业务服务</text>
+<text x="946.5" y="293" font-size="19" class="sub" font-weight="500" text-anchor="middle">教学 · 预约 · 工单</text>
+<path d="M383 271H315" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M737 271H805" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+<rect x="36" y="368" width="275" height="90" rx="14" class="box"/>
+<text x="173.5" y="404" font-size="24" class="ink" font-weight="700" text-anchor="middle">视觉排障</text>
+<text x="173.5" y="435" font-size="19" class="sub" font-weight="500" text-anchor="middle">质量检查 · OCR · VLM</text>
+<rect x="383" y="368" width="354" height="90" rx="14" class="box"/>
+<text x="560" y="404" font-size="24" class="ink" font-weight="700" text-anchor="middle">状态与记忆</text>
+<text x="560" y="435" font-size="19" class="sub" font-weight="500" text-anchor="middle">Checkpoint · 账本 · AutoDream</text>
+<rect x="809" y="368" width="275" height="90" rx="14" class="box"/>
+<text x="946.5" y="404" font-size="24" class="ink" font-weight="700" text-anchor="middle">事务与并发</text>
+<text x="946.5" y="435" font-size="19" class="sub" font-weight="500" text-anchor="middle">幂等键 · 资源锁 · 读回</text>
+<path d="M421 174V199H16V413H32" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M311 413H346V345H423V320" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M560 316V364" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M946 316V364" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+<rect x="36" y="497" width="1048" height="61" rx="14" class="box"/>
+<text x="560" y="536" font-size="23" class="ink" font-weight="600" text-anchor="middle">持久化     /     PostgreSQL 16   ·   SQLite 本地演示</text>
+<path d="M560 458V493" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M946 458V493" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+</svg>

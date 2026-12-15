@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="458" viewBox="0 0 1120 458" role="img" aria-label="LangGraph 课程问答与困难上报的关键路径">
+<title>LangGraph 课程问答与困难上报的关键路径</title>
+<style>
+text{font-family:Inter,Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+.bg{fill:#f2f6fa}.box{fill:white;stroke:#cddce6}.hi{fill:#dcf5ef;stroke:#91d7c8}
+.ink{fill:#10293f}.sub{fill:#415e76}.teal{fill:#007365}.rail{fill:#dae5ec}.bar{fill:#668aa7}.best{fill:#09877b}
+@media(prefers-color-scheme:dark){
+.bg{fill:#101c2a}.box{fill:#1b3044;stroke:#365064}.hi{fill:#113e41;stroke:#207b75}
+.ink{fill:#f1f7fc}.sub{fill:#bed1df}.teal{fill:#62e1ca}.rail{fill:#273b4e}.bar{fill:#82a7c5}.best{fill:#43ccb4}}
+</style>
+<defs><marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7795aa"/></marker></defs>
+<rect x="0" y="0" width="1120" height="458" rx="20" class="bg"/>
+<text x="36" y="48" font-size="18" class="teal" font-weight="700" text-anchor="start">02   /   AGENT WORKFLOW</text>
+<text x="1082" y="48" font-size="20" class="sub" font-weight="500" text-anchor="end">课程问答与实训困难上报</text>
+<rect x="36" y="178" width="212" height="90" rx="14" class="box"/>
+<text x="142" y="214" font-size="24" class="ink" font-weight="700" text-anchor="middle">加载上下文</text>
+<text x="142" y="245" font-size="19" class="sub" font-weight="500" text-anchor="middle">识别意图</text>
+<rect x="319" y="80" width="218" height="90" rx="14" class="box"/>
+<text x="428" y="116" font-size="24" class="ink" font-weight="700" text-anchor="middle">按权限检索</text>
+<text x="428" y="147" font-size="19" class="sub" font-weight="500" text-anchor="middle">课件问答</text>
+<rect x="592" y="80" width="218" height="90" rx="14" class="box"/>
+<text x="701" y="116" font-size="24" class="ink" font-weight="700" text-anchor="middle">核验引用</text>
+<text x="701" y="147" font-size="19" class="sub" font-weight="500" text-anchor="middle">回查证据</text>
+<rect x="865" y="80" width="219" height="90" rx="14" class="box"/>
+<text x="974.5" y="116" font-size="24" class="ink" font-weight="700" text-anchor="middle">组装回答</text>
+<text x="974.5" y="147" font-size="19" class="sub" font-weight="500" text-anchor="middle">保留出处</text>
+<path d="M248 204H281V125H315" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M537 125H588" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M810 125H861" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+<rect x="319" y="233" width="218" height="90" rx="14" class="box"/>
+<text x="428" y="269" font-size="24" class="ink" font-weight="700" text-anchor="middle">生成提案</text>
+<text x="428" y="300" font-size="19" class="sub" font-weight="500" text-anchor="middle">实训困难</text>
+<rect x="592" y="233" width="218" height="90" rx="14" class="hi"/>
+<text x="701" y="269" font-size="24" class="teal" font-weight="700" text-anchor="middle">人工确认</text>
+<text x="701" y="300" font-size="19" class="sub" font-weight="500" text-anchor="middle">暂停 · 绑定操作 ID</text>
+<rect x="865" y="233" width="219" height="90" rx="14" class="box"/>
+<text x="974.5" y="269" font-size="24" class="ink" font-weight="700" text-anchor="middle">校验与提交</text>
+<text x="974.5" y="300" font-size="19" class="sub" font-weight="500" text-anchor="middle">成功后独立读回</text>
+<path d="M248 245H281V278H315" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M537 278H588" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M810 278H861" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+<text x="836" y="260" font-size="17" class="teal" font-weight="600" text-anchor="middle">确认</text>
+<path d="M701 323V365" fill="none" stroke="#7795aa" stroke-width="2.5" marker-end="url(#end)"/>
+<rect x="319" y="369" width="765" height="60" rx="14" class="box"/>
+<text x="701" y="406" font-size="21" class="sub" font-weight="500" text-anchor="middle">取消 → 结束且不写入      /      要求修改 → 取消本次写入，重新提出</text>
+</svg>

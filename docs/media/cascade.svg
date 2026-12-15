@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="462" viewBox="0 0 1120 462" role="img" aria-label="OCR、VLM 与级联方案的识别准确率和模型用量">
+<title>OCR、VLM 与级联方案的识别准确率和模型用量</title>
+<style>
+text{font-family:Inter,Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+.bg{fill:#f2f6fa}.box{fill:white;stroke:#cddce6}.hi{fill:#dcf5ef;stroke:#91d7c8}
+.ink{fill:#10293f}.sub{fill:#415e76}.teal{fill:#007365}.rail{fill:#dae5ec}.bar{fill:#668aa7}.best{fill:#09877b}
+@media(prefers-color-scheme:dark){
+.bg{fill:#101c2a}.box{fill:#1b3044;stroke:#365064}.hi{fill:#113e41;stroke:#207b75}
+.ink{fill:#f1f7fc}.sub{fill:#bed1df}.teal{fill:#62e1ca}.rail{fill:#273b4e}.bar{fill:#82a7c5}.best{fill:#43ccb4}}
+</style>
+<defs><marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7795aa"/></marker></defs>
+<rect x="0" y="0" width="1120" height="462" rx="20" class="bg"/>
+<text x="36" y="48" font-size="18" class="teal" font-weight="700" text-anchor="start">03   /   OCR-FIRST CASCADE</text>
+<text x="1082" y="48" font-size="20" class="sub" font-weight="500" text-anchor="end">200 张评测图像   ·   160 张正样本</text>
+<text x="210" y="107" font-size="23" class="ink" font-weight="700" text-anchor="start">型号与报警码联合准确率</text>
+<text x="678" y="107" font-size="23" class="ink" font-weight="700" text-anchor="start">VLM Token 总量</text>
+<text x="36" y="163" font-size="23" class="ink" font-weight="650" text-anchor="start">OCR Only</text>
+<rect x="210" y="145" width="284" height="20" rx="5" class="rail"/>
+<rect x="210" y="145" width="236.07500000000002" height="20" rx="5" class="bar"/>
+<text x="510" y="163" font-size="23" class="ink" font-weight="600" text-anchor="start">83.1%</text>
+<rect x="678" y="145" width="284" height="20" rx="5" class="rail"/>
+<text x="978" y="163" font-size="23" class="ink" font-weight="600" text-anchor="start">0</text>
+<text x="36" y="220" font-size="23" class="ink" font-weight="650" text-anchor="start">VLM Only</text>
+<rect x="210" y="202" width="284" height="20" rx="5" class="rail"/>
+<rect x="210" y="202" width="284" height="20" rx="5" class="bar"/>
+<text x="510" y="220" font-size="23" class="ink" font-weight="600" text-anchor="start">100%</text>
+<rect x="678" y="202" width="284" height="20" rx="5" class="rail"/>
+<rect x="678" y="202" width="284" height="20" rx="5" class="bar"/>
+<text x="978" y="220" font-size="23" class="ink" font-weight="600" text-anchor="start">118,816</text>
+<text x="36" y="277" font-size="23" class="teal" font-weight="650" text-anchor="start">Cascade</text>
+<rect x="210" y="259" width="284" height="20" rx="5" class="rail"/>
+<rect x="210" y="259" width="282.225" height="20" rx="5" class="best"/>
+<text x="510" y="277" font-size="23" class="ink" font-weight="600" text-anchor="start">99.4%</text>
+<rect x="678" y="259" width="284" height="20" rx="5" class="rail"/>
+<rect x="678" y="259" width="75.72313493132238" height="20" rx="5" class="best"/>
+<text x="978" y="277" font-size="23" class="ink" font-weight="600" text-anchor="start">31,680</text>
+<rect x="36" y="321" width="1048" height="112" rx="14" class="hi"/>
+<text x="212" y="372" font-size="36" class="teal" font-weight="700" text-anchor="middle">−73.3%</text>
+<text x="212" y="407" font-size="18" class="sub" font-weight="500" text-anchor="middle">Token 总量 · 相比 VLM Only</text>
+<text x="560" y="372" font-size="36" class="teal" font-weight="700" text-anchor="middle">−55.0%</text>
+<text x="560" y="407" font-size="18" class="sub" font-weight="500" text-anchor="middle">平均延迟 · 相比 VLM Only</text>
+<text x="908" y="372" font-size="36" class="teal" font-weight="700" text-anchor="middle">−72.8%</text>
+<text x="908" y="407" font-size="18" class="sub" font-weight="500" text-anchor="middle">VLM 请求次数 · 相比 VLM Only</text>
+</svg>
