@@ -56,3 +56,41 @@ def test_send_reads_only_finite_nonnegative_timings(value, expected):
     assert reply.dispatch_ms == expected
     assert reply.queue_ms is None
     assert reply.data == {"ok": True}
+
+
+def test_trace_uses_first_send_event_and_partitions_elapsed_time(monkeypatch):
+    from types import SimpleNamespace
+    from scripts import bench_pg_concurrency
+
+    clock = SimpleNamespace(now=1.0)
+    monkeypatch.setattr(bench_pg_concurrency, "time", SimpleNamespace(perf_counter=lambda: clock.now))
+
+    async def handle(request):
+        trace = request.extensions["trace"]
+        await trace("connection.connect_tcp.started", {})
+        clock.now = 1.125
+        await trace("http11.send_request_headers.started", {})
+        clock.now = 1.250
+        await trace("http11.send_request_headers.started", {})
+        clock.now = 1.5
+        return httpx.Response(200, json={"ok": True})
+
+    async def request():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handle),
+                                     base_url="http://localhost") as client:
+            return await send(client, BOOK)
+
+    reply = asyncio.run(request())
+    assert (reply.before_send_ms, reply.response_ms) == (125, 375)
+    assert reply.before_send_ms + reply.response_ms == pytest.approx(reply.ms)
+
+
+def test_untraced_transport_does_not_invent_measurements():
+    async def request():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(500)),
+                                     base_url="http://localhost") as client:
+            return await send(client, BOOK)
+
+    reply = asyncio.run(request())
+    assert reply.status == 500
+    assert reply.before_send_ms is None and reply.response_ms is None
