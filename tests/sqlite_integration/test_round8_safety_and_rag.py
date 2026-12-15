@@ -184,6 +184,7 @@ def test_S7_retrieval_miss_falls_back_to_labelled_task_book(tmp_path):
     ("第0步", 0),
     ("今天要做什么", None),
     ("二极管怎么理解", None),
+    ("如何进一步理解", None),
     ("报警码 10036 怎么处理", None),
     ("9V 电源如何设置", None),
     ("先检查电压 9V，再看第二步", 2),

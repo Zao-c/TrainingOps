@@ -198,8 +198,8 @@ _CN_DIGITS = {"一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5,
 
 
 _STEP_REFERENCE = re.compile(
-    r"(?:第\s*)?([0-9]+|[一二两三四五六七八九十零]+)\s*步"
-    r"|\bstep\s+([0-9]+)\b", re.IGNORECASE)
+    r"第\s*([0-9]+|[一二两三四五六七八九十零]+)\s*步"
+    r"|([0-9]+)\s*步|\bstep\s+([0-9]+)\b", re.IGNORECASE)
 
 
 def _step_no_in(query: str) -> Optional[int]:
@@ -211,7 +211,7 @@ def _step_no_in(query: str) -> Optional[int]:
     match = _STEP_REFERENCE.search(query or "")
     if match is None:
         return None
-    number = match.group(1) or match.group(2)
+    number = next(group for group in match.groups() if group is not None)
     if number.isascii() and number.isdecimal():
         try:
             return int(number)
