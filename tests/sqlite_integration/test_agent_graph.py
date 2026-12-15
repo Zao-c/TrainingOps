@@ -85,7 +85,7 @@ def test_S3_wrong_version_no_fabrication(env):
 
 # ---- S4/S5: propose pauses BEFORE any write; CANCEL writes nothing (F01) ----
 @pytest.mark.parametrize("decision", [
-    {"confirm_action": "CANCEL"}, "CANCEL", {"confirm_action": "invalid"}, {},
+    {"confirm_action": "CANCEL"}, "CANCEL", {"confirm_action": "invalid"}, {"comment": "cancel"},
 ], ids=["dict", "string", "invalid", "missing"])
 def test_S4_cancel_writes_nothing(env, decision):
     runtime, tmp, cp = env
