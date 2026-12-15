@@ -1327,12 +1327,7 @@ def _verify_multi_question_citations(state: AgentState, rag_service,
             if assembled.get("model"):
                 per_sub[-1]["answer"] = body
                 model_calls.append(assembled["model"])
-            if body.startswith(_answer_mod.CITATION_ONLY_PREFIX):
-                # 与改造前的行格式完全一致（不要变成两个前缀）
-                lines.append("%d. %s —— %s" % (idx, q, body))
-            else:
-                # grounded / gap：答案正文自带来源说明，直接给正文。
-                lines.append("%d. %s —— %s" % (idx, q, body))
+            lines.append("%d. %s —— %s" % (idx, q, body))
             sub_answers.append({"index": idx, "sub_query": q,
                                 "answer": body,
                                 "level": assembled.get("level"),
@@ -1397,6 +1392,9 @@ def make_verify_citations(runtime: ToolRuntime, rag_service=None):
     with "no authorized basis, do not fabricate". No citation -> never an answer.
     """
     def verify_citations(state: AgentState) -> Dict[str, Any]:
+        # A failed retrieval already carries the error and has cleared evidence_refs.
+        if state.get("error_code"):
+            return {}
         if rag_service is not None:
             rag_out = info(state, "rag_search_output")
             # RAG-MULTI-QUESTION-20：多问句路径的分段回答已在

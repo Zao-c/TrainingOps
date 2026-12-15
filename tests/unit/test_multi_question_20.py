@@ -357,7 +357,9 @@ def test_verified_and_retrieved_chunk_ids_are_distinguished():
     subs = {s["sub_query"]: s for s in st["node_exec_info"]["sub_questions"]}
     fake = subs["工件坐标系如何标定"]
     assert fake["answerable"] is False
-    assert fake["verified_chunk_ids"] == [] if "verified_chunk_ids" in fake else True
+    verification = st["node_exec_info"]["sub_question_verification"]
+    failed = next(item for item in verification if item["sub_query"] == "工件坐标系如何标定")
+    assert failed["verified_chunk_ids"] == []
     assert fake["chunk_ids"] == [], "核验失败不得保留引用"
     assert fake["retrieved_chunk_ids"] == ["REAL-docFAKE-9"], (
         "retrieved_chunk_ids 必须保留检索到的真实值，否则无法区分"

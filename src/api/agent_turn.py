@@ -291,6 +291,14 @@ class AgentTurnService:
                     agg = [by_id[c] for c in merged if c in by_id]
                     if agg:
                         rag_citations = agg[:rag_citation_limit(rag_service)]
+            # Only publish citations that survived the graph's independent verification.
+            verified_ids = set(result.get("evidence_refs") or [])
+            if result.get("error_code"):
+                verified_ids.clear()
+            rag_citations = [
+                citation for citation in rag_citations
+                if citation["chunk_id"] in verified_ids
+            ]
             # 真实库不可用 + 知识类提问：给明确、可观测的错误，不伪装成合成引用。
             # 非知识类提问（写困难/进度/异常）不经过 RAG 节点，保持原有答案。
             lib_unavailable = (chapter_task is None and self.rag_source == "library" and not library_ok

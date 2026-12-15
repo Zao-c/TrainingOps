@@ -287,6 +287,42 @@ def test_r1_agent_turn_defaults_to_real_library_with_real_citations(server):
     assert "local_substitute" not in j
 
 
+def test_retrieval_denial_preserves_failure_code(server, monkeypatch):
+    base, _, _, _ = server
+
+    def deny_search(self, *args, **kwargs):
+        raise ContractError(FailCode.FAIL_AUTHZ, "task outside class scope")
+
+    monkeypatch.setattr(RealLibraryRAGService, "search", deny_search)
+    with httpx.Client(base_url=base, timeout=10) as client:
+        response = _post(client, "T-DENIED", "示教器怎么理解")
+
+    assert response.status_code == 200
+    result = response.json()
+    assert result["error_code"] == "FAIL_AUTHZ"
+    assert "task outside class scope" in result["answer"]
+    assert result["rag_citations"] == []
+
+
+def test_unverified_citations_are_not_published(server, monkeypatch):
+    base, _, _, _ = server
+
+    with httpx.Client(base_url=base, timeout=10) as client:
+        normal = _turn(client, "T-VERIFY-OK", "示教器怎么理解")
+        assert normal["rag_citations"]
+
+        def reject_citations(self, ids):
+            assert ids
+            return {"all_resolved": False, "checked": len(ids),
+                    "reason": "UNRESOLVED_REAL_CITATIONS"}
+
+        monkeypatch.setattr(RealLibraryRAGService, "verify_citations", reject_citations)
+        rejected = _turn(client, "T-VERIFY-REJECTED", "示教器怎么理解")
+
+    assert rejected["error_code"] == "FAIL_LLM_ROUTE"
+    assert rejected["rag_citations"] == []
+
+
 def test_r1_bare_platform_rag_search_still_synthetic(server):
     """冻结契约：独立 HTTP API 不带 scope 仍走合成语料，本轮不改它。"""
     base, _, _, _ = server
