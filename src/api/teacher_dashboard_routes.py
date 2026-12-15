@@ -1,41 +1,8 @@
 # -*- coding: utf-8 -*-
-"""V2-D03-A：教师工作台看板的 HTTP 处理器。
+"""教师看板：班级、任务、待核验记录和学生进度的只读查询。
 
-形态与 src/api/teacher_task_routes.py / student_task_routes.py 完全一致：
-
-    dispatch(method, pathname, query, ctx, body) -> Optional[(status, obj)]
-    返回 None 表示"不是我的路由"，交回 app.dispatch 继续匹配。
-
-app.py 的接线（Lead 维护，本模块绝不碰 app.py）：
-    self.teacher_dashboard = _try_build_handler(
-        "src.api.teacher_dashboard_routes", "TeacherDashboardHandlers", self.Session)
-    # dispatch 里与 teacher_tasks / student_tasks 并排：
-    for _h in (self.teacher_tasks, self.teacher_dashboard, self.student_tasks):
-        ...
-
-路由（严格对应 docs/specs/D-03-DASHBOARD-CONTRACT.md §4）
---------------------------------------------------------
-    GET /api/teacher/dashboard/classes                       授权班级列表 + 每班概况
-    GET /api/teacher/dashboard/tasks?class_id=               任务列表 + 每任务指标
-    GET /api/teacher/dashboard/tasks/{task_id}               单任务明细
-    GET /api/teacher/dashboard/pending?class_id=             待核验训练记录
-    GET /api/teacher/dashboard/students/{user_hash}?class_id= 学生个人进度与历史
-
-通用筛选：class_id / task_id / status / date_from / date_to。
-
-身份规则（P01-F11 / 契约 §1）
-----------------------------
-身份**只**来自 ctx（app.resolve 从 X-Session-Token 构造 TrustedContext）。
-本路由是纯 GET，没有请求体；但即使客户端在 GET 上传了 body，只要出现任何
-IDENTITY_FIELDS 也一律 FAIL_SCHEMA(400) —— 那是越权尝试，不是参数错误。
-不依赖 app.reject_identity，以便本模块可脱离 app.py 独立单测。
-
-状态码
-------
-    200 正常
-    400 FAIL_SCHEMA（身份字段 / 非法 status / 非法日期）
-    403 FAIL_AUTHZ（非教师 / 跨班 class_id / 跨班任务）
-    404 FAIL_NOT_FOUND（task_id 或 user_hash 在作用域内不存在）
+身份来自 TrustedContext；class_id 只能收窄授权范围。
+返回 None 表示路由不匹配。
 """
 from __future__ import annotations
 
@@ -64,10 +31,8 @@ class TeacherDashboardHandlers:
     # ------------------------------------------------------------------
     def dispatch(self, method: str, pathname: str, query: Dict[str, Any],
                  ctx: TrustedContext, body: Dict[str, Any]) -> Optional[Tuple[int, Any]]:
-        return self._inner(method, pathname, query or {}, ctx, body or {})
-
-    def _inner(self, method: str, pathname: str, query: Dict[str, Any],
-               ctx: TrustedContext, body: Dict[str, Any]) -> Optional[Tuple[int, Any]]:
+        query = query or {}
+        body = body or {}
         if not pathname.startswith(_PREFIX):
             return None
 

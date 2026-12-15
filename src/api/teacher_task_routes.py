@@ -1,37 +1,8 @@
 # -*- coding: utf-8 -*-
-"""V2-D01-A：教师任务发布的 HTTP 处理器。
+"""教师任务、课次与教学方案的 HTTP 路由。
 
-形态与 src/api/extended.py / src/api/student_task_routes.py 完全一致：
-
-    dispatch(method, pathname, query, ctx, body) -> Optional[(status, obj)]
-    返回 None 表示"不是我的路由"，交回 app.dispatch 继续匹配。
-
-app.py 的接线（Lead 维护，本模块不碰 app.py）：
-    self.teacher_tasks = _try_build_handler(
-        "src.api.teacher_task_routes", "TeacherTaskHandlers", self.Session)
-
-路由
-----
-    POST /api/teacher/tasks                        创建草稿
-    POST /api/teacher/tasks/{task_id}/publish      发布
-    GET  /api/teacher/tasks?class_id=              教师任务列表
-    GET  /api/teacher/tasks/{task_id}/completions  完成情况
-
-身份规则（P01-F11）
------------------
-身份**只**来自 ctx（app.resolve 从 X-Session-Token 构造 TrustedContext）。
-请求体里出现任何 IDENTITY_FIELDS 都直接 FAIL_SCHEMA(400)：这是越权尝试，
-不是普通参数错误。本模块自己实现该检查，不依赖 app.reject_identity，
-以便脱离 app.py 独立单测。
-
-状态码
-------
-    201 首次创建 / 首次发布（created=True）
-    200 幂等重放（created=False）、列表、完成情况
-    400 FAIL_SCHEMA（身份字段 / 坏 JSON / 字段校验失败）
-    403 FAIL_AUTHZ（非教师 / 跨班）
-    404 FAIL_NOT_FOUND（task_id 不存在）
-    409 FAIL_VERSION_CONFLICT（重复发布）
+身份来自 TrustedContext；发布及跨域事务由业务服务和发布协调器处理。
+返回 None 表示路由不匹配。
 """
 from __future__ import annotations
 
@@ -77,14 +48,8 @@ class TeacherTaskHandlers:
     # ------------------------------------------------------------------
     def dispatch(self, method: str, pathname: str, query: Dict[str, Any],
                  ctx: TrustedContext, body: Dict[str, Any]) -> Optional[Tuple[int, Any]]:
-        try:
-            return self._inner(method, pathname, query or {}, ctx, body or {})
-        except ContractError:
-            # 交给 app.dispatch 的 _err() 统一映射状态码（STATUS_BY_FAIL）。
-            raise
-
-    def _inner(self, method: str, pathname: str, query: Dict[str, Any],
-               ctx: TrustedContext, body: Dict[str, Any]) -> Optional[Tuple[int, Any]]:
+        query = query or {}
+        body = body or {}
         if pathname.startswith(_LESSON_PREFIX):
             return self._lessons(method, pathname, query, ctx, body)
         if pathname.startswith(_PLAN_PREFIX):

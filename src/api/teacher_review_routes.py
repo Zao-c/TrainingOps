@@ -1,35 +1,8 @@
 # -*- coding: utf-8 -*-
-"""V2-D03-TEACHER-WORKBENCH / Agent B：教师批量核验的 HTTP 处理器。
+"""教师核验：批量提交、记录列表及单条详情。
 
-形态与 src/api/teacher_task_routes.py / student_task_routes.py 完全一致：
-
-    dispatch(method, pathname, query, ctx, body) -> Optional[(status, obj)]
-    返回 None 表示「不是我的路由」，交回 app.dispatch 继续匹配。
-
-app.py 的接线（Lead 维护，本模块不碰 app.py）：
-    self.teacher_reviews = _try_build_handler(
-        "src.api.teacher_review_routes", "TeacherReviewHandlers", self.Session)
-
-路由
-----
-    POST /api/teacher/reviews/batch                 批量核验
-    GET  /api/teacher/reviews                       核验记录列表
-    GET  /api/teacher/reviews/{claim_id}            单条审核结果
-
-身份规则（P01-F11）
------------------
-身份**只**来自 ctx（app.resolve 从 X-Session-Token 构造 TrustedContext）。
-请求体里出现任何 IDENTITY_FIELDS 都直接 FAIL_SCHEMA(400)：这是越权尝试，
-不是普通参数错误。本模块自己实现该检查，不依赖 app.reject_identity，
-以便脱离 app.py 独立单测。
-
-状态码（契约 §9）
-----------------
-    200 进入逐项处理（即使全部条目都失败 —— 逐条结果在 items 里）
-    200 幂等重放（replayed=true）
-    400 FAIL_SCHEMA（身份字段 / 坏 JSON / items 空 / 超 100 条 / operation_id 超长）
-    403 FAIL_AUTHZ（非教师）
-    404 FAIL_NOT_FOUND（claim_id 无核验记录）
+批量处理返回逐项结果；业务身份及权限由 TrustedContext 和服务层校验。
+返回 None 表示路由不匹配。
 """
 from __future__ import annotations
 
@@ -54,12 +27,8 @@ class TeacherReviewHandlers:
     # ------------------------------------------------------------------
     def dispatch(self, method: str, pathname: str, query: Dict[str, Any],
                  ctx: TrustedContext, body: Dict[str, Any]) -> Optional[Tuple[int, Any]]:
-        # ContractError 原样抛给 app.dispatch 的 _err() 统一映射状态码
-        # （STATUS_BY_FAIL）。这里不吞异常、不自己拼错误响应。
-        return self._inner(method, pathname, query or {}, ctx, body or {})
-
-    def _inner(self, method: str, pathname: str, query: Dict[str, Any],
-               ctx: TrustedContext, body: Dict[str, Any]) -> Optional[Tuple[int, Any]]:
+        query = query or {}
+        body = body or {}
         if not pathname.startswith(_PREFIX):
             return None
 

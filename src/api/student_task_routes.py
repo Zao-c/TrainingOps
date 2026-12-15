@@ -1,35 +1,11 @@
 # -*- coding: utf-8 -*-
-"""V2-D01-B：学生领取任务的 HTTP 处理器。
+"""学生任务：领取、进度记录、提交及查询。
 
-形态与 `src/api/extended.py` 完全一致：
-    dispatch(method, pathname, query, ctx, body) -> Optional[(status, obj)]
-返回 None 表示"不是我的路由"，交回 app.dispatch 继续匹配。
-
-为什么单独一个模块而不是塞进 app.py
-----------------------------------
-app.py 已 1270 行，且由 Lead 维护。本模块只依赖 `self.Session`（sessionmaker），
-因此 Lead 只需在 app.py 的 dispatch 里加两行接线，不需要理解业务细节：
-    st = self.student_tasks.dispatch(method, pathname, query, ctx, body)
-    if st is not None: return _json(st[0], st[1])
-
-身份规则（P01-F11）
-------------------
-身份**只**来自 ctx（由 app.resolve 从 X-Session-Token 构造）。请求体里出现
-任何 IDENTITY_FIELDS 都直接 FAIL_SCHEMA —— 这是"越权尝试"，不是普通参数错误。
-本模块自己实现该检查，不依赖 app.py 的 reject_identity，以便独立单测。
-
-状态码
-------
-  201 首次领取 / 首次提交 / 首次记录事件（created=True）
-  200 幂等重放（created=False）、列表、查询
-  400 FAIL_SCHEMA（身份字段/坏 JSON）、FAIL_BUSINESS_VALIDATION（step_no 越界）
-  403 FAIL_AUTHZ（跨班）
-  404 FAIL_NOT_FOUND（不存在 / 未发布 / 未领取）
-  409 FAIL_VERSION_CONFLICT（已提交仍记进度）
+返回 None 表示路由不匹配；身份来自 TrustedContext，写操作由服务层校验。
+首次写入返回 201，幂等重放及查询返回 200。
 """
 from __future__ import annotations
 
-import json
 from typing import Any, Dict, Optional, Tuple
 
 from src.contracts import (
@@ -58,13 +34,8 @@ class StudentTaskHandlers:
     # ------------------------------------------------------------------
     def dispatch(self, method: str, pathname: str, query: Dict[str, Any],
                  ctx: TrustedContext, body: Dict[str, Any]) -> Optional[Tuple[int, Any]]:
-        try:
-            return self._inner(method, pathname, query or {}, ctx, body or {})
-        except ContractError:
-            raise
-
-    def _inner(self, method: str, pathname: str, query: Dict[str, Any],
-               ctx: TrustedContext, body: Dict[str, Any]) -> Optional[Tuple[int, Any]]:
+        query = query or {}
+        body = body or {}
         if not pathname.startswith(_PREFIX):
             return None
 
