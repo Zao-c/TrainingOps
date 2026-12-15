@@ -232,6 +232,56 @@ def _run_nodes(rag, msg):
     return st
 
 
+@pytest.mark.parametrize("failure_kind", ["authorization", "unpublished", "internal"])
+def test_multi_question_search_failure_stops_without_retry(failure_kind):
+    from src.agent import nodes as N
+    from src.contracts import ContractError, FailCode
+
+    first = "整流滤波稳压电路的作用是什么"
+    second = "工件坐标系如何标定"
+    question = first + "？" + second + "？"
+
+    if failure_kind == "authorization":
+        failure = ContractError(FailCode.FAIL_AUTHZ, "task outside class scope")
+    elif failure_kind == "unpublished":
+        failure = ContractError(FailCode.FAIL_NOT_FOUND, "task not published")
+    else:
+        failure = RuntimeError("retrieval implementation failed")
+
+    class FailingRAG(_FakeRAG):
+        def search(self, query, task_version_id, top_k=3):
+            if query == second:
+                self.search_calls.append(query)
+                raise failure
+            return super().search(query, task_version_id, top_k)
+
+    rag = FailingRAG({first: _hit(first, ["REAL-docA-1"])})
+    ask = N.make_ask_step_knowledge(runtime=None, rag_service=rag)
+
+    with pytest.raises(type(failure)) as exc:
+        ask(_state(question))
+
+    assert exc.value is failure
+    assert rag.search_calls == [first, second]
+    assert rag.verify_calls == []
+
+
+def test_question_split_failure_does_not_trigger_retrieval(monkeypatch):
+    from src.agent import nodes as N
+
+    def fail(_query):
+        raise RuntimeError("question splitter failed")
+
+    monkeypatch.setattr(N, "split_questions", fail)
+    rag = _FakeRAG({})
+    ask = N.make_ask_step_knowledge(runtime=None, rag_service=rag)
+
+    with pytest.raises(RuntimeError, match="question splitter failed"):
+        ask(_state("整流滤波稳压电路的作用是什么？工件坐标系如何标定？"))
+
+    assert rag.search_calls == []
+
+
 def test_multi_question_each_subquery_searched_independently():
     """每个子问题必须各自调用一次 search（独立授权过滤），不得合并成一次。"""
     rag = _FakeRAG({

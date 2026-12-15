@@ -1071,22 +1071,8 @@ def _ask_multi_question(runtime: ToolRuntime, state: AgentState, rag_service,
     any_hit = False
     for idx, sub_q in enumerate(sub_questions, start=1):
         item = {"index": idx, "question": sub_q}
-        try:
-            # 每个子问题独立检索：独立授权过滤、独立 assess_evidence 判定。
-            # RAG-EVIDENCE-SELECTION-04（Round 21-D 阻塞项修复）：
-            # 这里**不得**硬编码 top_k=3。RealLibraryRAGService.search() 的语义是
-            #   top_k=None -> 用服务端配置 self.candidate_k（默认 3）
-            #   显式传 3  -> 直接覆盖配置，V2_RAG_CANDIDATE_K 完全失效
-            # 硬编码曾导致「候选扩容的收益只存在于服务层直调，从未到达用户侧」。
-            # 默认未配置时 self.candidate_k 就是 3，故默认行为逐字节不变。
-            # 合成语料服务不收 top_k=None，故按服务类型分派（见 _rag_search_kwargs）。
-            res = rag_service.search(sub_q, tv, **_rag_search_kwargs(rag_service))
-        except Exception as exc:  # noqa: BLE001 - 单个子问题失败不得拖垮整句
-            item.update({"resolved": False, "reason": "SUB_QUERY_FAILED",
-                         "error": type(exc).__name__,
-                         "evidences": [], "chunk_ids": []})
-            sub_results.append(item)
-            continue
+        # Each subquestion is searched under the same task authorization.
+        res = rag_service.search(sub_q, tv, **_rag_search_kwargs(rag_service))
 
         citations = list(_as_field(res, "citations", []) or [])
         evidences = [_evidence_from_citation(c) for c in citations]
@@ -1134,7 +1120,6 @@ def _ask_multi_question(runtime: ToolRuntime, state: AgentState, rag_service,
         "query": whole_query,
         "multi_question": True,
         "n_sub_questions": len(sub_questions),
-        "sub_questions": sub_results,
         # 整句层面：只要**至少一个**子问题有证据就算 HIT（不得整句拒绝）。
         "resolved": bool(any_hit),
         "reason": ("OK" if any_hit else "INSUFFICIENT_EVIDENCE"),
@@ -1185,31 +1170,12 @@ def make_ask_step_knowledge(runtime: ToolRuntime, rag_service=None):
         if rag_service is not None:
             tv = state.get("task_version_id") or ""
             query = info(state, "user_message", "")
-            # RAG-MULTI-QUESTION-20：一句话多个问题时，拆成子问题**逐个**
-            # 独立检索、独立判证据（复用 Round 19 的 assess_evidence，不另立判据）。
-            # 单问题时 split_questions 返回长度 1 的列表 -> 走下面完全相同的
-            # 原路径，保证零回归（既有测试断言逐字节不变）。
-            # 防御式调用：拆分器是纯文本逻辑，但**绝不能**因为它出问题
-            # 就让整个知识问答挂掉。任何异常都回退到「整句当一个 query」。
-            try:
-                sub_questions = split_questions(query)
-            except Exception:  # noqa: BLE001 - 拆分失败不得影响主路径
-                sub_questions = [query]
+            sub_questions = split_questions(query)
             if len(sub_questions) > 1:
-                try:
-                    return _ask_multi_question(runtime, state, rag_service,
-                                               tv, query, sub_questions)
-                except ContractError:
-                    # V2-D02 / L1 第 3 层：授权/发布类拒绝必须透传。
-                    # 这里原来是无条件 except Exception: pass，会把
-                    # 「任务未发布 / 跨班无权」静默吞掉并回退到整句路径，
-                    # 于是拒绝被伪装成"检索没命中"。契约错误是判定结果，
-                    # 不是可降级的运行时故障，绝不能当兜底处理。
-                    raise
-                except Exception:  # noqa: BLE001 - 多问句路径失败回退整句
-                    pass
+                return _ask_multi_question(runtime, state, rag_service,
+                                           tv, query, sub_questions)
             try:
-                # 同上：不硬编码候选数，交给服务端配置（默认 3，逐字节不变）。
+                # Use the retrieval service configuration for candidate count.
                 res = rag_service.search(query, tv,
                                          **_rag_search_kwargs(rag_service))
                 citations = list(_as_field(res, "citations", []) or [])
