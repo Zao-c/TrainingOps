@@ -731,7 +731,7 @@ def report(tiers, version, run_id, client_mode):
         "有现成 PostgreSQL 16.9 时，也可设置 A5_PG_DSN 指向本机专用库 a5_bench 后直接运行脚本。"
         "压测账号需要该库的 CREATE 权限。每次运行创建并清理自己的 schema。", "",
         fence + "powershell",
-        r"python scripts\bench_pg_concurrency.py --pg-bin D:\pg\pg16\pgsql\bin "
+        r"python scripts\bench_pg_concurrency.py --pg-bin <PG_BIN> "
         f"--client-mode {client_mode} --report var/bench-{client_mode}.md",
         fence, "", "## 面试追问", "",
         "- **为什么时间键唯一索引还不够？** src/business/resource_tree.py 的 create_resource_booking "

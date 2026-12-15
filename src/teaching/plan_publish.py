@@ -16,7 +16,7 @@ from sqlalchemy.orm import sessionmaker
 
 from src.contracts import ContractError, FailCode, TrustedContext
 from src.shared.ids import new_business_id
-from src.persistence.models import PlanRevisionRow, PlanRow, PublishedTaskRow
+from src.persistence.models import PlanRevisionRow, PlanRow
 
 from src.teaching.plan_bookings import PlanBookings
 from src.teaching.plan_content import PlanContent
@@ -653,8 +653,6 @@ class PlanPublishCoordinator:
         needs_booking = bool(holds)
         if not needs_booking:
             self.receipts.mark_committed(op, [], "")
-            self.receipts.update(op, status=RECEIPT_COMMITTED,
-                                 published_task_version_id="")
             return self.get_receipt(ctx, op)
         # 逐项核对已登记的预约归属。
         verified: List[str] = []
@@ -672,8 +670,6 @@ class PlanPublishCoordinator:
             verified = booking_ids
         if verified and STEP_BOOKING in steps:
             self.receipts.mark_committed(op, verified, "")
-            self.receipts.update(op, status=RECEIPT_COMMITTED,
-                                 published_task_version_id="")
             return self.get_receipt(ctx, op)
         self.receipts.update(op, steps=steps, booking_ids=verified,
                              status=RECEIPT_PARTIAL,
@@ -687,32 +683,3 @@ class PlanPublishCoordinator:
             return ""
         with self._guarded_core_publish(plan.plan_id, rev.revision_id, op) as s:
             return self.content.publish_task_version(s, ctx, plan, rev, op)
-
-    def _task_id_for_version(self, task_version_id: str) -> str:
-        """由 task_version_id 找回发布入口需要的 task_id。"""
-        with self.Session() as s:
-            row = s.execute(select(PublishedTaskRow).where(
-                PublishedTaskRow.task_version_id == task_version_id)).scalars().first()
-        if row is None:
-            raise ContractError(FailCode.FAIL_NOT_FOUND,
-                                "unknown task_version_id: " + str(task_version_id))
-        return str(row.task_id)
-
-    def _load_plan_revision(self, ctx: TrustedContext, plan_id: str,
-                            revision_no: int):
-        from src.contracts.class_ids import canonical
-        with self.Session() as s:
-            plan = s.execute(select(PlanRow).where(
-                PlanRow.plan_id == plan_id)).scalars().first()
-            if plan is None:
-                raise ContractError(FailCode.FAIL_NOT_FOUND,
-                                    "unknown plan_id: " + str(plan_id))
-            require_plan_scope(ctx, plan)
-            rev = s.execute(select(PlanRevisionRow).where(
-                PlanRevisionRow.plan_id == plan_id,
-                PlanRevisionRow.revision_no == int(revision_no))).scalars().first()
-            if rev is None:
-                raise ContractError(FailCode.FAIL_NOT_FOUND,
-                                    "unknown revision_no: " + str(revision_no))
-            _ = canonical
-            return plan, rev
