@@ -93,6 +93,10 @@ export interface AssistantTurn {
   router_degraded?: boolean;
   router_is_local_substitute?: boolean;
   error_code?: string | null;
+  // A boolean indicates a committed write; false means an idempotent result.
+  created?: boolean | null;
+  readback_found?: boolean | null;
+  operation_id?: string | null;
   safety_level?: string | null;
   safety_advisory?: string;
   safety_tier?: 'A' | 'B' | 'C' | null;

@@ -12,6 +12,10 @@ type EscalationDraft = { exchange: number; triedMethods: string; studentNote: st
 type Submission = { message: string } | { confirm_action: 'CONFIRM' | 'CANCEL' }
   | { escalation_context: EscalationInput };
 
+function writeCommitted(turn: AssistantTurn) {
+  return typeof turn.created === 'boolean';
+}
+
 function requiresTeacher(turn?: AssistantTurn) {
   return turn?.safety_tier === 'A' || turn?.safety_level === 'STOP';
 }
@@ -80,7 +84,9 @@ export function ChapterChat({ projectId, lessonId, lessonTitle, onCitation, sugg
       });
       setExchanges(history => [...history, { question: message, turn }]);
       if (message) setQuestion('');
-      if (action === 'CONFIRM' && !turn.error_code && !turn.interrupt_value) setDraft(undefined);
+      if (action === 'CONFIRM' && !turn.interrupt_value && (!turn.error_code || writeCommitted(turn))) {
+        setDraft(undefined);
+      }
     } catch (failure) {
       if (failure instanceof ApiError && failure.status === 401) setError('会话已失效，请重新登录。');
       else if (failure instanceof ApiError && failure.status === 409) setError('已有待确认操作。请保留当前窗口并查询操作结果。');
@@ -119,9 +125,14 @@ export function ChapterChat({ projectId, lessonId, lessonTitle, onCitation, sugg
                 </span>}
                 <p>{hint}</p>
               </section>}
-              {(!hint || (turn.answer && turn.answer.trim() !== hint.trim())) && <p>{turn.interrupt_value
-                ? turn.interrupt_value.summary || turn.interrupt_value.preview || '操作等待确认。'
-                : turn.answer || '本轮没有返回可用回答。'}</p>}
+              {writeCommitted(turn) && turn.readback_found === false
+                ? <Alert type="warning" showIcon message="实训记录已提交，核验待完成"
+                    description={turn.operation_id
+                      ? `请保留操作编号 ${turn.operation_id}，联系指导教师核对记录。本次提交已完成。`
+                      : '请联系指导教师核对记录。本次提交已完成。'} />
+                : (!hint || (turn.answer && turn.answer.trim() !== hint.trim())) && <p>{turn.interrupt_value
+                  ? turn.interrupt_value.summary || turn.interrupt_value.preview || '操作等待确认。'
+                  : turn.answer || '本轮没有返回可用回答。'}</p>}
               {proposal && index === exchanges.length - 1 && <DifficultyContext context={proposal} />}
               {turn.safety_advisory && <Alert type="warning" showIcon message={turn.safety_advisory} />}
               {!!turn.rag_citations?.length && <section className="assistant-sources" aria-label="回答引用来源">
