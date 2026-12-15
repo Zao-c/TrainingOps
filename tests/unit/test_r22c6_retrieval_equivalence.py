@@ -44,7 +44,7 @@ def _diff_layer(golden, post, layer):
     b = post.get(layer) or {}
     diffs = []
     for k in sorted(set(a) | set(b)):
-        if json.dumps(a.get(k), sort_keys=True) != json.dumps(b.get(k), sort_keys=True):
+        if k not in a or k not in b or json.dumps(a[k], sort_keys=True) != json.dumps(b[k], sort_keys=True):
             diffs.append(k)
     return diffs
 
@@ -68,27 +68,10 @@ def test_00_all_layers_are_identical(golden, post, layer):
 
 
 # ---------------------------------------------------------------------------
-# 分项对照（失败时能一眼看出是哪一类回归）
+# 独立行为断言
 # ---------------------------------------------------------------------------
-def test_01_pure_query_processing_unchanged(golden, post):
-    """1) 查询词处理与归一化：归一化串 / 锚点 / 质量分 / 表达式 / 计划。"""
-    _assert_no_diff(golden, post, "pure")
-
-
-def test_02_fts_expressions_unchanged(golden, post):
-    """2) FTS 检索表达式：expr 字符串与 token 顺序逐字符相同。"""
-    a = golden["matrix"]["pure"]
-    for key, rec in a.items():
-        if not key.startswith("q"):
-            continue
-        assert post["pure"][key]["build_fts_query"] == rec["build_fts_query"], key
-        assert (post["pure"][key]["baseline_fts_query"]
-                == rec["baseline_fts_query"]), key
-
-
-def test_03_multipath_and_fusion_unchanged(golden, post):
-    """3) 多路检索与融合 + 4) RRF 排序：分数与顺序逐项相同。"""
-    _assert_no_diff(golden, post, "fusion")
+def test_03_multipath_and_fusion_unchanged(post):
+    """融合默认值、错误输入和结果排序。"""
     post_f = post["fusion"]
     # 语义断言（防止两边一起坏时"等价"仍然通过）
     assert post_f["default_fusion"] == "rrf"
@@ -101,12 +84,8 @@ def test_03_multipath_and_fusion_unchanged(golden, post):
         assert scores == sorted(scores, reverse=True), "分数未降序"
 
 
-def test_04_dedupe_unchanged(golden, post):
-    """去重：代表项、合并计数、等价 doc_id 列表完全相同。"""
-    for fusion in ("rrf", "union_bm25"):
-        key = "dedupe_" + fusion
-        assert (json.dumps(post["fusion"][key], sort_keys=True)
-                == json.dumps(golden["matrix"]["fusion"][key], sort_keys=True))
+def test_04_dedupe_unchanged(post):
+    """同页去重与同文合并的独立语义检查。"""
     # 融合输出已按 chunk 去重，因此"同页重复/同文合并"要用专用场景验证。
     d = post["fusion"]["dedupe_dedicated"]
     assert d["by_chunk_dropped"] >= 1, "同页重复必须被去掉"
@@ -116,38 +95,7 @@ def test_04_dedupe_unchanged(golden, post):
     assert sorted(r["doc_id"] for r in reps) == ["x2", "x3", "x4", "x5"]
 
 
-def test_05_anchor_and_novel_term_judgement_unchanged(golden, post):
-    """5) Anchor / 关键术语 / 新词处理：锚点与三类判据输出相同。"""
-    a = golden["matrix"]["pure"]
-    for key, rec in a.items():
-        if not key.startswith("q"):
-            continue
-        for f in ("find_anchors", "extract_hard_entities",
-                  "extract_model_phrases", "find_unknown_terms_fakedf",
-                  "find_out_of_corpus_fakedf", "find_novel_spans_fakedf",
-                  "strip_leading_filler"):
-            assert post["pure"][key][f] == rec[f], "%s.%s" % (key, f)
-
-
-def test_06_abstain_decisions_unchanged(golden, post):
-    """拒答两档 reason 与判据代码逐项相同。"""
-    a = golden["matrix"]["pure"]
-    for key, rec in a.items():
-        if not key.startswith("q"):
-            continue
-        for f in ("should_abstain_no_probe", "assess_evidence_no_probe",
-                  "assess_evidence_fakedf"):
-            assert post["pure"][key][f] == rec[f], "%s.%s" % (key, f)
-
-
-def test_07_real_library_retrieval_unchanged(golden, post):
-    """6) 结果组装与引用信息：真实库检索的 chunk_id/分数/引用逐项相同。"""
-    if not golden["matrix"]["real"].get("available"):
-        pytest.skip("真实教学资产库不可用，跳过真实库层对照")
-    _assert_no_diff(golden, post, "real")
-
-
-def test_08_real_library_returned_actual_hits(golden, post):
+def test_08_real_library_returned_actual_hits(post):
     """语义断言：真实库层必须真的命中（不是"两边都是空"才相等）。"""
     if not post["real"].get("available"):
         pytest.skip("真实教学资产库不可用")
@@ -160,7 +108,7 @@ def test_08_real_library_returned_actual_hits(golden, post):
     assert hits > 0, "真实库检索没有任何命中，对照失去意义"
 
 
-def test_09_authorization_filtering_unchanged(golden, post):
+def test_09_authorization_filtering_unchanged(post):
     """权限过滤：窄 scope 的结果必须是宽 scope 的子集。"""
     if not post["real"].get("available"):
         pytest.skip("真实教学资产库不可用")
@@ -169,7 +117,7 @@ def test_09_authorization_filtering_unchanged(golden, post):
     assert sf["narrow_subset_of_wide"] is True
 
 
-def test_10_top_k_behavior_unchanged(golden, post):
+def test_10_top_k_behavior_unchanged(post):
     """top_k：加大 k 不改变已命中项的相对顺序（前缀稳定）。"""
     if not post["real"].get("available"):
         pytest.skip("真实教学资产库不可用")

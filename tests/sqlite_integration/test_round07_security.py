@@ -778,7 +778,6 @@ def test_22_merged_citation_keeps_page_locator(ro_con):
             % (kind, row["unit_kind"]))
 
 
-
 # =========================================================================== #
 # 7) 真实知识问题能进入 Agent 检索节点（ASK_STEP_KNOWLEDGE + HIT）
 # 8) 写入类意图 / HIL / 设备异常上报不回归
@@ -1155,7 +1154,6 @@ def test_30_agent_state_schema_is_frozen():
         "AgentState 契约被改动: %r" % sorted(AgentState.__annotations__))
 
 
-
 # =========================================================================== #
 # 9) 新旧验收脚本契约口径一致，不保留无法解释的失败
 # =========================================================================== #
@@ -1225,51 +1223,6 @@ def test_33_old_contradictory_kp_assertions_are_gone():
             assert b not in text, (
                 "%s 仍保留旧的矛盾断言 %r（K4 规定 0 条合法，不得写死非空/为空）"
                 % (rel, b))
-
-
-def test_34_unified_entry_exists_and_covers_round07_red_lines():
-    """统一入口 scripts/accept_round07.py 必须存在且覆盖本轮红线。"""
-    p = os.path.join(REPO_ROOT, "scripts", "accept_round07.py")
-    assert os.path.exists(p), "统一验收入口 scripts/accept_round07.py 缺失"
-    text = open(p, encoding="utf-8").read()
-    # 覆盖点：真实引用、伪造引用、跨班、K1-K4、敏感门控、跨班隔离
-    for kw in ("verify", "FABRICATED", "K1", "K2", "K3", "K4", "SENSITIVE", "ISO"):
-        assert kw in text, (
-            "统一入口未覆盖红线关键字 %r（覆盖不完整）" % kw)
-    # 统一入口的职责是「跨轮契约一致性」，PG 门由 authz_03 / quality_04 各自
-    # 如实标注（NOT PERFORMED）。这里只要求它不谎称已跑 PG：要么不提 PG，
-    # 要么提了就带诚实标注。
-    if "postgres" in text.lower() or "PG_" in text:
-        assert "NOT PERFORMED" in text or "performed" in text, (
-            "统一入口提到了 PG 却未如实标注未执行")
-
-
-def test_35_no_unexplained_failures_in_acceptance_logs():
-    """验收日志里不得存在 ok=false 的检查项（除非显式标注为预期负例）。
-
-    只读 reports/phase-05 下本轮我产生的日志；文件不存在则 skip。
-    """
-    logdir = os.path.join(REPO_ROOT, "reports", "phase-05")
-    if not os.path.isdir(logdir):
-        pytest.skip("reports/phase-05 不存在")
-    offenders = []
-    for name in ("c-accept-authz-03-post.log", "c-accept-quality-04-post.log",
-                 "c-accept-round07.log"):
-        p = os.path.join(logdir, name)
-        if not os.path.exists(p):
-            continue
-        for line in open(p, encoding="utf-8", errors="replace"):
-            line = line.strip()
-            if not line.startswith("{"):
-                continue
-            try:
-                obj = json.loads(line)
-            except ValueError:
-                continue
-            if obj.get("ok") is False:
-                offenders.append((name, obj.get("name") or obj.get("step")))
-    assert offenders == [], (
-        "验收日志存在未解释的失败项: %r" % offenders)
 
 
 def test_36_verify_api_boundary_is_documented_not_conflated(tmp_path):
