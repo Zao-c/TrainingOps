@@ -23,7 +23,6 @@ from __future__ import annotations
 
 import json
 import os
-import re
 import sys
 from typing import Any, Dict, List, Tuple
 
@@ -36,7 +35,9 @@ REQUIRED_ENV = (
     "V2_PG_CORE_DSN", "V2_PG_BIZ_DSN", "V2_PG_CKPT_DSN", "V2_PG_MIG_DSN",
     "POSTGRES_USER", "POSTGRES_PASSWORD",
 )
-PRODUCTION = ("production", "prod", "live")
+from src.auth.config import is_production, resolve_auth_mode, AuthConfigError  # noqa: E402
+
+DEMO_SWITCHES = ("V2_AUTHZ_SEED", "V2_DEMO_DATA", "V2_ALLOW_TEST_IDENTITY_SEED")
 SENSITIVE_HEALTH_KEYS = ("password", "token", "dsn", "secret", "key_fingerprint")
 
 
@@ -54,13 +55,23 @@ def env_checks() -> List[Tuple[str, bool, str, bool]]:
                     if "<CHANGE_ME>" in (os.environ.get(k) or "")]
     out.append(check("env.no_change_me", not placeholders,
                      "clean" if not placeholders else "unresolved placeholders: " + ",".join(placeholders)))
-    env = (os.environ.get("V2_ENV") or "").strip().lower()
-    mode = (os.environ.get("V2_AUTH_MODE") or "real").strip().lower()
+    # Compose defaults to production when the host leaves V2_ENV unset.
+    environ = dict(os.environ)
+    environ["V2_ENV"] = (environ.get("V2_ENV") or "production").strip() or "production"
+    try:
+        mode = resolve_auth_mode(environ)
+    except AuthConfigError:
+        mode = None
     out.append(check("auth.real_default", mode == "real",
-                     "V2_AUTH_MODE=%s (real is the secure default)" % mode))
+                     "real authentication required for deployment"))
     out.append(check("auth.production_forbids_demo",
-                     not (env in PRODUCTION and mode == "demo"),
-                     "V2_ENV=%s V2_AUTH_MODE=%s" % (env or "(unset)", mode)))
+                     not is_production(environ) or mode == "real",
+                     "production requires real authentication"))
+    if is_production(environ):
+        for key in DEMO_SWITCHES:
+            disabled = (environ.get(key) or "").strip().lower() in ("", "0", "false", "no", "off")
+            out.append(check("production." + key, disabled,
+                             "disabled" if disabled else "demo switch must be disabled"))
     # .env must be ignored by git; never commit real credentials.
     gi = os.path.join(ROOT, ".gitignore")
     ignored = os.path.isfile(gi) and ".env" in open(gi, encoding="utf-8", errors="replace").read()
@@ -70,22 +81,47 @@ def env_checks() -> List[Tuple[str, bool, str, bool]]:
 
 
 def dsn_checks() -> List[Tuple[str, bool, str, bool]]:
+    """Validate each database target independently, without logging connection strings."""
+    from psycopg.conninfo import conninfo_to_dict
+
     out: List[Tuple[str, bool, str, bool]] = []
-    try:
-        from src.persistence import target as TGT
-        desc = TGT.describe()  # redacts passwords by contract
-        out.append(check("dsn.resolves", desc.get("postgres_configured") is True,
-                         json.dumps(desc, ensure_ascii=False, sort_keys=True)))
-    except Exception as exc:
-        out.append(check("dsn.resolves", False, "resolver error: " + type(exc).__name__))
+    targets = {}
+    for key in ("V2_PG_CORE_DSN", "V2_PG_BIZ_DSN", "V2_PG_CKPT_DSN", "V2_PG_MIG_DSN"):
+        value = (os.environ.get(key) or "").strip()
+        plain = value.replace("postgresql+psycopg://", "postgresql://", 1)
+        valid = False
+        try:
+            if not plain.startswith(("postgresql://", "postgres://")):
+                raise ValueError("expected PostgreSQL URI")
+            parsed = conninfo_to_dict(plain)
+            if not parsed.get("host") or not parsed.get("dbname"):
+                raise ValueError("explicit host and database required")
+            targets[key] = parsed
+            valid = True
+        except Exception:
+            # Parsing exceptions can contain the original URI, including secrets.
+            pass
+        out.append(check("dsn." + key + ".valid", valid,
+                         "PostgreSQL target configured" if valid else "invalid PostgreSQL target"))
+
     ckpt = (os.environ.get("V2_PG_CKPT_DSN") or "").strip()
-    out.append(check("dsn.ckpt_plain_libpq", "+psycopg" not in ckpt,
-                     "plain libpq (PostgresSaver compatible)" if "+psycopg" not in ckpt
-                     else "V2_PG_CKPT_DSN must NOT contain '+psycopg'"))
-    for k in ("V2_PG_CORE_DSN", "V2_PG_BIZ_DSN", "V2_PG_CKPT_DSN"):
-        v = os.environ.get(k) or ""
-        out.append(check("dsn." + k + ".points_to_db", "db:5432" in v,
-                         "compose service db:5432" if "db:5432" in v else "non-standard host (review)"))
+    out.append(check("dsn.ckpt_plain_libpq", ckpt.startswith(("postgresql://", "postgres://")),
+                     "plain PostgreSQL URI required for PostgresSaver"))
+    names = {
+        "V2_PG_CORE_DSN": (os.environ.get("POSTGRES_DB") or "v2core").strip(),
+        "V2_PG_BIZ_DSN": "v2biz", "V2_PG_CKPT_DSN": "v2ckpt",
+    }
+    for key, expected in names.items():
+        target = targets.get(key, {})
+        out.append(check("dsn." + key + ".database", target.get("dbname") == expected,
+                         "database matches Compose initialization contract"))
+    all_valid = len(targets) == 4
+    same_server = all_valid and all(
+        (target.get("host"), target.get("port") or "5432") == ("db", "5432")
+        for target in targets.values())
+    out.append(check("dsn.compose_server", same_server, "all targets must use Compose db:5432"))
+    distinct = all_valid and len({targets[key]["dbname"] for key in names}) == len(names)
+    out.append(check("dsn.distinct_domains", distinct, "core, business and checkpoint databases must be distinct"))
     return out
 
 
