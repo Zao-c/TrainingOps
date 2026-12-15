@@ -357,6 +357,9 @@ def test_verified_and_retrieved_chunk_ids_are_distinguished():
     subs = {s["sub_query"]: s for s in st["node_exec_info"]["sub_questions"]}
     fake = subs["工件坐标系如何标定"]
     assert fake["answerable"] is False
+    assert fake["reason"] == "UNRESOLVED_REAL_CITATIONS"
+    assert st["node_exec_info"]["retrieval_status"] == "HIT"
+    assert not st.get("error_code")
     verification = st["node_exec_info"]["sub_question_verification"]
     failed = next(item for item in verification if item["sub_query"] == "工件坐标系如何标定")
     assert failed["verified_chunk_ids"] == []
@@ -414,6 +417,8 @@ def test_all_subquestions_miss_still_answers_honestly():
     answer = st["node_exec_info"]["answer"]
     assert answer.count("资料不足") == 2
     assert st["evidence_refs"] == []
+    assert st["node_exec_info"]["failure_kind"] == "RETRIEVAL_MISS"
+    assert st["node_exec_info"]["retrieval_status"] == "MISS_NO_MATCH"
 
 
 def test_single_question_takes_original_path():
@@ -500,3 +505,63 @@ def test_real_library_taskbook_example_splits_into_three():
     for p in parts:
         res = svc.search(p, "TV-SYN-001", 3)
         assert isinstance(res["citations"], list)
+
+
+@pytest.mark.parametrize("multi", [False, True], ids=["single", "multi"])
+@pytest.mark.parametrize("raises", [False, True], ids=["unresolved", "service-error"])
+def test_retrieved_but_unverified_is_not_a_retrieval_miss(multi, raises):
+    first = "示教器是什么"
+    second = "工件坐标系如何标定"
+    msg = first + "？" + second + "？" if multi else first
+    rag = _FakeRAG({
+        first: _hit(first, ["REAL-docA-1"]),
+        second: _hit(second, ["REAL-docB-2"]),
+    })
+
+    def verify(ids):
+        rag.verify_calls.append(list(ids))
+        if raises:
+            raise RuntimeError("verification unavailable")
+        return {"all_resolved": False, "reason": "UNRESOLVED_REAL_CITATIONS"}
+
+    rag.verify_citations = verify
+    st = _run_nodes(rag, msg)
+    info = st["node_exec_info"]
+    assert st["error_code"] == "FAIL_LLM_ROUTE"
+    assert st["evidence_refs"] == []
+    assert info["retrieval_status"] == "HIT"
+    assert info["data_source"] == "none"
+    assert info["failure_kind"] == "CITATION_VERIFICATION_FAILED"
+    assert rag.verify_calls == (
+        [["REAL-docA-1"], ["REAL-docB-2"]] if multi else [["REAL-docA-1"]])
+    if multi:
+        assert [item["retrieved_chunk_ids"] for item in info["sub_questions"]] == [
+            ["REAL-docA-1"], ["REAL-docB-2"]]
+        for item in info["sub_questions"]:
+            assert item["answerable"] is False
+            assert item["chunk_ids"] == []
+            assert item["reason"] == (
+                "CITATION_VERIFICATION_ERROR" if raises else "UNRESOLVED_REAL_CITATIONS")
+
+
+def test_public_subanswers_use_verified_answer_body(monkeypatch):
+    from src.agent import nodes as N
+
+    first = "示教器是什么"
+    second = "工件坐标系如何标定"
+    rag = _FakeRAG({
+        first: _hit(first, ["REAL-docA-1"]),
+        second: _hit(second, ["REAL-docB-2"]),
+    })
+
+    def assemble(service, query, citations, evidences):
+        assert service is rag
+        return {"answer": "核验后的正文：" + query, "level": "quoted"}
+
+    monkeypatch.setattr(N, "_assemble_verified_answer", assemble)
+    st = _run_nodes(rag, first + "？" + second + "？")
+    info = st["node_exec_info"]
+    assert st["evidence_refs"] == ["REAL-docA-1", "REAL-docB-2"]
+    for item, query in zip(info["sub_questions"], [first, second]):
+        assert item["answer"] == "核验后的正文：" + query
+        assert item["answer"] in info["answer"]

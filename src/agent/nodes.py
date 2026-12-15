@@ -622,6 +622,7 @@ def _verify_multi_question_citations(state: AgentState, rag_service,
     verified_ids: List[str] = []
     lines: List[str] = []
     any_verified = False
+    verification_failed = False
     per_sub: List[Dict[str, Any]] = []
     # RAG-ANSWER-TRUST-05：逐子问题的答案级别/结论/缺口（结构化披露）。
     sub_answers: List[Dict[str, Any]] = []
@@ -639,26 +640,31 @@ def _verify_multi_question_citations(state: AgentState, rag_service,
         # 兼容两种结构：检索阶段写 resolved，结构化披露写 answerable。
         resolved = bool(item.get("resolved")) or bool(item.get("answerable"))
         ok = False
+        reason = item.get("reason") or "INSUFFICIENT_EVIDENCE"
         if resolved and own_ids:
             try:
                 ver = rag_service.verify_citations(own_ids)
-                all_resolved = bool(_as_field(ver, "all_resolved", False))
-            except Exception:  # noqa: BLE001 - 单个子问题核验失败不影响其他
-                all_resolved = False
-            if all_resolved:
-                ok = True
+                ok = bool(_as_field(ver, "all_resolved", False))
+                reason = _as_field(ver, "reason") or (
+                    "OK" if ok else "UNRESOLVED_REAL_CITATIONS")
+            except Exception:  # noqa: BLE001 - preserve independently verified answers
+                reason = "CITATION_VERIFICATION_ERROR"
+            if ok:
                 any_verified = True
                 for cid in own_ids:
                     if cid not in verified_ids:
                         verified_ids.append(cid)
+            else:
+                verification_failed = True
+                if reason == "OK":
+                    reason = "UNRESOLVED_REAL_CITATIONS"
         # 字段语义必须**显式区分**两个不同的东西（避免下游误读）：
         #   retrieved_chunk_ids = 检索阶段拿到的引用（真实值，即使未通过核验）
         #   verified_chunk_ids  = 通过独立回查的引用（未通过时为空）
         # 只叫 chunk_ids 会让消费者把「核验失败」误读成「什么都没检索到」。
         per_sub.append({"sub_query": q,
                         "answerable": bool(ok),
-                        "reason": (item.get("reason") if ok else
-                                   (item.get("reason") or "UNRESOLVED_REAL_CITATIONS")),
+                        "reason": reason,
                         "retrieved_chunk_ids": list(own_ids),
                         "verified_chunk_ids": own_ids if ok else [],
                         "answer": (item.get("answer") or "") if ok
@@ -672,8 +678,8 @@ def _verify_multi_question_citations(state: AgentState, rag_service,
                 list(item.get("citations") or []),
                 list(item.get("evidences") or []))
             body = str(assembled.get("answer") or "")
+            per_sub[-1]["answer"] = body
             if assembled.get("model"):
-                per_sub[-1]["answer"] = body
                 model_calls.append(assembled["model"])
             lines.append("%d. %s —— %s" % (idx, q, body))
             sub_answers.append({"index": idx, "sub_query": q,
@@ -719,13 +725,13 @@ def _verify_multi_question_citations(state: AgentState, rag_service,
         patch["node_exec_info"]["answer_model_calls"] = model_calls
     rag_out["sub_questions"] = public_subs
     patch["node_exec_info"]["retrieval_status"] = (
-        "HIT" if any_verified else "MISS_NO_MATCH")
+        "HIT" if any_verified or verification_failed else "MISS_NO_MATCH")
     patch["node_exec_info"]["data_source"] = (
         "authorized_course_material" if any_verified else "none")
     if not any_verified:
-        # 所有子问题都无依据：这是诚实拒答，但不是「路由失败」。
         patch["error_code"] = FailCode.FAIL_LLM_ROUTE.value
-        patch["node_exec_info"]["failure_kind"] = "RETRIEVAL_MISS"
+        patch["node_exec_info"]["failure_kind"] = (
+            "CITATION_VERIFICATION_FAILED" if verification_failed else "RETRIEVAL_MISS")
     return patch
 
 
@@ -774,8 +780,12 @@ def make_verify_citations(runtime: ToolRuntime, rag_service=None):
             try:
                 ver = rag_service.verify_citations(ids)
             except Exception as exc:  # noqa: BLE001 - degrade, never fabricate
-                return _error(state, ContractError(FailCode.FAIL_LLM_ROUTE,
-                              "引用核验失败：" + type(exc).__name__))
+                patch = _error(state, ContractError(FailCode.FAIL_LLM_ROUTE,
+                               "引用核验失败：" + type(exc).__name__))
+                patch["node_exec_info"].update(
+                    retrieval_status="HIT", data_source="none",
+                    failure_kind="CITATION_VERIFICATION_FAILED")
+                return patch
             all_resolved = bool(_as_field(ver, "all_resolved", False))
             resolved = bool(rag_out.get("resolved"))
             if not (resolved and all_resolved):
@@ -787,6 +797,10 @@ def make_verify_citations(runtime: ToolRuntime, rag_service=None):
                                       "reason": _as_field(ver, "reason", "")})
                 patch["error_code"] = FailCode.FAIL_LLM_ROUTE.value
                 patch["evidence_refs"] = []
+                if resolved and not all_resolved:
+                    patch["node_exec_info"].update(
+                        retrieval_status="HIT", data_source="none",
+                        failure_kind="CITATION_VERIFICATION_FAILED")
                 return patch
             # RAG-ANSWER-TRUST-05：默认 citation_only 时此调用返回的文本与
             # 改造前逐字节一致（format_citation_only 复刻原拼接式）；只有
