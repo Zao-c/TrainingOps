@@ -256,8 +256,10 @@ def test_legacy_key_does_not_release_another_plans_booking(env):
 # ---------------------------------------------------------------------------
 # P1-4 对账补写前必须做批准内容校验
 # ---------------------------------------------------------------------------
-def test_reconcile_refuses_changed_draft_content(env):
-    """批准后草稿被改：对账补写必须拒绝，不得按旧批准发布新内容。"""
+@pytest.mark.parametrize("publish_changed_task", [False, True],
+                         ids=["draft", "published"])
+def test_reconcile_refuses_changed_draft_content(env, publish_changed_task):
+    """批准后内容发生变化，草稿与已发布任务都需要重新审批。"""
     draft = _draft(env, "内容漂移")
     pid, d = _approved(env, "2026-12-07", task_version_id=draft["task_version_id"])
 
@@ -273,6 +275,11 @@ def test_reconcile_refuses_changed_draft_content(env):
             PublishedTaskRow.task_id == draft["task_id"]).values(
             goal="被悄悄改成别的内容"))
         s.commit()
+
+    if publish_changed_task:
+        published = env["publish"].publish_task(
+            env["teacher"], draft["task_id"], operation_id="OP-TA34-INDEPENDENT")
+        assert published["task_version_id"] != draft["task_version_id"]
 
     rebuilt = PlanPublishCoordinator(env["core_sf"],
                                      ResourceTreeService(env["bus_sf"]),

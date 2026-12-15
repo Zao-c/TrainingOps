@@ -196,7 +196,8 @@ class PlanPublishCoordinator:
         # ---- TA-30：绑定内容漂移必须在**任何写入之前**拦下 ----
         # 放在业务写入之后会出现"先占了资源、再报内容已变"的半成品状态，
         # 而这次发布本不该发生。
-        self._assert_bound_content_unchanged(plan, rev)
+        with self.Session() as session:
+            self._assert_bound_content_unchanged(session, plan, rev)
 
         # ---- 3. business：按修订里的占用建预约 ----
         if STEP_BOOKING not in steps:
@@ -375,7 +376,8 @@ class PlanPublishCoordinator:
         # 方案可以绑定**草稿**（先审阅、后发布），而草稿可变。若批准之后草稿被
         # 改写，这里发布出去的就不是教师看过的那一版。指纹不符即拒绝发布，
         # 让教师对新内容重新审批——绝不静默按旧批准发布新内容。
-        self._assert_bound_content_unchanged(plan, rev)
+        with self.Session() as session:
+            self._assert_bound_content_unchanged(session, plan, rev)
 
         # ---- 5. 两域都读回，才报告成功 ----
         return self._reconcile(ctx, op)
@@ -416,7 +418,8 @@ class PlanPublishCoordinator:
         # 也被旧批准发出去了。首次发布有指纹校验，对账没有——两条路径判据不一致，
         # 就等于把校验放在了一个可以被绕开的入口上。
         try:
-            self._assert_bound_content_unchanged(plan, rev)
+            with self.Session() as session:
+                self._assert_bound_content_unchanged(session, plan, rev)
         except ContractError as exc:
             detail = exc.detail if isinstance(exc.detail, dict) else {}
             self._update_receipt(
@@ -856,72 +859,30 @@ class PlanPublishCoordinator:
             approval = PlanService.effective_approval(s, plan, rev, decision_id)
             return plan, rev, approval
 
-    def _assert_bound_content_in_session(self, s, plan: PlanRow,
-                                         rev: PlanRevisionRow) -> None:
-        """事务内的批准内容校验（与首次发布同一判据）。
-
-        为什么需要"会话内"版本：对账补写与核心发布都在持锁事务里，若在事务外
-        另开会话校验，校验与写入又会被拆成两个时间点——正是本轮要消灭的模式。
-        """
+    def _assert_bound_content_unchanged(self, session: Session, plan: PlanRow,
+                                        rev: PlanRevisionRow) -> None:
+        """校验任务内容仍与教师批准的修订一致，沿用调用方的会话。"""
         from src.teaching.plan import task_content_fingerprint
+
         expected = getattr(rev, "bound_content_hash", "") or ""
         if not expected or not rev.task_version_id or expected.startswith("ltv:"):
             return
-        task = s.execute(select(PublishedTaskRow).where(
-            PublishedTaskRow.task_version_id == rev.task_version_id)).scalars().first()
-        if task is None and str(rev.task_version_id).startswith("TV-DRAFT-"):
-            task = s.execute(select(PublishedTaskRow).where(
-                PublishedTaskRow.task_id == str(rev.task_version_id)[len("TV-DRAFT-"):])
-            ).scalars().first()
+
+        task = session.execute(select(PublishedTaskRow).where(
+            PublishedTaskRow.task_version_id == rev.task_version_id
+        )).scalars().first()
+        draft_prefix = "TV-DRAFT-"
+        if task is None and rev.task_version_id.startswith(draft_prefix):
+            # 发布会替换草稿版本号，任务 ID 保持稳定。
+            task_id = rev.task_version_id[len(draft_prefix):]
+            task = session.execute(select(PublishedTaskRow).where(
+                PublishedTaskRow.task_id == task_id
+            )).scalars().first()
         if task is None:
             raise ContractError(FailCode.FAIL_NOT_FOUND,
                                 "bound task no longer exists: " + str(rev.task_version_id))
-        if (task.status or "") == "published":
-            # 已发布内容本就冻结，且发布前已校验过指纹。
-            return
-        current = task_content_fingerprint(task)
-        if current != expected:
-            raise ContractError(
-                FailCode.FAIL_BUSINESS_VALIDATION,
-                "bound task content changed after approval; re-approval is required",
-                detail={"reason_code": "bound_content_changed",
-                        "plan_id": plan.plan_id,
-                        "revision_no": int(rev.revision_no or 0),
-                        "task_version_id": rev.task_version_id,
-                        "approved_fingerprint": expected,
-                        "current_fingerprint": current})
 
-    def _assert_bound_content_unchanged(self, plan: PlanRow, rev: PlanRevisionRow) -> None:
-        """绑定的任务内容若在批准后被改写，必须拒绝发布。
-
-        指纹为空表示该修订不绑定任务内容（纯资源安排），无需比对。
-        """
-        expected = getattr(rev, "bound_content_hash", "") or ""
-        if not expected or not rev.task_version_id:
-            return
-        if expected.startswith("ltv:"):
-            # 已登记课次修订：内容已冻结在冻结行里，版本号本身就是身份。
-            return
-        from src.teaching.plan import task_content_fingerprint
-        with self.Session() as s:
-            task = s.execute(select(PublishedTaskRow).where(
-                PublishedTaskRow.task_version_id == rev.task_version_id)).scalars().first()
-            if task is None:
-                # TA-32：草稿发布后，该行的 task_version_id 已替换成正式版本号，
-                # 按修订里保存的旧草稿标识就找不到行了。这不是"内容消失"，而是
-                # "内容已正式发布"。改按 task_id 找同一条任务，并确认它现在确实
-                # 已发布——找不到才算真的消失。
-                draft_prefix = "TV-DRAFT-"
-                if str(rev.task_version_id).startswith(draft_prefix):
-                    task_id = str(rev.task_version_id)[len(draft_prefix):]
-                    task = s.execute(select(PublishedTaskRow).where(
-                        PublishedTaskRow.task_id == task_id)).scalars().first()
-                    if task is not None and (task.status or "") == "published":
-                        # 已发布内容本就冻结，且发布前已校验过指纹；这里不再比对。
-                        return
-        if task is None:
-            raise ContractError(FailCode.FAIL_NOT_FOUND,
-                                "bound task no longer exists: " + str(rev.task_version_id))
+        # 正式发布只改变版本与状态；仍需核对批准时的正文指纹。
         current = task_content_fingerprint(task)
         if current != expected:
             raise ContractError(
@@ -1004,7 +965,7 @@ class PlanPublishCoordinator:
                     detail={"reason_code": "revision_not_approved",
                             "plan_id": plan_id,
                             "current_status": (rev_row.status if rev_row else "missing")})
-            self._assert_bound_content_in_session(s, plan_row, rev_row)
+            self._assert_bound_content_unchanged(s, plan_row, rev_row)
             yield s
             s.commit()
         except _CancelledBeforePublish as exc:
