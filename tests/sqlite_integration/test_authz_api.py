@@ -225,6 +225,31 @@ def server(tmp_path, monkeypatch, library_db):
         yield base, app, library_db, tmp_path
 
 
+@pytest.fixture()
+def published_c2_server(server):
+    """Give the second class a valid current task in the core registry."""
+    from src.persistence.models import PublishedTaskRow
+
+    _, app, _, _ = server
+    with app.Session() as session:
+        session.add(PublishedTaskRow(
+            task_version_id="TV-SYN-C2-001",
+            published_task_id="PT-SYN-C2-001",
+            task_id="TASK-SYN-C2-001",
+            class_id=SYN["class_2"],
+            tenant_id=SYN["tenant"],
+            course_code="ROB-OP",
+            goal="二班轨迹规划练习",
+            steps_json=json.dumps([
+                {"step_no": 1, "title": "确认工件坐标系", "detail": "检查当前课次任务书"},
+            ], ensure_ascii=False),
+            status="published",
+            version=1,
+        ))
+        session.commit()
+    return server
+
+
 def _post(c, tid, message, headers=SA, **extra):
     body = {"mode": "start", "thread_id": tid, "message": message}
     body.update(extra)
@@ -281,8 +306,8 @@ def test_a1_class_one_retrieves_its_authorized_material(server):
 # =========================================================================== #
 # A2 —— 二班检索一班独有资料：0 命中，且响应里不出现一班的 doc_id
 # =========================================================================== #
-def test_a2_class_two_cannot_retrieve_class_one_material(server):
-    base, _, _, _ = server
+def test_a2_class_two_cannot_retrieve_class_one_material(published_c2_server):
+    base, _, _, _ = published_c2_server
     with httpx.Client(base_url=base, timeout=15) as c:
         r = c.get("/api/rag/library", params={"q": "示教器"}, headers=SB)
         assert r.status_code == 200, "越权检索不得 403（403 本身就是命中证据）"
@@ -294,18 +319,10 @@ def test_a2_class_two_cannot_retrieve_class_one_material(server):
     assert t["ok"] is True
     assert _citation_ids(t) == []
     assert t["data_source"] != "authorized_course_material"
-    # V2-D02 / L1 第 3 层：授权拒绝不再被吞成"检索未命中"。
-    # 修复前 nodes.py 用 except Exception 把发布闸门/授权层的 ContractError
-    # 统一包成 FAIL_LLM_ROUTE，于是跨班学生看到的是 MISS_NO_MATCH
-    # （"没检索到"）—— 掩盖了"你无权访问"这个真实原因。
-    # 修复后正确返回 NO_AUTHORIZED_MATERIAL（"没有可用授权资料"）。
-    # 注意：这不是放宽断言 —— 上面两行（无引用、非授权资料）仍然锁死安全边界，
-    # 下面还额外要求失败原因可识别。
-    assert t["retrieval_status"] in ("NO_AUTHORIZED_MATERIAL",
-                                     "MISS_NO_MATCH", "MISS_TASKBOOK_FALLBACK")
-    # 安全语义不变：跨班学生确实一条一班的资料都没拿到。
-    assert t.get("failure_kind") in ("TASK_NOT_PUBLISHED", "PUBLISHED_TO_OTHER_CLASS",
-                                     "RETRIEVAL_MISS", None)
+    assert t["rag_task_version_id"] == "TV-SYN-C2-001"
+    assert t["error_code"] == "FAIL_LLM_ROUTE"
+    assert t["retrieval_status"] in ("MISS_NO_MATCH", "MISS_TASKBOOK_FALLBACK")
+    assert t["failure_kind"] == "RETRIEVAL_MISS"
     assert DOC_ELEC not in json.dumps(t, ensure_ascii=False)
     assert "REAL-" + DOC_ELEC not in json.dumps(t, ensure_ascii=False)
 
@@ -509,22 +526,23 @@ def test_a8_use_rag_true_still_uses_synthetic(tmp_path, monkeypatch, library_db)
     assert "synthetic/" in t["answer"]
 
 
-def test_a8_task_book_fallback_and_misses_stay_authorized(server):
+def test_a8_task_book_fallback_and_misses_stay_authorized(published_c2_server):
     """未命中走任务书兜底；即使命中，引用也只能来自二班被授权的那几份。
 
     注意：不允许断言「二班必然 MISS」——二班被授予 ROB-OP 课程，且公共讲义
     是显式共享给所有班级的，两者都可能包含「示教器」字样而合法命中。真正的
     不变量是「命中的东西必须在授权范围内」，而不是「一定不命中」。
     """
-    base, app, _, _ = server
+    base, _, _, _ = published_c2_server
     with httpx.Client(base_url=base, timeout=15) as c:
         t = _turn(c, "T-A8F", "示教器怎么理解", headers=SB)
+    assert t["rag_task_version_id"] == "TV-SYN-C2-001"
     assert t["answer"], "未命中不得变成空回答（任务书兜底/明确说明二者之一）"
     assert t["error_code"] in (None, "", "FAIL_LLM_ROUTE")
     allowed = {DOC_ROBOP, DOC_SHARED}
     ids = _citation_ids(t)
     if t["retrieval_status"] == "HIT":
-        # 命中就只能是二班被授权的那两份，绝不能是一班独有资料
+        assert ids
         for cid in ids:
             doc = cid[len("REAL-"):].rsplit("-", 1)[0]
             assert doc in allowed, "二班命中了一班独有资料: " + cid
@@ -541,6 +559,17 @@ def test_a8_task_book_fallback_and_misses_stay_authorized(server):
 # =========================================================================== #
 # A9 —— 伪造身份字段 400；伪造/跨班引用 NOT_FOUND_FABRICATED
 # =========================================================================== #
+def test_unpublished_c2_task_preserves_gate_error(server):
+    base, _, _, _ = server
+    with httpx.Client(base_url=base, timeout=15) as client:
+        result = _turn(client, "T-A2-UNPUBLISHED", "示教器怎么理解", headers=SB)
+
+    assert result["rag_task_version_id"] == TV_B
+    assert result["error_code"] == "FAIL_NOT_FOUND"
+    assert result["rag_citations"] == []
+    assert result["failure_kind"] != "RETRIEVAL_MISS"
+
+
 def test_a9_identity_fields_in_body_are_rejected(server):
     base, _, _, _ = server
     with httpx.Client(base_url=base, timeout=15) as c:
