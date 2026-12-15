@@ -657,3 +657,43 @@ def test_pending_confirmation_blocks_new_messages(server, message, mode):
     assert status == 200 and continued["next"] == ["human_confirm"]
     assert continued["operation_id"] != started["operation_id"]
     assert _counts(app) == expected
+
+
+@pytest.mark.parametrize("action", ["CONFIRM", "MODIFY", "CANCEL"])
+@pytest.mark.parametrize("message", [DIFFICULTY_MSG, ANOMALY_MSG], ids=["difficulty", "anomaly"])
+def test_confirmation_is_bound_to_displayed_operation(server, action, message):
+    base, app = server
+    tid = "T-STALE-CONFIRMATION"
+    status, first = _start(base, SA, tid, message=message)
+    assert status == 200 and first["next"] == ["human_confirm"]
+    old_op = first["operation_id"]
+    status, cancelled = _resume(base, SA, tid, "CANCEL")
+    assert status == 200 and cancelled["next"] == []
+    status, current = _turn(base, SA, {"mode": "turn", "thread_id": tid, "message": message})
+    assert status == 200 and current["next"] == ["human_confirm"]
+    new_op = current["operation_id"]
+    assert new_op and old_op and new_op != old_op
+    before = _checkpoint_state(app, tid)
+    counts = _counts(app)
+
+    body = {"mode": "resume", "thread_id": tid, "confirm_action": action,
+            "expected_operation_id": old_op}
+    status, stale = _turn(base, SA, body)
+    assert status == 409
+    assert stale["detail"]["reason_code"] == "confirmation_target_changed"
+    assert _checkpoint_state(app, tid) == before
+    assert _counts(app) == counts
+
+    body["expected_operation_id"] = new_op
+    body["confirm_action"] = "CONFIRM"
+    status, confirmed = _turn(base, SA, body)
+    assert status == 200 and confirmed["created"] is True
+    assert confirmed["readback_found"] is True and confirmed["next"] == []
+    assert confirmed["operation_id"] == new_op
+    if message == DIFFICULTY_MSG:
+        counts["difficulty"] += 1
+        counts["audit"] += 1
+    else:
+        counts["anomaly_reports"] += 1
+        counts["anomaly_audits"] += 1
+    assert _counts(app) == counts

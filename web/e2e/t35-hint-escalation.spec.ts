@@ -69,7 +69,10 @@ for (const readbackFound of [true, false]) {
       for (const value of [lesson, step, equipmentName, hint]) await expect(form).toContainText(value);
       await form.getByLabel('已尝试的方法').fill(methods);
       await form.getByLabel('补充说明').fill(note);
+      const proposalResponse = page.waitForResponse(response => new URL(response.url()).pathname === '/api/agent/turn');
       await form.getByRole('button', { name: '提交实训困难' }).click();
+      const proposal = await (await proposalResponse).json();
+      expect(proposal.operation_id).toEqual(expect.any(String));
       await expect(page.getByText('提交前确认', { exact: true })).toBeVisible();
       const preview = page.getByLabel('实训困难上下文');
       for (const value of [lesson, step, equipmentName, hint, methods, note]) await expect(preview).toContainText(value);
@@ -90,7 +93,11 @@ for (const readbackFound of [true, false]) {
       }
       const confirmation = page.waitForResponse(response => new URL(response.url()).pathname === '/api/agent/turn');
       await page.getByRole('button', { name: '确认记录' }).click();
-      expect(await (await confirmation).json()).toMatchObject({ ok: true, created: true, readback_found: readbackFound });
+      const confirmed = await confirmation;
+      expect(confirmed.request().postDataJSON()).toMatchObject({
+        confirm_action: 'CONFIRM', expected_operation_id: proposal.operation_id,
+      });
+      expect(await confirmed.json()).toMatchObject({ ok: true, created: true, readback_found: readbackFound });
       await expect(page.getByText('提交前确认', { exact: true })).toHaveCount(0);
       await expect(form).toHaveCount(0);
       const warning = page.getByText('实训记录已提交，核验待完成', { exact: true });

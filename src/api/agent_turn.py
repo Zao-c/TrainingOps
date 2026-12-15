@@ -253,6 +253,15 @@ class AgentTurnService:
                 # ------------------------------------------------------------------
                 pending = (app.get_state(cfg).values or {}).get("pending_proposal") or {}
                 self._authorize_pending(ctx, pending)
+                if "expected_operation_id" in body:
+                    expected = body["expected_operation_id"]
+                    if not isinstance(expected, str) or not expected.strip():
+                        raise ContractError(FailCode.FAIL_SCHEMA, "invalid expected_operation_id")
+                    if expected != pending.get("operation_id"):
+                        return self._json(409, {
+                            "ok": False, "message": "confirmation target changed",
+                            "detail": {"reason_code": "confirmation_target_changed"},
+                        })
                 result = app.invoke(Command(resume={"confirm_action": action}), cfg)
             st = app.get_state(cfg)
             info = result.get("node_exec_info") or {}

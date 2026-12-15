@@ -81,6 +81,7 @@ export function ChapterChat({ projectId, lessonId, lessonTitle, onCitation, sugg
         thread_id: threadId.current, lesson_id: lessonId,
         mode: action ? 'resume' : exchanges.length ? 'turn' : 'start',
         ...(message === undefined ? input : { message }),
+        ...(action && last?.operation_id ? { expected_operation_id: last.operation_id } : {}),
       });
       setExchanges(history => [...history, { question: message, turn }]);
       if (message) setQuestion('');
@@ -89,6 +90,9 @@ export function ChapterChat({ projectId, lessonId, lessonTitle, onCitation, sugg
       }
     } catch (failure) {
       if (failure instanceof ApiError && failure.status === 401) setError('会话已失效，请重新登录。');
+      else if (failure instanceof ApiError && failure.reason === 'confirmation_target_changed') {
+        setError('确认目标已变化，请联系指导教师核对当前记录后再操作。');
+      }
       else if (failure instanceof ApiError && failure.status === 409) setError('已有待确认操作。请保留当前窗口并查询操作结果。');
       else if ('escalation_context' in input && failure instanceof ApiError && failure.status === 400 && failure.detail) {
         setError(failure.detail);

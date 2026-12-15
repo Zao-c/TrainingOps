@@ -140,7 +140,7 @@ export const api = {
   home: () => request<HomeData>('/api/student/learning/home'),
   courses: () => request<{ courses: Course[] }>('/api/student/courses'),
   assistantTurn: (input: { thread_id: string; lesson_id: string; mode: string; message?: string;
-    confirm_action?: 'CONFIRM' | 'CANCEL'; escalation_context?: EscalationInput }) =>
+    confirm_action?: 'CONFIRM' | 'CANCEL'; expected_operation_id?: string; escalation_context?: EscalationInput }) =>
     request<AssistantTurn>('/api/agent/turn', input),
   citation: (lessonId: string, citationId: string) => request<{ citation: Citation }>(
     '/api/student/lessons/' + encodeURIComponent(lessonId) + '/learning/citations/' + encodeURIComponent(citationId)),
