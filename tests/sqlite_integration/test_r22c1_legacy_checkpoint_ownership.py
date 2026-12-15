@@ -472,6 +472,8 @@ def test_a8_direct_graph_resume_enforces_ownership(server):
         out = graph.invoke(Command(resume={"confirm_action": "CANCEL"}), cfg)
 
     assert out.get("error_code") == "FAIL_AUTHZ", "直连图必须同样被拒"
+    assert "FAIL_AUTHZ" in out["node_exec_info"]["answer"]
+    assert not out["node_exec_info"].get("no_write")
     assert TrainingRepository(app.Session).count_difficulties() == 0
 
 
@@ -492,6 +494,8 @@ def test_a8b_anomaly_direct_graph_resume_enforces_ownership(server):
         out = graph.invoke(Command(resume={"confirm_action": "CONFIRM"}), cfg)
 
     assert out.get("error_code") == "FAIL_AUTHZ"
+    assert "FAIL_AUTHZ" in out["node_exec_info"]["answer"]
+    assert not out["node_exec_info"].get("no_write")
     assert app.extended.anomaly.count_reports() == 0
 
 

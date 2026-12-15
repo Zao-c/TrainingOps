@@ -34,7 +34,13 @@ def route_after_intent(state: AgentState) -> str:
     return state.get("intent", Intent.UNKNOWN.value)
 
 
+def route_after_prepare(state: AgentState) -> str:
+    return "degrade" if state.get("error_code") else "confirm"
+
+
 def route_after_confirm(state: AgentState) -> str:
+    if state.get("error_code"):
+        return "degrade"
     action = info(state, "confirm_action", ConfirmAction.CANCEL.value)
     return route_confirm_action(ConfirmAction(action), state.get("pending_proposal") or {})
 
@@ -109,8 +115,12 @@ def build_graph(runtime: ToolRuntime, checkpointer=None, router=None,
     g.add_edge("verify_citations", "compose_answer")
     g.add_edge("ask_progress", "compose_answer")
 
-    g.add_edge("prepare_difficulty_proposal", "human_confirm")
+    g.add_conditional_edges("prepare_difficulty_proposal", route_after_prepare, {
+        "confirm": "human_confirm",
+        "degrade": "compose_result",
+    })
     g.add_conditional_edges("human_confirm", route_after_confirm, {
+        "degrade": "compose_result",
         "write": "validate_and_commit",
         "end_without_write": "end_without_write",
         "recompose": "recompose",

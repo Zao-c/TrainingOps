@@ -189,3 +189,40 @@ def test_F07_two_process_checkpoint_recovery(tmp_path):
         text = open(t, encoding="utf-8").read()
         assert SYN["student_a"] not in text
         assert "user_hash" in text
+
+
+@pytest.mark.parametrize("stale_action", [None, "CONFIRM"])
+def test_failed_proposal_finishes_without_confirmation(env, monkeypatch, stale_action):
+    from src.agent import nodes
+    from src.contracts import ContractError, FailCode
+
+    runtime, _, cp = env
+    real_dispatch = nodes.dispatch
+
+    def dispatch(rt, tool_name, payload, **kwargs):
+        if tool_name == "propose_difficulty_record":
+            raise ContractError(FailCode.FAIL_DB, "proposal service unavailable")
+        return real_dispatch(rt, tool_name, payload, **kwargs)
+
+    monkeypatch.setattr(nodes, "dispatch", dispatch)
+    app = build_graph(runtime, checkpointer=cp)
+    c = cfg("T-PREP-FAIL")
+    state = initial("帮我记录困难")
+    if stale_action:
+        state["node_exec_info"]["confirm_action"] = stale_action
+    out = app.invoke(state, c)
+    assert out["error_code"] == "FAIL_DB"
+    assert "proposal service unavailable" in out["node_exec_info"]["answer"]
+    assert app.get_state(c).next == ()
+    assert out.get("pending_proposal") is None
+    assert runtime.repo.count_difficulties() == 0
+    assert runtime.repo.count_audits() == 0
+
+
+@pytest.mark.parametrize("action", ["CONFIRM", "MODIFY", "CANCEL"])
+def test_confirmation_failure_takes_priority_over_previous_action(action):
+    from src.agent.graph import route_after_confirm
+
+    state = initial("帮我记录困难", error_code="FAIL_AUTHZ",
+                    node_exec_info={"confirm_action": action})
+    assert route_after_confirm(state) == "degrade"
