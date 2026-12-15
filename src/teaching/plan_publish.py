@@ -119,18 +119,44 @@ class PlanPublishCoordinator:
     # ------------------------------------------------------------------
     # 回执读写（core 库）
     # ------------------------------------------------------------------
+    @staticmethod
+    def _require_plan_scope(ctx: TrustedContext, plan: PlanRow) -> None:
+        if not ctx.is_teacher() or not ctx.has_class(plan.class_id):
+            raise ContractError(FailCode.FAIL_AUTHZ,
+                                "class_id is not in the teacher class_scope_ids")
+
+    def _load_authorized_receipt(self, session: Session, ctx: TrustedContext,
+                                 operation_id: str, plan_id: str = ""):
+        """读回执及所属方案，并在任何读写动作前校验教师作用域。"""
+        receipt = session.execute(select(PlanPublishReceiptRow).where(
+            PlanPublishReceiptRow.operation_id == operation_id
+        )).scalars().first()
+        if receipt is None or (plan_id and receipt.plan_id != plan_id):
+            raise ContractError(FailCode.FAIL_NOT_FOUND,
+                                "unknown operation_id: " + str(operation_id))
+        plan = session.execute(select(PlanRow).where(
+            PlanRow.plan_id == receipt.plan_id
+        )).scalars().first()
+        if plan is None:
+            raise ContractError(FailCode.FAIL_DB,
+                                "receipt points at a missing plan")
+        self._require_plan_scope(ctx, plan)
+        return receipt, plan
+
     def get_receipt(self, ctx: TrustedContext, operation_id: str) -> Dict[str, Any]:
-        """按 operation_id 读回执。对账与排查都从这里看"做到哪一步"。"""
-        with self.Session() as s:
-            row = s.execute(select(PlanPublishReceiptRow).where(
-                PlanPublishReceiptRow.operation_id == operation_id)).scalars().first()
-            if row is None:
-                raise ContractError(FailCode.FAIL_NOT_FOUND,
-                                    "unknown operation_id: " + str(operation_id))
-            return self._receipt_view(row)
+        """按 operation_id 读取本班发布回执。"""
+        with self.Session() as session:
+            receipt, _ = self._load_authorized_receipt(session, ctx, operation_id)
+            return self._receipt_view(receipt)
 
     def list_receipts(self, ctx: TrustedContext, plan_id: str) -> List[Dict[str, Any]]:
         with self.Session() as s:
+            plan = s.execute(select(PlanRow).where(
+                PlanRow.plan_id == plan_id)).scalars().first()
+            if plan is None:
+                raise ContractError(FailCode.FAIL_NOT_FOUND,
+                                    "unknown plan_id: " + str(plan_id))
+            self._require_plan_scope(ctx, plan)
             rows = s.execute(select(PlanPublishReceiptRow).where(
                 PlanPublishReceiptRow.plan_id == plan_id).order_by(
                 PlanPublishReceiptRow.id)).scalars().all()
@@ -185,6 +211,8 @@ class PlanPublishCoordinator:
         # "这次发布用的是哪条批准"，那条教师决定也永远显示未提交。
         approved_decision_id = approval.decision_id
         receipt, replay = self._ensure_receipt(ctx, plan, rev, approved_decision_id, op)
+        if replay:
+            self._assert_receipt_matches(receipt, plan, rev, approved_decision_id)
         if replay and (receipt.status or "") == RECEIPT_COMMITTED:
             # 已完成的回执直接返回原结果：重试不该重跑，也不该产生第二组写入。
             return self._receipt_view(receipt)
@@ -385,7 +413,8 @@ class PlanPublishCoordinator:
     # ------------------------------------------------------------------
     # 对账（重启恢复与半成功的收敛入口）
     # ------------------------------------------------------------------
-    def reconcile(self, ctx: TrustedContext, operation_id: str) -> Dict[str, Any]:
+    def reconcile(self, ctx: TrustedContext, operation_id: str, *,
+                  plan_id: str = "") -> Dict[str, Any]:
         """把回执推向它应有的状态：**只补未完成的步骤**，再以读回结果定论。
 
         为什么不能只读：半成功的回执里"核心域未发布"是未完成的工作，只读一遍
@@ -395,19 +424,13 @@ class PlanPublishCoordinator:
         仍然不重做已完成的工作：已经记在 steps 里的步骤直接跳过。
         """
         with self.Session() as s:
-            receipt = s.execute(select(PlanPublishReceiptRow).where(
-                PlanPublishReceiptRow.operation_id == operation_id)).scalars().first()
-            if receipt is None:
-                raise ContractError(FailCode.FAIL_NOT_FOUND,
-                                    "unknown operation_id: " + str(operation_id))
-            plan = s.execute(select(PlanRow).where(
-                PlanRow.plan_id == receipt.plan_id)).scalars().first()
+            receipt, plan = self._load_authorized_receipt(s, ctx, operation_id, plan_id)
             rev = s.execute(select(PlanRevisionRow).where(
                 PlanRevisionRow.revision_id == receipt.revision_id)).scalars().first()
             steps = _loads(receipt.steps_json, [])
             booking_ids = _loads(receipt.booking_ids_json, [])
             status = receipt.status or RECEIPT_PENDING
-        if plan is None or rev is None:
+        if rev is None:
             raise ContractError(FailCode.FAIL_DB,
                                 "receipt points at a missing plan/revision")
         if status == RECEIPT_COMMITTED:
@@ -583,16 +606,10 @@ class PlanPublishCoordinator:
 
     def _reconcile(self, ctx: TrustedContext, operation_id: str) -> Dict[str, Any]:
         with self.Session() as s:
-            receipt = s.execute(select(PlanPublishReceiptRow).where(
-                PlanPublishReceiptRow.operation_id == operation_id)).scalars().first()
-            if receipt is None:
-                raise ContractError(FailCode.FAIL_NOT_FOUND,
-                                    "unknown operation_id: " + str(operation_id))
-            plan = s.execute(select(PlanRow).where(
-                PlanRow.plan_id == receipt.plan_id)).scalars().first()
+            receipt, plan = self._load_authorized_receipt(s, ctx, operation_id)
             rev = s.execute(select(PlanRevisionRow).where(
                 PlanRevisionRow.revision_id == receipt.revision_id)).scalars().first()
-            if plan is None or rev is None:
+            if rev is None:
                 raise ContractError(FailCode.FAIL_DB,
                                     "receipt points at a missing plan/revision")
             steps = _loads(receipt.steps_json, [])
@@ -682,7 +699,8 @@ class PlanPublishCoordinator:
     # ------------------------------------------------------------------
     # 补偿：撤销已发布的方案，回收两域已写入的事实
     # ------------------------------------------------------------------
-    def compensate(self, ctx: TrustedContext, operation_id: str) -> Dict[str, Any]:
+    def compensate(self, ctx: TrustedContext, operation_id: str, *,
+                  plan_id: str = "") -> Dict[str, Any]:
         """回收某个回执写下的业务占用与课次版本。
 
         为什么必须显式补偿，而不是"取消时自动删"：
@@ -698,19 +716,7 @@ class PlanPublishCoordinator:
         重复调用是幂等的：已经取消的预约保持 cancelled，不会二次释放。
         """
         with self.Session() as s:
-            receipt = s.execute(select(PlanPublishReceiptRow).where(
-                PlanPublishReceiptRow.operation_id == operation_id)).scalars().first()
-            if receipt is None:
-                raise ContractError(FailCode.FAIL_NOT_FOUND,
-                                    "unknown operation_id: " + str(operation_id))
-            plan = s.execute(select(PlanRow).where(
-                PlanRow.plan_id == receipt.plan_id)).scalars().first()
-            if plan is None:
-                raise ContractError(FailCode.FAIL_DB,
-                                    "receipt points at a missing plan")
-            if not ctx.is_teacher() or not ctx.has_class(plan.class_id):
-                raise ContractError(FailCode.FAIL_AUTHZ,
-                                    "class_id is not in the teacher class_scope_ids")
+            receipt, plan = self._load_authorized_receipt(s, ctx, operation_id, plan_id)
             booking_ids = _loads(receipt.booking_ids_json, [])
             published = receipt.published_task_version_id or ""
             steps = _loads(receipt.steps_json, [])
@@ -847,9 +853,7 @@ class PlanPublishCoordinator:
             if plan is None:
                 raise ContractError(FailCode.FAIL_NOT_FOUND,
                                     "unknown plan_id: " + str(plan_id))
-            if not ctx.is_teacher() or not ctx.has_class(plan.class_id):
-                raise ContractError(FailCode.FAIL_AUTHZ,
-                                    "class_id is not in the teacher class_scope_ids")
+            self._require_plan_scope(ctx, plan)
             rev = s.execute(select(PlanRevisionRow).where(
                 PlanRevisionRow.plan_id == plan_id,
                 PlanRevisionRow.revision_no == int(revision_no))).scalars().first()
@@ -1551,9 +1555,7 @@ class PlanPublishCoordinator:
             if plan is None:
                 raise ContractError(FailCode.FAIL_NOT_FOUND,
                                     "unknown plan_id: " + str(plan_id))
-            if not ctx.is_teacher() or not ctx.has_class(plan.class_id):
-                raise ContractError(FailCode.FAIL_AUTHZ,
-                                    "class_id is not in the teacher class_scope_ids")
+            self._require_plan_scope(ctx, plan)
             rev = s.execute(select(PlanRevisionRow).where(
                 PlanRevisionRow.plan_id == plan_id,
                 PlanRevisionRow.revision_no == int(revision_no))).scalars().first()

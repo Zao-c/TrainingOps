@@ -245,3 +245,42 @@ def test_business_refusal_marks_receipt_failed_and_writes_nothing(env):
     with env["bus_sf"]() as s:
         assert s.execute(select(BookingRow)).scalars().all() == []
     assert env["plans"].get_plan(env["teacher"], plan["plan_id"])["published"] is False
+
+
+@pytest.mark.parametrize("role, class_id", [
+    (Role.STUDENT, C1),
+    (Role.TEACHER, SYN["class_2"]),
+])
+def test_receipt_operations_require_teacher_scope(env, role, class_id):
+    plan, _, decision = _approved_plan(env, holds=[_hold()], task_version_id="TV-PLAN")
+    coordinator = env["coord"]
+    operation_id = "OP-RECEIPT-SCOPE"
+    with pytest.raises(ContractError):
+        coordinator.publish_approved_revision(
+            env["teacher"], plan["plan_id"], 1,
+            decision_id=decision["decision_id"], operation_id=operation_id,
+            fault="after_booking")
+
+    before = coordinator.get_receipt(env["teacher"], operation_id)
+    assert before["status"] == "partial"
+    other = TrustedContext.from_session(
+        "U-OTHER", role, SYN["tenant"], [class_id], "TRC-OTHER", "REQ-OTHER")
+
+    for operation, target in (
+        (coordinator.get_receipt, operation_id),
+        (coordinator.list_receipts, plan["plan_id"]),
+        (coordinator.reconcile, operation_id),
+        (coordinator.compensate, operation_id),
+    ):
+        with pytest.raises(ContractError) as exc:
+            operation(other, target)
+        assert exc.value.fail_code.value == "FAIL_AUTHZ"
+
+    assert coordinator.get_receipt(env["teacher"], operation_id) == before
+    with env["bus_sf"]() as session:
+        bookings = session.execute(select(BookingRow)).scalars().all()
+        assert len(bookings) == 1
+        assert bookings[0].status == "pending"
+
+    result = coordinator.reconcile(env["teacher"], operation_id)
+    assert result["status"] == RECEIPT_COMMITTED
