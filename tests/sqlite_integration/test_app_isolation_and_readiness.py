@@ -53,6 +53,17 @@ def _serve(app):
     return "http://127.0.0.1:" + str(srv.server_address[1]), srv, th
 
 
+@pytest.mark.parametrize("mode", ["real", "demo"])
+def test_missing_required_auth_dependency_prevents_startup(tmp_path, monkeypatch, mode):
+    monkeypatch.setenv("V2_AUTH_MODE", mode)
+    monkeypatch.delenv("V2_ENV", raising=False)
+    monkeypatch.setitem(sys.modules, "src.auth.service", None)
+
+    with pytest.raises(ImportError):
+        _build(tmp_path)
+    assert not (tmp_path / "core.db").exists()
+
+
 # =====================================================================
 # AC1：问数构造异常时，运营汇总与管理授权仍然 200，问数明确 503
 # =====================================================================

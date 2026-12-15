@@ -1,27 +1,8 @@
 # -*- coding: utf-8 -*-
-"""阶段 3：运营看板 HTTP 处理器（只读）。
+"""运营看板：设备使用、任务完成和异常工单的只读查询。
 
-形态与 src/api/teacher_dashboard_routes.py 完全一致：
-
-    dispatch(method, pathname, query, ctx, body) -> Optional[(status, obj)]
-    返回 None 表示「不是我的路由」，交回 app.dispatch 继续匹配。
-
-路由
-----
-    GET /api/teacher/ops/summary?class_id=        三个指标的汇总
-    GET /api/teacher/ops/equipment?class_id=      设备使用（预约 vs 使用）
-    GET /api/teacher/ops/equipment/usage?...      使用明细（下钻目标）
-    GET /api/teacher/ops/equipment/bookings?...   预约明细（下钻目标）
-    GET /api/teacher/ops/tasks?class_id=          任务完成（含零分母）
-    GET /api/teacher/ops/tickets?class_id=        异常工单
-
-身份规则
---------
-身份**只**来自 ctx（由 app.resolve 从 X-Session-Token 构造）。
-纯 GET；若客户端在 GET 上塞了身份字段，一律 FAIL_SCHEMA(400)。
-班级范围只来自 ctx.class_scope_ids；query 里的 class_id 只能收窄。
-
-状态码：200 / 400 FAIL_SCHEMA / 403 FAIL_AUTHZ。
+班级范围来自 TrustedContext，查询参数只能收窄范围。
+返回 None 表示路由不匹配。
 """
 from __future__ import annotations
 
@@ -45,10 +26,8 @@ class OpsDashboardHandlers:
 
     def dispatch(self, method: str, pathname: str, query: Dict[str, Any],
                  ctx: TrustedContext, body: Dict[str, Any]) -> Optional[Tuple[int, Any]]:
-        return self._inner(method, pathname, query or {}, ctx, body or {})
-
-    def _inner(self, method: str, pathname: str, query: Dict[str, Any],
-               ctx: TrustedContext, body: Dict[str, Any]) -> Optional[Tuple[int, Any]]:
+        query = query or {}
+        body = body or {}
         if not pathname.startswith(_PREFIX):
             return None
         # 运营视图是纯只读 GET；其它方法交回上层（由上层 404/405），

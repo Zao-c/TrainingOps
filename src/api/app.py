@@ -157,34 +157,6 @@ def _try_build_handler_kw(module_name: str, class_name: str, session_factory, **
     return cls(session_factory, **kwargs)
 
 
-def _try_build_attr(module_name: str, attr_name: str, *args, **kwargs):
-    """装配一个可选模块级函数/类（如 AuthService(session_factory)）。
-
-    与 _try_build_handler 同理：模块缺失 -> None（降级），构造期真实异常冒泡。
-    """
-    try:
-        mod = importlib.import_module(module_name)
-    except ImportError:
-        return None
-    attr = getattr(mod, attr_name, None)
-    if attr is None:
-        return None
-    return attr(*args, **kwargs)
-
-
-def _try_build_module(module_name: str):
-    """装配一个可选的**纯函数模块**（如 src.auth.rbac）。
-
-    返回模块对象本身；缺失时返回 None。调用方必须判空。
-    rbac 全是函数（resolve_class_scope / build_trusted_context），
-    没有需要构造的类，所以不能走 handler 那条路。
-    """
-    try:
-        return importlib.import_module(module_name)
-    except ImportError:
-        return None
-
-
 #: /readyz 探测的"必须存在"最小表集。只查存在性，不查行数——
 #: 空表是**就绪**，不是故障（空授权表就是典型例子）。
 _READY_CORE_TABLES: Tuple[str, ...] = ("enrollments", "lessons", "published_tasks")
@@ -307,6 +279,15 @@ class V2Application:
                  vision_factory=None, rag_source: Optional[str] = None,
                  rag_query_mode: Optional[str] = None,
                  enable_memory: Optional[bool] = None):
+        # Authentication is required in both modes; validate it before opening databases.
+        from src.auth import AUTH_MODE_DEMO, AUTH_MODE_REAL, resolve_auth_mode
+        from src.auth.service import AuthService
+        from src.auth import rbac
+        from src.api.auth_routes import AuthHandlers
+
+        self.auth_mode = resolve_auth_mode()
+        self.auth_mode_is_demo = self.auth_mode == AUTH_MODE_DEMO
+        self.auth_mode_is_real = self.auth_mode == AUTH_MODE_REAL
         self.db_path = db_path
         self.ckpt_path = ckpt_path
         self.trace_path = trace_path
@@ -316,17 +297,7 @@ class V2Application:
         url = TGT.core_url(db_path)
         self.engine = make_engine(url)
         self.Session = make_session_factory(self.engine)
-        # V2-D04：auth 表复用 persistence 的 Base（见 src/auth/models.py 的设计说明），
-        # 因此它们只有在**本模块被 import 过**之后才会被 create_all 看见。
-        # 此前 auth.models 从未被任何启动路径 import，于是全新库上：
-        #   ① create_all 不建 users / auth_sessions / auth_login_attempts；
-        #   ② 每个请求的 resolve() 查 auth_sessions 直接 OperationalError -> 500。
-        # 既有测试都用预先建表的库或绕过 HTTP，所以一直没暴露。
-        # 显式 import 一次是 auth/models.py 注释里写明的接入方式。
-        try:
-            import src.auth.models  # noqa: F401  （仅为注册到 Base.metadata）
-        except Exception:
-            pass  # auth 模块可缺省；缺省时既有路由不受影响（与 _try_build_handler 同策略）
+        # AuthService imports the auth models before init_db registers their tables.
         init_db(self.engine, seed_synthetic_p01)
         self.trace = JsonlTraceSink(trace_path)
         # Round-7: optional real-model router factory. DEFAULT None -> the
@@ -515,29 +486,9 @@ class V2Application:
         except Exception:
             self.teacher_goal = None
 
-        # ------------------------------------------------------------------
-        # V2-D04-AUTH-RBAC：真实身份认证装配
-        #
-        # 关键设计（见 docs/specs/D-04-IDENTITY-CONTRACT.md）：
-        #   * 认证模式在**构造期**解析一次。若配置非法（例如 production + demo），
-        #     resolve_auth_mode() 抛 AuthConfigError，进程直接起不来 —— 这是
-        #     刻意的 fail fast：配置错了不该"先跑起来再说"。
-        #   * demo 模式下 auth 仍装配（/api/auth/me 可用），但 /api/auth/login
-        #     明确返回 400：不提供第二套身份源，否则"我现在到底是谁"不可判定。
-        #   * 所有 auth 模块都可选装配：任何一个 import 失败都不拖垮既有路由，
-        #    与 D-01/D-03 的 _try_build_handler 策略一致。
-        # ------------------------------------------------------------------
-        from src.auth import AUTH_MODE_DEMO, AUTH_MODE_REAL
-        from src.auth import resolve_auth_mode
-        self.auth_mode = resolve_auth_mode()          # 可能抛 AuthConfigError（预期行为）
-        self.auth_mode_is_demo = (self.auth_mode == AUTH_MODE_DEMO)
-        self.auth_mode_is_real = (self.auth_mode == AUTH_MODE_REAL)
-        # 装配 AuthService（登录/登出/校验）与 RBAC（身份 -> 权限的唯一推导点）。
-        self.auth_service = _try_build_attr(
-            "src.auth.service", "AuthService", self.Session)
-        self.auth_rbac = _try_build_module("src.auth.rbac")
-        self.auth_routes = _try_build_handler_kw(
-            "src.api.auth_routes", "AuthHandlers", self.Session, mode=self.auth_mode)
+        self.auth_service = AuthService(self.Session)
+        self.auth_rbac = rbac
+        self.auth_routes = AuthHandlers(self.Session, mode=self.auth_mode)
         # 真实教学资产库（assets/real/library.db）。路径可用 V2_LIBRARY_DB 覆盖；
         # 库不存在时所有 /api/library/* 明确返回 503，绝不退回合成样例冒充真实数据。
         #
@@ -652,12 +603,8 @@ class V2Application:
         显式传 --credential-file 时才会是 real_model。页面必须能据此显示
         「真实模型 / 本地模拟」，真实接口失败时也不能伪装成功。
         """
-        # Round-9 (m04739 req.4): an UNAUTHENTICATED endpoint must not publish a
-        # key fingerprint - even a hash of a secret is attack surface for
-        # correlation. We expose only the boolean "a key is configured".
+        # Anonymous health reports expose configuration, never credential fingerprints.
         targets = TGT.describe()
-        # TO-04 / AI-01：能力标签**只从真实装配派生**，不再写死厂商名。
-        # 本地模式下这段文案与派生结果逐字相同，因此金标 health 场景不受影响。
         caps = self.capabilities()
         h = {"ok": True, "service": "V2 local demo",
              "db": _backend_label(targets.get("core"), "core"),
@@ -666,35 +613,19 @@ class V2Application:
              "router": _router_label(self.router_mode, caps),
              "router_mode": self.router_mode,        # real_model | local_substitute
              "router_is_local_substitute": self.router_mode != "real_model",
-             # Round-9 req.4: say WHAT the model actually does, so nobody reads a
-             # green "real model" badge as "the whole page is AI-generated".
-             # 派生值：真实路由只做意图分类时是 intent_routing_only；
-             # 未配置任何远端模型时是 local（旧实现这里恒写 intent_routing_only，
-             # 等于在本地模式下谎称有一个真模型在分类）。
+             # Report the configured model's actual role.
              "model_role": caps["capability"],
              "model_role_note": caps["note"],
-             # 与 model_role 同源的结构化版本（新增字段，旧客户端不受影响）。
              "capabilities": caps,
              "rag_enabled": self.use_rag,
-             # RAG-REAL-DEFAULT-01: 「默认真实库 / 显式回退 / 库是否可用」在未鉴权
-             # 健康检查里也可观测，避免前端把合成资料误当真实引用。
              "rag_source": self.rag_source,
              "rag_default": DEFAULT_RAG_SOURCE,
-             # RAG-QUALITY-GATE-05：查询处理模式是**纯观测**字段（不参与放行）。
-             # 默认 baseline；只有显式配置才可能是 improved。
              "rag_query_mode": self.rag_query_mode,
              "rag_library_available": self.library.available(),
-             # RAG-REAL-AUTHZ-02：授权是**纯观测**字段。authz_provisioned 只说明
-             # 授权表里有没有行，绝不参与任何放行判断——零行时代码仍然 fail
-             # closed（0 命中 / 404），只是这里如实报告「没配置」，好让运维看见
-             # 一个没配授权的部署，而不是让页面假装一切正常。
+             # Authorization provisioning is informational; empty grants still fail closed.
              "authz_contract_version": MATERIAL_SCOPE_CONTRACT_VERSION,
              "authz_enforced": True,
              "authz_provisioned": self._authz_provisioned(),
-             # Phase 02: tell the truth about the visual channel. "not_configured"
-             # means an image-bearing request degrades EXPLICITLY (the student is
-             # told nobody looked at the photo) - it never silently becomes a
-             # text-only turn, and it never becomes a safety verdict.
              "vision": self.vision_mode,
              "vision_role": "observation_only",
              "vision_role_note": (
@@ -703,16 +634,9 @@ class V2Application:
                  "rules, every write still needs the student's own confirmation, "
                  "and no model may ever mark equipment as verified safe."),
              "class_aliases": CLS.describe()["version"],
-            # V2-D04：认证模式必须可观测。运维要能一眼看出这个部署用的是
-            # 真实认证还是演示身份 —— 这是安全姿态的一部分，不是调试信息。
-            # 只暴露非敏感项：模式/是否生产/会话语义。
-            # **不暴露**限流参数（失败次数阈值/锁定窗口），否则等于告诉攻击者
-            # 精确的试探节奏（见 src/auth/config.py::describe_auth 的注释）。
+            # Exclude authentication throttling thresholds from public health reports.
             "auth": _auth_health(self.auth_mode),
-             # Kept as a stable machine-readable key for existing clients. It no
-             # longer means "no PostgreSQL and no real model": both are exercised
-             # for real now (tests/integration + scripts/demo_*). It means the
-             # honest list in README still has open items.
+             # Legacy compatibility fields.
              "halt_4_open": True,
              "halt_4_note": ("Kept for compatibility. A real PostgreSQL 16 instance and the real "
                              "deepseek-flash model are already exercised; the real teaching asset "
@@ -723,12 +647,7 @@ class V2Application:
                             "per_class_real_course_authorization",
                             "real_image_asset_index",
                             "image_asset_library_phase04"]}
-        # TO-02 / ARC-01：组件级状态**刻意不放在这里**。
-        #
-        # /api/health 的响应体是逐字节金标（tests/golden/r22c5_pre_refactor_http.json，
-        # 85 个场景，见 test_r22c5_http_equivalence.py）。往里加字段会让那条
-        # 最硬的回归线变红，也会破坏既有客户端对响应结构的假设。
-        # 因此组件状态只出现在新增的 /readyz 上——它是新端点，加字段零风险。
+        # Keep the legacy /api/health golden payload stable; component status belongs in /readyz.
         probe = self._probe_router()
         if probe is not None:
             # Non-secret fields only. key_fingerprint is deliberately dropped
@@ -742,18 +661,7 @@ class V2Application:
             }
         return h
 
-    # TO-04 / AI-01：能力披露。
-    #
-    # 供 /api/health 与 /readyz 共用。
-    #
-    # 注：最初只为规避 /api/health 的逐字节金标（tests/golden/r22c5_pre_refactor_http.json，
-    # 85 个场景）而只挂 /readyz，结果让 /api/health 继续对外说假话——而这正是
-    # AI-01 要消灭的缺陷。复审后改为：/api/health 也接入派生结果，并且**只重采
-    # 金标中的 health 一个场景**（其余 84 个场景逐字节不变，test_r22c5_http_equivalence
-    # 仍在守护它们）。
-    #
-    # 内容**只从真实装配的实例派生**：路由实例 + 课件答疑实例。绝不写死厂商
-    # 名，绝不回传 key / 指纹 / base_url / 本地路径。
+    # Both health endpoints derive capabilities from configured clients, without model calls.
     def capabilities(self) -> Dict[str, Any]:
         """返回无敏感信息的模型能力说明（纯观测，不触发任何模型调用）。
 
@@ -776,8 +684,6 @@ class V2Application:
             return describe_capabilities(None)
         probe_router = None
         try:
-            # 复用 _probe_router 的构造缓存语义：describe() 不联网，但构造一次
-            # 就够了，避免每次探测都重建客户端。
             probe_router = self._capability_router()
         except Exception as exc:  # noqa: BLE001 - 能力披露不得让探针失败
             return {"capability": "unavailable",
@@ -810,15 +716,7 @@ class V2Application:
                                   "error": type(exc).__name__}
         return self._router_probe
 
-    # ------------------------------------------------------------------
-    # TO-02 / PERF-01：存活探针与就绪探针**分层**。
-    #
-    # 为什么必须分开：
-    #   改造前只有一个健康接口，而它吞掉数据库异常继续报 ok=true ——
-    #   核心库真的挂了，首页 500，健康检查却全绿；反过来，如果把数据库
-    #   探测塞进唯一的健康接口，一次慢查询就会让编排器判定进程已死并重启，
-    #   把"依赖抖动"升级成"反复重启"，反而扩大故障面。
-    # ------------------------------------------------------------------
+    # Dependency failures affect readiness, not liveness; avoid restart loops.
     def liveness(self) -> Dict[str, Any]:
         """存活探针（/healthz）：进程还能响应就 200。
 
@@ -891,8 +789,6 @@ class V2Application:
             "checks": checks,
             "required_components": ["ops"],
             "optional_components": ["admin", "chatbi"],
-            # TO-04 / AI-01：当前装配到底能用模型做什么。刻意只放在这个新
-            # 端点上（/api/health 是逐字节金标，不能加字段）。
             "capabilities": self.capabilities(),
         }
 
