@@ -51,6 +51,7 @@ TEACHER = {"X-Session-Token": "demo-teacher-1"}  # U-SYN-T1 / C1-SYN
 
 TV_A = "TV-SYN-001"
 TV_B = "TV-SYN-OTHER-CLASS"
+C2_TASK_VERSION = "TV-SYN-C2-001"
 
 # --------------------------------------------------------------------------- #
 # 迷你真实库的固定标识。共享 doc 必须用 seed 里那条真实 share id，
@@ -233,7 +234,7 @@ def published_c2_server(server):
     _, app, _, _ = server
     with app.Session() as session:
         session.add(PublishedTaskRow(
-            task_version_id="TV-SYN-C2-001",
+            task_version_id=C2_TASK_VERSION,
             published_task_id="PT-SYN-C2-001",
             task_id="TASK-SYN-C2-001",
             class_id=SYN["class_2"],
@@ -319,7 +320,7 @@ def test_a2_class_two_cannot_retrieve_class_one_material(published_c2_server):
     assert t["ok"] is True
     assert _citation_ids(t) == []
     assert t["data_source"] != "authorized_course_material"
-    assert t["rag_task_version_id"] == "TV-SYN-C2-001"
+    assert t["rag_task_version_id"] == C2_TASK_VERSION
     assert t["error_code"] == "FAIL_LLM_ROUTE"
     assert t["retrieval_status"] in ("MISS_NO_MATCH", "MISS_TASKBOOK_FALLBACK")
     assert t["failure_kind"] == "RETRIEVAL_MISS"
@@ -536,7 +537,7 @@ def test_a8_task_book_fallback_and_misses_stay_authorized(published_c2_server):
     base, _, _, _ = published_c2_server
     with httpx.Client(base_url=base, timeout=15) as c:
         t = _turn(c, "T-A8F", "示教器怎么理解", headers=SB)
-    assert t["rag_task_version_id"] == "TV-SYN-C2-001"
+    assert t["rag_task_version_id"] == C2_TASK_VERSION
     assert t["answer"], "未命中不得变成空回答（任务书兜底/明确说明二者之一）"
     assert t["error_code"] in (None, "", "FAIL_LLM_ROUTE")
     allowed = {DOC_ROBOP, DOC_SHARED}
@@ -560,12 +561,19 @@ def test_a8_task_book_fallback_and_misses_stay_authorized(published_c2_server):
 # A9 —— 伪造身份字段 400；伪造/跨班引用 NOT_FOUND_FABRICATED
 # =========================================================================== #
 def test_unpublished_c2_task_preserves_gate_error(server):
-    base, _, _, _ = server
+    from src.persistence.models import PublishedTaskRow
+
+    base, app, _, _ = server
+    with app.Session() as session:
+        assert session.query(PublishedTaskRow).filter_by(
+            task_version_id=C2_TASK_VERSION).first() is None
+
     with httpx.Client(base_url=base, timeout=15) as client:
         result = _turn(client, "T-A2-UNPUBLISHED", "示教器怎么理解", headers=SB)
 
-    assert result["rag_task_version_id"] == TV_B
+    assert result["rag_task_version_id"] == C2_TASK_VERSION
     assert result["error_code"] == "FAIL_NOT_FOUND"
+    assert result["rag_publish_check"]["reason"] == "NOT_PUBLISHED"
     assert result["rag_citations"] == []
     assert result["failure_kind"] != "RETRIEVAL_MISS"
 
