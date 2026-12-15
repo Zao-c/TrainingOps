@@ -1,5 +1,7 @@
 # TrainingOps
 
+[参与贡献](CONTRIBUTING.md) · [变更记录](CHANGELOG.md)
+
 [![CI](https://github.com/Zao-c/TrainingOps/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Zao-c/TrainingOps/actions/workflows/ci.yml)
 ![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
 ![React + TypeScript](https://img.shields.io/badge/Frontend-React%20%2B%20TypeScript-61DAFB?logo=react&logoColor=black)
