@@ -1,42 +1,10 @@
 # -*- coding: utf-8 -*-
-"""WP03-B（TA-29）：批准即发布的跨域协调与对账。
+"""教学方案发布、恢复与补偿的跨库协调。
 
-业务问题
---------
-WP03-A 只持久化了「教师批了哪一版」，没有真的落任何东西。要落地必须同时写两个库：
-
-    business  按修订里的资源占用建预约（pending，等教师在预约侧批准）
-    core      把该修订对应的任务版本发布成学生可见的正式版本
-
-而 core 与 business 是**两个独立的库、两条独立的会话工厂**（见 src/business/db.py
-与 src/persistence/db.py 的注释），没有共享事务。所以这里既不能用一个大事务
-包住两步，也不能假装"调用成功即已写入"。
-
-本模块采用「过程表 + 对账」：
-
-    1. 先写一条回执（plan_publish_receipts，status=pending）：这是唯一的真相原点，
-       它先把 operation_id 落到库里，重试因此可以定位到同一条记录；
-    2. 逐步执行，每完成一步就把步骤名追加到 steps_json（commit 后继续下一步）；
-    3. 最后**逐域读回**：预约按 operation_id 查回，任务版本按 task_version_id 查回；
-       只有两域都读回，才把回执写成 committed；
-    4. 中途失败把回执写成 partial（已有一域写入）或 failed（两域都没写），
-       并留下可读原因。
-
-为什么状态必须是 partial 而不是一律失败
-------------------------------------
-"业务域已写入、核心域未写入"是**真实且可自愈**的中间态：重试只需补第二步。
-把它报成失败会诱导调用方整笔重来，于是同一份安排落出第二组预约。反过来，
-把它报成成功则是谎言——学生端还看不到任务。partial 是唯一诚实的答案。
-
-幂等
-----
-所有写入都带本回执的 operation_id：业务预约按 (operation_id, 资源, 日期, 区间)
-判定为同一请求的重放；核心发布按 operation_id 找回既有修订。因此重试不会
-产生第二组记录。
-
-身份
-----
-身份只来自 TrustedContext。本模块不接受调用方传入的 user/role/tenant。
+core 与 business 分别持久化任务版本和资源预约。发布先登记回执，
+逐步执行并读回实际结果；重试沿用同一操作键。回执保存执行进度，
+partial 表示仍需恢复或补偿的状态。预约与内容模块承担各自的业务规则，
+协调器负责执行顺序、审批复核、核心事务及回执状态推进。
 """
 from __future__ import annotations
 
@@ -73,12 +41,7 @@ class _CancelledBeforePublish(Exception):
 
 
 class PlanPublishCoordinator:
-    """把「教师的批准」变成两个域里都读得回来的正式事实。
-
-    依赖注入刻意分成两个 sessionmaker 与两个领域服务：协调层自己不写任何表，
-    它只决定**顺序**与**何时算成功**。真正的判定仍归各领域服务所有，
-    否则会出现第三份「什么算可用资源」的真相。
-    """
+    """协调预约、内容与回执模块，落实教师批准的指定方案修订。"""
 
     def __init__(self, core_session_factory: sessionmaker, business_service,
                  lesson_service, plan_session_factory: Optional[sessionmaker] = None,
@@ -88,8 +51,7 @@ class PlanPublishCoordinator:
         self.business = business_service
         self.bookings = PlanBookings(business_service)
         self.lessons = lesson_service
-        #: 草稿的正式发布入口（PublishService）。与 lesson_service 分开是因为
-        #: "发布内容"与"登记课次修订"是同一个事务里的两件事，入口在 tasks 域。
+        # 草稿发布与课次修订登记由 PublishService 在同一事务完成。
         if publish_service is None:
             from src.tasks.publish import PublishService
             publish_service = PublishService(core_session_factory)
@@ -122,17 +84,13 @@ class PlanPublishCoordinator:
             "after_publish"      -> 核心域写完、读回之前抛错
             "before_receipt"     -> 回执登记之前抛错（两域都没写）
         """
-        # ---- 1. 读方案与修订，并统一校验「生效批准」（TA-30 的核心修复）----
-        # 这里不再各判各的：发布、重试、对账全部经由 effective_approval()。
+        # 读取指定修订，确认审批仍然生效。
         plan, rev, approval = self._load_effective_revision(
             ctx, plan_id, revision_no, decision_id)
 
         op = (operation_id or "").strip() or new_business_id("OP-PUB-")
 
-        # ---- 1b. 操作键必须绑定到同一目标 ----
-        # TA-30（P1）：此前回执只按 operation_id 字符串回查，于是两份不同方案
-        # 复用同一个键时，第二份直接拿到第一份的 committed 回执——回执成了谎话。
-        # 命中既有回执时必须逐项比对目标；不一致就拒绝，不落任何写入。
+        # 幂等键绑定具体方案、修订和审批。
         existing_op = self.receipts.find(op)
         if existing_op is not None:
             self.receipts.assert_matches(existing_op, plan, rev, decision_id or "")
@@ -141,19 +99,12 @@ class PlanPublishCoordinator:
             raise ContractError(FailCode.FAIL_DB,
                                 "injected fault before receipt registration")
 
-        # ---- 阶段 1 收口：审批决定已写、回执尚未建立 ----
-        # 这是**真实存在**的中间态：教师点了批准（teacher_decisions 已经落库、
-        # 修订已成 approved），但发布请求在登记回执之前进程退出。
-        # 与 before_receipt 的区别在于故障点更靠后：决定已提交，回执不存在。
-        # 恢复时必须「不重复写决定、只补回执并跑完发布」。
+        # 模拟审批提交后、登记发布回执前中断。
         if fault == "after_decision_before_receipt":
             raise ContractError(FailCode.FAIL_DB,
                                 "injected fault after decision commit, before receipt")
 
-        # ---- 2. 登记回执（幂等原点）----
-        # TA-32（P2）：回执里记的必须是**服务端确认生效的那条批准**，而不是
-        # 客户端恰好传了什么。此前省略 decision_id 时回执留空，事后无法回答
-        # "这次发布用的是哪条批准"，那条教师决定也永远显示未提交。
+        # 回执绑定服务端确认的审批决定。
         approved_decision_id = approval.decision_id
         receipt, replay = self.receipts.ensure(plan, rev, approved_decision_id, op)
         if replay and (receipt.status or "") == RECEIPT_COMMITTED:
@@ -164,9 +115,7 @@ class PlanPublishCoordinator:
         holds = decode_list(rev.holds_json)
         booking_ids = decode_list(receipt.booking_ids_json)
 
-        # ---- TA-30：绑定内容漂移必须在**任何写入之前**拦下 ----
-        # 放在业务写入之后会出现"先占了资源、再报内容已变"的半成品状态，
-        # 而这次发布本不该发生。
+        # 创建预约前核验审批内容指纹。
         with self.Session() as session:
             self.content.assert_bound_content_unchanged(session, plan, rev)
 
@@ -181,18 +130,13 @@ class PlanPublishCoordinator:
                     ctx, plan, rev, holds, op, on_progress=_progress,
                     fault=(fault or ""))
                 booking_ids = created
-                # TA-30：只有**真的需要建预约**时才记录该步骤。
-                # 此前无条件写入 business_booking，于是纯任务方案的对账会认为
-                # "记了步骤却读不回预约"，永远停在 partial（实测复现）。
+                # 有资源占用的方案才登记预约步骤。
                 if holds:
                     steps = steps + [STEP_BOOKING]
                 self.receipts.update(op, steps=steps, booking_ids=booking_ids,
                                      status=RECEIPT_PENDING)
             except ContractError:
-                # 业务域明确拒绝。此时可能已有部分预约写入（逐笔提交），
-                # 也可能一笔都没有——两种情况都必须如实反映：
-                #   * 有已写入的 -> partial（存在真实占用，需要补偿或对账）；
-                #   * 一笔都没有 -> failed（干净失败，可直接重试）。
+                # 以实际已提交的预约区分 partial 与 failed。
                 written = self.bookings.verified_booking_ids(plan, holds, op)
                 if written:
                     self.receipts.update(
@@ -212,58 +156,33 @@ class PlanPublishCoordinator:
                 raise ContractError(FailCode.FAIL_DB,
                                     "business domain write failed: " + str(exc)) from None
 
-        # ---- TA-40（P1）：归属核验必须在**任何正式动作之前** ----
-        # 验收复现：回执已记 business_booking 时，整个 if 分支被跳过，于是
-        #   * 纯预约方案直接走无内容收尾 -> committed；
-        #   * 带草稿的方案先写正式课次版本，之后才返回 partial。
-        # 两条都不符合"核验通过才允许正式写入"。校验必须与"是否已记步骤"无关。
-        #
-        # 位置：**业务写入之后、核心写入之前**。放在写入之前会误伤首次发布——
-        # 那时归属登记还没产生，校验必然失败（验收复现的前置步骤就撞在这里）。
+        # 正式发布前核验所有预约，包括历史回执已登记的步骤。
         if holds:
-            # ---- TA-40 L2（P1-2/P2）：归属**与有效占用状态**同时核验 ----
-            # 验收复现：带草稿的方案在预约提交后中断，教师用现有取消服务取消了
-            # 那笔预约（实际 status=cancelled），随后对账仍把它当作发布所需占用，
-            # 回执出现新的正式版本 ID —— 已释放的预约让发布了。
-            # 因此这里不只看「有没有归属登记」，还要求该预约仍处于占用状态；
-            # 已取消/已释放的保留归属（历史可查），但不允许通过正式写入。
-            # 另外：失败分支**保留待核查 ID**（P2 的根因是只写回已验证子集）。
+            # 同时核验归属与有效占用，并保留待核查的预约 ID。
             classes = self.bookings.classify_holds(plan, holds, op)
             verified_now = self.bookings.verified_booking_ids(plan, holds, op)
             keep_ids = list(verified_now) + [b for b in booking_ids
                                              if b not in verified_now]
-            if missing := classes["missing"]:
+            missing = classes["missing"]
+            unverified = classes["unverified"]
+            if missing or unverified:
+                indexes = missing or unverified
+                problem = ("no registered booking" if missing
+                           else "a booking but no trusted origin")
                 self.receipts.update(
                     op, steps=steps, booking_ids=keep_ids,
                     status=RECEIPT_PARTIAL,
-                    last_error=("booking ownership incomplete: hold(s) %s have no "
-                                "registered booking" % missing)[:400])
+                    last_error=("booking ownership incomplete: hold(s) %s have %s"
+                                % (indexes, problem))[:400])
                 raise ContractError(
                     FailCode.FAIL_BUSINESS_VALIDATION,
                     "booking ownership could not be verified before publishing",
                     detail={"reason_code": "booking_ownership_unverified",
                             "plan_id": plan.plan_id,
                             "operation_id": op,
-                            "missing_hold_indexes": missing,
+                            "missing_hold_indexes": indexes,
                             "booking_ids": keep_ids})
-            # 两种拦截语义必须分开，否则调用方无法判断该「查归属」还是「重约」：
-            #   * unverified -> booking_ownership_unverified（记录在，归属不明）
-            #   * released   -> booking_hold_not_active（归属在，资源已还回去）
-            if classes["unverified"]:
-                self.receipts.update(
-                    op, steps=steps, booking_ids=keep_ids,
-                    status=RECEIPT_PARTIAL,
-                    last_error=("booking ownership incomplete: hold(s) %s have a "
-                                "booking but no trusted origin"
-                                % classes["unverified"])[:400])
-                raise ContractError(
-                    FailCode.FAIL_BUSINESS_VALIDATION,
-                    "booking ownership could not be verified before publishing",
-                    detail={"reason_code": "booking_ownership_unverified",
-                            "plan_id": plan.plan_id,
-                            "operation_id": op,
-                            "missing_hold_indexes": classes["unverified"],
-                            "booking_ids": keep_ids})
+            # 已释放占用使用独立错误码，供调用方重新安排资源。
             if classes["released"]:
                 self.receipts.update(
                     op, steps=steps, booking_ids=keep_ids,
@@ -292,22 +211,12 @@ class PlanPublishCoordinator:
             raise ContractError(FailCode.FAIL_DB,
                                 "injected fault after business write (partial state persisted)")
 
-        # ---- TA-32（P1）：写入两域之间必须重新确认"这次发布还有效" ----
-        # 验收复现的阻断：业务预约已提交、核心域尚未登记时，另一个请求取消成功；
-        # 原发布流程仍登记版本、把方案改回 published、回执报 committed —— 取消
-        # 被发布覆盖了。首次读取的批准不能一路用到最后：中间任何时刻它都可能
-        # 失效（取消、被新修订取代、方案被撤销）。
-        # 这里在**动核心域之前**重验；失败则停在 partial，已写占用保留可补偿。
+        # 跨库写入之间重验审批；撤销时保留已有预约供补偿。
         self._assert_still_effective(plan.plan_id, rev.revision_id, approval.decision_id, op)
 
-        # ---- 4. core：把修订对应的版本发布成正式版本 ----
-        # 修订里没有 task_version_id 表示"这份方案只做资源安排"，核心域没有可
-        # 发布的内容。此时**不进入**发布步骤：把一步没有发生的事记成已完成，
-        # 会让对账永远读不回、回执永远停在 partial（实测踩到的就是这个）。
+        # 仅绑定任务内容的方案需要正式版本登记。
         published_task_version_id = receipt.published_task_version_id or ""
         if not rev.task_version_id:
-            # 无内容可发布：按**实际必需**的步骤判定（TA-30 的 P2）。
-            # 纯任务方案（既无内容也无占用）在这里没有可做之事，不该永远 partial。
             return self._finish_without_publish(ctx, op, steps, booking_ids,
                                                 decode_list(rev.holds_json),
                                                 plan=plan, rev=rev)
@@ -339,14 +248,10 @@ class PlanPublishCoordinator:
             raise ContractError(FailCode.FAIL_DB,
                                 "injected fault after core publish (partial state persisted)")
 
-        # 核心域已写入，提交前再确认一次：若此刻已被取消，方案必须停在
-        # 未发布状态，绝不能把已取消的方案改回 published。
+        # 核心写入后再确认审批，保护并发撤销的方案状态。
         self._assert_still_effective(plan.plan_id, rev.revision_id, approval.decision_id, op)
 
-        # ---- 4b. 绑定内容必须仍与批准时一致（TA-30）----
-        # 方案可以绑定**草稿**（先审阅、后发布），而草稿可变。若批准之后草稿被
-        # 改写，这里发布出去的就不是教师看过的那一版。指纹不符即拒绝发布，
-        # 让教师对新内容重新审批——绝不静默按旧批准发布新内容。
+        # 最终读回前再次核验批准内容。
         with self.Session() as session:
             self.content.assert_bound_content_unchanged(session, plan, rev)
 
@@ -379,10 +284,7 @@ class PlanPublishCoordinator:
         if status == RECEIPT_COMMITTED:
             return self.get_receipt(ctx, operation_id)
 
-        # ---- TA-34（P1-4）：补写之前做**与首次发布一致**的批准内容校验 ----
-        # 验收复现：对账只查决定是否生效，随后直接补写，于是"批准后草稿被改过"
-        # 也被旧批准发出去了。首次发布有指纹校验，对账没有——两条路径判据不一致，
-        # 就等于把校验放在了一个可以被绕开的入口上。
+        # 恢复补写沿用首次发布的内容指纹规则。
         try:
             with self.Session() as session:
                 self.content.assert_bound_content_unchanged(session, plan, rev)
@@ -398,10 +300,7 @@ class PlanPublishCoordinator:
                 detail=dict(detail, operation_id=operation_id,
                             booking_ids=booking_ids)) from None
 
-        # ---- TA-30（P1）：补写之前必须重验回执绑定的决定仍然有效 ----
-        # 此前对账只读回执、不看方案状态，于是"取消后仍继续登记旧课次版本并写
-        # committed"。现在与发布入口共用同一判定；失效则停止补写，并把回执
-        # 如实退回 failed（已留下的占用仍可通过 booking_ids 查到，供补偿）。
+        # 补写前确认回执绑定的审批仍然生效。
         from src.teaching.plan import PlanService as _PlanService
         try:
             with self.Session() as s:
@@ -424,12 +323,7 @@ class PlanPublishCoordinator:
                 detail=dict(detail, operation_id=operation_id,
                             booking_ids=decode_list(receipt.booking_ids_json))) from None
 
-        # ---- TA-40 L2（P1-1）：先把「尚未创建」的占用补写出来 ----
-        # 验收复现：两笔占用、首笔写入前或首笔提交后进程退出，重建协调器对账时
-        # 全部在归属守卫处返回 partial —— 守卫把「还没建的占用」也当成
-        # 「缺归属的既有预约」。二者的正确动作完全不同：
-        #   * 尚未创建 -> **幂等补写**（子键唯一，重复对账各占用只出现一次）；
-        #   * 已创建但缺归属 -> 保留待核查，绝不能凭回执的 ID 去释放猜出来的记录。
+        # 仅补写缺失预约；已有预约的归属异常保留待核查。
         holds = decode_list(rev.holds_json)
         if holds:
             classes = self.bookings.classify_holds(plan, holds, operation_id)
@@ -460,10 +354,7 @@ class PlanPublishCoordinator:
                 self.receipts.update(operation_id, steps=steps, booking_ids=booking_ids)
 
         if rev.task_version_id and STEP_PUBLISH not in steps:
-            # ---- TA-33（P1）：先尝试**读回已发布事实**，再决定是否补写 ----
-            # 验收复现：核心已提交正式版本、回执落库前中断，重建服务后对账
-            # 仍停在 partial —— 因为草稿标识已被替换成正式版本号，只按旧标识
-            # 查永远查不到。这里改为按稳定身份（任务行）找回，找到即认可。
+            # 核心事务可能已提交：优先按任务及操作身份读回版本。
             already = self.content.find_published_by_task(plan, rev, operation_id)
             if already:
                 steps = steps + [STEP_PUBLISH]
@@ -488,20 +379,13 @@ class PlanPublishCoordinator:
             booking_ids = decode_list(receipt.booking_ids_json)
             published = receipt.published_task_version_id or ""
 
-        # ---- 业务域读回：按 owner + operation_id 找回预约 ----
-        # 只有"这一步本来应该发生"（修订确有占用）时才要求读回。
+        # 只核验修订所需的预约。
         holds = decode_list(rev.holds_json)
         needs_booking_any = bool(holds)
-        # ---- TA-40（P1）：归属校验**不依赖**"回执是否记了步骤" ----
-        # 验收复现：回执已记 business_booking 时，下面这个 if 的条件虽然成立，
-        # 但 found 为空时只在 STEP_BOOKING 分支才报错；更关键的是纯预约方案
-        # 在 steps 非空、booking 为空时直接往下走核心域。校验必须在核心动作前。
         if needs_booking_any:
             found = self.bookings.verified_booking_ids(plan, holds, operation_id)
             classes = self.bookings.classify_holds(plan, holds, operation_id)
-            # ---- TA-40（P2）：保留待核查 ID，不能覆盖成已验证的子集 ----
-            # 对账曾把回执的预约列表覆盖为已验证的一笔，后续补偿就读不到另一笔
-            # 待核查预约了。回执必须保留"已验证 + 待核查"全集。
+            # 保留已验证与待核查预约的完整集合。
             keep_ids = list(found) + [b for b in booking_ids if b not in found]
             missing_idx = classes["missing"]
             if missing_idx:
@@ -511,8 +395,7 @@ class PlanPublishCoordinator:
                     last_error=("booking ownership incomplete: hold(s) %s "
                                 "have no registered booking" % missing_idx)[:400])
                 return self.get_receipt(ctx, operation_id)
-            # ---- TA-40 L2（P1-2）：已取消/已释放的预约不算发布所需占用 ----
-            # 归属仍然可信（history 可查），但它不再占用资源，不能作为完成的证据。
+            # 历史归属与当前占用状态分别核验。
             blocking = classes["unverified"] + classes["released"]
             if blocking:
                 self.receipts.update(
@@ -531,17 +414,12 @@ class PlanPublishCoordinator:
                                      last_error="business step recorded but no booking read back")
                 return self.get_receipt(ctx, operation_id)
 
-        # ---- 核心域读回 ----
-        # 只有"这一步本来应该发生"时才要求读回：修订里没有 task_version_id 的
-        # 方案从未声称发布过内容，把它的空结果当成失败会让回执永远停在 partial。
+        # 按修订实际需要核验正式版本。
         needs_publish = bool(rev.task_version_id)
         if needs_publish and (STEP_PUBLISH in steps or published):
             back = self.content.read_published_back(plan, rev, published, operation_id)
             if not back:
-                # TA-34（P1）：步骤已记、正式版本号却没写进去，是**另一种**落库
-                # 状态。此时 expected 为空、修订里还是草稿标识，按这两条都查不到。
-                # 稳定身份是任务行：用它找回"本课次是否有该任务发布的正式版本"。
-                # 只认同一课次同一次发布，绝不把别的发布动作的版本当自己的。
+                # 回执可能缺版本号，按稳定任务身份和发布操作找回。
                 back = self.content.find_published_by_task(plan, rev, operation_id)
             if back:
                 published = back
@@ -552,9 +430,7 @@ class PlanPublishCoordinator:
                                      last_error="publish step recorded but no revision read back")
                 return self.get_receipt(ctx, operation_id)
 
-        # ---- TA-30（P2）：按批准修订确定**实际必需**的步骤 ----
-        # 此前无条件要求 booking_ids 非空，于是合法的纯任务方案永远停在 partial。
-        # 现在：有占用才要求预约读回；有内容才要求发布读回；两者皆无则没有可做之事。
+        # 两域均以修订要求的实际完成情况为准。
         needs_booking = bool(holds)
         have_booking = bool(booking_ids) if needs_booking else True
         have_publish = bool(published) if needs_publish else True
@@ -574,19 +450,9 @@ class PlanPublishCoordinator:
     # ------------------------------------------------------------------
     def compensate(self, ctx: TrustedContext, operation_id: str, *,
                   plan_id: str = "") -> Dict[str, Any]:
-        """回收某个回执写下的业务占用与课次版本。
+        """补偿已撤销方案的预约占用，保留正式课次版本及历史记录。
 
-        为什么必须显式补偿，而不是"取消时自动删"：
-          业务域的预约是**独立事实**，可能已被别处引用（学生看过、审计记录过）。
-          自动删除会抹掉"这件事发生过"的证据。补偿因此是一个独立动作：
-          记录它、可重试、可对账，而不是把数据悄悄抹掉。
-
-        补偿只处理**已经提交**的回执，并且：
-          * 预约走业务域自己的取消入口（release 占用，保留记录）；
-          * 课次版本**不回退**——已发布给学生的内容不能凭空消失，这里只记录
-            "该版本属于被撤销的方案"，由人决定是否另行发布新版。
-
-        重复调用是幂等的：已经取消的预约保持 cancelled，不会二次释放。
+        已释放预约保持原状态；失败和待核查项保留在回执中供重试。
         """
         with self.Session() as s:
             receipt, plan = self.receipts.load_authorized(s, ctx, operation_id, plan_id)
@@ -598,24 +464,12 @@ class PlanPublishCoordinator:
             rev = s.execute(select(PlanRevisionRow).where(
                 PlanRevisionRow.revision_id == receipt.revision_id)).scalars().first()
 
-        # ---- TA-38（P1）：补偿的目标**只能**来自归属登记，不能来自回执 ----
-        # 验收复现：两种"历史预约缺 booking_origins"的状态表现不一致——
-        # 回执缺 ID 时保留预约（正确），回执留着 ID 时却把预约取消了。
-        # 根因是这里预载了回执里的 ID，只有读到非空归属结果才替换。
-        #
-        # 回执是记录，可能过期甚至被别人写进去；归属只能由 booking_origins 证明。
-        # 因此：
-        #   * 归属登记的是唯一候选集；
-        #   * 回执里有、但登记里没有的 ID -> 归属不明，**保留**并报待核查；
-        #   * 登记里有、回执里没有的 -> 正常（回执没写完就中断了）。
+        # 预约归属以 booking_origins 为准；回执 ID 仅用于保留待核查项。
         verified: List[str] = []
         if rev is not None:
             verified = self.bookings.verified_booking_ids(
                 plan, decode_list(rev.holds_json), operation_id)
-        # ---- TA-39（P2）：待核查的 ID 必须**持久保留** ----
-        # 验收复现：首次补偿把"已验证"写回回执，未验证的那笔就从列表里消失了；
-        # 再次补偿时 unverified_booking_ids 变成空，教师再也看不到还有哪些
-        # 预约没核完。回执必须同时保留两类：已验证的（可释放）与待核查的。
+        # 持久保留待核查 ID，供后续补偿重试。
         unverified = [b for b in booking_ids if b not in verified]
         if verified or unverified:
             # 回执里持久保存"全部已知 ID"，避免下次调用丢失待核查项。
@@ -625,10 +479,7 @@ class PlanPublishCoordinator:
                 self.receipts.update(operation_id, booking_ids=booking_ids)
 
         from src.teaching.plan import PLAN_CANCELLED, PLAN_REJECTED
-        # ---- TA-32（P1）：只有**已撤销**的方案才能补偿 ----
-        # 验收复现：一份仍然有效批准的方案被直接补偿，预约从 pending 变 cancelled，
-        # 正常安排被凭空拆掉。补偿的语义是"收回一个已经作废的发布"，不是"任何人
-        # 都能撤销别人的占用"。
+        # 仅撤销或拒绝且审批失效的方案允许补偿。
         if plan_status not in (PLAN_CANCELLED, PLAN_REJECTED):
             raise ContractError(
                 FailCode.FAIL_BUSINESS_VALIDATION,
@@ -649,16 +500,7 @@ class PlanPublishCoordinator:
 
         released, failed = self.bookings.release_verified(ctx, operation_id, verified)
 
-        # ---- TA-32（P1）：只有**全部**目标占用真的释放，才算补偿完成 ----
-        # 此前循环结束后无条件写 compensated：一条正在训练的预约被业务域拒绝，
-        # 预约仍是 in_use，回执却报已完成。那等于对教师撒谎。
-        # 现在按逐笔真实结果决定状态：全部释放 -> compensated；任一未释放 ->
-        # partial（可重试），并把哪一笔、为什么如实记录。
-        # ---- TA-35（P1）：空集合不等于"全部已释放" ----
-        # 验收复现：一份历史方案实际写了两笔旧格式预约，回执丢了 ID，读回又
-        # 因歧义判据全部跳过；补偿于是对空列表报 compensated，设备仍被占着。
-        # 判据必须回到**修订本身**：它声称有多少条占用，就必须找到并释放多少条。
-        # 只有"这次从未占用"（修订没有 holds）才允许空集合即完成。
+        # 补偿完成要求逐项覆盖原修订的占用，且所有释放均成功。
         expected_holds = decode_list(rev.holds_json) if rev is not None else []
         missing = max(0, len(expected_holds) - len(released) - len(failed))
         if failed or missing or unverified:
@@ -682,10 +524,7 @@ class PlanPublishCoordinator:
         out["failed_booking_ids"] = failed
         # 归属未经验证、因而被保留的预约：调用方必须能看到"哪些还没核完"。
         out["unverified_booking_ids"] = unverified
-        # ---- TA-37（P1）：保留的正式版本要**读回核心事实**，不能只看回执 ----
-        # 验收复现：核心提交后回执未落盘，取消补偿返回 compensated +
-        # kept_lesson_revision=false + 无版本 ID，而库里那个正式版本明明还在。
-        # 回执是记录，可能缺失；核心库才是事实。
+        # 优先读回实际保留的正式版本。
         kept_version = ""
         kept_revision = False
         if rev is not None and rev.task_version_id:
@@ -724,8 +563,7 @@ class PlanPublishCoordinator:
     def _assert_still_effective(self, plan_id: str, revision_id: str,
                                decision_id: str, op: str) -> None:
         """跨域写入过程中重新确认：这次发布所依据的批准此刻仍然有效。"""
-        from src.teaching.plan import (PlanService as _PS, PLAN_CANCELLED,
-                                       PLAN_REJECTED, PLAN_PUBLISHED)
+        from src.teaching.plan import PlanService
         try:
             with self.Session() as s:
                 plan_row = s.execute(select(PlanRow).where(
@@ -735,7 +573,7 @@ class PlanPublishCoordinator:
                 if plan_row is None or rev_row is None:
                     raise ContractError(FailCode.FAIL_DB,
                                         "plan or revision disappeared during publish")
-                _PS.effective_approval(s, plan_row, rev_row, decision_id)
+                PlanService.effective_approval(s, plan_row, rev_row, decision_id)
         except ContractError as exc:
             detail = exc.detail if isinstance(exc.detail, dict) else {}
             reason = str(detail.get("reason_code", "revision_not_effective"))
@@ -757,7 +595,7 @@ class PlanPublishCoordinator:
         session = self.Session()
         s = session.__enter__()
         try:
-            # TA-35：SQLite 必须先真的开始写事务，再读状态。
+            # SQLite 先开启写事务，再读取受保护的状态。
             from src.tasks.publish import _begin_write_transaction as _begin_write
             _begin_write(s)
             plan_row = s.execute(select(PlanRow).where(
@@ -818,7 +656,7 @@ class PlanPublishCoordinator:
             self.receipts.update(op, status=RECEIPT_COMMITTED,
                                  published_task_version_id="")
             return self.get_receipt(ctx, op)
-        # TA-40（P1）：逐项核验归属，未登记的 ID 不算数。
+        # 逐项核对已登记的预约归属。
         verified: List[str] = []
         if plan is not None and rev is not None:
             verified = self.bookings.verified_booking_ids(plan, holds, op)
