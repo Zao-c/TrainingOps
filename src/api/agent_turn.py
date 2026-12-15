@@ -41,28 +41,17 @@ from src.agent.checkpointer import make_checkpointer
 from src.agent.nodes import DeterministicRouter
 from src.agent import proposal_ownership as POWN
 from src.agent.courseware_answer import courseware_hint
+from src.agent.response_citations import (
+    DEFAULT_RAG_CITATION_LIMIT as DEFAULT_RAG_CITATION_LIMIT,
+    rag_citation_limit as rag_citation_limit,
+    verified_citations,
+)
 from src.agent.safety_screen import ADVISORY_STOP
 from src.persistence import target as TGT
 from src.rag.source import build_rag_service, library_available
 from langgraph.types import Command
 from src.teaching.course_assistant import ChapterRAG, THREAD_PREFIX, chapter_context, scoped_thread
 from src.teaching.student_facts import StudentFactsService
-
-
-#: RAG-EVIDENCE-SELECTION-04 / Round 21-D：响应层引用条数的默认值。
-#: 与 src/agent/runner.py 的同名常量一致；这里保留是为了让 app._rag_citation_limit
-#: 这个**模块级兼容入口**继续可导入（tests/unit/test_round21d_topk_unpin.py）。
-DEFAULT_RAG_CITATION_LIMIT = 3
-
-
-def rag_citation_limit(rag_service: Any) -> int:
-    """返回本次响应允许带出的引用条数（服务端配置优先，默认 3）。"""
-    try:
-        v = int(getattr(rag_service, "answer_citation_k",
-                        DEFAULT_RAG_CITATION_LIMIT))
-    except (TypeError, ValueError):
-        return DEFAULT_RAG_CITATION_LIMIT
-    return v if v > 0 else DEFAULT_RAG_CITATION_LIMIT
 
 
 def interrupt_value(st) -> Optional[Dict[str, Any]]:
@@ -280,49 +269,7 @@ class AgentTurnService:
                 st = app.get_state(cfg)
             info = result.get("node_exec_info") or {}
             prop = st.values.get("pending_proposal") or {}
-            # RAG-REAL-DEFAULT-01: 有界真实引用清单，只来自本轮真实库检索的
-            # last_search（不是新的 AgentState 字段；每次请求构造独立服务实例）。
-            last = getattr(rag_service, "last_search", None)
-            # RAG-EVIDENCE-SELECTION-04：引用上限取服务端配置（默认 3），
-            # 不硬编码，避免响应层把服务层已放行的引用又截掉。
-            rag_citations = list((last or {}).get("rag_provenance") or [])[
-                :rag_citation_limit(rag_service)]
-            # RAG-MULTI-QUESTION-20：多问句时 last_search 只是**最后一个**子问题
-            # 的检索结果，可能是「无证据」那条，直接用它会让有依据的子问题
-            # 引用丢失。这里改从节点的结构化披露里按子问题汇总。
-            multi_subs = info.get("sub_questions") if isinstance(info, dict) else None
-            if multi_subs:
-                merged = []
-                for s in multi_subs:
-                    for cid in (s.get("chunk_ids") or []):
-                        if cid not in merged:
-                            merged.append(cid)
-                if merged:
-                    # provenance 优先用 last_search（单子问题时它是对的）；
-                    # 多子问题时 last_search 只是**最后一个**子问题的检索，
-                    # 因此从节点输出的 rag_search_output.evidences 取，
-                    # 那里每条都带真实 title/locator/reason（不伪造来源）。
-                    prov = list((last or {}).get("rag_provenance") or [])
-                    by_id = {str(p.get("chunk_id")): p for p in prov}
-                    rag_out = info.get("rag_search_output") or {}
-                    for e in (rag_out.get("evidences") or []):
-                        cid = str(e.get("evidence_id"))
-                        if cid and cid not in by_id:
-                            by_id[cid] = {"chunk_id": cid,
-                                          "title": e.get("title"),
-                                          "locator": e.get("locator"),
-                                          "reason": e.get("reason")}
-                    agg = [by_id[c] for c in merged if c in by_id]
-                    if agg:
-                        rag_citations = agg[:rag_citation_limit(rag_service)]
-            # Only publish citations that survived the graph's independent verification.
-            verified_ids = set(result.get("evidence_refs") or [])
-            if result.get("error_code"):
-                verified_ids.clear()
-            rag_citations = [
-                citation for citation in rag_citations
-                if citation["chunk_id"] in verified_ids
-            ]
+            rag_citations = verified_citations(result, rag_service)
             # 真实库不可用 + 知识类提问：给明确、可观测的错误，不伪装成合成引用。
             # 非知识类提问（写困难/进度/异常）不经过 RAG 节点，保持原有答案。
             lib_unavailable = (chapter_task is None and self.rag_source == "library" and not library_ok
@@ -331,6 +278,7 @@ class AgentTurnService:
                 answer = ("真实教学资产库不可用（未找到 %s）；已停止知识检索，"
                           "不会改用合成资料冒充真实引用。" % self.library.db_path)
                 error_code = FailCode.FAIL_DB.value
+                rag_citations = []
                 retrieval_status = "REAL_LIBRARY_UNAVAILABLE"
                 data_source = "none"
                 failure_kind = "REAL_LIBRARY_UNAVAILABLE"

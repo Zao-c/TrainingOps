@@ -151,3 +151,37 @@ def test_rag_citation_limit_helper_defaults_to_three():
     assert _rag_citation_limit(_Svc5()) == 5
     assert _rag_citation_limit(_SvcBad()) == 3
     assert app_limit(_Svc5()) == 5
+
+
+
+def test_public_citations_filter_and_deduplicate_before_limiting():
+    from types import SimpleNamespace
+    from src.agent.response_citations import verified_citations
+
+    service = SimpleNamespace(answer_citation_k=2, last_search={
+        "rag_provenance": [{"chunk_id": cid} for cid in ("unverified", "a", "a", "b", "c")],
+    })
+    result = {"evidence_refs": ["a", "b", "c"]}
+    assert verified_citations(result, service) == [{"chunk_id": "a"}, {"chunk_id": "b"}]
+    assert verified_citations(dict(result, error_code="FAIL_LLM_ROUTE"), service) == []
+    assert verified_citations({"evidence_refs": []}, service) == []
+
+
+def test_public_multi_question_citations_keep_earlier_verified_sources():
+    from types import SimpleNamespace
+    from src.agent.response_citations import verified_citations
+
+    earlier = {"evidence_id": "a", "title": "课件 A", "locator": "第 2 页", "reason": "match"}
+    latest = {"chunk_id": "b", "title": "课件 B", "locator": "第 3 页", "reason": "match"}
+    service = SimpleNamespace(answer_citation_k=2, last_search={
+        "rag_provenance": [{"chunk_id": "bad"}, latest],
+    })
+    result = {"evidence_refs": ["a", "b"], "node_exec_info": {
+        "sub_questions": [{"chunk_ids": ["a"]}, {"chunk_ids": [], "retrieved_chunk_ids": ["bad"]},
+                          {"chunk_ids": ["b", "a"]}],
+        "rag_search_output": {"evidences": [earlier, {"evidence_id": "bad"}]},
+    }}
+    expected = [{"chunk_id": "a", "title": "课件 A", "locator": "第 2 页", "reason": "match"}, latest]
+    assert verified_citations(result, service) == expected
+    service.last_search = None
+    assert verified_citations(result, service) == expected[:1]

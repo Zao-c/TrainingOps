@@ -26,7 +26,6 @@ import json
 import os
 import sys
 import warnings
-from typing import Any
 
 warnings.filterwarnings("ignore", category=PendingDeprecationWarning)
 
@@ -38,27 +37,15 @@ from src.persistence.seed import SYN
 from src.tools.runtime import ToolRuntime
 from src.agent.graph import build_graph
 from src.agent.checkpointer import make_checkpointer
+from src.agent.response_citations import (
+    DEFAULT_RAG_CITATION_LIMIT as DEFAULT_RAG_CITATION_LIMIT,
+    rag_citation_limit as _rag_citation_limit,
+    verified_citations,
+)
 
 # 100% synthetic anomaly sample. No real student data ever leaves this process.
 # The DEFAULT knowledge source, however, is the REAL teaching asset library
 # (SAFE-only, provenance kept); synthetic / none are explicit rollback modes.
-#: RAG-EVIDENCE-SELECTION-04 / Round 21-D：响应层引用上限的来源。
-#: 以前这里硬编码 [:3]，导致「服务层放行了 10 条引用、用户侧只看到 3 条」——
-#: 候选/引用扩容的收益在响应层被悄悄吃掉。现在统一从服务端配置读取，
-#: 服务对象没有该属性时回落到 3（等价于改造前的行为，逐字节不变）。
-DEFAULT_RAG_CITATION_LIMIT = 3
-
-
-def _rag_citation_limit(rag_service: Any) -> int:
-    """返回本次响应允许带出的引用条数（服务端配置优先，默认 3）。"""
-    try:
-        v = int(getattr(rag_service, "answer_citation_k",
-                        DEFAULT_RAG_CITATION_LIMIT))
-    except (TypeError, ValueError):
-        return DEFAULT_RAG_CITATION_LIMIT
-    return v if v > 0 else DEFAULT_RAG_CITATION_LIMIT
-
-
 DEFAULT_ANOMALY_PAYLOAD = {
     "reporter_run_id": SYN["run_a"],
     "category": "SAFETY",
@@ -234,18 +221,14 @@ def _invoke(app, runtime, cfg, mode, kw, fresh, anomaly_service=None,
         "rag_source": rag_source,
         "rag_library_available": library_ok,
     }
-    last = getattr(rag_service, "last_search", None)
-    # RAG-EVIDENCE-SELECTION-04：引用数由服务端配置决定（默认 3），
-    # 不再硬编码 [:3]——否则服务层扩了引用数，用户侧仍只能看到 3 条，
-    # 「候选扩容的收益到不了用户侧」的问题会在响应层复现一次。
-    out["rag_citations"] = list((last or {}).get("rag_provenance") or [])[
-        :_rag_citation_limit(rag_service)]
+    out["rag_citations"] = verified_citations(result, rag_service)
     if (rag_source == "library" and not library_ok
             and result.get("intent") == "ASK_STEP_KNOWLEDGE"):
         from src.contracts.enums import FailCode
         out["answer"] = ("真实教学资产库不可用；已停止知识检索，"
                          "不会改用合成资料冒充真实引用。")
         out["error_code"] = FailCode.FAIL_DB.value
+        out["rag_citations"] = []
         out["retrieval_status"] = "REAL_LIBRARY_UNAVAILABLE"
         out["data_source"] = "none"
         out["failure_kind"] = "REAL_LIBRARY_UNAVAILABLE"
