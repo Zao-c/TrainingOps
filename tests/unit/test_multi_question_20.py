@@ -565,3 +565,54 @@ def test_public_subanswers_use_verified_answer_body(monkeypatch):
     for item, query in zip(info["sub_questions"], [first, second]):
         assert item["answer"] == "核验后的正文：" + query
         assert item["answer"] in info["answer"]
+
+
+def test_multi_question_assembles_only_verified_subquestions(monkeypatch):
+    from src.agent import nodes as N
+
+    first = "示教器是什么"
+    second = "工件坐标系如何标定"
+    rag = _FakeRAG({
+        first: _hit(first, ["REAL-docA-1"]),
+        second: _hit(second, ["REAL-docB-2"]),
+    })
+    events = []
+
+    def verify(ids):
+        events.append(("verify", list(ids)))
+        return {"all_resolved": ids == ["REAL-docA-1"]}
+
+    def assemble(query, citations, evidences):
+        events.append(("assemble", query))
+        assert [e["evidence_id"] for e in evidences] == ["REAL-docA-1"]
+        return {"answer": "核验后的正文", "level": "quoted"}
+
+    rag.verify_citations = verify
+    monkeypatch.setattr(N, "_assemble_answer", assemble)
+    state = _state(first + "？" + second + "？")
+    search = N.make_ask_step_knowledge(runtime=None, rag_service=rag)
+    patch = search(state)
+
+    assert rag.search_calls == [first, second]
+    assert events == []
+    assert "sub_questions" not in patch["node_exec_info"]
+    assert "multi_question_answer" not in patch["node_exec_info"]
+    assert [sub["chunk_ids"] for sub in
+            patch["node_exec_info"]["rag_search_output"]["sub_questions"]] == [
+        ["REAL-docA-1"], ["REAL-docB-2"]]
+
+    verify_node = N.make_verify_citations(runtime=None, rag_service=rag)
+    verified = verify_node({**state, **patch})
+    assert events == [
+        ("verify", ["REAL-docA-1"]),
+        ("assemble", first),
+        ("verify", ["REAL-docB-2"]),
+    ]
+    assert verified["evidence_refs"] == ["REAL-docA-1"]
+    subs = verified["node_exec_info"]["sub_questions"]
+    assert subs[0]["answer"] == "核验后的正文"
+    assert subs[0]["chunk_ids"] == ["REAL-docA-1"]
+    assert subs[1]["answerable"] is False
+    assert subs[1]["chunk_ids"] == []
+    assert subs[1]["retrieved_chunk_ids"] == ["REAL-docB-2"]
+    assert "核验后的正文" in verified["node_exec_info"]["answer"]

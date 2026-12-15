@@ -415,102 +415,54 @@ def _rag_search_kwargs(rag_service) -> Dict[str, Any]:
     return {}
 
 
-def _ask_multi_question(runtime: ToolRuntime, state: AgentState, rag_service,
-                        tv: str, whole_query: str,
-                        sub_questions) -> Dict[str, Any]:
-    """多问句路径：逐个子问题检索 + 判定，汇总成分段回答。
-
-    返回 state patch：evidence_refs 汇总**所有有证据子问题**的引用
-    （每条的来源仍是它自己那一次检索），并把分段明细写进 node_exec_info。
-    """
+def _ask_multi_question(state: AgentState, rag_service, tv: str,
+                        whole_query: str, sub_questions) -> Dict[str, Any]:
+    """独立检索每个子问题，保留证据供后续核验与作答。"""
     sub_results = []
     all_ids = []
-    any_hit = False
     for idx, sub_q in enumerate(sub_questions, start=1):
-        item = {"index": idx, "question": sub_q}
-        # Each subquestion is searched under the same task authorization.
         res = rag_service.search(sub_q, tv, **_rag_search_kwargs(rag_service))
-
         citations = list(_as_field(res, "citations", []) or [])
         evidences = [_evidence_from_citation(c) for c in citations]
         chunk_ids = [e["evidence_id"] for e in evidences]
         resolved = bool(_as_field(res, "resolved", False)) and bool(chunk_ids)
-        item.update({
-            "resolved": resolved,
-            "reason": _as_field(res, "reason"),
-            "evidences": evidences,
-            # 只记录**本子问题自己**的引用，绝不掺入其他子问题的 chunk_id。
-            "chunk_ids": chunk_ids,
-            # 结构化披露（C 的判定口径）：sub_query / answerable / reason /
-            # chunk_ids / answer。answerable=False 时 chunk_ids 必为空。
+        sub_results.append({
+            "index": idx,
+            "question": sub_q,
             "sub_query": sub_q,
-            "answerable": bool(resolved),
-            # RAG-ANSWER-TRUST-05：保留本子问题自己的 citations，供逐子问题
-            # 抽取式作答（绝不借用其他子问题的证据）。
+            "answerable": resolved,
+            "reason": _as_field(res, "reason"),
+            "chunk_ids": chunk_ids,
+            "retrieved_chunk_ids": list(chunk_ids),
             "citations": citations,
-            # 默认 citation_only 时下面的文本与改造前逐字节一致。
-            "answer": (_assemble_answer(sub_q, citations, evidences)["answer"]
-                       if resolved else SUBQ_NO_EVIDENCE_TEXT),
+            "evidences": evidences,
         })
         if resolved:
-            any_hit = True
             for cid in chunk_ids:
                 if cid not in all_ids:
                     all_ids.append(cid)
-        sub_results.append(item)
 
-    # 分段回答：每个子问题一段，有证据给依据、没证据明确说明资料不足。
-    lines = []
-    for item in sub_results:
-        if item.get("resolved"):
-            summaries = "；".join(e["summary"] for e in item["evidences"])
-            lines.append("%d. %s —— 依据当前课次已授权资料：%s"
-                         % (item["index"], item["question"], summaries))
-        else:
-            lines.append("%d. %s —— %s"
-                         % (item["index"], item["question"],
-                            SUBQ_NO_EVIDENCE_TEXT))
-    answer = "按子问题分别回答：\n" + "\n".join(lines)
-
+    any_hit = bool(all_ids)
     rag_out = {
         "task_version_id": tv,
         "query": whole_query,
         "multi_question": True,
         "n_sub_questions": len(sub_questions),
-        # 整句层面：只要**至少一个**子问题有证据就算 HIT（不得整句拒绝）。
-        "resolved": bool(any_hit),
-        "reason": ("OK" if any_hit else "INSUFFICIENT_EVIDENCE"),
-        # 汇总引用仅用于 UI 展示与回查；每个子问题各自的 chunk_ids 在上方明细里。
+        "resolved": any_hit,
+        "reason": "OK" if any_hit else "INSUFFICIENT_EVIDENCE",
+        # 汇总元数据供响应层按核验结果展示来源。
         "evidences": [{"evidence_id": e["evidence_id"],
                        "title": e["title"],
                        "locator": e["locator"],
                        "reason": e["reason"],
                        "summary": e["summary"]}
-                      for item in sub_results for e in item.get("evidences", [])],
-        "retrieval_status": ("HIT" if any_hit else "MISS_NO_MATCH"),
-        "data_source": ("authorized_course_material" if any_hit else "none"),
-        # 结构化披露：每个子问题的依据状态（程序可读，不依赖自然语言）。
-        # RAG-ANSWER-TRUST-05：额外带 index / citations / evidences，
-        # 让 verify 阶段能**按子问题各自**的正文抽取式作答。这些都是
-        # node_exec_info 的 transient 字段，不进 AgentState 契约。
-        "sub_questions": [{"index": s.get("index"),
-                           "question": s.get("question"),
-                           "sub_query": s.get("sub_query"),
-                           "answerable": bool(s.get("answerable")),
-                           "reason": s.get("reason"),
-                           "chunk_ids": list(s.get("chunk_ids") or []),
-                           "answer": s.get("answer"),
-                           "retrieved_chunk_ids": list(s.get("chunk_ids") or []),
-                           "citations": list(s.get("citations") or []),
-                           "evidences": list(s.get("evidences") or [])}
-                          for s in sub_results],
+                      for item in sub_results for e in item["evidences"]],
+        "retrieval_status": "HIT" if any_hit else "MISS_NO_MATCH",
+        "data_source": "authorized_course_material" if any_hit else "none",
+        "sub_questions": sub_results,
     }
-    patch = {"evidence_refs": all_ids,
-             **with_info(state, rag_search_output=rag_out)}
-    patch["node_exec_info"]["multi_question_answer"] = answer
-    # 响应层直接从 node_exec_info 取，避免把 AgentState 契约撑大。
-    patch["node_exec_info"]["sub_questions"] = rag_out["sub_questions"]
-    return patch
+    return {"evidence_refs": all_ids,
+            **with_info(state, rag_search_output=rag_out)}
 
 
 def make_ask_step_knowledge(runtime: ToolRuntime, rag_service=None):
@@ -529,8 +481,7 @@ def make_ask_step_knowledge(runtime: ToolRuntime, rag_service=None):
             query = info(state, "user_message", "")
             sub_questions = split_questions(query)
             if len(sub_questions) > 1:
-                return _ask_multi_question(runtime, state, rag_service,
-                                           tv, query, sub_questions)
+                return _ask_multi_question(state, rag_service, tv, query, sub_questions)
             try:
                 # Use the retrieval service configuration for candidate count.
                 res = rag_service.search(query, tv,
@@ -676,8 +627,7 @@ def _verify_multi_question_citations(state: AgentState, rag_service,
                         "reason": reason,
                         "retrieved_chunk_ids": list(own_ids),
                         "verified_chunk_ids": own_ids if ok else [],
-                        "answer": (item.get("answer") or "") if ok
-                                  else SUBQ_NO_EVIDENCE_TEXT})
+                        "answer": "" if ok else SUBQ_NO_EVIDENCE_TEXT})
         if ok:
             # RAG-ANSWER-TRUST-05：逐子问题**独立**作答、独立引用。
             # 默认 citation_only 时 _assemble_answer 返回的仍是原来的
@@ -760,10 +710,7 @@ def make_verify_citations(runtime: ToolRuntime, rag_service=None):
             return {}
         if rag_service is not None:
             rag_out = info(state, "rag_search_output")
-            # RAG-MULTI-QUESTION-20：多问句路径的分段回答已在
-            # ask_step_knowledge 里逐子问题判定并组装，这里**逐子问题**回查
-            # 引用（每个子问题只核验它自己的 chunk_id），不能因为某个子问题
-            # 缺证据就把整句判失败。
+            # 多问题独立核验各自检索结果，核验通过后再生成正文。
             if isinstance(rag_out, dict) and rag_out.get("multi_question"):
                 return _verify_multi_question_citations(state, rag_service, rag_out)
             ids = [e["evidence_id"] for e in (rag_out or {}).get("evidences", [])]
