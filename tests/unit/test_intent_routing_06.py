@@ -18,7 +18,7 @@ import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from src.agent.nodes import (DeterministicRouter, _explain_classify,
+from src.agent.intent_rules import (DeterministicRouter, _explain_classify,
                              _KNOWLEDGE_QUESTION_PATTERNS, _DOMAIN_TERMS,
                              _WRITE_INTENT_MARKERS)
 from src.contracts import Intent

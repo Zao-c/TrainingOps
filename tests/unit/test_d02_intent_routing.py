@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from src.agent.nodes import (  # noqa: E402
+from src.agent.intent_rules import (  # noqa: E402
     DeterministicRouter, _explain_classify, _course_relevant, _progress_hit,
 )
 from src.agent.input_guard import guard_input  # noqa: E402
