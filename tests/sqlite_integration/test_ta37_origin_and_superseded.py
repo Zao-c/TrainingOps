@@ -137,8 +137,10 @@ def test_purpose_spoofing_cannot_create_ownership(env):
         assert s.execute(select(BookingOriginRow).where(
             BookingOriginRow.booking_id == booked.record_id)).scalars().first() is None
 
-    origins = env["coord"]._origins_for("OP-TA37-SPOOF")
-    assert origins == {}, "purpose text must never create an origin record"
+    with env["bus_sf"]() as s:
+        assert s.execute(select(BookingOriginRow).where(
+            BookingOriginRow.operation_id == "OP-TA37-SPOOF"
+        )).scalars().all() == []
 
 
 def test_own_bookings_still_released_via_origin(env):

@@ -55,6 +55,8 @@ from src.persistence.models import (
     PublishedTaskRow, TeacherDecisionRow,
 )
 
+from src.teaching.plan_bookings import PlanBookings
+
 # ---- 回执状态（冻结字符串，验收按此断言）----
 RECEIPT_PENDING = "pending"
 RECEIPT_PARTIAL = "partial"
@@ -108,6 +110,7 @@ class PlanPublishCoordinator:
         self.Session = core_session_factory
         self.plan_Session = plan_session_factory or core_session_factory
         self.business = business_service
+        self.bookings = PlanBookings(business_service)
         self.lessons = lesson_service
         #: 草稿的正式发布入口（PublishService）。与 lesson_service 分开是因为
         #: "发布内容"与"登记课次修订"是同一个事务里的两件事，入口在 tasks 域。
@@ -115,6 +118,10 @@ class PlanPublishCoordinator:
             from src.tasks.publish import PublishService
             publish_service = PublishService(core_session_factory)
         self.publish_service = publish_service
+
+    # 保留既有子键接口，具体规则由预约模块维护。
+    booking_child_key = staticmethod(PlanBookings.booking_child_key)
+    HOLDING_STATUSES = PlanBookings.HOLDING_STATUSES
 
     # ------------------------------------------------------------------
     # 回执读写（core 库）
@@ -232,7 +239,7 @@ class PlanPublishCoordinator:
                 self._update_receipt(op, booking_ids=written)
 
             try:
-                created = self._write_bookings(
+                created = self.bookings.write_bookings(
                     ctx, plan, rev, holds, op, on_progress=_progress,
                     fault=(fault or ""))
                 booking_ids = created
@@ -248,7 +255,7 @@ class PlanPublishCoordinator:
                 # 也可能一笔都没有——两种情况都必须如实反映：
                 #   * 有已写入的 -> partial（存在真实占用，需要补偿或对账）；
                 #   * 一笔都没有 -> failed（干净失败，可直接重试）。
-                written = self._verified_booking_ids(plan, rev, op)
+                written = self.bookings.verified_booking_ids(plan, holds, op)
                 if written:
                     self._update_receipt(
                         op, booking_ids=written, status=RECEIPT_PARTIAL,
@@ -259,7 +266,7 @@ class PlanPublishCoordinator:
                                          last_error="business domain refused the booking")
                 raise
             except Exception as exc:  # noqa: BLE001
-                written = self._verified_booking_ids(plan, rev, op)
+                written = self.bookings.verified_booking_ids(plan, holds, op)
                 self._update_receipt(
                     op, booking_ids=written,
                     status=RECEIPT_PARTIAL if written else RECEIPT_FAILED,
@@ -283,8 +290,8 @@ class PlanPublishCoordinator:
             # 因此这里不只看「有没有归属登记」，还要求该预约仍处于占用状态；
             # 已取消/已释放的保留归属（历史可查），但不允许通过正式写入。
             # 另外：失败分支**保留待核查 ID**（P2 的根因是只写回已验证子集）。
-            classes = self._classify_holds(ctx, plan, rev, op)
-            verified_now = self._verified_booking_ids(plan, rev, op)
+            classes = self.bookings.classify_holds(plan, holds, op)
+            verified_now = self.bookings.verified_booking_ids(plan, holds, op)
             keep_ids = list(verified_now) + [b for b in booking_ids
                                              if b not in verified_now]
             if missing := classes["missing"]:
@@ -487,12 +494,12 @@ class PlanPublishCoordinator:
         #   * 已创建但缺归属 -> 保留待核查，绝不能凭回执的 ID 去释放猜出来的记录。
         holds = _loads(rev.holds_json, [])
         if holds:
-            classes = self._classify_holds(ctx, plan, rev, operation_id)
+            classes = self.bookings.classify_holds(plan, holds, operation_id)
             if classes["missing"]:
-                self._backfill_missing_holds(ctx, plan, rev, operation_id,
-                                             classes["missing"])
-                classes = self._classify_holds(ctx, plan, rev, operation_id)
-            found_now = self._verified_booking_ids(plan, rev, operation_id)
+                self.bookings.backfill_missing_holds(
+                    ctx, plan, rev, holds, operation_id, classes["missing"])
+                classes = self.bookings.classify_holds(plan, holds, operation_id)
+            found_now = self.bookings.verified_booking_ids(plan, holds, operation_id)
             # 保留「已验证 + 待核查」全集：覆盖成子集会让后续补偿读不到待核查项。
             keep_ids = list(found_now) + [b for b in booking_ids
                                           if b not in found_now]
@@ -611,14 +618,15 @@ class PlanPublishCoordinator:
 
         # ---- 业务域读回：按 owner + operation_id 找回预约 ----
         # 只有"这一步本来应该发生"（修订确有占用）时才要求读回。
-        needs_booking_any = bool(_loads(rev.holds_json, []))
+        holds = _loads(rev.holds_json, [])
+        needs_booking_any = bool(holds)
         # ---- TA-40（P1）：归属校验**不依赖**"回执是否记了步骤" ----
         # 验收复现：回执已记 business_booking 时，下面这个 if 的条件虽然成立，
         # 但 found 为空时只在 STEP_BOOKING 分支才报错；更关键的是纯预约方案
         # 在 steps 非空、booking 为空时直接往下走核心域。校验必须在核心动作前。
         if needs_booking_any:
-            found = self._verified_booking_ids(plan, rev, operation_id)
-            classes = self._classify_holds(ctx, plan, rev, operation_id)
+            found = self.bookings.verified_booking_ids(plan, holds, operation_id)
+            classes = self.bookings.classify_holds(plan, holds, operation_id)
             # ---- TA-40（P2）：保留待核查 ID，不能覆盖成已验证的子集 ----
             # 对账曾把回执的预约列表覆盖为已验证的一笔，后续补偿就读不到另一笔
             # 待核查预约了。回执必须保留"已验证 + 待核查"全集。
@@ -675,7 +683,7 @@ class PlanPublishCoordinator:
         # ---- TA-30（P2）：按批准修订确定**实际必需**的步骤 ----
         # 此前无条件要求 booking_ids 非空，于是合法的纯任务方案永远停在 partial。
         # 现在：有占用才要求预约读回；有内容才要求发布读回；两者皆无则没有可做之事。
-        needs_booking = bool(_loads(rev.holds_json, []))
+        needs_booking = bool(holds)
         have_booking = bool(booking_ids) if needs_booking else True
         have_publish = bool(published) if needs_publish else True
         both = have_booking and have_publish
@@ -730,7 +738,8 @@ class PlanPublishCoordinator:
         #   * 登记里有、回执里没有的 -> 正常（回执没写完就中断了）。
         verified: List[str] = []
         if rev is not None:
-            verified = self._verified_booking_ids(plan, rev, operation_id)
+            verified = self.bookings.verified_booking_ids(
+                plan, _loads(rev.holds_json, []), operation_id)
         # ---- TA-39（P2）：待核查的 ID 必须**持久保留** ----
         # 验收复现：首次补偿把"已验证"写回回执，未验证的那笔就从列表里消失了；
         # 再次补偿时 unverified_booking_ids 变成空，教师再也看不到还有哪些
@@ -766,23 +775,7 @@ class PlanPublishCoordinator:
                         "approved_revision_no": approved_no,
                         "operation_id": operation_id})
 
-        released: List[str] = []
-        failed: List[Dict[str, str]] = []
-        from src.business.booking import BookingService
-        booking_service = BookingService(self.business.Session)
-        # TA-39：只释放**已验证归属**的预约；待核查的一律保留。
-        for bid in verified:
-            try:
-                booking_service.cancel_booking(
-                    ctx, {"booking_id": bid,
-                          "operation_id": "COMP-" + operation_id + "-" + bid})
-                released.append(bid)
-            except ContractError as exc:
-                detail = exc.detail if isinstance(exc.detail, dict) else {}
-                failed.append({"booking_id": bid,
-                               "reason": exc.fail_code.value,
-                               "current_status": str(detail.get("current_status", "")),
-                               "message": (exc.message or "")[:120]})
+        released, failed = self.bookings.release_verified(ctx, operation_id, verified)
 
         # ---- TA-32（P1）：只有**全部**目标占用真的释放，才算补偿完成 ----
         # 此前循环结束后无条件写 compensated：一条正在训练的预约被业务域拒绝，
@@ -1009,71 +1002,6 @@ class PlanPublishCoordinator:
                         "requested_plan_id": plan.plan_id,
                         "requested_revision_no": int(rev.revision_no or 0)})
 
-    def _origins_for(self, op: str) -> Dict[str, Any]:
-        """本次发布登记的归属（booking_id -> origin）。**唯一**可信来源。"""
-        from src.business.models import BookingOriginRow
-        with self.business.Session() as s:
-            rows = s.execute(select(BookingOriginRow).where(
-                BookingOriginRow.operation_id == op)).scalars().all()
-            return {r.booking_id: r for r in rows}
-
-    def _create_hold_booking(self, ctx: TrustedContext, plan: PlanRow,
-                             rev: PlanRevisionRow, op: str, index: int,
-                             hold: Dict[str, Any]) -> str:
-        """创建一笔方案预约，并在同一事务登记归属。"""
-        from src.business.models import BookingOriginRow
-        from src.business.resource_tree import ResourceBookingInput
-
-        payload = ResourceBookingInput(
-            operation_id=self.booking_child_key(op, index),
-            resource_id=str(hold["resource_id"]),
-            date=str(hold["date"]),
-            start=str(hold["start"]),
-            end=str(hold["end"]),
-            purpose=(rev.summary or "")[:200],
-        )
-
-        def register_origin(session, booking_id: str) -> None:
-            # 幂等重放在预约服务中直接返回；此回调只处理新建预约。
-            session.add(BookingOriginRow(
-                booking_id=booking_id, operation_id=op,
-                revision_id=rev.revision_id or "", hold_index=index,
-                class_id=plan.class_id, created_at=_now()))
-
-        outcome = self.business.create_resource_booking(
-            ctx, payload, class_id=plan.class_id, origin_hook=register_origin)
-        return outcome.record_id
-
-    def _write_bookings(self, ctx: TrustedContext, plan: PlanRow, rev: PlanRevisionRow,
-                        holds: List[Dict[str, Any]], op: str,
-                        on_progress=None, fault: str = "") -> List[str]:
-        """业务域：为每条占用建一笔 pending 预约，归属与预约同事务登记。
-
-        fault="after_first_booking" 只在测试/演示里使用：写完第一笔后立刻中断，
-        用来复现「进程在首笔提交后退出」这一真实故障形态。它是**注入点**，
-        不改变正常路径的任何行为。
-        """
-        ids: List[str] = []
-        for index, hold in enumerate(holds):
-            if fault == "before_first_booking" and index == 0:
-                # ---- 首笔**尚未创建**就中断 ----
-                # 必须在 create 之前抛：库里一笔都不该有，但回执已建。
-                # 恢复时要能区分「还没写」与「写了没登记」——前者幂等补写。
-                raise ContractError(
-                    FailCode.FAIL_DB,
-                    "injected fault before the first booking was written")
-
-            booking_id = self._create_hold_booking(ctx, plan, rev, op, index, hold)
-            ids.append(booking_id)
-            if on_progress is not None:
-                on_progress(list(ids))
-            if fault == "after_first_booking" and index == 0:
-                # 首笔已提交，第二笔尚未创建：这正是「预约写一半」的库里形态。
-                raise ContractError(
-                    FailCode.FAIL_DB,
-                    "injected fault after the first booking commit (partial state persisted)")
-        return ids
-
     def _finish_without_publish(self, ctx: TrustedContext, op: str,
                                 steps: List[str], booking_ids: List[str],
                                 holds: List[Dict[str, Any]],
@@ -1089,8 +1017,8 @@ class PlanPublishCoordinator:
         # TA-40（P1）：逐项核验归属，未登记的 ID 不算数。
         verified: List[str] = []
         if plan is not None and rev is not None:
-            verified = self._verified_booking_ids(plan, rev, op)
-            missing_idx = self._missing_hold_indexes(plan, rev, op, verified)
+            verified = self.bookings.verified_booking_ids(plan, holds, op)
+            missing_idx = self.bookings.missing_hold_indexes(holds, op, verified)
             if missing_idx:
                 self._update_receipt(
                     op, steps=steps, booking_ids=verified,
@@ -1260,155 +1188,6 @@ class PlanPublishCoordinator:
             raise ContractError(FailCode.FAIL_NOT_FOUND,
                                 "unknown task_version_id: " + str(task_version_id))
         return str(row.task_id)
-
-    @staticmethod
-    def booking_child_key(op: str, index: int) -> str:
-        """本次发布第 index 笔预约的精确子操作键（仅用于幂等去重）。"""
-        return str(op) + "#" + str(int(index))
-
-    # ------------------------------------------------------------------
-    # TA-40 L2：占用项分类（尚未创建 / 已创建且可信 / 已创建但不可用 / 归属不明）
-    # ------------------------------------------------------------------
-    #: 仍然占用资源的预约状态（与 booking_slots.OCCUPYING_STATUSES 同源）。
-    #: 判定「这笔占用还有效吗」只能用这个集合：released/cancelled/rejected
-    #: 都已经把资源还回去了，不能再当作发布所需的占用。
-    HOLDING_STATUSES = ("pending", "approved", "in_use", "completed")
-
-    def _classify_holds(self, ctx: TrustedContext, plan: PlanRow,
-                        rev: PlanRevisionRow, op: str) -> Dict[str, List[int]]:
-        """把修订里的每条占用分成四类，供对账与发布分别处置。
-
-        为什么必须分类而不是简单地「缺归属就报错」：
-          * 首笔预约**还没写**时（进程在写入前退出），这一项是没有登记的，
-            但它并非「不可信」——它压根还不存在，正确动作是**幂等补写**；
-          * 已经写进去、只是登记缺失的项，才是真的「归属不明」，必须保留
-            待核查，不能拿回执里的 ID 去释放别人的占用；
-          * 写了但已被取消/释放的项，归属仍然可信（历史可查），但**不再是
-            发布所需的占用**，必须拦下正式写入。
-
-        返回 {"missing": [...], "unverified": [...], "released": [...],
-              "ok": [...]}，元素都是 0 基的 hold_index。
-        """
-        from src.business.models import BookingRow
-
-        holds = _loads(rev.holds_json, [])
-        result: Dict[str, List[int]] = {"missing": [], "unverified": [],
-                                        "released": [], "ok": []}
-        if not holds:
-            return result
-
-        origins = self._origins_for(op)
-        by_index: Dict[int, Any] = {}
-        for bid, origin in origins.items():
-            idx = int(getattr(origin, "hold_index", -1))
-            if idx >= 0:
-                by_index.setdefault(idx, (bid, origin))
-
-        with self.business.Session() as s:
-            for i in range(len(holds)):
-                hit = by_index.get(i)
-                if hit is None:
-                    # 没有任何归属登记：要么从没写过，要么写了却没登记上。
-                    # 下一步用**精确子键**去业务库里确认它到底存不存在。
-                    existing = self._booking_by_child_key(op, i)
-                    if existing is None:
-                        result["missing"].append(i)
-                    else:
-                        result["unverified"].append(i)
-                    continue
-                bid, _origin = hit
-                row = s.execute(select(BookingRow).where(
-                    BookingRow.booking_id == bid)).scalars().first()
-                if row is None or str(row.class_id or "") != str(plan.class_id or ""):
-                    result["unverified"].append(i)
-                    continue
-                if str(row.status or "") not in self.HOLDING_STATUSES:
-                    # 归属可信，但资源已经还回去了：不能当发布所需的占用。
-                    result["released"].append(i)
-                    continue
-                result["ok"].append(i)
-        return result
-
-    def _verified_booking_ids(self, plan: PlanRow, rev: PlanRevisionRow,
-                              op: str) -> List[str]:
-        """Read back bookings registered to this publish operation and class.
-
-        Return IDs in hold order, including released bookings for compensation.
-        Booking usability is checked separately by _classify_holds.
-        """
-        from src.business.models import BookingRow
-        holds = _loads(rev.holds_json, [])
-        if not holds:
-            return []
-        origins = self._origins_for(op)
-        if not origins:
-            return []
-        with self.business.Session() as s:
-            rows = s.execute(select(BookingRow).where(
-                BookingRow.booking_id.in_(list(origins.keys())))).scalars().all()
-            by_id = {r.booking_id: r for r in rows}
-        out: List[str] = []
-        for i in range(len(holds)):
-            for bid, origin in origins.items():
-                if int(getattr(origin, "hold_index", -1)) != i:
-                    continue
-                row = by_id.get(bid)
-                if row is None:
-                    continue
-                if str(row.class_id or "") != str(plan.class_id or ""):
-                    continue
-                out.append(bid)
-        return out
-
-    def _backfill_missing_holds(self, ctx: TrustedContext, plan: PlanRow,
-                                rev: PlanRevisionRow, op: str,
-                                indexes: List[int]) -> List[str]:
-        """幂等补写「尚未创建」的占用项，返回本次补写成功的预约 ID。
-
-        安全边界（这是本修复的核心，不能放松）：
-          * 只补**精确子键不存在**的项，已有记录的同键项走幂等命中；
-          * 补写走与首次发布**完全相同**的 create_resource_booking，
-            归属登记在同一个事务里完成（origin_hook），失败整笔回滚；
-          * 冲突/检修导致某笔补不上时，**不**声称成功，交给后面的分类
-            重新判定，回执停在 partial。
-        因此重复对账不会产生第二组预约：子键是唯一幂等键。
-        """
-        holds = _loads(rev.holds_json, [])
-        written: List[str] = []
-        for index in indexes:
-            if index < 0 or index >= len(holds):
-                continue
-            try:
-                booking_id = self._create_hold_booking(
-                    ctx, plan, rev, op, index, holds[index])
-                written.append(booking_id)
-            except ContractError:
-                # 保留待恢复状态，由调用方重新检查占用是否完整。
-                continue
-        return written
-
-    def _booking_by_child_key(self, op: str, index: int):
-        """按**精确子键**查业务库里的预约；不存在返回 None。
-
-        只认精确相等，绝不用 `op + "-%"` 前缀匹配——前缀不是归属，
-        `OPX` 会把 `OPX-ALT` 的预约算成自己的（TA-33 的 P1）。
-        """
-        from src.business.models import BookingRow
-        with self.business.Session() as s:
-            return s.execute(select(BookingRow).where(
-                BookingRow.operation_id == self.booking_child_key(op, index)
-            )).scalars().first()
-
-    def _missing_hold_indexes(self, plan: PlanRow, rev: PlanRevisionRow,
-                              op: str, verified: List[str]) -> List[int]:
-        """修订里**没有**匹配到已登记预约的占用序号（0 基）。"""
-        holds = _loads(rev.holds_json, [])
-        if not holds:
-            return []
-        origins = self._origins_for(op)
-        matched = {int(getattr(o, "hold_index", -1))
-                   for bid, o in origins.items() if bid in verified}
-        return [i for i in range(len(holds)) if i not in matched]
 
     def _read_published_back(self, plan: PlanRow, rev: PlanRevisionRow,
                              expected: str = "", op: str = "") -> str:
