@@ -2,12 +2,13 @@
 from __future__ import annotations
 
 import argparse
+import json
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import sys
 from time import perf_counter
-from typing import Callable
+from typing import Callable, Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -114,7 +115,8 @@ def hits(count: int, total: int) -> str:
     return f"{count}/{total} ({count / total:.0%})"
 
 
-def run(token_counter: Callable[[str], int], tokenizer: str) -> bool:
+def run(token_counter: Callable[[str], int], tokenizer: str,
+        output: Optional[Path] = None) -> bool:
     scope, events = fixture_events()
     engine = make_engine()
     try:
@@ -184,6 +186,26 @@ def run(token_counter: Callable[[str], int], tokenizer: str) -> bool:
             "无证据自报保持活跃": item is not None and self_report.event_id not in item.evidence_event_ids,
         }
         failed = [name for name, passed in checks.items() if not passed]
+        if output is not None:
+            evidence = {
+                "schema_version": 1,
+                "fixture": "synthetic-nine-session-replay",
+                "tokenizer": tokenizer,
+                "history_sessions": len({event.session_id for event in raw_events}),
+                "history_events": len(raw_events),
+                "probe_session": 10,
+                "external_model_calls": 0,
+                "context": {"baseline_count": raw_tokens, "compact_count": injection.budget_used,
+                            "budget": MAX_TOKENS, "reduction": saving},
+                "old_topic_hits": {"baseline": len(old_a), "compact": len(old_b), "total": len(OLD_TOPICS)},
+                "active_topic_hits": {"baseline": len(active_a), "compact": len(active_b), "total": len(ACTIVE_TOPICS)},
+                "isolation_probe_hits": {"baseline": len(leaks_a), "compact": len(leaks_b), "total": len(LEAK_PROBES)},
+                "ledger_intact": intact,
+                "checks": checks,
+                "passed": not failed,
+            }
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"验收：{'FAIL（' + '、'.join(failed) + '）' if failed else 'PASS'}")
         return not failed
     finally:
@@ -194,6 +216,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tokenizer", default="utf8",
                         help="utf8 (dependency-free byte tokens) or a tiktoken encoding such as cl100k_base")
+    parser.add_argument("--output", type=Path, help="write machine-readable evidence JSON")
     args = parser.parse_args()
     token_counter = count_tokens
     tokenizer = "共享的 UTF-8 字节 tokenizer（1 token = 1 字节）"
@@ -211,7 +234,7 @@ def main() -> int:
             return len(encoding.encode_ordinary(text))
 
         tokenizer = f"tiktoken {args.tokenizer}"
-    return 0 if run(token_counter, tokenizer) else 1
+    return 0 if run(token_counter, tokenizer, args.output) else 1
 
 
 if __name__ == "__main__":

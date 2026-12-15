@@ -41,5 +41,27 @@ def test_verify_browser_stops_on_first_failed_suite(monkeypatch):
     monkeypatch.setattr(showcase.subprocess, "run", run)
     assert showcase.verify_browser(8766, False) == 7
     assert len(calls) == 1
-    assert calls[0][0][-1] == "learner-home"
+    assert calls[0][0][-3] == "learner-home"
+    assert calls[0][0][-2] == "--output"
+    assert calls[0][0][-1].endswith("learner-home")
     assert calls[0][1] == "http://127.0.0.1:8766"
+
+
+def test_browser_suites_keep_distinct_result_directories(monkeypatch):
+    from pathlib import Path
+    from types import SimpleNamespace
+    from scripts import showcase
+
+    calls = []
+    monkeypatch.setattr(showcase.shutil, "which", lambda _: "npm")
+
+    def run(command, **kwargs):
+        calls.append(Path(command[-1]))
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(showcase.subprocess, "run", run)
+    assert showcase.verify_browser(8765, False) == 0
+    assert showcase.verify_browser(8765, True) == 0
+    assert [path.name for path in calls] == list(showcase.LEARNING_SUITES + showcase.OPERATIONS_SUITES)
+    assert len(calls) == len(set(calls))
+    assert all(path.parent == showcase.ROOT / "web/test-results" for path in calls)

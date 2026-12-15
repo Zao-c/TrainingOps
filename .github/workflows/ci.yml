@@ -114,7 +114,13 @@ jobs:
         run: |
           # conftest.py fixes V2_AUTH_MODE=demo for the test process only.
           python -m pytest tests/sqlite_integration -m "not integration" -n auto --dist loadscope -q
-          python scripts/run_t3_memory_ab.py
+          python scripts/run_t3_memory_ab.py --output var/benchmark-evidence/memory-ab.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trainingops-memory-ab-python-${{ matrix.python-version }}
+          path: var/benchmark-evidence/memory-ab.json
+          if-no-files-found: warn
       - name: SQLite migration & LangGraph compat (self-contained)
         run: |
           python -m pytest tests/sqlite_integration/test_migrations.py tests/unit/test_langgraph_compat.py -q

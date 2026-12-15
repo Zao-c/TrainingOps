@@ -64,8 +64,11 @@ def verify_browser(port, with_operations):
     env = dict(os.environ, TRAININGOPS_BASE_URL=f"http://127.0.0.1:{port}")
     suites = OPERATIONS_SUITES if with_operations else LEARNING_SUITES
     for suite in suites:
-        result = subprocess.run([npm, "--prefix", "web", "run", "test:e2e", "--", suite],
-                                cwd=ROOT, env=env)
+        # Playwright clears its output directory at the beginning of each run.
+        # Keep each suite's evidence separate, including successful recordings.
+        output = ROOT / "web/test-results" / suite
+        result = subprocess.run([npm, "--prefix", "web", "run", "test:e2e", "--", suite,
+                                 "--output", str(output)], cwd=ROOT, env=env)
         if result.returncode:
             return result.returncode
     return 0

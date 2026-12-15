@@ -20,7 +20,7 @@
 ## 3. 长程记忆
 
 - 实现：[不可变账本](../src/memory/ledger.py)、[AutoDream](../src/memory/autodream.py)、[预算注入](../src/memory/injector.py)。
-- 复现：`python scripts/run_t3_memory_ab.py`，回放九轮历史与第十轮检索，验证已核验卡点归档、活跃错误保留、跨用户/班级/租户隔离及账本完整性。默认 UTF-8 字节计数为 Token 代理；可选 `--tokenizer cl100k_base` 需 tiktoken。
+- 复现：`python scripts/run_t3_memory_ab.py`，回放九轮历史与第十轮检索，验证已核验卡点归档、活跃错误保留、跨用户/班级/租户隔离及账本完整性。默认 UTF-8 字节计数为 Token 代理；可选 `--tokenizer cl100k_base` 需 tiktoken。通过 `--output var/benchmark-evidence/memory-ab.json` 可保存分母、原始/压缩计数、隔离命中与验收结果；CI 在 Python 3.9 和 3.12 各自产出 `trainingops-memory-ab-python-*` 构件。
 - 证据：[回放脚本](../scripts/run_t3_memory_ab.py)、[集成测试](../tests/sqlite_integration/test_t3_memory_autodream.py)。450 轮 / 94% 的简历口径需要配套原始批次输出与 tokenizer 记录，公开复现入口以此处可执行脚本为准。
 
 ## 4. Agent 对抗与安全
@@ -32,4 +32,4 @@
 
 ## 5. 展示与验证
 
-[三角色演示指南](ENGINEERING.md)、[安全边界](SECURITY.md)、[CI](https://github.com/Zao-c/TrainingOps/actions/workflows/ci.yml)、[跨角色确认 E2E](../web/e2e/t35-hint-escalation.spec.ts)。演示截图来自仓库留存的界面证据；实际运行请使用本地启动器。CI 通过公开启动器运行真实 Chrome 用例，并在对应成功运行的 `trainingops-browser-evidence` 构件中提供原始录像与截图；精选短片和公开在线演示需另外制作。
+[三角色演示指南](ENGINEERING.md)、[安全边界](SECURITY.md)、[CI](https://github.com/Zao-c/TrainingOps/actions/workflows/ci.yml)、[跨角色确认 E2E](../web/e2e/t35-hint-escalation.spec.ts)。演示截图来自仓库留存的界面证据；实际运行请使用本地启动器。CI 通过公开启动器运行真实 Chrome 用例，并在对应成功运行的 `trainingops-browser-evidence` 构件中提供按测试套件分目录保存的原始录像与截图；精选短片和公开在线演示需另外制作。
