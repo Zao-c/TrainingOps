@@ -211,8 +211,6 @@ class PlanPublishCoordinator:
         # "这次发布用的是哪条批准"，那条教师决定也永远显示未提交。
         approved_decision_id = approval.decision_id
         receipt, replay = self._ensure_receipt(ctx, plan, rev, approved_decision_id, op)
-        if replay:
-            self._assert_receipt_matches(receipt, plan, rev, approved_decision_id)
         if replay and (receipt.status or "") == RECEIPT_COMMITTED:
             # 已完成的回执直接返回原结果：重试不该重跑，也不该产生第二组写入。
             return self._receipt_view(receipt)

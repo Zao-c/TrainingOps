@@ -127,8 +127,12 @@ def test_http_receipt_action_must_match_plan_path(server):
     import httpx
     base, _ = server
     with httpx.Client(base_url=base, timeout=30) as client:
-        plan_id, _ = _setup_plan(client)
-        other_plan_id, _ = _setup_plan(client, with_holds=False)
+        plan_id, lesson = _setup_plan(client)
+        other_plan = client.post("/api/teacher/plans", headers=TEACHER,
+                                 json={"lesson_id": lesson["lesson_id"]})
+        assert other_plan.status_code == 201
+        other_plan_id = other_plan.json()["plan_id"]
+        assert other_plan_id != plan_id
         prefix = "/api/teacher/plans/" + plan_id
         decision = client.post(prefix + "/decisions", headers=TEACHER,
                                json={"revision_no": 1, "decision": "approve"})
