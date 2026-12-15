@@ -1,12 +1,14 @@
 import { createRoot } from 'react-dom/client';
 import { ConfigProvider } from 'antd';
 import zhCN from 'antd/locale/zh_CN';
-import { BrowserRouter } from 'react-router-dom';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { AppRoutes } from './app/routes';
 import './styles.css';
 import './courseware.css';
 import './assistant.css';
 import './practice.css';
+
+const router = createBrowserRouter([{ path: '*', element: <AppRoutes /> }], { basename: '/app' });
 
 createRoot(document.getElementById('root')!).render(
   <ConfigProvider locale={zhCN} button={{ autoInsertSpace: false }} theme={{ token: {
@@ -18,6 +20,6 @@ createRoot(document.getElementById('root')!).render(
     Table: { headerBg: '#f0f1ea', rowHoverBg: '#f5f7ef' },
     Drawer: { colorBgElevated: '#FAF9F6' },
   } }}>
-    <BrowserRouter basename="/app"><AppRoutes /></BrowserRouter>
+    <RouterProvider router={router} />
   </ConfigProvider>,
 );

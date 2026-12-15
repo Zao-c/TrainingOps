@@ -126,3 +126,35 @@ test('two browser sessions preserve the latest page and keep a stale note as a d
     await expect(stale.getByLabel('第 1 页的私人笔记')).toHaveValue('保留旧页草稿。');
   } finally { await stale.close(); }
 });
+
+test('unsaved notes survive cancelled history and chapter navigation', async ({ page }) => {
+  await login(page, 'student_a');
+  await page.getByRole('link', { name: /工业机器人操作与编程/ }).click();
+  const course = page.url();
+  await page.getByRole('link', { name: /进入课件课堂/ }).click();
+  await page.getByRole('tab', { name: '我的笔记' }).click();
+  const room = page.url();
+  const note = page.getByLabel(/第 \d+ 页的私人笔记/);
+  const original = await note.inputValue();
+  await note.fill('尚未保存的课堂观察');
+  const dialog = page.getByRole('dialog', { name: '当前笔记尚未保存' });
+
+  await page.goBack();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: '留在本页' }).click();
+  await expect(page).toHaveURL(room);
+  await expect(note).toHaveValue('尚未保存的课堂观察');
+
+  await page.getByRole('navigation', { name: '课堂章节' })
+    .locator('a:not([aria-current])').first().click();
+  await dialog.getByRole('button', { name: '留在本页' }).click();
+  await expect(note).toHaveValue('尚未保存的课堂观察');
+
+  await page.goBack();
+  await dialog.getByRole('button', { name: '放弃修改并离开' }).click();
+  await expect(page).toHaveURL(course);
+  await page.goForward();
+  await expect(page).toHaveURL(room);
+  await page.getByRole('tab', { name: '我的笔记' }).click();
+  await expect(note).toHaveValue(original);
+});

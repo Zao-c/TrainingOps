@@ -51,6 +51,14 @@ test('teacher publishes a lesson and sees student submission through to review',
     await expect(student.getByRole('heading', { name: '夹具连接检查' })).toBeVisible();
     await student.goto('/app/learn/tasks/' + version);
     await student.getByRole('button', { name: '领取任务' }).click();
+    const record = '夹具连接已核对，状态与任务要求一致。';
+    const step = student.getByLabel('步骤 1 记录');
+    await step.fill(record);
+    await student.getByRole('button', { name: '提交实训' }).click();
+    await expect(student.getByText(/无法直接提交/)).toBeVisible();
+    await expect(student.getByRole('button', { name: '确认提交' })).toHaveCount(0);
+    await student.getByRole('button', { name: '继续记录' }).click();
+    await expect(step).toHaveValue(record);
     await student.getByRole('button', { name: '标记完成' }).click();
     await expect(student.getByText('步骤完成 1 / 1')).toBeVisible();
     await student.getByRole('button', { name: '提交实训' }).click();
@@ -59,6 +67,10 @@ test('teacher publishes a lesson and sees student submission through to review',
 
     await nav(page, '成果审核').click();
     const submission = page.locator('article').filter({hasText: '夹具检查实训成果'});
+    await submission.getByRole('button', { name: '查看提交详情' }).click();
+    await expect(submission).toContainText('锁定任务版本');
+    await expect(submission).toContainText(record);
+    await submission.getByRole('button', { name: '收起提交详情' }).click();
     await submission.getByLabel('审核反馈').fill('记录清晰，可以通过。');
     await submission.getByRole('button', { name: '审核通过' }).click();
     await expect(submission).toContainText('记录清晰，可以通过。');
