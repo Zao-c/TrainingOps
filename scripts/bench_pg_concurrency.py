@@ -63,6 +63,8 @@ class Reply:
     status: int
     ms: float
     data: dict
+    queue_ms: float = None
+    dispatch_ms: float = None
 
     @property
     def reason(self):
@@ -70,7 +72,8 @@ class Reply:
 
     @property
     def conflict(self):
-        return self.status in (400, 409) and self.reason == CONFLICT.get(self.call.kind)
+        return (self.call.kind in CONFLICT and self.status in (400, 409)
+                and self.reason == CONFLICT[self.call.kind])
 
 
 def class_id(group):
@@ -235,9 +238,21 @@ def fastapi_app(app, executor):
         headers["X-V2-Peer"] = request.client.host
         query = request.url.query
         raw_path = request.url.path + (f"?{query}" if query else "")
-        status, outgoing, payload = await asyncio.get_running_loop().run_in_executor(
-            executor, app.dispatch, request.method, raw_path, headers, await request.body())
+        method, body = request.method, await request.body()
+
+        def measured_dispatch():
+            started = time.perf_counter()
+            result = app.dispatch(method, raw_path, headers, body)
+            finished = time.perf_counter()
+            return result, (started - submitted) * 1000, (finished - started) * 1000
+
+        loop = asyncio.get_running_loop()
+        submitted = time.perf_counter()
+        result, queue_ms, dispatch_ms = await loop.run_in_executor(executor, measured_dispatch)
+        status, outgoing, payload = result
         response = Response(payload, status_code=status)
+        response.headers["X-Bench-Queue-Ms"] = str(queue_ms)
+        response.headers["X-Bench-Dispatch-Ms"] = str(dispatch_ms)
         for name, values in outgoing.items():
             if name.lower() == "content-length":
                 continue
@@ -255,6 +270,14 @@ def booking(actor, operation, day, start="09:00", end="10:00"):
     })
 
 
+def header_ms(response, name):
+    try:
+        value = float(response.headers[name])
+    except (KeyError, ValueError):
+        return None
+    return value if math.isfinite(value) and value >= 0 else None
+
+
 async def send(client, call):
     start = time.perf_counter()
     try:
@@ -266,7 +289,8 @@ async def send(client, call):
             data = response.json()
         except ValueError:
             data = {}
-        return Reply(call, response.status_code, elapsed, data if isinstance(data, dict) else {})
+        return Reply(call, response.status_code, elapsed, data if isinstance(data, dict) else {},
+                     header_ms(response, "X-Bench-Queue-Ms"), header_ms(response, "X-Bench-Dispatch-Ms"))
     except httpx.RequestError as error:
         return Reply(call, 0, (time.perf_counter() - start) * 1000,
                      {"message": type(error).__name__})
@@ -548,9 +572,29 @@ async def benchmark(urls, work):
         app.extended.bus_engine.dispose()
 
 
-def percentile(replies, probability):
-    latency = sorted(reply.ms for reply in replies)
+def percentile(replies, probability, field_name="ms"):
+    latency = sorted(getattr(reply, field_name) for reply in replies)
     return latency[math.ceil(len(latency) * probability) - 1]
+
+
+def latency_breakdown(tier):
+    groups = defaultdict(list)
+    for reply in tier.replies:
+        if reply.conflict:
+            outcome = "预期冲突"
+        elif reply.status == 0:
+            outcome = "传输异常"
+        else:
+            outcome = f"HTTP {reply.status}"
+        groups[reply.call.kind, outcome].append(reply)
+
+    for (kind, outcome), group in sorted(groups.items()):
+        timed = [r for r in group if r.queue_ms is not None and r.dispatch_ms is not None]
+        queue = f"{percentile(timed, 0.95, 'queue_ms'):.1f}" if timed else "—"
+        dispatch = f"{percentile(timed, 0.95, 'dispatch_ms'):.1f}" if timed else "—"
+        yield (f"| {tier.concurrency} | {kind} | {outcome} | {len(group)} | "
+               f"{percentile(group, 0.50):.1f} | {percentile(group, 0.95):.1f} | "
+               f"{len(timed)} | {queue} | {dispatch} |")
 
 
 def report(tiers, version, run_id):
@@ -591,6 +635,17 @@ def report(tiers, version, run_id):
                            + f" ({percentile(replies, 0.95):.0f} ms)")
         lines.append(f"| {tier.concurrency} | {' · '.join(details)} |")
     lines.extend([
+        "", "## 按接口与结果拆分延迟", "",
+        "单位为 ms。端到端包含组内所有请求。服务端仅统计同时取得两项计时的样本。"
+        "排队从提交线程池到工作线程开始，dispatch 包含业务处理和数据库等待。"
+        "各列独立取分位数，不能相加或相减。HTTP 200 的业务正确性另由 SQL 和响应审计判断。", "",
+        "| 并发 | 接口 | 结果 | 请求数 | 端到端 P50 | 端到端 P95 | 服务端样本 | 排队 P95 | dispatch P95 |",
+        "| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ])
+    for tier in tiers:
+        lines.extend(latency_breakdown(tier))
+    lines.extend([
+        "", "## 一致性审计",
         "", "| 并发 | 抢槽胜出 | 同设备重叠对 | 脏写差异 | PG 死锁增量 | 审批一致 | SQL 结论 |",
         "| ---: | ---: | ---: | ---: | ---: | ---: | --- |",
     ])
