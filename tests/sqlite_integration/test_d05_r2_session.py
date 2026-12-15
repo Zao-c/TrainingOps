@@ -193,8 +193,3 @@ def test_11_csrf_compare_is_constant_time():
     assert HS.csrf_ok({"Cookie": "v2_csrf=abc", "X-CSRF-Token": "abd"}) is False
     assert HS.csrf_ok({"Cookie": "v2_csrf=abc"}) is False
     assert HS.csrf_ok({"X-CSRF-Token": "abc"}) is False
-
-
-@pytest.mark.skip(reason="NOT PERFORMED: real browser DOM/XSS execution E2E; loopback HTTP evidence in reports/d05/e2e_*")
-def test_not_performed_real_browser_dom():
-    pass

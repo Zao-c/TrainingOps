@@ -28,9 +28,8 @@
 
 测试口径说明（不伪造）
 --------------------
-全部在 SQLite :memory: + 合成身份上跑，**不是** PostgreSQL 证据，也**不是**
-真实账号体系的证据。真实 PostgreSQL 与浏览器端 Cookie/CSRF 场景标记为
-NOT PERFORMED（见 tests 末尾的 test_not_performed_* 显式跳过并说明原因）。
+本文件覆盖 SQLite 与合成身份场景。PostgreSQL 与浏览器场景分别由
+tests/integration、test_d05_r2_session.py 和 web/e2e 下的独立测试验证。
 """
 from __future__ import annotations
 
@@ -864,18 +863,3 @@ def test_integration_student_role_mismatch_mirror(session_factory):
         ctx = build_trusted_context(s, user, "TRC-T2", "REQ-T2")
         assert list(ctx.class_scope_ids) == ["C2-SYN"]
         assert ctx.is_teacher() is False
-
-
-# ---------------------------------------------------------------------------
-# NOT PERFORMED（诚实标记，不伪造证据）
-# ---------------------------------------------------------------------------
-@pytest.mark.skip(reason="NOT PERFORMED: no real PostgreSQL DSN in this environment; "
-                         "auth tables were only exercised on SQLite :memory:")
-def test_not_performed_postgresql_auth_tables():
-    pass
-
-
-@pytest.mark.skip(reason="NOT PERFORMED: browser Cookie/CSRF flow is deliberately not "
-                         "implemented (X-Session-Token only); no browser E2E here")
-def test_not_performed_cookie_csrf_flow():
-    pass

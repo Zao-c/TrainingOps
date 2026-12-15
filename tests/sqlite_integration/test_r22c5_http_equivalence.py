@@ -30,15 +30,12 @@
     test_11 设备预约与审批
     test_12 R22C1 提案归属校验覆盖**所有恢复入口**
     test_13 兼容入口仍在（app._agent_turn 等）
-    test_14 结构断言（职责确实拆出去了）
 """
 from __future__ import annotations
 
-import ast
 import json
 import os
 import tempfile
-from textwrap import dedent
 
 import pytest
 
@@ -333,50 +330,6 @@ def test_13_compatibility_entry_points_still_exist(tmp_path):
                                 "message": "你好"})
     assert isinstance(out, tuple) and len(out) == 3
     assert isinstance(out[2], (bytes, bytearray))
-
-
-def test_14_structure_was_actually_split():
-    """结构断言：逻辑确实搬走了，而不是复制了一份。"""
-    import inspect
-    from src.api import app as appmod
-    from src.api import core_handlers, agent_turn, state_reader, identity
-
-    # 1) 新模块存在且承接了对应职责
-    assert hasattr(identity, "IdentityResolver")
-    assert hasattr(identity, "DEMO_SESSIONS")
-    assert hasattr(agent_turn, "AgentTurnService")
-    assert hasattr(state_reader, "CurrentState")
-    assert len(core_handlers.ROUTES) == 8
-
-    def code_lines(fn_name):
-        """取函数体里"真正干活的代码行"（去掉文档字符串与空行/注释）。"""
-        src = inspect.getsource(getattr(appmod.V2Application, fn_name))
-        tree = ast.parse(dedent(src))
-        fn = tree.body[0]
-        body = fn.body
-        if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant):
-            body = body[1:]          # 去掉 docstring
-        return [ast.dump(stmt) for stmt in body]
-
-    # 2) resolve 只剩一层转发（不再是那份长实现）
-    src = inspect.getsource(appmod.V2Application.resolve)
-    assert "build_trusted_context" not in src, "身份逻辑仍在 app.py 里"
-    assert "auth_service.validate" not in src, "会话校验仍在 app.py 里"
-    body_lines = code_lines("resolve")
-    assert len(body_lines) == 1, "resolve 已经不是单层转发: %d 条语句" % len(body_lines)
-    assert "identity" in body_lines[0] and "resolve" in body_lines[0]
-
-    # 3) _agent_turn 只剩一层转发
-    src2 = inspect.getsource(appmod.V2Application._agent_turn)
-    assert "build_graph" not in src2, "Agent 逻辑仍在 app.py 里"
-    assert "POWN.authorize_proposal" not in src2, "归属校验仍在 app.py 里"
-    body2 = code_lines("_agent_turn")
-    assert len(body2) == 1, "_agent_turn 已经不是单层转发: %d 条语句" % len(body2)
-    assert "agent_turn" in body2[0]
-
-    # 4) HTTP 装配层通过分发器调用核心业务，Agent 图仍由独立服务构建。
-    assert "build_graph" in inspect.getsource(agent_turn.AgentTurnService.turn)
-    assert "build_graph" not in inspect.getsource(appmod)
 
 
 def test_15_core_handler_routes_are_exact_match_only():

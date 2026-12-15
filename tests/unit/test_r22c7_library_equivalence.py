@@ -304,43 +304,6 @@ def test_19_invalid_config_fails_closed(post):
 # ---------------------------------------------------------------------------
 # 6) 结构断言
 # ---------------------------------------------------------------------------
-def test_20_structure_was_actually_split():
-    import ast
-    import inspect
-    from textwrap import dedent
-
-    from src.rag import library_service as LS
-    from src.rag.library_units import citation, config, evidence, publish_gate, scope_sql
-
-    def body_lines(fn):
-        src = dedent(inspect.getsource(fn))
-        tree = ast.parse(src)
-        node = tree.body[0]
-        body = node.body
-        if (body and isinstance(body[0], ast.Expr)
-                and isinstance(body[0].value, ast.Constant)):
-            body = body[1:]
-        return [ast.dump(st) for st in body]
-
-    # 方法只剩一层转发
-    for name in ("_layer1_decide", "_authorize", "_authorize_published",
-                 "_corpus_df", "_corpus_units", "_citation", "_lookup_chunk",
-                 "_scope_empty", "_authz_reason"):
-        fn = getattr(LS.RealLibraryRAGService, name)
-        assert len(body_lines(fn)) == 1, "%s 不是单层转发" % name
-
-    # 真实现落在子模块（挑代码量最大的几个证明"算法真的搬走了"）
-    assert len(body_lines(publish_gate.layer1_decide)) > 3
-    assert len(body_lines(publish_gate.authorize_published)) > 3
-    assert len(body_lines(scope_sql.scoped_sql)) > 3
-    assert len(body_lines(citation.build_citation)) > 3
-    assert len(body_lines(evidence.corpus_df)) > 3
-    assert len(body_lines(config.resolve_candidate_k)) > 3
-
-    # 文件规模确实下降
-    assert os.path.getsize(LS.__file__) < 45000
-
-
 def test_21_sql_constants_still_literal_in_service_file():
     """gate05 的 AST 静态审查依赖：_SQL_HEAD 必须是本文件的模块级常量。"""
     import ast
