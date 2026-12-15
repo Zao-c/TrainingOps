@@ -6,13 +6,13 @@ Python 3.12 是本次 PR 提议的默认运行环境：正式容器、静态检�
 
 ## 开发环境
 
-建议使用 Python 3.12 新建虚拟环境：
+建议使用 Python 3.12 新建虚拟环境（先将现有旧环境移到仓库外）：
 
 ```bash
-python3.12 -m venv .venv312
-# Linux/macOS: source .venv312/bin/activate
-# Windows: py -3.12 -m venv .venv312
-# Windows: .venv312\Scripts\activate
+python3.12 -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows: py -3.12 -m venv .venv
+# Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
 python -m pip check
 python -m compileall -q src scripts tests
