@@ -14,7 +14,7 @@ async function login(page: Page, username: string, path: string) {
 
 for (const readbackFound of [true, false]) {
   test(`学生确认提交后教师读回实训困难（${readbackFound ? '正常核验' : '核验待完成'}）`, async ({ page, browser, baseURL }) => {
-    test.setTimeout(60_000);
+    test.setTimeout(90_000);
     const tag = randomUUID().slice(0, 8);
     const purpose = `T3.5 实训预约 ${tag}`;
     const methods = '已对照课件核对抓取和放置的点位记录。';
@@ -81,7 +81,23 @@ for (const readbackFound of [true, false]) {
       await expect(teacher.getByRole('heading', { name: '上报记录' })).toBeVisible();
       await expect(report).toHaveCount(0);
 
-      if (!readbackFound) {
+      if (readbackFound) {
+        // Commit on the server, then drop the response before it reaches the browser.
+        await page.route('**/api/agent/turn', async route => {
+          expect(route.request().postDataJSON()).toMatchObject({
+            confirm_action: 'CONFIRM', expected_operation_id: proposal.operation_id,
+          });
+          const actual = await (await route.fetch()).json();
+          expect(actual).toMatchObject({ ok: true, created: true, readback_found: true });
+          await route.abort();
+        }, { times: 1 });
+        await page.getByRole('button', { name: '确认记录', exact: true }).click();
+        await expect(page.getByText('操作结果待核对，请重试原操作以获取结果。')).toBeVisible();
+        await expect(page.getByRole('button', { name: '取消', exact: true })).toBeDisabled();
+        await expect(page.getByRole('button', { name: '重试确认', exact: true })).toBeEnabled();
+        await teacher.reload();
+        await expect(report).toHaveCount(1);
+      } else {
         // Exercise the browser's partial-success state after a real committed write.
         await page.route('**/api/agent/turn', async route => {
           const response = await route.fetch();
@@ -92,7 +108,7 @@ for (const readbackFound of [true, false]) {
         }, { times: 1 });
       }
       const confirmation = page.waitForResponse(response => new URL(response.url()).pathname === '/api/agent/turn');
-      await page.getByRole('button', { name: '确认记录' }).click();
+      await page.getByRole('button', { name: readbackFound ? '重试确认' : '确认记录', exact: true }).click();
       const confirmed = await confirmation;
       expect(confirmed.request().postDataJSON()).toMatchObject({
         confirm_action: 'CONFIRM', expected_operation_id: proposal.operation_id,
@@ -105,6 +121,7 @@ for (const readbackFound of [true, false]) {
 
       const queue = teacher.waitForResponse(response => new URL(response.url()).pathname === '/api/teacher/practice');
       await teacher.reload();
+      await expect(report).toHaveCount(1);
       await expect(report.getByRole('heading', { name: /实训困难/ })).toBeVisible();
       for (const value of [lesson, step, equipmentName, hint, methods, note, taskVersion]) {
         await expect(report.getByLabel('实训困难上下文')).toContainText(value);

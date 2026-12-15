@@ -44,6 +44,7 @@ export function ChapterChat({ projectId, lessonId, lessonTitle, onCitation, sugg
   const [working, setWorking] = useState(false);
   const [sendingQuestion, setSendingQuestion] = useState('');
   const [error, setError] = useState('');
+  const [retryAction, setRetryAction] = useState<'CONFIRM' | 'CANCEL'>();
   const log = useRef<HTMLDivElement>(null);
   const lock = useRef(false);
   const threadId = useRef<string | null>(null);
@@ -70,7 +71,7 @@ export function ChapterChat({ projectId, lessonId, lessonTitle, onCitation, sugg
     const action = 'confirm_action' in input ? input.confirm_action : undefined;
     const message = 'message' in input ? input.message.trim() : undefined;
     if (lock.current || stopped || (!action && (message === '' || pending))) return;
-    if (action && (!pending || !last?.operation_id)) return;
+    if (action && (!pending || !last?.operation_id || (retryAction && action !== retryAction))) return;
     if (message && message.length > 800) { setError('每条问题最多 800 字。'); return; }
     lock.current = true;
     setWorking(true);
@@ -84,6 +85,7 @@ export function ChapterChat({ projectId, lessonId, lessonTitle, onCitation, sugg
         ...(message === undefined ? input : { message }),
         ...(action && last?.operation_id ? { expected_operation_id: last.operation_id } : {}),
       });
+      setRetryAction(undefined);
       setExchanges(history => [...history, { question: message, turn }]);
       if (message) setQuestion('');
       if (action === 'CONFIRM' && !turn.interrupt_value && (!turn.error_code || writeCommitted(turn))) {
@@ -97,6 +99,10 @@ export function ChapterChat({ projectId, lessonId, lessonTitle, onCitation, sugg
       else if (failure instanceof ApiError && failure.status === 409) setError('已有待确认操作。请保留当前窗口并查询操作结果。');
       else if ('escalation_context' in input && failure instanceof ApiError && failure.status === 400 && failure.detail) {
         setError(failure.detail);
+      }
+      else if (action && (!(failure instanceof ApiError) || failure.status >= 500)) {
+        setRetryAction(action);
+        setError('操作结果待核对，请重试原操作以获取结果。');
       }
       else setError('助教请求失败，请重试。');
     } finally { setSendingQuestion(''); setWorking(false); lock.current = false; }
@@ -180,8 +186,10 @@ export function ChapterChat({ projectId, lessonId, lessonTitle, onCitation, sugg
     {pending && !stopped && <Alert type="warning" showIcon message="提交前确认"
       description={last?.operation_id ? '请核对上方内容，确认后才会写入实训记录。' : '操作编号待核对，请联系指导教师。'}
       action={<div className="assistant-actions">
-        <Button type="primary" disabled={working || !last?.operation_id} onClick={() => void submit({ confirm_action: 'CONFIRM' })}>确认记录</Button>
-        <Button disabled={working || !last?.operation_id} onClick={() => void submit({ confirm_action: 'CANCEL' })}>取消</Button>
+        <Button type="primary" disabled={working || !last?.operation_id || retryAction === 'CANCEL'}
+          onClick={() => void submit({ confirm_action: 'CONFIRM' })}>{retryAction === 'CONFIRM' ? '重试确认' : '确认记录'}</Button>
+        <Button disabled={working || !last?.operation_id || retryAction === 'CONFIRM'}
+          onClick={() => void submit({ confirm_action: 'CANCEL' })}>{retryAction === 'CANCEL' ? '重试取消' : '取消'}</Button>
       </div>} />}
     {error && <Alert type="error" showIcon message={error} />}
     {!stopped && <div className="assistant-composer">

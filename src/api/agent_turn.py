@@ -188,6 +188,7 @@ class AgentTurnService:
             # Round-7: mode="turn" is another user message on the SAME thread_id.
             # The checkpoint (not Python memory) carries the context, so the GUI
             # can demo a real multi-turn conversation across HTTP requests.
+            st = None
             if mode in ("start", "turn"):
                 # Only the authorized resume path may advance a paused confirmation.
                 if interrupt_value(app.get_state(cfg)) is not None:
@@ -263,20 +264,20 @@ class AgentTurnService:
                             "ok": False, "message": "confirmation target changed",
                             "detail": {"reason_code": "confirmation_target_changed"},
                         })
-                    if interrupt_value(snapshot) is None:
-                        previous = (snapshot.values.get("node_exec_info") or {}).get("confirm_action")
-                        if snapshot.next or previous != action:
-                            return self._json(409, {
-                                "ok": False, "message": "confirmation is no longer pending",
-                                "detail": {"reason_code": "confirmation_not_pending"},
-                            })
-                        # Replay the completed result after a lost response without moving the graph.
-                        result = snapshot.values
-                    else:
-                        result = app.invoke(Command(resume={"confirm_action": action}), cfg)
+                if "expected_operation_id" in body and interrupt_value(snapshot) is None:
+                    previous = (snapshot.values.get("node_exec_info") or {}).get("confirm_action")
+                    if snapshot.next or previous != action:
+                        return self._json(409, {
+                            "ok": False, "message": "confirmation is no longer pending",
+                            "detail": {"reason_code": "confirmation_not_pending"},
+                        })
+                    # Project the completed result and its metadata from the same checkpoint.
+                    st = snapshot
+                    result = snapshot.values
                 else:
                     result = app.invoke(Command(resume={"confirm_action": action}), cfg)
-            st = app.get_state(cfg)
+            if st is None:
+                st = app.get_state(cfg)
             info = result.get("node_exec_info") or {}
             prop = st.values.get("pending_proposal") or {}
             # RAG-REAL-DEFAULT-01: 有界真实引用清单，只来自本轮真实库检索的
