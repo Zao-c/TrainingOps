@@ -156,34 +156,6 @@ def _try_build_handler_kw(module_name: str, class_name: str, session_factory, **
     return cls(session_factory, **kwargs)
 
 
-def _try_build_attr(module_name: str, attr_name: str, *args, **kwargs):
-    """装配一个可选模块级函数/类（如 AuthService(session_factory)）。
-
-    与 _try_build_handler 同理：模块缺失 -> None（降级），构造期真实异常冒泡。
-    """
-    try:
-        mod = importlib.import_module(module_name)
-    except ImportError:
-        return None
-    attr = getattr(mod, attr_name, None)
-    if attr is None:
-        return None
-    return attr(*args, **kwargs)
-
-
-def _try_build_module(module_name: str):
-    """装配一个可选的**纯函数模块**（如 src.auth.rbac）。
-
-    返回模块对象本身；缺失时返回 None。调用方必须判空。
-    rbac 全是函数（resolve_class_scope / build_trusted_context），
-    没有需要构造的类，所以不能走 handler 那条路。
-    """
-    try:
-        return importlib.import_module(module_name)
-    except ImportError:
-        return None
-
-
 #: /readyz 探测的"必须存在"最小表集。只查存在性，不查行数——
 #: 空表是**就绪**，不是故障（空授权表就是典型例子）。
 _READY_CORE_TABLES: Tuple[str, ...] = ("enrollments", "lessons", "published_tasks")
@@ -306,6 +278,15 @@ class V2Application:
                  vision_factory=None, rag_source: Optional[str] = None,
                  rag_query_mode: Optional[str] = None,
                  enable_memory: Optional[bool] = None):
+        # Authentication is required in both modes; validate it before opening databases.
+        from src.auth import AUTH_MODE_DEMO, AUTH_MODE_REAL, resolve_auth_mode
+        from src.auth.service import AuthService
+        from src.auth import rbac
+        from src.api.auth_routes import AuthHandlers
+
+        self.auth_mode = resolve_auth_mode()
+        self.auth_mode_is_demo = self.auth_mode == AUTH_MODE_DEMO
+        self.auth_mode_is_real = self.auth_mode == AUTH_MODE_REAL
         self.db_path = db_path
         self.ckpt_path = ckpt_path
         self.trace_path = trace_path
@@ -315,17 +296,7 @@ class V2Application:
         url = TGT.core_url(db_path)
         self.engine = make_engine(url)
         self.Session = make_session_factory(self.engine)
-        # V2-D04：auth 表复用 persistence 的 Base（见 src/auth/models.py 的设计说明），
-        # 因此它们只有在**本模块被 import 过**之后才会被 create_all 看见。
-        # 此前 auth.models 从未被任何启动路径 import，于是全新库上：
-        #   ① create_all 不建 users / auth_sessions / auth_login_attempts；
-        #   ② 每个请求的 resolve() 查 auth_sessions 直接 OperationalError -> 500。
-        # 既有测试都用预先建表的库或绕过 HTTP，所以一直没暴露。
-        # 显式 import 一次是 auth/models.py 注释里写明的接入方式。
-        try:
-            import src.auth.models  # noqa: F401  （仅为注册到 Base.metadata）
-        except Exception:
-            pass  # auth 模块可缺省；缺省时既有路由不受影响（与 _try_build_handler 同策略）
+        # AuthService imports the auth models before init_db registers their tables.
         init_db(self.engine, seed_synthetic_p01)
         self.trace = JsonlTraceSink(trace_path)
         # Round-7: optional real-model router factory. DEFAULT None -> the
@@ -514,29 +485,9 @@ class V2Application:
         except Exception:
             self.teacher_goal = None
 
-        # ------------------------------------------------------------------
-        # V2-D04-AUTH-RBAC：真实身份认证装配
-        #
-        # 关键设计（见 docs/specs/D-04-IDENTITY-CONTRACT.md）：
-        #   * 认证模式在**构造期**解析一次。若配置非法（例如 production + demo），
-        #     resolve_auth_mode() 抛 AuthConfigError，进程直接起不来 —— 这是
-        #     刻意的 fail fast：配置错了不该"先跑起来再说"。
-        #   * demo 模式下 auth 仍装配（/api/auth/me 可用），但 /api/auth/login
-        #     明确返回 400：不提供第二套身份源，否则"我现在到底是谁"不可判定。
-        #   * 所有 auth 模块都可选装配：任何一个 import 失败都不拖垮既有路由，
-        #    与 D-01/D-03 的 _try_build_handler 策略一致。
-        # ------------------------------------------------------------------
-        from src.auth import AUTH_MODE_DEMO, AUTH_MODE_REAL
-        from src.auth import resolve_auth_mode
-        self.auth_mode = resolve_auth_mode()          # 可能抛 AuthConfigError（预期行为）
-        self.auth_mode_is_demo = (self.auth_mode == AUTH_MODE_DEMO)
-        self.auth_mode_is_real = (self.auth_mode == AUTH_MODE_REAL)
-        # 装配 AuthService（登录/登出/校验）与 RBAC（身份 -> 权限的唯一推导点）。
-        self.auth_service = _try_build_attr(
-            "src.auth.service", "AuthService", self.Session)
-        self.auth_rbac = _try_build_module("src.auth.rbac")
-        self.auth_routes = _try_build_handler_kw(
-            "src.api.auth_routes", "AuthHandlers", self.Session, mode=self.auth_mode)
+        self.auth_service = AuthService(self.Session)
+        self.auth_rbac = rbac
+        self.auth_routes = AuthHandlers(self.Session, mode=self.auth_mode)
         # 真实教学资产库（assets/real/library.db）。路径可用 V2_LIBRARY_DB 覆盖；
         # 库不存在时所有 /api/library/* 明确返回 503，绝不退回合成样例冒充真实数据。
         #
