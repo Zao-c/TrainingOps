@@ -147,10 +147,7 @@ class AuthHandlers:
         #   它不需要"当前身份是谁"，只需要"要撤销哪个 token"。
         # ------------------------------------------------------------------
         if method == "POST" and path == "/api/auth/logout":
-            try:
-                return self._logout_by_token(headers)
-            except ContractError as exc:
-                return self._authz_status(exc)
+            return self._logout_by_token(headers)
 
         if not (method == "POST" and path == "/api/auth/login"):
             return None
@@ -169,8 +166,6 @@ class AuthHandlers:
             # 刻意**不**新增 FailCode（FailCode 是 10 值冻结契约）：
             # body 里仍是 FAIL_AUTHZ，只有 HTTP 状态码用 401 表达得更准确。
             return self._authz_status(exc)
-        except Exception:
-            raise
 
     def take_pending_headers(self) -> Dict[str, Any]:
         """app.dispatch 在返回响应前取走本请求待下发的头（Set-Cookie 等）。
@@ -204,19 +199,10 @@ class AuthHandlers:
           * 因此统一返回 {"ok": true, "revoked": <bool 内部值不暴露>}。
             这里连 revoked 布尔量都不返回，避免任何差异信号。
         """
-        # V2-D05 / R-2：浏览器路径的 token 在 Cookie 里；Header 路径保留兼容。
-        token, _is_browser = HS.resolve_browser_token(headers)
-        # 登出后把两个 Cookie 立即过期（即便本次是 Header 客户端也无害）。
-        clear = HS.clear_session_cookies()
-        self._local.pending_headers = {"Set-Cookie": list(clear)}
-        # service.logout() 自身对无效 token 是幂等的；此处不再额外判空，
-        # 让"没有 token"与"token 无效"走同一条路径、返回同一个响应。
-        try:
-            self.service.logout(token)
-        except ContractError:
-            # logout 极少抛 ContractError；真抛了也不该让客户端以为"没登出成功"。
-            # 撤销的意图已经表达，返回 200 更符合幂等语义。
-            pass
+        token, _ = HS.resolve_browser_token(headers)
+        # Revoke before clearing cookies so a failed logout remains retryable.
+        self.service.logout(token)
+        self._local.pending_headers = {"Set-Cookie": list(HS.clear_session_cookies())}
         return HTTP_OK, {"ok": True, "logged_out": True}
 
     # ------------------------------------------------------------------
