@@ -117,11 +117,12 @@ class PublishReceipts:
 
     def ensure(self, plan: PlanRow, rev: PlanRevisionRow, decision_id: str,
                op: str) -> Tuple[PlanPublishReceiptRow, bool]:
-        """登记回执；已存在则返回既有行并标记 replay。"""
+        """登记回执；重放及并发登记冲突均须核验发布目标。"""
         with self.Session() as s:
             existing = s.execute(select(PlanPublishReceiptRow).where(
                 PlanPublishReceiptRow.operation_id == op)).scalars().first()
             if existing is not None:
+                self.assert_matches(existing, plan, rev, decision_id)
                 return existing, True
             now = now_iso_utc()
             row = PlanPublishReceiptRow(
@@ -139,6 +140,7 @@ class PublishReceipts:
                 again = s.execute(select(PlanPublishReceiptRow).where(
                     PlanPublishReceiptRow.operation_id == op)).scalars().first()
                 if again is not None:
+                    self.assert_matches(again, plan, rev, decision_id)
                     return again, True
                 raise
             return row, False

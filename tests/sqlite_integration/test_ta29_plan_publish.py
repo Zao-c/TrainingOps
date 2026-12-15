@@ -284,3 +284,54 @@ def test_receipt_operations_require_teacher_scope(env, role, class_id):
 
     result = coordinator.reconcile(env["teacher"], operation_id)
     assert result["status"] == RECEIPT_COMMITTED
+
+
+@pytest.mark.parametrize("fault", [None, "after_booking"], ids=["committed", "partial"])
+def test_receipt_registration_rechecks_target_after_stale_lookup(env, monkeypatch, fault):
+    coordinator = env["coord"]
+    first, _, first_decision = _approved_plan(env, holds=[_hold()])
+    second, _, second_decision = _approved_plan(env, holds=[_hold()])
+    operation_id = "OP-RECEIPT-RACE"
+
+    def publish_first():
+        return coordinator.publish_approved_revision(
+            env["teacher"], first["plan_id"], 1,
+            decision_id=first_decision["decision_id"],
+            operation_id=operation_id, fault=fault)
+
+    # A competing request commits after this request's initial lookup.
+    original_find = coordinator.receipts.find
+
+    def interleaved_find(op):
+        assert original_find(op) is None
+        with monkeypatch.context() as nested:
+            nested.setattr(coordinator.receipts, "find", original_find)
+            if fault:
+                with pytest.raises(ContractError) as exc:
+                    publish_first()
+                assert exc.value.fail_code is FailCode.FAIL_DB
+            else:
+                assert publish_first()["status"] == RECEIPT_COMMITTED
+        return None
+
+    with monkeypatch.context() as patch:
+        patch.setattr(coordinator.receipts, "find", interleaved_find)
+        with pytest.raises(ContractError) as exc:
+            coordinator.publish_approved_revision(
+                env["teacher"], second["plan_id"], 1,
+                decision_id=second_decision["decision_id"],
+                operation_id=operation_id)
+
+    assert exc.value.fail_code is FailCode.FAIL_BUSINESS_VALIDATION
+    assert exc.value.detail["reason_code"] == "operation_id_target_mismatch"
+    assert exc.value.detail["mismatch"] == "plan_mismatch"
+    receipt = coordinator.get_receipt(env["teacher"], operation_id)
+    assert receipt["plan_id"] == first["plan_id"]
+    assert receipt["decision_id"] == first_decision["decision_id"]
+    assert receipt["status"] == (RECEIPT_PARTIAL if fault else RECEIPT_COMMITTED)
+    assert env["plans"].get_plan(env["teacher"], second["plan_id"])["status"] == "approved"
+    with env["bus_sf"]() as session:
+        rows = session.execute(select(BookingRow)).scalars().all()
+        assert [row.booking_id for row in rows] == receipt["booking_ids"]
+    with env["core_sf"]() as session:
+        assert len(session.execute(select(PlanPublishReceiptRow)).scalars().all()) == 1
