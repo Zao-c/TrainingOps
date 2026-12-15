@@ -5,7 +5,6 @@ only; the write is performed by a deterministic route + business service.
 """
 from __future__ import annotations
 from typing import Any, Dict
-from langgraph.types import interrupt
 
 from src.contracts import (
     ContractError, FailCode, Intent, ConfirmAction, Proposal, DifficultyStatus,
@@ -15,8 +14,7 @@ from src.tools.runtime import ToolRuntime
 from .state import AgentState, info, with_info, error_patch as _error
 from .intent_rules import DeterministicRouter
 from .knowledge_nodes import make_ask_step_knowledge, make_verify_citations
-from .write_router import NOTICE_KEY as WR_NOTICE_KEY  # leaf module: no cycle
-from . import proposal_ownership as POWN  # leaf module: no cycle
+from .confirmation import confirm_proposal
 
 
 # ---------- 1. load_training_context ----------
@@ -241,53 +239,7 @@ def make_human_confirm(runtime: ToolRuntime):
         }
         if proposal.get("escalation_context"):
             prompt["escalation_context"] = proposal["escalation_context"]
-        # Round-6: the human sees the safety line INSIDE the confirmation prompt,
-        # so a confirm/cancel decision is never taken without it. Extra keys here
-        # are prompt payload, not AgentState schema.
-        notice = info(state, WR_NOTICE_KEY) or {}
-        if isinstance(notice, dict) and notice.get("level") in ("STOP", "WARN"):
-            prompt["safety_notice"] = notice.get("level")
-            prompt["advisory"] = notice.get("advisory", "")
-            prompt["safety_matched"] = list(notice.get("matched") or [])
-            prompt["safety_negated"] = bool(notice.get("negated"))
-        ans = interrupt(prompt)
-        if isinstance(ans, dict):
-            action = str(ans.get("confirm_action", ConfirmAction.CANCEL.value))
-        else:
-            action = str(ans)
-        try:
-            action = ConfirmAction(action).value
-        except ValueError:
-            action = ConfirmAction.CANCEL.value
-        # ----------------------------------------------------------------------
-        # A-D1 defence in depth (V2-R22C0-SECURITY): the API layer already rejects a
-        # non-owner before resuming the graph. This second check protects any caller
-        # that drives the compiled graph directly (scripts, future entry points) and
-        # keeps the invariant close to the state transition it protects.
-        #
-        # Deliberately AFTER interrupt(): on resume interrupt() returns the resume
-        # value without re-pausing, so a rejected caller still leaves the pending
-        # proposal and checkpoint untouched - it never reaches a terminal node.
-        # ----------------------------------------------------------------------
-        #
-        # R22C1: the decision itself lives in ONE place and is FAIL-CLOSED for
-        # legacy checkpoints (no owner field) unless training_runs proves the
-        # owner. C0 only checked when the field was present.
-        allowed, evidence, why = POWN.authorize_proposal(
-            proposal, runtime.ctx,
-            core_session_factory=getattr(getattr(runtime, "repo", None), "Session", None))
-        if not allowed:
-            runtime.emit(tool_name="", response_status="confirm_rejected_non_owner",
-                         validation_result="DENY", node_name="human_confirm",
-                         training_run_id=proposal.get("training_run_id", ""),
-                         operation_id=proposal.get("operation_id", ""))
-            return _error(state, ContractError(
-                FailCode.FAIL_AUTHZ, POWN.failure_message(why)))
-        runtime.emit(tool_name="", response_status="confirm_" + action,
-                     validation_result="PASS", node_name="human_confirm",
-                     training_run_id=proposal.get("training_run_id", ""),
-                     operation_id=proposal.get("operation_id", ""))
-        return with_info(state, confirm_action=action, confirm_answer=ans)
+        return confirm_proposal(runtime, state, proposal, prompt)
     return human_confirm
 
 

@@ -84,7 +84,10 @@ def test_S3_wrong_version_no_fabrication(env):
 
 
 # ---- S4/S5: propose pauses BEFORE any write; CANCEL writes nothing (F01) ----
-def test_S4_cancel_writes_nothing(env):
+@pytest.mark.parametrize("decision", [
+    {"confirm_action": "CANCEL"}, "CANCEL", {"confirm_action": "invalid"}, {},
+], ids=["dict", "string", "invalid", "missing"])
+def test_S4_cancel_writes_nothing(env, decision):
     runtime, tmp, cp = env
     app = build_graph(runtime, checkpointer=cp)
     c = cfg("T3")
@@ -99,7 +102,8 @@ def test_S4_cancel_writes_nothing(env):
     assert iv is not None and iv["kind"] == "HUMAN_CONFIRM_REQUIRED"
     assert iv["choices"] == ["CONFIRM", "MODIFY", "CANCEL"]
     assert iv["operation_id"].startswith("OP-SYN-")
-    r2 = app.invoke(Command(resume={"confirm_action": "CANCEL"}), c)
+    r2 = app.invoke(Command(resume=decision), c)
+    assert r2["node_exec_info"]["confirm_action"] == "CANCEL"
     assert r2["node_exec_info"]["no_write"] is True
     assert runtime.repo.count_difficulties() == 0 and runtime.repo.count_audits() == 0
     assert app.get_state(c).next == ()

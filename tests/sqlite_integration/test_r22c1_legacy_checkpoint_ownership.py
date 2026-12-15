@@ -458,7 +458,8 @@ def test_a7b_legacy_attack_leaves_no_trace_and_owner_still_wins(server):
 # --------------------------------------------------------------------------- #
 # A-8：直接驱动图（绕过 HTTP）也必须受同一不变量约束
 # --------------------------------------------------------------------------- #
-def test_a8_direct_graph_resume_enforces_ownership(server):
+@pytest.mark.parametrize("action", ["CONFIRM", "MODIFY", "CANCEL"])
+def test_a8_direct_graph_resume_enforces_ownership(server, action):
     """直接 Command(resume=...) 驱动编译图：非所有者在 human_confirm 节点被拒。"""
     base, app = server
     tid = "T-R22C1-DIRECT"
@@ -469,7 +470,7 @@ def test_a8_direct_graph_resume_enforces_ownership(server):
     with make_checkpointer(app.ckpt_path) as cp:
         graph = build_graph(runtime_b, checkpointer=cp, router=DeterministicRouter())
         cfg = {"configurable": {"thread_id": tid}}
-        out = graph.invoke(Command(resume={"confirm_action": "CANCEL"}), cfg)
+        out = graph.invoke(Command(resume={"confirm_action": action}), cfg)
 
     assert out.get("error_code") == "FAIL_AUTHZ", "直连图必须同样被拒"
     assert "FAIL_AUTHZ" in out["node_exec_info"]["answer"]
@@ -477,7 +478,8 @@ def test_a8_direct_graph_resume_enforces_ownership(server):
     assert TrainingRepository(app.Session).count_difficulties() == 0
 
 
-def test_a8b_anomaly_direct_graph_resume_enforces_ownership(server):
+@pytest.mark.parametrize("action", ["CONFIRM", "MODIFY", "CANCEL"])
+def test_a8b_anomaly_direct_graph_resume_enforces_ownership(server, action):
     """anomaly 节点的纵深防御：C0 只给 difficulty 节点加了，这条补上。"""
     base, app = server
     tid = "T-R22C1-DIRECT-ANOMALY"
@@ -491,7 +493,7 @@ def test_a8b_anomaly_direct_graph_resume_enforces_ownership(server):
                             write_kind="anomaly",
                             anomaly_service=make_anomaly_service(app.db_path))
         cfg = {"configurable": {"thread_id": tid}}
-        out = graph.invoke(Command(resume={"confirm_action": "CONFIRM"}), cfg)
+        out = graph.invoke(Command(resume={"confirm_action": action}), cfg)
 
     assert out.get("error_code") == "FAIL_AUTHZ"
     assert "FAIL_AUTHZ" in out["node_exec_info"]["answer"]
