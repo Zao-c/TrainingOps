@@ -12,6 +12,7 @@ Agent-powered Industrial Training Operations
 ![LangGraph](https://img.shields.io/badge/LangGraph-105c58)
 ![React](https://img.shields.io/badge/React-TypeScript-214560?logo=react)
 ![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169a1?logo=postgresql&logoColor=white)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-007365)](LICENSE)
 
 [快速启动](#快速启动) · [系统架构](#系统架构) · [性能与评测](#性能与评测) · [工程文档](docs/ENGINEERING.md)
 
@@ -128,4 +129,4 @@ npm --prefix web run typecheck
 
 ## License
 
-当前仓库未附开源许可证。
+TrainingOps is licensed under the [Apache License 2.0](LICENSE).
