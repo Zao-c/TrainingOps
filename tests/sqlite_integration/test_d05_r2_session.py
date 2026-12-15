@@ -13,7 +13,7 @@ from src.api.auth_routes import AuthHandlers
 from src.auth import passwords as PW
 from src.auth.models import UserRow
 from src.auth.service import iso
-from src.contracts import FailCode
+from src.contracts import ContractError, FailCode
 
 NOW = datetime(2026, 11, 13, 2, 0, 0, tzinfo=timezone.utc)
 PASSWORD = "synthetic-d05-r2-pass"
@@ -176,6 +176,41 @@ def test_09_logout_clears_cookies(handlers):
     assert status == 200
     cookies = handlers.take_pending_headers()["Set-Cookie"]
     assert len(cookies) == 2 and all("Max-Age=0" in c for c in cookies)
+
+
+@pytest.mark.parametrize("failure", [
+    ContractError(FailCode.FAIL_DB, "session revocation failed"),
+    RuntimeError("synthetic revocation failure"),
+])
+def test_logout_failure_preserves_session_for_retry(tmp_path, monkeypatch, failure):
+    app = _build_app(tmp_path, monkeypatch)
+    make_user(app.Session)
+    status, login_headers, raw = app.dispatch("POST", "/api/auth/login", {}, login_body())
+    assert status == 200
+    token = json.loads(raw)["token"]
+    cookies = "; ".join(c.split(";", 1)[0] for c in login_headers["Set-Cookie"])
+    headers = {"Cookie": cookies, "X-Session-Token": token}
+
+    def fail_logout(_token):
+        raise failure
+
+    with monkeypatch.context() as m:
+        m.setattr(app.auth_routes.service, "logout", fail_logout)
+        status, response_headers, raw = app.dispatch("POST", "/api/auth/logout", headers, b"{}")
+        assert status == 500
+        payload = json.loads(raw)
+        assert payload["ok"] is False
+        assert payload["fail_code"] == FailCode.FAIL_DB.value
+        assert "Set-Cookie" not in response_headers
+        assert app.dispatch("GET", "/api/auth/me", headers, b"")[0] == 200
+
+    for _ in range(2):
+        status, response_headers, raw = app.dispatch("POST", "/api/auth/logout", headers, b"{}")
+        assert status == 200
+        assert json.loads(raw) == {"ok": True, "logged_out": True}
+        assert len(response_headers["Set-Cookie"]) == 2
+        assert all("Max-Age=0" in c for c in response_headers["Set-Cookie"])
+        assert app.dispatch("GET", "/api/auth/me", headers, b"")[0] == 401
 
 
 def test_10_cookie_vs_header_resolution_rules():

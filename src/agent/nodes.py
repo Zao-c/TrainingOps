@@ -993,19 +993,7 @@ def _evidence_from_citation(c: Any) -> Dict[str, Any]:
 
 
 def _answer_mode() -> str:
-    """当前答案生成模式；未知取值 fail closed 由 resolve_answer_mode 保证。
-
-    读环境变量而不是构造参数：nodes.py 的工行签名是冻结契约（既有测试按
-    位置/关键字调用），新增构造参数会扩散到 app/runner 两处调用点，
-    超出本任务的写作用域。环境变量同样满足「服务端配置」的语义。
-    """
-    try:
-        return _answer_mod.resolve_answer_mode()
-    except ContractError:
-        # 配置错误必须暴露，不得静默降级成 citation_only 让运维误以为已开启。
-        raise
-    except Exception:
-        return _answer_mod.DEFAULT_ANSWER_MODE
+    return _answer_mod.resolve_answer_mode()
 
 
 def _assemble_answer(query: str, citations, evidences) -> Dict[str, Any]:
