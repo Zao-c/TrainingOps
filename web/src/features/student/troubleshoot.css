@@ -1,0 +1,43 @@
+.diagnosis {overflow-wrap:anywhere;--accent:#08685e}
+.diagnosis .page-title,.diagnosis h2 {display:flex;align-items:center;gap:10px}
+.diagnosis .page-title span,.diagnosis h2 span:last-child:not(.anticon) {font-size:13px;color:var(--accent);padding:4px 10px;background:#e3f6ef;border-radius:18px;font-weight:600;margin-left:auto}
+.diagnosis .page-title span {margin-left:0}
+.diagnosis-grid {display:grid;grid-template-columns:minmax(275px,32%) minmax(0,1fr);gap:20px;align-items:start}
+.diagnosis-grid section {padding:24px;min-width:0}
+.diagnosis-grid h2 {font-size:18px;margin:0 0 20px}
+.diagnosis-grid .anticon {color:var(--accent)}
+.fault-query form,.fault-query label {display:grid;gap:16px;font-size:14px;font-weight:600}
+.fault-query label {gap:6px}
+.fault-query select {min-width:0;background:white;border:1px solid #cedad8;border-radius:8px;padding:0 10px}
+.fault-query :is(select,input,.ant-btn),.fault-buttons .ant-btn {height:44px}
+.fault-query :is(select,input,textarea){font-weight:400;font-size:16px;color:var(--ink)}
+.fault-summary {display:none}
+.fault-work h3 {font-size:21px;line-height:1.55;margin:18px 0 10px}
+.fault-work small,.fault-note,.fault-intro p,.fault-log p {color:var(--muted);font-size:14px}
+.fault-progress {display:flex;gap:5px}
+.fault-progress i {height:5px;background:#e8eeee;border-radius:4px;flex:1}
+.fault-progress .active {background:#149884}
+.fault-buttons {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.fault-buttons button:last-child {grid-column:1/-1}
+.fault-work .fault-safety {margin:16px 0 0;background:#fff6e6;border-radius:8px;padding:12px;color:#884209;font-size:14px}
+.fault-safety .anticon {color:inherit}
+.fault-log {margin-top:20px;border-top:1px solid var(--line);padding-top:16px;font-size:14px}
+.fault-log div {margin-top:10px}
+.fault-log span {color:#855012;margin-left:14px}
+.fault-log p {margin-top:4px}
+.fault-note {margin:14px 0}
+.fault-intro {text-align:center;padding:32px 12px;background:#eff9f7;border-radius:12px}
+.fault-intro .anticon {font-size:36px}
+.fault-intro button {margin-top:16px}
+@media(max-width:900px){
+ .diagnosis-grid {grid-template-columns:minmax(0,1fr);gap:12px}
+ .diagnosis-grid section {padding:16px}
+ .fault-query:has(.compact) h2,.fault-query .compact {display:none}
+ .fault-summary {display:block;width:100%;color:var(--ink);background:none;border:0;font-size:16px;text-align:left;min-height:40px}
+ .fault-summary span {float:right;color:var(--accent)}
+ .fault-work h3 {font-size:18px}
+ .fault-query form {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .fault-query label:last-of-type,.fault-query form button {grid-column:1/-1}
+ .fault-buttons {margin-top:16px}
+ .fault-buttons .ant-btn {padding-inline:4px}
+}

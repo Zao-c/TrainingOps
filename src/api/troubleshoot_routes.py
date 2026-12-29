@@ -28,7 +28,7 @@ from functools import cached_property
 from typing import Any, Dict, Optional, Tuple
 
 from src.contracts import ContractError, FailCode, IDENTITY_FIELDS, TrustedContext
-from src.agent.troubleshoot_flow import DEFAULT_MAX_ATTEMPTS, TroubleshootFlow
+from src.agent.troubleshoot_flow import DEFAULT_MAX_ATTEMPTS, TroubleshootFlow, step_receipt
 
 #: 路径前缀。用前缀而不是精确匹配，才能同时容纳 /start、/step、/state。
 _PREFIX = "/api/troubleshoot"
@@ -112,7 +112,7 @@ class TroubleshootHandlers:
         if rest == "step":
             if method != "POST":
                 return None
-            return HTTP_OK, self._step(ctx, body)
+            return self._step(ctx, body)
         if rest == "state":
             if method != "GET":
                 return None
@@ -132,8 +132,7 @@ class TroubleshootHandlers:
         return {"ok": True, "max_attempts": self.max_attempts, **out}
 
     def _step(self, ctx: TrustedContext, body: Dict[str, Any]):
-        out = self.flow.submit_step(
-            ctx,
+        submission = dict(
             class_id=_text(body, "class_id"),
             session_id=_text(body, "session_id"),
             step_index=_int(body, "step_index"),
@@ -142,7 +141,12 @@ class TroubleshootHandlers:
             operation_id=_text_opt(body, "operation_id"),
             manual_refs=_refs(body.get("manual_refs")),
         )
-        return {"ok": True, **out}
+        out = self.flow.submit_step(ctx, **submission)
+        receipt = step_receipt(out, submission)
+        if receipt == "conflict":
+            return 409, {"ok": False, "receipt": receipt, "idempotent_replay": False,
+                         "detail": {"reason_code": "STEP_CONFLICT"}}
+        return HTTP_OK, {"ok": True, "receipt": receipt, **out}
 
     def _state(self, ctx: TrustedContext, query: Dict[str, Any]):
         session_id = str(query.get("session_id") or "").strip()

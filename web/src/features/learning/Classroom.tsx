@@ -28,13 +28,16 @@ export default function Classroom({ recheckSession }: { recheckSession: () => Pr
   const { classroom, chapters } = result.data;
 
   return <>
-    <Link className="return-link" to={coursePath(projectId)}><ArrowLeftOutlined /> {classroom.project.title}</Link>
+    <Link className="return-link" to={coursePath(projectId) + "?lesson=" + encodeURIComponent(lessonId)}><ArrowLeftOutlined /> {classroom.project.title}</Link>
     <header className="classroom-title">
       <div><p>第 {classroom.lesson.sequence_no} 章 · 课件课堂</p>
       <h1>{classroom.lesson.title}</h1></div>
-      <Button type="primary" icon={<CommentOutlined />} onClick={() => setAssistant(true)}>问课程助教</Button>
+      <div className="lesson-shortcuts">
+        <button type="button" className="chapter-jump" onClick={()=>document.getElementById('lesson-tools')?.focus()}>任务与章节</button>
+        <Button type="primary" icon={<CommentOutlined />} onClick={() => setAssistant(true)}>问课程助教</Button>
+      </div>
     </header>
-    <TaskSteps task={classroom.lesson.task} />
+
     {citation && <CitationPanel projectId={projectId} lessonId={lessonId} citationId={citation} onSlide={setSourceSlide} />}
     <Drawer open={assistant} size="large" rootClassName="classroom-assistant" title={'课程助教 · ' + classroom.lesson.title} onClose={() => setAssistant(false)}>
       <ChapterChat key={lessonId} projectId={projectId} lessonId={lessonId} lessonTitle={classroom.lesson.title}
@@ -42,6 +45,8 @@ export default function Classroom({ recheckSession }: { recheckSession: () => Pr
         onCitation={() => setAssistant(false)} />
     </Drawer>
     <div className="lesson-grid classroom-grid">
+      <aside id="lesson-tools" className="lesson-tools" tabIndex={-1}>
+      <TaskSteps task={classroom.lesson.task} />
       <nav className="surface lesson-list chapter-list" aria-label="课堂章节">
         <h2>课程章节</h2>
         {chapters.map(chapter => <Link key={chapter.lesson_id}
@@ -51,6 +56,7 @@ export default function Classroom({ recheckSession }: { recheckSession: () => Pr
           <span>{chapter.title}</span>
         </Link>)}
       </nav>
+      </aside>
       {classroom.pages.length
         ? <Reader key={lessonId} data={classroom} recheckSession={recheckSession}
           sourcePage={sourceSlide?.citationId === citation ? sourceSlide.page : undefined} />

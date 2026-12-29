@@ -72,6 +72,25 @@ def counts(sf):
 # ---------------------------------------------------------------------------
 # 1) INTAKE：带页码引用的分步清单
 # ---------------------------------------------------------------------------
+def test_reused_key_cannot_hide_a_hazard_or_overwrite_the_original_step(flow):
+    service = flow["flow"]
+    sid = start(service)["session_id"]
+    service.submit_step(ctx(), C1, sid, 1, "still_failing", operation_id="same")
+    service.submit_step(ctx(), C1, sid, 1, "safety_hazard", operation_id="same")
+    view = service.submit_step(ctx(), C1, sid, 2, "resolved")
+    assert view["state"] == STATE_ESCALATED
+    assert [s["outcome"] for s in view["steps"]] == ["still_failing"]
+    assert view["proposal"]["detail"]["hazard_report"]["outcome"] == "safety_hazard"
+
+
+@pytest.mark.parametrize("symptom, pages", [
+    ("报E-1201-SAFE", [58]), ("E-1201和E-3305", []), ("E-12010", []),
+])
+def test_citation_requires_unambiguous_code(flow, symptom, pages):
+    reply = start(flow["flow"], symptom=symptom, alarm_code="")
+    assert [ref["page"] for ref in reply["citations"]] == pages
+
+
 def test_start_returns_steps_with_manual_page_refs(flow):
     flow = flow["flow"]
     started = start(flow)
@@ -349,3 +368,25 @@ def test_dispatch_cross_class_is_FAIL_AUTHZ():
         h.dispatch("POST", "/api/troubleshoot/start", {}, ctx(classes=(C2,)),
                    {"class_id": C1, "symptom": "越班"})
     assert ei.value.fail_code is FailCode.FAIL_AUTHZ
+
+
+def test_step_receipt_checks_body_and_preserves_late_hazard():
+    h, _ = handlers()
+    _, started = h.dispatch("POST", "/api/troubleshoot/start", {}, ctx(),
+                            {"class_id": C1, "symptom": "报警", "alarm_code": ALARM})
+    def send(**changes):
+        body = dict(class_id=C1, session_id=started["session_id"], step_index=1,
+                    operation_id="one", outcome="resolved", note="ok")
+        return h.dispatch("POST", "/api/troubleshoot/step", {}, ctx(), {**body, **changes})
+
+    assert send()[1]["receipt"] == "accepted"
+    assert send()[1]["receipt"] == "replayed"
+    for change in [dict(note="different"), dict(operation_id="two"), dict(step_index=2),
+                   dict(outcome="still_failing"), dict(manual_refs=[{"page": 5}])]:
+        status, result = send(**change)
+        assert status == 409 and result["receipt"] == "conflict"
+        assert not result["idempotent_replay"] and not result["ok"]
+    hazard = dict(outcome="safety_hazard", manual_refs=[{"page": 8}])
+    assert send(**hazard)[1]["receipt"] == "accepted"
+    assert send(**hazard)[1]["receipt"] == "replayed"
+    assert send(**hazard, note="other")[0] == 409

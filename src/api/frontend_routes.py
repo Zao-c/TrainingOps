@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 DIST = Path(__file__).resolve().parents[2] / "web" / "dist"
-PAGES = re.compile(r"/app(?:/|/login|/learn|/learn/assistant|/learn/bookings|/learn/reports|/learn/tasks(?:/[A-Za-z0-9_-]{1,64})?|/manage(?:/equipment|/tasks|/incidents|/ask|/access|/audit)?|/teach(?:/approvals|/classes(?:/[A-Za-z0-9_-]{1,64})?|/courses|/tasks|/reviews|/bookings|/resources|/incidents|/library|/plans|/assistant)?|/learn/courses(?:/[A-Za-z0-9_-]{1,64}(?:/lessons/[A-Za-z0-9_-]{1,64})?)?)?")
+PAGES = re.compile(r"/app(?:/|/login|/learn|/learn/assistant|/learn/troubleshoot|/learn/bookings|/learn/reports|/learn/tasks(?:/[A-Za-z0-9_-]{1,64})?|/manage(?:/equipment|/tasks|/incidents|/ask|/access|/audit)?|/teach(?:/approvals|/classes(?:/[A-Za-z0-9_-]{1,64})?|/courses|/tasks|/reviews|/bookings|/resources|/incidents|/library|/plans|/assistant)?|/learn/courses(?:/[A-Za-z0-9_-]{1,64}(?:/lessons/[A-Za-z0-9_-]{1,64})?)?)?")
 ASSET = re.compile(r"/app/assets/([A-Za-z0-9_.-]+\.(?:js|css|webp|png|svg|woff2))")
 
 

@@ -7,6 +7,9 @@ import './styles.css';
 import './courseware.css';
 import './assistant.css';
 import './practice.css';
+import './campus.css';
+import './studio.css';
+import './secondary.css';
 
 const router = createBrowserRouter([{ path: '*', element: <AppRoutes /> }], { basename: '/app' });
 

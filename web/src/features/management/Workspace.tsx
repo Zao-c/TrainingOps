@@ -293,9 +293,12 @@ function Access() {
   const [working, setWorking] = useState(false);
   const [error, setError] = useState('');
   const [receipt, setReceipt] = useState<{ grant_id: string; reason: string }>();
+  const grantField = (title: string, dataIndex: string, width?: number) => ({
+    title, dataIndex, width, onCell: () => ({ className: 'grant-field', 'data-label': title }),
+  });
   const grantColumns = [
-    { title: '授权编号', dataIndex: 'grant_id' }, { title: '班级', dataIndex: 'class_id' },
-    { title: '资料课程', dataIndex: 'course_code' }, { title: '生效时间', dataIndex: 'granted_at', render: dateTime },
+    grantField('班级', 'class_id', 110), grantField('资料课程', 'course_code', 124),
+    { ...grantField('生效时间', 'granted_at', 188), render: dateTime }, grantField('授权编号', 'grant_id'),
   ];
   async function confirm() {
     if (!target) return;
@@ -329,7 +332,7 @@ function Access() {
           </Form.Item>
           <Button type="primary" htmlType="submit">新增授权</Button>
         </Form>
-        <Table<Grant> rowKey="grant_id" dataSource={data.courses} scroll={{ x: 760 }} columns={[...grantColumns, {
+        <Table<Grant> className="grant-register" rowKey="grant_id" dataSource={data.courses} scroll={{ x: 760 }} columns={[...grantColumns, {
           title: '操作', render: (_, row) => <Button danger size="small" onClick={() => {
             setError('');
             setTarget({ action: 'revoke', class_id: row.class_id, course_code: row.course_code });
@@ -337,8 +340,8 @@ function Access() {
         }]} />
       </Card>
       <Card title={<h2>已有单份资料授权</h2>}>
-        <Table rowKey="grant_id" dataSource={data.materials} scroll={{ x: 760 }} columns={[
-          ...grantColumns, { title: '资料编号', dataIndex: 'doc_id' },
+        <Table className="grant-register" rowKey="grant_id" dataSource={data.materials} scroll={{ x: 760 }} columns={[
+          ...grantColumns, grantField('资料编号', 'doc_id'),
         ]} />
       </Card>
     </>}</Data>

@@ -106,6 +106,9 @@ export interface AssistantTurn {
 
 export interface Identity {
   role: string;
+  user_hash?: string;
+  tenant_id?: string;
+  class_scope_ids?: string[];
 }
 
 export class ApiError extends Error {
@@ -114,7 +117,7 @@ export class ApiError extends Error {
   }
 }
 
-export async function request<T>(path: string, data?: object, method = data ? 'POST' : 'GET'): Promise<T> {
+export async function request<T>(path: string, data?: object, method = data ? 'POST' : 'GET', signal?: AbortSignal): Promise<T> {
   const headers: Record<string, string> = { Accept: 'application/json' };
   if (data) {
     headers['Content-Type'] = 'application/json';
@@ -122,7 +125,7 @@ export async function request<T>(path: string, data?: object, method = data ? 'P
     if (csrf) headers['X-CSRF-Token'] = csrf.slice('v2_csrf='.length);
   }
   const response = await fetch(path, {
-    credentials: 'same-origin', headers,
+    credentials: 'same-origin', headers, signal,
     method,
     body: data ? JSON.stringify(data) : undefined,
   });

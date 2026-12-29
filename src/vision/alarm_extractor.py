@@ -4,7 +4,7 @@ from __future__ import annotations
 from time import perf_counter
 from typing import Optional, Protocol
 
-from .ocr_fast import ImageInputError, OCRFast, OCRUnavailable
+from .ocr_fast import ImageInputError, OCRFast, OCRUnavailable, unsafe_to_retry
 from .schemas import ExtractionMode, RouteStage, VisionFields, VisionResult
 from .vlm_client import VLMClient, VLMResponse
 
@@ -42,6 +42,9 @@ class AlarmExtractor:
             else:
                 if ocr.has_identifiers and ocr.confidence >= self.ocr_threshold:
                     return _result(started, "ocr_fast", fields=ocr)
+                if mode == "cascade" and unsafe_to_retry(ocr.screen_text):
+                    return _result(started, "blocked_low_confidence", fields=ocr,
+                                   reason="ocr_ambiguous_or_inactive")
                 if mode == "ocr_only":
                     reason = "ocr_missing_identifiers" if not ocr.has_identifiers else "ocr_low_confidence"
                     return _result(started, "blocked_low_confidence", fields=ocr, reason=reason)

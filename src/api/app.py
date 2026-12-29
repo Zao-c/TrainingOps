@@ -298,6 +298,8 @@ class V2Application:
         self.engine = make_engine(url)
         self.Session = make_session_factory(self.engine)
         # AuthService imports the auth models before init_db registers their tables.
+        # The route is loaded lazily, but its ORM tables must exist at cold start.
+        from src.agent import troubleshoot_flow  # noqa: F401
         init_db(self.engine, seed_synthetic_p01)
         self.trace = JsonlTraceSink(trace_path)
         # Round-7: optional real-model router factory. DEFAULT None -> the

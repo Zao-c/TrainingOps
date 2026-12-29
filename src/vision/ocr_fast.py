@@ -30,8 +30,17 @@ _ALARM_LINE = re.compile(
     r"|(?:ALARM|FAULT|ERROR)[ \t]*[:=][ \t]*)([^\r\n]+)",
     re.IGNORECASE | re.MULTILINE,
 )
-_ACTIVE_ALARM_BLOCK = re.compile(r"^[ \t]*ACTIVE[ \t]+ALARM[ \t]*\r?\n([^\r\n]+)", re.I | re.M)
-_HISTORY_HEADER = re.compile(r"^[ \t]*HISTORY(?:[ \t]*/[ \t]*ACKNOWLEDGED)?[ \t]*\r?$", re.I | re.M)
+_ACTIVE_ALARM_BLOCK = re.compile(r"^[ \t]*(?:ACTIVE|CURRENT)[ \t]+(?:ALARM|FAULT|ERROR)[ \t]*\r?\n([^\r\n]+)", re.I | re.M)
+_CURRENT_HEADER = re.compile(r"(?:(?:ACTIVE|CURRENT) (?:ALARM|FAULT|ERROR)S?|当前(?:报警|故障))", re.I)
+_EMPTY_HEADER = re.compile(r"(?:NO (?:CURRENT |ACTIVE )?(?:ALARM|FAULT|ERROR)S?|无(?:当前|活动)?(?:报警|故障))",re.I)
+_PAST_HEADER = re.compile(
+    r"(?:(?:PREVIOUS|RECENT|CLEARED|RESOLVED|ACKNOWLEDGED|PAST|INACTIVE) "
+    r"(?:ALARM|FAULT|EVENT|ERROR)S?|(?:历史|已清除|已确认)(?:报警|故障|事件)(?:记录)?)",re.I,
+)
+_HISTORY_HEADER = re.compile(
+    r"^[ \t]*(?:(?:ALARM|EVENT|FAULT|ERROR)[ \t]+)?(?:HISTORY(?:[ \t]+LOG)?|LOG|ARCHIVE)"
+    r"(?:[ \t]*/[ \t]*ACKNOWLEDGED)?[ \t]*:?[ \t]*\r?$", re.I | re.M,
+)
 _MODEL_ID = re.compile(r"[A-Z0-9][A-Z0-9 ./-]{1,63}", re.IGNORECASE)
 _ALARM_ID = re.compile(
     r"[A-Z]{1,8}\s*-\s*\d{2,6}(?:\s*-\s*[A-Z]{1,8})?|[A-Z]\d{3,6}|\d{5}",
@@ -88,10 +97,33 @@ def inspect_photo(data: bytes) -> Tuple[Image.Image, str]:
     return image, mime
 
 
+def _active_section(text: str) -> tuple[str, bool]:
+    """Exclude archive blocks; never infer current codes across status boundaries."""
+    lines = []
+    historical = False
+    restricted = False
+    for line in text.splitlines():
+        header = " ".join(line.split()).rstrip(":")
+        if _EMPTY_HEADER.fullmatch(header):
+            return "", True
+        if _HISTORY_HEADER.fullmatch(header) or _PAST_HEADER.fullmatch(header):
+            historical = restricted = True
+        elif _CURRENT_HEADER.fullmatch(header):
+            historical = False
+        if not historical:
+            lines.append(line)
+    return "\n".join(lines), restricted
+
+
+def unsafe_to_retry(text: str) -> bool:
+    """Ambiguous or explicitly inactive screens should not be reinterpreted."""
+    return not _read_ids(text)[1]
+
+
 def _read_ids(text: str) -> tuple[VisionFields, bool]:
     """Return the transcription and whether another pass could safely resolve a miss."""
     canonical = unicodedata.normalize("NFKC", text).translate(str.maketrans("–—−", "---"))
-    current = _HISTORY_HEADER.split(canonical, maxsplit=1)[0]
+    current, restricted = _active_section(canonical)
     models = {
         " ".join(match.split()).upper()
         for match in _MODEL_LINE.findall(current)
@@ -100,7 +132,10 @@ def _read_ids(text: str) -> tuple[VisionFields, bool]:
     model = next(iter(models)) if len(models) == 1 else None
     alarms = set()
     repaired = False
-    for label_value in _ALARM_LINE.findall(current) + _ACTIVE_ALARM_BLOCK.findall(current):
+    # A labeled line directly after an active header is one observation.
+    block_codes = [line for line in _ACTIVE_ALARM_BLOCK.findall(current)
+                   if not _ALARM_LINE.fullmatch(line)]
+    for label_value in _ALARM_LINE.findall(current) + block_codes:
         candidate = label_value.strip().upper()
         vendor_match = False
         for model_prefix, format_rule in _VENDOR_DIGIT_SLOTS:
@@ -127,7 +162,7 @@ def _read_ids(text: str) -> tuple[VisionFields, bool]:
     fields = VisionFields(device_model=model, alarm_code=code, screen_text=text[:2000], confidence=confidence)
     # A later pass may drop a competing identifier or history heading. Neither
     # is evidence that a previously ambiguous image has become unambiguous.
-    retry_safe = len(models) <= 1 and len(alarms) <= 1 and current == canonical
+    retry_safe = len(models) <= 1 and len(alarms) <= 1 and not restricted
     return fields, retry_safe
 
 

@@ -1,3 +1,4 @@
+import {Workcell} from '../features/learning/Workcell';
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Alert, Button, Form, Input, Result, Spin } from 'antd';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
@@ -17,6 +18,7 @@ const TeacherApprovals = lazy(() => import('../features/student/PracticePages').
 const ManagementWorkspace = lazy(() => import('../features/management/Workspace'));
 const TeacherWorkspace = lazy(() => import('../features/teacher/Workspace'));
 const AssistantPage = lazy(() => import('../features/assistant/AssistantPage'));
+const Troubleshoot = lazy(() => import('../features/student/Troubleshoot'));
 const Classroom = lazy(() => import('../features/learning/Classroom'));
 const noSession = (error: unknown) => error instanceof ApiError && [401, 403].includes(error.status);
 
@@ -63,6 +65,7 @@ export function AppRoutes() {
       <Route path="/teach/approvals" element={teacher ? <Suspense fallback={<Loading />}><TeacherApprovals recheckSession={refresh} /></Suspense>
         : <Result status="403" title="此入口供教师使用" />} />
       {teacher ? <Route path="/learn/*" element={<Navigate to="/teach" replace />} /> : <>
+      <Route path="/learn/troubleshoot" element={<Suspense fallback={<Loading />}><Troubleshoot identity={identity!} /></Suspense>} />
       <Route path="/learn/tasks" element={<Suspense fallback={<Loading />}><TaskList recheckSession={refresh} /></Suspense>} />
       <Route path="/learn/tasks/:taskVersionId" element={<Suspense fallback={<Loading />}><TaskDetail recheckSession={refresh} /></Suspense>} />
       <Route path="/learn/bookings" element={<Suspense fallback={<Loading />}><Bookings recheckSession={refresh} /></Suspense>} />
@@ -98,7 +101,8 @@ function Login({ onLogin }: { onLogin: (identity: Identity) => void }) {
   }
 
   return <main className="login-screen">
-    <div className="login-image"><Brand /><p>工业实训<br />从这里开始</p></div>
+    <div className="login-image"><Brand /><Workcell/><div className="welcome"><p>工业机器人<br />实训中心</p>
+      <span>课程学习　 /　 设备预约　 /　 现场排障</span></div></div>
     <div className="login-body">
       <section className="login-form">
         <h1>登录 TrainingOps</h1>
@@ -106,10 +110,10 @@ function Login({ onLogin }: { onLogin: (identity: Identity) => void }) {
         {error && <Alert type="error" showIcon message={error} />}
         <Form layout="vertical" onFinish={submit} requiredMark={false} size="large">
           <Form.Item name="username" label="账号" rules={[{ required: true, message: '请输入账号' }]}>
-            <Input autoComplete="username" prefix={<UserOutlined />} />
+            <Input autoComplete="username" placeholder="学校分配的账号" prefix={<UserOutlined />} />
           </Form.Item>
           <Form.Item name="password" label="密码" rules={[{ required: true, message: '请输入密码' }]}>
-            <Input.Password autoComplete="current-password" prefix={<LockOutlined />} />
+            <Input.Password autoComplete="current-password" placeholder="请输入密码" prefix={<LockOutlined />} />
           </Form.Item>
           <Button htmlType="submit" type="primary" block loading={working}>登录</Button>
         </Form>

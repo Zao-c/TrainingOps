@@ -16,7 +16,9 @@ export function CourseDetail({ recheckSession }: { recheckSession: () => Promise
 
   const { course } = result.data;
   const selectedId = params.get('lesson');
-  const current = selectedId ? course.lessons.find(lesson => lesson.lesson_id === selectedId) : course.lessons[0];
+  const current = selectedId ? course.lessons.find(lesson => lesson.lesson_id === selectedId)
+    : course.lessons.find(lesson => lesson.task.state === 'claimed') ??
+      course.lessons.find(lesson => lesson.task.state !== 'submitted') ?? course.lessons[0];
   return <>
     <Link className="return-link" to="/learn/courses"><ArrowLeftOutlined /> 我的课程</Link>
     <header className="surface course-heading">

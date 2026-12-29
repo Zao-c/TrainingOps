@@ -93,13 +93,23 @@ function useAccountHash() {
 }
 
 export function TaskList(props: Props) {
+  const [filter, setFilter] = useState('all');
   const { result, retry } = useResource('tasks', practice.tasks);
   if (!result) return <Loading />;
   if ('error' in result) return <ReadError error={result.error} retry={retry} {...props} />;
+  const tasks = result.data.tasks;
+  const visible = tasks.filter(t => filter === 'all' || t.claim_status === filter)
+    .sort((a,b) => Number(b.claim_status === 'claimed') - Number(a.claim_status === 'claimed'));
   return <>{title('我的实训任务', '领取、记录步骤和提交实训结果。')}
+    <div className="task-tabs" role="group" aria-label="按任务状态筛选">
+      {['all','claimed','not_started','submitted'].map(state=><button key={state} type="button"
+        aria-pressed={filter===state} onClick={()=>setFilter(state)}>
+        {state==='all'?'全部':taskStatus[state]} {tasks.filter(t=>state==='all'||t.claim_status===state).length}
+      </button>)}
+    </div>
     <div className="practice-list">
-      {!result.data.tasks.length && <Empty description="暂无已发布任务" />}
-      {result.data.tasks.map(task => <article className="surface practice-row" key={task.task_version_id}>
+      {!visible.length && <Empty description={tasks.length?'当前状态下暂无任务':'暂无已发布任务'} />}
+      {visible.map(task => <article className="surface practice-row task-entry" data-stage={task.claim_status} key={task.task_version_id}>
         <div><h2><Link to={'/learn/tasks/' + task.task_version_id}>{task.title}</Link></h2>
           <p className="muted">{task.course_code || '实训'} · {task.steps.length} 步</p></div>
         <Tag>{taskStatus[task.claim_status]}</Tag>
@@ -202,7 +212,7 @@ export function TaskDetail(props: Props) {
         <Link to={'/learn/bookings?task=' + taskVersionId}>预约设备</Link>
         <Link to={'/learn/reports?task=' + taskVersionId}>上报实训异常</Link>
       </div>}
-      {selected.steps.map(step => <article key={step.step_no} className="practice-step">
+      {selected.steps.map(step => <article key={step.step_no} className="practice-step" aria-current={claimed && progress?.current_step===step.step_no?'step':undefined}>
         <h3>{step.step_no}. {step.title} {done.has(step.step_no) && <Tag color="success">已完成</Tag>}</h3>
         <p>{step.detail}</p>
         {claimed && !done.has(step.step_no) && <div className="practice-actions">
@@ -292,7 +302,8 @@ export function Bookings(props: Props) {
         <label>预约日期<Input type="date" value={form.date} onChange={e => update('date', e.target.value)} /></label>
         <label>开始时间<Input type="time" value={form.start} onChange={e => update('start', e.target.value)} /></label>
         <label>结束时间<Input type="time" value={form.end} onChange={e => update('end', e.target.value)} /></label>
-        <label>用途<Input value={form.purpose} maxLength={500} onChange={e => update('purpose', e.target.value)} /></label>
+        <label>用途<Input placeholder="填写实训内容或用机目的" value={form.purpose} maxLength={500} onChange={e => update('purpose', e.target.value)} /></label>
+        {form.start && form.end && form.start>=form.end && <p role="alert" className="time-warning">结束时间要晚于开始时间，请重新选择。</p>}
       </div>
       <div className="practice-actions">
         <Button disabled={!form.resource_id || !form.date || !(form.start < form.end) || action.working}
@@ -398,7 +409,7 @@ export function Reports(props: Props) {
           </select></label>
         </div>
         <label>现场描述<Input.TextArea value={description} maxLength={500} rows={3}
-          onChange={e => setDescription(e.target.value)} /></label>
+          placeholder="说明设备、所在工位及异常现象" showCount onChange={e => setDescription(e.target.value)} /></label>
         <Button type="primary" loading={action.working} disabled={!task || !description.trim()} onClick={() =>
           void action.run(async () => setPreview(await practice.preview({
             task_version_id: task, category, severity, description: description.trim(),

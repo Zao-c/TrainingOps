@@ -9,6 +9,8 @@ Agent C 在本文件接线领取按钮与真实进度，不需要动 app.py。
 # Python 会把 \n 解释成真实换行，服务出的 HTML 就变成 join('
 # ') —— 浏览器直接抛 SyntaxError，整段脚本失效（所有按钮无响应）。
 # 这是一个真实发生过的缺陷（V2-D02 截图验证时发现），不是理论风险。
+from .troubleshoot_panel import CLIENT, PANEL
+
 STUDENT_HTML = r"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>V2 学生端 · 本地演示</title>
@@ -48,12 +50,13 @@ SqliteSaver —— 均为<b>本地替代</b>。此页面使用演示会话；
 凭据或未经审核的原始图片。真实模型密钥只在后端读取，绝不出现在本页源码或响应里。</p></details>
 <div>
 <label>演示会话 <select id="token">
-<option value="demo-student-a">学生甲（C1-SYN，本班）</option>
-<option value="demo-student-b">学生乙（C2-SYN，跨班）</option>
+<option value="demo-student-a" data-student="a" data-classroom="C1-SYN">学生甲（C1-SYN，本班）</option>
+<option value="demo-student-b" data-student="b" data-classroom="C2-SYN">学生乙（C2-SYN，跨班）</option>
 <option value="demo-teacher-1">负责教师（仅 C1-SYN）</option>
 </select></label>
 <label>线程 ID <input id="thread" value="TH-DEMO-001" size="22"></label>
 </div>
+""" + PANEL + r"""
 <details class="flow">
 <summary>课堂操作指引</summary>
 <ol>
@@ -515,6 +518,7 @@ document.getElementById('thread').addEventListener('change', function(){
     document.getElementById('safety').textContent = '';
 });
 loadHealth();
+""" + CLIENT + r"""
 </script></body></html>
 """;
 

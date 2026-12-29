@@ -32,6 +32,8 @@ found=False，绝不为凑答案编造页码。
 from __future__ import annotations
 
 import json
+import re
+from hashlib import sha256
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -48,7 +50,7 @@ STATE_VERIFY_STEP = "VERIFY_STEP"
 STATE_RESOLVED = "RESOLVED"
 STATE_ESCALATED = "ESCALATE_TO_TEACHER"
 
-#: 终态：进入后不再接受步骤反馈（重复提交仍走幂等回放，不改变状态）。
+# 普通反馈不得改变终态，新增危险信号可提高提案优先级。
 TERMINAL_STATES = frozenset({STATE_RESOLVED, STATE_ESCALATED})
 
 #: 每步反馈的三种取值。刻意做成枚举而不是自由文本，状态机才能确定性迁移。
@@ -185,6 +187,25 @@ SYNTHETIC_MANUAL_ENTRIES = (
 )
 
 
+_CODE_TOKEN = re.compile(r"[A-Z0-9]+(?:[-_./][A-Z0-9]+)+")
+_PAST = re.compile(r"历史|上次|之前|过往|昨天|曾经|先前|已消除|已清除|已恢复|"
+                   r"\b(?:HISTORY|HISTORICAL|PREVIOUS|CLEARED|ACKNOWLEDGED|ARCHIVE|LOG)\b")
+_CURRENT = re.compile(r"当前|现在|正在|目前|实时|\b(?:ACTIVE|CURRENT|NOW)\b")
+_UNCERTAIN = re.compile(r"没有报警|不是|并非|可能|疑似|不确定|无法确认|看不清|"
+                       r"\b(?:NO|NOT|MAYBE|UNSURE|POSSIBLY)\b")
+
+
+def _current_codes(text: str) -> set[str]:
+    """A past-only report cannot identify an active alarm. Fail closed on ambiguity."""
+    if _UNCERTAIN.search(text):
+        return set()
+    clauses = re.split(r"[,，;；。\n]+", text)
+    if _PAST.search(text):
+        clauses = [s for s in clauses if _CURRENT.search(s) and not _PAST.search(s)]
+    return {token for clause in clauses for token in _CODE_TOKEN.findall(clause)
+            if any(c.isdigit() for c in token)}
+
+
 class SyntheticManualIndex:
     """受控的**合成手册**检索源，接口与 CourseRAGService.search 的鸭子类型一致。
 
@@ -212,10 +233,10 @@ class SyntheticManualIndex:
         if not key:
             return {"citations": [], "resolved": False, "found": False,
                     "reason": "EMPTY_QUERY"}
-        hits = [e for e in self._entries if key == e["alarm_code"].upper()
-                or (not exact and e["alarm_code"].upper() in key)]
-        # 精确相等优先：E-1201 不能因为存在 E-1201-SAFE 就误命中安全篇。
-        hits.sort(key=lambda e: 0 if key == e["alarm_code"].upper() else 1)
+        # Do not turn a suffix, a partial code or a competing code into a citation.
+        codes = {key} if exact else _current_codes(key)
+        hits = [e for e in self._entries
+                if e["alarm_code"].upper() == key or codes == {e["alarm_code"].upper()}]
         hits = hits[:max(1, int(top_k))]
         if not hits:
             return {"citations": [], "resolved": False, "found": False,
@@ -244,7 +265,7 @@ class TroubleshootFlow:
       * VERIFY_STEP -> ESCALATE   ：outcome=safety_hazard（立即，不等阈值）
       * VERIFY_STEP -> ESCALATE   ：consecutive_failures >= max_attempts
       * 其余依然停在 VERIFY_STEP，计数照常推进
-    终态不可回退：RESOLVED / ESCALATE 之后再提交步骤一律走幂等回放，不改状态。
+    普通反馈不可重开终态。后到的危险报告只允许升级，不能降级。
     """
 
     def __init__(self, session_factory, retriever=None,
@@ -314,11 +335,10 @@ class TroubleshootFlow:
                            "locator": top["locator"], "synthetic": True},
         } for i, text in enumerate(top.get("steps") or [])]
 
-        # 会话号只由「同一个人 + 同一个班 + 同一个报警码」决定：
-        # 学生刷新/重连重放 start 时落到同一会话，不会刷出一堆孤儿会话。
-        raw = ctx.tenant_id + "|" + ctx.user_id + "|" + str(class_id) + "|" + \
-            symptom + "|" + str(alarm_code or "")
-        session_id = "TS-" + str(abs(hash(raw)) % (10 ** 12))
+        # Stable across workers and distinct across task versions and input boundaries.
+        raw = json.dumps([ctx.tenant_id, ctx.user_id, class_id, task_version_id or "",
+                          symptom, alarm_code or ""], ensure_ascii=False)
+        session_id = "TS-" + sha256(raw.encode("utf-8")).hexdigest()[:32]
 
         now = _now()
         with self.Session() as s:
@@ -384,18 +404,45 @@ class TroubleshootFlow:
         op_id = str(operation_id or "").strip() or ("STEP-" + str(step_index))
         refs_json = json.dumps(manual_refs or [], ensure_ascii=False)
 
-        with self.Session() as s:
+        # Serialize before checking replay keys. A unique constraint alone can
+        # discard a hazard if a normal submission wins the race. Materialize
+        # the view inside the transaction so later writers cannot mix snapshots.
+        with self.Session() as s, s.begin():
+            if s.get_bind().dialect.name == "sqlite":
+                s.connection().exec_driver_sql("BEGIN IMMEDIATE")
             row = s.scalar(select(TroubleshootSessionRow).where(
                 TroubleshootSessionRow.tenant_id == ctx.tenant_id,
                 TroubleshootSessionRow.user_id == ctx.user_id,
                 TroubleshootSessionRow.session_id == session_id,
-            ))
+            ).with_for_update())
             if row is None:
                 raise ContractError(FailCode.FAIL_NOT_FOUND, "排障会话不存在")
             # 会话与请求班级必须一致：否则可以用 B 班的授权去推 A 班的会话。
             if str(row.class_id) != str(class_id):
                 raise ContractError(FailCode.FAIL_AUTHZ, "班级与会话不一致")
 
+            hazard = outcome == OUTCOME_SAFETY_HAZARD
+            if hazard and row.proposal_id:
+                proposal = s.scalar(select(TroubleshootProposalRow).where(
+                    TroubleshootProposalRow.tenant_id == ctx.tenant_id,
+                    TroubleshootProposalRow.session_id == session_id,
+                    TroubleshootProposalRow.proposal_id == row.proposal_id,
+                ))
+                if (proposal is not None and proposal.reason != OUTCOME_SAFETY_HAZARD
+                        and proposal.status == PROPOSAL_PENDING_TEACHER_CONFIRMATION):
+                    detail = json.loads(proposal.payload)
+                    detail["previous_trigger"] = proposal.reason
+                    detail["trigger"] = proposal.reason = outcome
+                    detail["hazard_report"] = {"step_index": step_index, "operation_id": op_id,
+                                               "outcome": outcome, "note": str(note or ""),
+                                               "manual_refs": manual_refs or []}
+                    proposal.payload = json.dumps(detail, ensure_ascii=False)
+                    row.updated_at = _now()
+                    s.flush()
+                    return self._view(s, row, replay=False)
+                return self._view(s, row, replay=True)
+            if row.state in TERMINAL_STATES and not hazard:
+                return self._view(s, row, replay=True)
             existing = s.scalar(select(TroubleshootStepRow).where(
                 TroubleshootStepRow.tenant_id == ctx.tenant_id,
                 TroubleshootStepRow.session_id == session_id,
@@ -408,9 +455,27 @@ class TroubleshootFlow:
                     TroubleshootStepRow.step_index == step_index,
                 ))
             if existing is not None:
-                # 幂等回放：状态机与计数一律不动。
+                # Preserve the immutable original step. A new hazard report on
+                # a reused client key is independent evidence for the teacher.
+                if hazard and not row.proposal_id:
+                    row.state = STATE_ESCALATED
+                    row.updated_at = _now()
+                    proposal = self._build_proposal(s, ctx, row, outcome, {
+                        "step_index": step_index, "operation_id": op_id,
+                        "note": str(note or ""), "outcome": outcome, "manual_refs": manual_refs or [],
+                    })
+                    row.proposal_id = proposal["proposal_id"]
+                    s.flush()
+                    return self._view(s, row, replay=False)
                 return self._view(s, row, replay=True,
                                   replayed_operation_id=existing.operation_id)
+
+            # While open, the only recorded steps are consecutive failed attempts.
+            # Reject gaps without consuming the operation key. Hazards bypass ordering.
+            expected_step = row.consecutive_failures + 1
+            if not hazard and step_index != expected_step:
+                raise ContractError(FailCode.FAIL_SCHEMA, "请先同步排障进度再提交当前步骤",
+                                    detail={"expected_step": expected_step})
 
             now = _now()
             s.add(TroubleshootStepRow(
@@ -434,14 +499,14 @@ class TroubleshootFlow:
             if row.state == STATE_ESCALATED and not row.proposal_id:
                 proposal = self._build_proposal(s, ctx, row, outcome)
                 row.proposal_id = proposal["proposal_id"]
-            s.commit()
+            s.flush()
             return self._view(s, row, replay=False)
 
     # ------------------------------------------------------------------
     # 提案
     # ------------------------------------------------------------------
     def _build_proposal(self, s, ctx: TrustedContext, row,
-                        trigger_outcome: str) -> Dict[str, Any]:
+                        trigger_outcome: str, hazard_report=None) -> Dict[str, Any]:
         """汇总完整排障轨迹 -> 转教师核验提案（pending，不是 teacher_verified）。"""
         steps = s.scalars(select(TroubleshootStepRow).where(
             TroubleshootStepRow.tenant_id == ctx.tenant_id,
@@ -476,6 +541,8 @@ class TroubleshootFlow:
             "student_reported_only": True,
             "manual_is_synthetic": True,
         }
+        if hazard_report is not None:
+            payload["hazard_report"] = hazard_report
         s.add(TroubleshootProposalRow(
             tenant_id=ctx.tenant_id, session_id=row.session_id,
             proposal_id=proposal_id, class_id=row.class_id,
@@ -499,6 +566,7 @@ class TroubleshootFlow:
             ))
             if row is None:
                 raise ContractError(FailCode.FAIL_NOT_FOUND, "排障会话不存在")
+            self._require_class(ctx, row.class_id)
             return self._view(s, row, replay=False)
 
     def _view(self, s, row, *, replay: bool,
@@ -543,7 +611,22 @@ class TroubleshootFlow:
         }
 
 
+def step_receipt(view, submission):
+    """Refine the legacy no-write flag against the locked transaction snapshot."""
+    if not view["idempotent_replay"]:
+        return "accepted"
+    expected = {k: submission[k] for k in ("step_index", "outcome", "note", "manual_refs")}
+    expected["operation_id"] = submission["operation_id"] or f"STEP-{submission['step_index']}"
+    report = (view["proposal"] or {}).get("detail", {}).get("hazard_report")
+    for item in [*view["steps"], report]:
+        if item and all(item.get(k, [] if k == "manual_refs" else None) == v
+                        for k, v in expected.items()):
+            return "replayed"
+    return "conflict"
+
+
 __all__ = [
+    "step_receipt",
     "STATE_INTAKE", "STATE_VERIFY_STEP", "STATE_RESOLVED", "STATE_ESCALATED",
     "TERMINAL_STATES", "STEP_OUTCOMES", "OUTCOME_RESOLVED", "OUTCOME_STILL_FAILING",
     "OUTCOME_SAFETY_HAZARD", "PROPOSAL_PENDING_TEACHER_CONFIRMATION",

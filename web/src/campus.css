@@ -1,0 +1,115 @@
+/* Student, teacher and operations workspaces share the same navigation. */
+:root {--paper:#f4f7f8;--ink:#162e33;--nav:white;--surface:white;--line:#dde6e7;--muted:#52696d;--shadow:0 3px 14px rgba(20,52,57,.035)}
+:focus-visible {outline:3px solid #0d9088;outline-offset:3px}
+#menu-switch {display:none}
+.workspace .sidebar nav a {min-height:44px;border-radius:9px;font-weight:500}
+.workspace .sidebar nav a[aria-current=page] {background:#def3ee;color:#086055;font-weight:700}
+.workspace .sidebar nav a:hover {background:#edf7f5}
+.workspace .topbar {min-height:66px}
+.workspace .content {padding-top:24px;max-width:1440px}
+.brand-mark {background:#08746d;box-shadow:inset 0 0 0 1px #ffffff32}
+.workspace .hero {min-height:245px;border-radius:18px;padding:30px 34px;background-image:linear-gradient(90deg,#072f35 0%,#0c4146eb 30%,#0d374732 82%),url('./assets/robotics-lab.webp')}
+.hero .hero-copy {max-width:64%}
+.hero .hero-kicker {color:#a9eee0;letter-spacing:.1em}
+.hero .hero-kicker span {background:#79e9ce}
+.hero h1 {font-size:30px;line-height:1.25;margin:10px 0}
+.lesson-resume {display:flex;flex-wrap:wrap;gap:5px 14px;align-items:baseline;line-height:1.65;color:#dcebea}
+.lesson-resume a {color:white;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.hero .hero-action {color:#063a39;background:#a6f1db;border-radius:10px;min-height:44px}
+.hero .hero-action:hover {background:#ddfff6}
+.workspace .summary {grid-template-columns:minmax(0,1.4fr) minmax(310px,1fr);margin:18px 0 30px}
+.practice-actions {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.practice-actions a {background:white;border:1px solid var(--line);border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 4px;font-weight:600;font-size:14px;color:var(--ink);box-shadow:var(--shadow)}
+.practice-actions a:hover {border-color:#70b8b1;background:#f5fffb}
+.practice-actions .anticon {font-size:22px;color:#067465}
+.practice-actions a:nth-child(2) .anticon {color:#3d6ac1}
+.practice-actions a:nth-child(3) .anticon {color:#7553b1}
+.practice-actions a:nth-child(4) .anticon {color:#bd571a}
+.workspace .metrics strong {font:650 25px/1.4 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+.workspace .metrics span {font-size:13px}
+.workspace .course-body {padding:20px}
+.workspace .course-cover {height:auto;background:#e4f4f0;padding:16px 18px;color:#12655e}
+.workspace .course-card:nth-child(3n+2) .course-cover {background:#eaf0ff;color:#285495}
+.workspace .course-card:nth-child(3n+3) .course-cover {background:#fff2dc;color:#965318}
+.course-card .course-cover span {background:transparent;color:inherit;padding:0;font:600 14px/1.5 Consolas,monospace;letter-spacing:.05em}
+.course-card .course-cover:before {content:"";display:inline-block;width:9px;height:9px;background:currentColor;border-radius:3px;margin-right:8px}
+.login-screen {background:#f3f7f6;padding:clamp(16px,3vw,52px);grid-template-columns:1.2fr 1fr}
+.login-image {border-radius:24px;padding:clamp(30px,4vw,70px);background-image:linear-gradient(0deg,#052c32fa,#0b383c3b 58%,#092c35ad),url('./assets/robotics-lab.webp')}
+.login-image .welcome p {font-size:clamp(34px,4vw,62px);line-height:1.23;letter-spacing:.04em;margin:0 0 18px}
+.welcome span {color:#d9faf4;font-size:14px}
+.login-form h1 {font-size:30px;letter-spacing:-.02em}
+.login-form .ant-input-affix-wrapper,.login-form .ant-btn {min-height:48px}
+.login-form .ant-input-prefix {color:#487a78;margin-right:10px}
+@media(min-width:781px){
+ .workspace .sidebar {position:sticky;top:0;height:100dvh;overflow-y:auto}
+}
+@media(max-width:1080px){
+ .workspace .summary {grid-template-columns:minmax(0,1fr)}
+ .practice-actions a {flex-direction:row}
+}
+@media(max-width:780px){
+ .workspace .sidebar {position:relative}
+ #menu-switch {display:block;float:right;border:1px solid #b8d4d2;border-radius:9px;min-height:42px;color:#095955;background:#edf9f5;padding:8px 13px;font:inherit}
+ .workspace .sidebar:not(.menu-open) nav {clear:both;display:flex;flex-wrap:wrap;padding-top:5px}
+ .workspace .sidebar:not(.menu-open) nav a:nth-child(n+4){display:none}
+ .workspace .sidebar:not(.menu-open) nav a {font-size:13px;min-height:40px;padding:6px 9px}
+ .workspace .sidebar:not(.menu-open) .teacher-nav {display:none}
+ .workspace .sidebar.menu-open nav {clear:both;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .workspace .sidebar .brand-link {margin:0 0 5px}
+ .workspace .topbar {min-height:46px;padding-block:6px;flex-wrap:wrap}
+ .workspace .content {padding:15px}
+ .workspace .hero {padding:20px;min-height:0;background-image:linear-gradient(90deg,#072f35f5,#0c41469c),url('./assets/robotics-lab.webp')}
+ .hero .hero-copy {max-width:100%}
+ .hero h1 {font-size:24px}
+ .practice-actions {grid-template-columns:1fr 1fr}
+ .practice-actions a {padding:13px 4px}
+ .login-screen {grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:12px}
+ .login-image {padding:20px;border-radius:16px}
+ .login-image .welcome p {font-size:23px;margin:18px 0 0}
+ .login-image .welcome br,.welcome span {display:none}
+ .login-body {padding:26px 12px;align-items:start}
+ .login-form h1 {font-size:25px}
+}
+.student-shell {--shadow:none;--ink:#202926;--line:#dce2de;--muted:#586763}
+.student-shell .stage {background:#fafbf9}
+.student-shell .topbar {min-height:52px}
+.student-shell .surface,.student-shell .sidebar nav a {border-radius:6px;box-shadow:none}
+.student-shell .page-title h1,.study-desk h1 {font-size:26px;margin:0}
+.study-desk {max-width:1100px;margin:0 auto;color:var(--ink)}
+.study-desk header,.resume-line,.course-filter,.study-desk nav a {display:flex;gap:16px;align-items:center}
+.study-desk header,.resume-line {justify-content:space-between;flex-wrap:wrap}
+.study-desk small,.study-desk header span,.study-desk nav a span:last-child:not(.anticon) {color:var(--muted);font-size:13px}
+.study-desk h2,.study-desk h3 {margin:0;line-height:1.5;color:var(--ink);font-size:18px}
+.study-desk h3 {font-size:16px}
+.resume-line {padding:20px 24px;margin:22px 0 32px;background:#e8f2eb;border-radius:6px}
+.resume-line h2 {font-size:21px;margin-top:5px}
+.resume-line a {background:#146454;color:white;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px 20px;min-height:46px;border-radius:5px}
+.desk-columns {display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,26%);gap:5%}
+.course-filter {border-bottom:1px solid var(--line);margin-top:8px}
+.course-filter button {font:inherit;font-size:14px;padding:12px 0;min-height:46px;border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--muted)}
+.course-filter button[aria-pressed=true] {border-color:#146454;color:#146454;font-weight:600}
+.study-desk nav h2 {margin-bottom:12px}
+.study-desk nav a,.study-row {border-bottom:1px solid var(--line);min-height:52px;color:var(--ink);font-size:15px}
+.study-desk nav a span:last-child:not(.anticon) {margin-left:auto}
+.study-desk nav a:hover,.study-row:hover {background:#edf4ef}
+.study-row {display:grid;grid-template-columns:minmax(0,1fr) 130px 22px;align-items:center;gap:18px;padding:16px 0}
+.study-row .course-progress {margin:0;display:grid;gap:2px;font-size:13px}
+.study-row .course-progress .ant-progress {line-height:1}
+@media(max-width:900px){
+ .desk-columns {grid-template-columns:1fr;gap:24px}
+ .study-row {grid-template-columns:minmax(0,1fr) 95px 16px;gap:10px}
+}
+@media(max-width:780px){
+ .student-shell .sidebar:not(.menu-open) nav,.student-shell .sidebar:not(.menu-open) + .stage .topbar {display:none}
+ .student-shell .sidebar {padding:8px 14px;min-height:60px}
+ .student-shell .sidebar .brand-link {margin:0}
+ .student-shell .page-title h1,.study-desk h1 {font-size:22px}
+ .resume-line {margin:14px 0 22px;padding:16px}
+ .resume-line a {width:100%}
+ .resume-line h2 {font-size:18px}
+ .study-row h3 {font-size:15px}
+ .study-desk nav {display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+ .study-desk nav h2 {grid-column:1/-1;margin-bottom:0}
+ .study-desk nav a {gap:6px;flex-wrap:wrap}
+ .study-desk nav a span:last-child:not(.anticon){font-size:11px}
+}

@@ -1,0 +1,132 @@
+/* TrainingOps studio: generous reading area for students, compact queues for staff. */
+.workspace,.classroom-assistant {
+ --plum:#51325f; --lilac:#eee6f5; --peach:#ffdfb9; --paper:#fcf8f1;
+ --ink:#35283e; --line:#e8dfd5; --muted:#695e6c; --surface:#fffefa;
+ --teal-dark:var(--plum); --teal-wash:var(--lilac); --primary:#703e86;
+ --chapter-radius:16px; --tap:44px;
+}
+.workspace :is(a,button,input,textarea,select):focus-visible {outline:3px solid #9155ac;outline-offset:2px}
+.workspace .content {overflow-wrap:anywhere}
+.workspace .ant-btn-primary:not(.ant-btn-dangerous):not(:disabled),
+.classroom-assistant .ant-btn-primary:not(.ant-btn-dangerous):not(:disabled) {background:var(--plum);box-shadow:none}
+.workspace .ant-btn-primary:not(.ant-btn-dangerous):not(:disabled):hover {background:#713d87}
+.student-shell :is(.course-card,.course-heading,.lesson-list,.lesson-detail,.reader-tabs,.projector,.assistant-workspace,.practice-panel,.task-steps) {
+ border-radius:var(--chapter-radius);background:var(--surface);box-shadow:none;border:1px solid var(--line)
+}
+.student-shell .course-card {border-left:6px solid #9376b7}
+.student-shell .course-card:nth-child(3n+2){border-left-color:#df7f53}
+.student-shell .course-card:nth-child(3n){border-left-color:#739469}
+.student-shell .course-card .course-cover {background:#e7e1fa;color:#55336b;padding:14px 20px;font-weight:650}
+.student-shell .course-card:nth-child(3n+2) .course-cover {background:#ffdfc4;color:#894328}
+.student-shell .course-card:nth-child(3n) .course-cover {background:#d8e9d3;color:#405d34}
+.student-shell .course-open,.student-shell .return-link,.student-shell .lesson-detail a:not(.hero-action){color:var(--plum)}
+.student-shell .course-heading,.student-shell .classroom-title {
+ background:var(--peach);border:0;border-radius:var(--chapter-radius);min-height:auto;padding:18px 24px
+}
+.student-shell .classroom-title h1,.student-shell .course-heading h1 {font-size:clamp(21px,2vw,27px)}
+.student-shell .classroom-title button,.student-shell .classroom-entry {border-radius:26px;min-height:var(--tap);background:var(--plum);color:white}
+.lesson-tools {min-width:0;scroll-margin-top:12px}
+.lesson-tools:focus {outline:2px solid var(--primary);outline-offset:3px;border-radius:12px}
+.chapter-jump {display:none}
+.student-shell .reader-tabs .ant-tabs-tab-active .ant-tabs-tab-btn {color:var(--plum)}
+.student-shell .reader-tabs .ant-tabs-ink-bar {background:var(--plum)}
+.lesson-tools .task-steps ol {display:grid;overflow:visible}
+.lesson-tools .task-steps li {min-width:0;overflow-wrap:anywhere}
+.student-shell .lesson-list a {min-height:var(--tap);gap:12px}
+.student-shell .lesson-no {color:var(--plum);font:700 17px Georgia}
+.student-shell .lesson-detail li::marker,.student-shell .slide li::marker {color:#a04a22}
+.student-shell .lesson-detail h3 {margin:20px 0 6px}
+.student-shell .slide {
+ background:#fff6e7;border:0;border-left:5px solid #ea955c;border-radius:5px 14px 14px 5px;
+ margin:0 16px;padding:clamp(20px,3vw,40px);min-height:310px
+}
+.student-shell .slide h2 {font-size:clamp(22px,2.2vw,34px)}
+.student-shell .projector-controls .ant-btn {min-height:var(--tap);color:var(--plum);border-color:#b3a1bd}
+.student-shell .projector-controls .ant-btn:disabled {color:#817887;border-color:#ddd4e1}
+.student-shell .projector-bar {padding-inline:18px}
+.student-shell .assistant-workspace {margin:0 auto;max-width:none}
+.student-shell .assistant-selectors {background:var(--lilac);margin:-18px -22px 0;padding:18px 22px;border-radius:16px 16px 0 0}
+.student-shell .assistant-selectors label {min-width:0;flex:1;white-space:nowrap}
+.student-shell .assistant-selectors select {flex:1;min-width:0;min-height:var(--tap);max-width:100%}
+.student-shell .assistant-workspace .assistant-log {min-height:clamp(155px,26vh,300px)}
+.student-shell .assistant-quick-questions button {min-height:38px}
+.task-tabs {display:flex;gap:4px;flex-wrap:wrap}
+.task-tabs button {background:none;border:none;font:inherit;color:var(--muted);min-height:var(--tap);padding:6px 15px;cursor:pointer;border-radius:25px;font-size:14px}
+.task-tabs button[aria-pressed=true] {background:var(--plum);color:white}
+.task-entry {position:relative}
+.task-entry a {color:var(--ink)}
+.task-entry a:after {content:"";position:absolute;inset:0}
+.task-entry:hover,.task-entry:focus-within {outline:2px solid #9c80b3}
+.student-shell .task-entry[data-stage=claimed] {background:var(--lilac);border-left:5px solid var(--primary)}
+.student-shell .practice-step[aria-current=step] {padding:14px;background:var(--lilac);border-radius:12px}
+.student-shell .practice-panel .practice-actions {display:flex;margin-top:0}
+.student-shell .practice-panel .practice-actions a {min-height:var(--tap);border-radius:22px;padding:10px 16px;background:var(--lilac);color:var(--plum)}
+.student-shell .practice-panel :is(input,select,button.ant-btn) {min-height:var(--tap)}
+.student-shell .practice-form label {color:var(--ink);font-size:14px}
+.student-shell .practice-panel .ant-input-textarea-show-count {margin-bottom:18px}
+.time-warning {grid-column:1/-1;color:#a32e25}
+.staff-shell {--paper:#faf7f4;--nav:#f3ecf6;background:var(--paper)}
+.staff-shell .brand-mark {background:var(--plum);border-radius:50%}
+.staff-shell .sidebar nav a[aria-current=page] {background:var(--plum);color:white}
+.staff-shell .sidebar nav a:hover:not([aria-current=page]) {background:#e5d9ef;color:#45204f}
+.staff-shell .topbar {min-height:56px}
+.staff-shell .staff-links {display:flex;gap:14px;margin-right:auto;font-size:13px}
+.staff-links a {color:var(--plum);padding:10px 6px}
+.staff-links .active {box-shadow:inset 0 -2px var(--primary)}
+.staff-shell .content {padding:20px clamp(14px,2.2vw,34px)}
+.staff-shell :is(.surface,.ant-card,.manage-metric) {border-radius:10px;box-shadow:none;border-color:var(--line)}
+.staff-shell .manage-metric {padding:14px}
+.staff-shell .grant-register {margin-top:16px}
+@media(max-width:950px){
+ .grant-register table {width:100%!important;min-width:0!important;display:block}
+ .grant-register colgroup,.grant-register .ant-table-measure-row {display:none}
+ .grant-register thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .grant-register tbody {display:grid;gap:12px}
+ .grant-register .ant-table-row {display:grid;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+ .staff-shell .grant-register .ant-table-row td {display:block;border:0;padding:6px 12px;overflow-wrap:anywhere}
+ .staff-shell .grant-register .ant-table-row .grant-field {display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px}
+ .grant-register .grant-field:before {content:attr(data-label);color:var(--muted);font-weight:400}
+ .staff-shell .grant-register .ant-table-row .grant-field:nth-child(-n+2) {background:var(--lilac);font-weight:600}
+ .staff-shell .grant-register .ant-table-row td:last-child:not(.grant-field) {text-align:right;padding-bottom:10px}
+ .staff-shell .grant-register .ant-table-row .ant-btn {min-height:44px;padding-inline:18px}
+}
+.staff-shell .ant-table-thead>tr>th {background:#f4eef6;color:var(--plum)}
+.staff-shell .content h1 {font-size:25px}
+.staff-shell .stage,.staff-shell .manage-workspace,.staff-shell .ant-card {min-width:0}
+.staff-shell .teacher-nav {padding-top:8px}
+.staff-shell #menu-switch {background:var(--surface);color:var(--plum);border-color:#cbb8d6}
+@media(max-width:950px) {
+ .student-shell .lesson-grid {grid-template-columns:minmax(0,1fr)}
+ .student-shell .classroom-grid .classroom-reader {grid-row:1}
+ .lesson-shortcuts {display:flex;gap:8px}
+ .student-shell .classroom-title .chapter-jump {display:block;background:var(--surface);border:1px solid #c9a980;color:var(--plum);padding:0 12px;font-size:14px}
+ .student-shell .lesson-list:not(.chapter-list) {padding:10px 12px}
+ .student-shell .lesson-list:not(.chapter-list) h2 {display:none}
+ .student-shell .lesson-list:not(.chapter-list) a {padding:4px 8px}
+ .student-shell .classroom-reader {min-width:0}
+ .staff-shell .staff-links {display:none}
+}
+@media(max-width:780px){
+ .student-shell .classroom-title,.student-shell .course-heading {padding:14px 16px;gap:10px;margin-bottom:12px}
+ .lesson-shortcuts {width:100%}
+ .student-shell .classroom-title button {flex:1;padding-inline:6px}
+ .student-shell .slide {min-height:0;padding:18px 14px;margin:0 10px}
+ .student-shell .slide-caption {display:none}
+ .student-shell .slide ol {margin-top:14px;gap:8px}
+ .student-shell .projector-controls {padding-inline:8px}
+ .student-shell .projector-controls button {font-size:13px;gap:3px}
+ .student-shell .assistant-selectors {display:grid;grid-template-columns:minmax(0,1fr);margin:0;padding:10px;border-radius:10px;gap:8px}
+ .student-shell .assistant-workspace,.student-shell .practice-panel {padding:12px}
+ .student-shell .practice-panel .practice-actions {gap:8px}
+ .student-shell .practice-panel .practice-actions a {flex:1;padding:9px 4px}
+ .student-shell .task-tabs button {font-size:13px;padding:4px 8px}
+ .student-shell .task-entry {flex-direction:row;align-items:center}
+ .staff-shell .ant-card-body {padding:12px}
+ .staff-shell .sidebar {padding:9px 14px}
+ .staff-shell .sidebar .brand-link {margin:0}
+ .staff-shell .topbar {min-height:44px;padding-inline:14px}
+ .staff-shell .session>span {display:none}
+ .staff-shell .teacher-nav a {min-height:var(--tap)}
+ .staff-shell .content h1 {font-size:22px}
+ .staff-shell .content :is(select,button.ant-btn) {min-height:40px}
+}
