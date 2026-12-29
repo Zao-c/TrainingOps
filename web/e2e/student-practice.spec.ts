@@ -14,6 +14,7 @@ test('courseware, assistant and three roles complete one real practice booking',
   test.setTimeout(60_000);
   await login(page, 'student_a');
   await page.getByRole('link', { name: /工业机器人操作与编程/ }).click();
+  await page.getByRole('navigation', { name: '课次目录' }).locator('a').first().click();
   await page.getByRole('link', { name: /进入课件课堂/ }).click();
   const firstSlide = page.getByRole('heading', { name: '认识机器人实训工位' });
   const secondSlide = page.getByRole('heading', { name: '上机前安全检查' });

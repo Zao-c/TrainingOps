@@ -18,6 +18,7 @@ async function ask(page: Page, text: string) {
 test('chapter assistant follows up, opens the actual source, and isolates chapter context', async ({ page, browser, baseURL }) => {
   await login(page, 'student_a');
   await page.getByRole('link', { name: /工业机器人操作与编程/ }).click();
+  await page.getByRole('navigation', { name: '课次目录' }).locator('a').first().click();
   await page.getByRole('link', { name: /进入课件课堂/ }).click();
   await page.getByRole('button', { name: /问课程助教/ }).click();
   await ask(page, '请解释上机前安全检查');
