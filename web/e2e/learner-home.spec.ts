@@ -32,8 +32,9 @@ test('learner sees real progress, resumes a lesson and opens the booking page', 
   await page.getByRole('link', { name: '继续学习' }).click();
   await expect(page).toHaveURL(/\/app\/learn\/courses\//);
   await expect(page.getByRole('heading', { name: '示教器操作与轨迹编程' })).toBeVisible();
-  const enter = page.getByRole('link', { name: /进入课件课堂/ });
-  if (await enter.isVisible()) {
+  if (!page.url().includes('/classroom')) {
+    const enter = page.getByRole('link', { name: /进入课件课堂/ });
+    await expect(enter).toBeVisible();
     await expect(page.getByRole('heading', { name: '学习目标' })).toBeVisible();
     await enter.click();
   }
@@ -58,6 +59,8 @@ test('same class cannot see another student’s progress, including on mobile', 
   await expect(page.getByRole('link', { name: /继续学习/ })).toHaveCount(0);
   await expect(page.getByText('已提交 0 / 3')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  const menuBtn = page.getByRole('button', { name: /全部菜单/ });
+  if (await menuBtn.isVisible()) await menuBtn.click();
   await page.getByRole('navigation', { name: '学习导航' }).getByRole('link', { name: '我的课程' }).click();
   await expect(page.getByRole('heading', { name: '我的课程' })).toBeVisible();
   await expect(page.getByText('3 门课程')).toBeVisible();
