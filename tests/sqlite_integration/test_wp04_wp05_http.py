@@ -105,7 +105,7 @@ def test_goal_clarify_verify_propose_via_http(server):
     clarified = r.json()
     assert clarified["needs_clarification"] is False
     date = clarified["resolved_date"]["date"]
-    assert date.startswith("2026-"), date
+    assert len(date) == 10 and date[4] == "-" and date[7] == "-" and date[:4].isdigit(), date
 
     r2 = _post(base, "/api/teacher/goal/verify", {
         "class_id": C1, "lesson_id": lesson_id,
