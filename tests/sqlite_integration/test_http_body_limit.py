@@ -60,9 +60,14 @@ def _raw_request(host, port, path, headers, body=b"", timeout=10.0):
     """
     lines = ["POST %s HTTP/1.1" % path, "Host: %s:%s" % (host, port)]
     lines.extend("%s: %s" % (k, v) for k, v in headers)
-    raw = ("\r\n".join(lines) + "\r\n\r\n").encode("latin-1") + body
+    header_bytes = ("\r\n".join(lines) + "\r\n\r\n").encode("latin-1")
     with socket.create_connection((host, port), timeout=timeout) as sock:
-        sock.sendall(raw)
+        sock.sendall(header_bytes)
+        if body:
+            try:
+                sock.sendall(body)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
         buffer = b""
         while b"\r\n\r\n" not in buffer:
             piece = sock.recv(65536)

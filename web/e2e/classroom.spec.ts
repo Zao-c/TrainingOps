@@ -12,6 +12,7 @@ async function login(page: Page, account: string) {
 
 async function openCourse(page: Page, name = /工业机器人操作与编程/) {
   await page.getByRole('link', { name }).click();
+  await page.getByRole('navigation', { name: '课次目录' }).locator('a').first().click();
   await page.getByRole('link', { name: /进入课件课堂|查看课件状态/ }).click();
 }
 
@@ -83,6 +84,8 @@ test('mobile page retries failed saves, shows missing courseware and blocks the 
   await page.goto(otherRoom);
   await expect(page.getByText('你没有权限查看此课程')).toBeVisible();
 
+  const menuBtn = page.getByRole('button', { name: /全部菜单/ });
+  if (await menuBtn.isVisible()) await menuBtn.click();
   await page.getByRole('navigation', { name: '学习导航' }).getByRole('link', { name: '学习首页' }).click();
   await openCourse(page);
   const next = page.getByRole('button', { name: /下一页/ });
